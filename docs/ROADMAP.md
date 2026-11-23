@@ -223,7 +223,7 @@ start http://localhost:3000
 - **Depends on:** phase 3.
 - **Tasks**
   0. Add the `mlflow` service to Compose now (`infra/mlflow/Dockerfile`, Postgres backend, `MLFLOW_SERVER_ALLOWED_HOSTS`) so runs are tracked from the beginning.
-  1. `src/wlm/features/grid.py` (right-edge 15-min grid, median of valid readings) and `forecasting.py` (lags, rolling, flow, pump, calendar, expected-demand profile fit on train only) + **leakage and parity tests**.
+  1. `src/wlm/features/grid.py` (right-edge 15-min grid, median of valid readings) and `forecasting.py` (lags, rolling, flow, pump, calendar, expected-demand profile fit on train only) + **leakage and parity tests**. Walk through the code in `notebooks/02_forecasting_features.ipynb`.
   2. `src/wlm/models/baselines.py`; `training/evaluate.py` (MAE, RMSE, bias, skill, `MAE_low`, per-regime).
   3. Ridge and LightGBM training for both horizons with `TimeSeriesSplit(gap=h)`, early stopping, small random search; nested MLflow runs.
   4. Anomaly: `features/anomaly.py`, `models/anomaly.py` (IsolationForest), `models/rules.py` (frozen/invalid/blocked/spike + diagnosis), threshold selection on validation, event-level evaluation (Guide §14.5).
@@ -235,6 +235,7 @@ start http://localhost:3000
 pytest tests/unit -q
 python -m wlm.training.train_forecast --params params.yaml
 python -m wlm.training.train_anomaly --params params.yaml
+docker compose up -d --build mlflow
 start http://localhost:5000        # MLflow UI: compare runs by val_mae
 ```
 

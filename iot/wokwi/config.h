@@ -1,7 +1,7 @@
 #pragma once
 
 #define DEVICE_ID "tank-01"
-#define MQTT_TOPIC_PREFIX "wlm/tdia2-tdia2-d75171"
+#define MQTT_TOPIC_PREFIX "wlm/tdia2-tdia2-84cced"
 #define MQTT_PREFIX_CONFIGURED true
 
 constexpr float TANK_DIAMETER_CM = 100.0f;

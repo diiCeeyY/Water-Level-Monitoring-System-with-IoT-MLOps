@@ -1,0 +1,39 @@
+{
+  "success_criterion_5_passed": true,
+  "overall_success_rate": 100.0,
+  "total_critical_crossings": 4,
+  "successful_early_warnings": 4,
+  "target_lead_time_hours": 6.0,
+  "false_alarm_episodes": 11,
+  "false_alarms_per_week": 0.86,
+  "crossings": [
+    {
+      "crossing_time": "2026-08-21T17:38:00+00:00",
+      "first_alert_time": "2026-08-21T07:30:00+00:00",
+      "first_alert_type": "PUMP_NO_FLOW",
+      "lead_time_hours": 10.13,
+      "meets_target": true
+    },
+    {
+      "crossing_time": "2026-08-24T20:10:00+00:00",
+      "first_alert_time": "2026-08-22T20:15:00+00:00",
+      "first_alert_type": "LEVEL_LOW_PREDICTED",
+      "lead_time_hours": 47.92,
+      "meets_target": true
+    },
+    {
+      "crossing_time": "2026-09-04T19:32:00+00:00",
+      "first_alert_time": "2026-09-04T02:00:00+00:00",
+      "first_alert_type": "PUMP_NO_FLOW",
+      "lead_time_hours": 17.53,
+      "meets_target": true
+    },
+    {
+      "crossing_time": "2026-09-19T22:07:00+00:00",
+      "first_alert_time": "2026-09-19T13:00:00+00:00",
+      "first_alert_type": "LEVEL_LOW_PREDICTED",
+      "lead_time_hours": 9.12,
+      "meets_target": true
+    }
+  ]
+}

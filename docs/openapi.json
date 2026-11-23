@@ -1,0 +1,640 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Water Level Monitoring - ML Inference API",
+    "description": "Serves 6h/24h level forecasts, autonomy estimation, and anomaly detection.",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "tags": [
+          "Health"
+        ],
+        "summary": "Health",
+        "description": "Liveness probe: returns 200 as long as the process is alive.",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ready": {
+      "get": {
+        "tags": [
+          "Health"
+        ],
+        "summary": "Ready",
+        "description": "Readiness probe: checks whether models are loaded and DB is reachable.",
+        "operationId": "ready_ready_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReadyResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/models": {
+      "get": {
+        "tags": [
+          "Models"
+        ],
+        "summary": "Get Models",
+        "description": "List currently served champion models, versions, and feature hashes.",
+        "operationId": "get_models_v1_models_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ModelsResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/forecast": {
+      "post": {
+        "tags": [
+          "Inference"
+        ],
+        "summary": "Post Forecast",
+        "description": "Generate 6h and 24h water level forecasts and remaining autonomy.",
+        "operationId": "post_forecast_v1_forecast_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ForecastRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForecastResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/anomaly": {
+      "post": {
+        "tags": [
+          "Inference"
+        ],
+        "summary": "Post Anomaly",
+        "description": "Generate anomaly score, decision, and rule-based fault diagnosis.",
+        "operationId": "post_anomaly_v1_anomaly_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnomalyRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnomalyResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/reload": {
+      "post": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Reload Models",
+        "description": "Atomically reload champion models from MLflow registry or local cache.",
+        "operationId": "reload_models_admin_reload_post",
+        "parameters": [
+          {
+            "name": "X-Admin-Token",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReloadResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AnomalyRequest": {
+        "properties": {
+          "device_id": {
+            "type": "string",
+            "title": "Device Id",
+            "description": "Device ID",
+            "default": "tank-01"
+          },
+          "as_of": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "As Of",
+            "description": "Inference time (UTC). None for latest."
+          }
+        },
+        "type": "object",
+        "title": "AnomalyRequest",
+        "description": "Input payload for /v1/anomaly."
+      },
+      "AnomalyResponse": {
+        "properties": {
+          "device_id": {
+            "type": "string",
+            "title": "Device Id"
+          },
+          "as_of": {
+            "type": "string",
+            "format": "date-time",
+            "title": "As Of"
+          },
+          "anomaly_score": {
+            "type": "number",
+            "title": "Anomaly Score"
+          },
+          "threshold": {
+            "type": "number",
+            "title": "Threshold"
+          },
+          "is_anomaly": {
+            "type": "boolean",
+            "title": "Is Anomaly"
+          },
+          "diagnosis": {
+            "type": "string",
+            "title": "Diagnosis"
+          },
+          "features": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Features"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version"
+          }
+        },
+        "type": "object",
+        "required": [
+          "device_id",
+          "as_of",
+          "anomaly_score",
+          "threshold",
+          "is_anomaly",
+          "diagnosis",
+          "features",
+          "model",
+          "version"
+        ],
+        "title": "AnomalyResponse",
+        "description": "Response contract for /v1/anomaly."
+      },
+      "AutonomyInfo": {
+        "properties": {
+          "rate_h": {
+            "type": "number",
+            "title": "Rate H"
+          },
+          "profile_h": {
+            "type": "number",
+            "title": "Profile H"
+          },
+          "forecast_eta_h": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Forecast Eta H"
+          },
+          "critical_pct": {
+            "type": "number",
+            "title": "Critical Pct",
+            "default": 15.0
+          }
+        },
+        "type": "object",
+        "required": [
+          "rate_h",
+          "profile_h",
+          "forecast_eta_h"
+        ],
+        "title": "AutonomyInfo",
+        "description": "Autonomy estimates."
+      },
+      "DataQualityInfo": {
+        "properties": {
+          "valid_frac_1h": {
+            "type": "number",
+            "title": "Valid Frac 1H"
+          },
+          "sensor_fault": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sensor Fault"
+          },
+          "low_confidence": {
+            "type": "boolean",
+            "title": "Low Confidence",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "valid_frac_1h"
+        ],
+        "title": "DataQualityInfo",
+        "description": "Data quality indicators."
+      },
+      "ForecastItem": {
+        "properties": {
+          "horizon_h": {
+            "type": "integer",
+            "title": "Horizon H"
+          },
+          "target_time": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Target Time"
+          },
+          "pred_level_pct": {
+            "type": "number",
+            "title": "Pred Level Pct"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version"
+          }
+        },
+        "type": "object",
+        "required": [
+          "horizon_h",
+          "target_time",
+          "pred_level_pct",
+          "model",
+          "version"
+        ],
+        "title": "ForecastItem",
+        "description": "Single horizon forecast item."
+      },
+      "ForecastRequest": {
+        "properties": {
+          "device_id": {
+            "type": "string",
+            "title": "Device Id",
+            "description": "Device ID",
+            "default": "tank-01"
+          },
+          "as_of": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "As Of",
+            "description": "Inference time (UTC). None for latest."
+          }
+        },
+        "type": "object",
+        "title": "ForecastRequest",
+        "description": "Input payload for /v1/forecast."
+      },
+      "ForecastResponse": {
+        "properties": {
+          "device_id": {
+            "type": "string",
+            "title": "Device Id"
+          },
+          "as_of": {
+            "type": "string",
+            "format": "date-time",
+            "title": "As Of"
+          },
+          "level_now_pct": {
+            "type": "number",
+            "title": "Level Now Pct"
+          },
+          "forecasts": {
+            "items": {
+              "$ref": "#/components/schemas/ForecastItem"
+            },
+            "type": "array",
+            "title": "Forecasts"
+          },
+          "autonomy": {
+            "$ref": "#/components/schemas/AutonomyInfo"
+          },
+          "data_quality": {
+            "$ref": "#/components/schemas/DataQualityInfo"
+          }
+        },
+        "type": "object",
+        "required": [
+          "device_id",
+          "as_of",
+          "level_now_pct",
+          "forecasts",
+          "autonomy",
+          "data_quality"
+        ],
+        "title": "ForecastResponse",
+        "description": "Response contract for /v1/forecast."
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "HealthResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status",
+            "default": "ok"
+          }
+        },
+        "type": "object",
+        "title": "HealthResponse",
+        "description": "Liveness probe response."
+      },
+      "ModelVersionInfo": {
+        "properties": {
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version"
+          },
+          "horizon_h": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Horizon H"
+          },
+          "feature_set_hash": {
+            "type": "string",
+            "title": "Feature Set Hash"
+          },
+          "loaded_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Loaded At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "model",
+          "version",
+          "feature_set_hash",
+          "loaded_at"
+        ],
+        "title": "ModelVersionInfo",
+        "description": "Information about a currently loaded model."
+      },
+      "ModelsResponse": {
+        "properties": {
+          "models": {
+            "items": {
+              "$ref": "#/components/schemas/ModelVersionInfo"
+            },
+            "type": "array",
+            "title": "Models"
+          }
+        },
+        "type": "object",
+        "required": [
+          "models"
+        ],
+        "title": "ModelsResponse",
+        "description": "Response contract for /v1/models."
+      },
+      "ReadyResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status",
+            "default": "ready"
+          },
+          "models_loaded": {
+            "type": "boolean",
+            "title": "Models Loaded"
+          },
+          "database_reachable": {
+            "type": "boolean",
+            "title": "Database Reachable"
+          },
+          "degraded": {
+            "type": "boolean",
+            "title": "Degraded",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "models_loaded",
+          "database_reachable"
+        ],
+        "title": "ReadyResponse",
+        "description": "Readiness probe response."
+      },
+      "ReloadResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "reloaded": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Reloaded"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "reloaded"
+        ],
+        "title": "ReloadResponse",
+        "description": "Response contract for /admin/reload."
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}

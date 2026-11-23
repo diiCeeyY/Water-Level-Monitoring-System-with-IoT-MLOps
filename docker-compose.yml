@@ -10,6 +10,7 @@ services:
       POSTGRES_DB: ${POSTGRES_DB:?Set POSTGRES_DB in .env}
       DB_PASS_INGEST: ${DB_PASS_INGEST:?Set DB_PASS_INGEST in .env}
       DB_PASS_GRAFANA: ${DB_PASS_GRAFANA:?Set DB_PASS_GRAFANA in .env}
+      MLFLOW_DB_PASSWORD: ${MLFLOW_DB_PASSWORD:?Set MLFLOW_DB_PASSWORD in .env}
     command:
       - postgres
       - -c
@@ -123,6 +124,48 @@ services:
     networks:
       - wlm-net
 
+  mlflow:
+    build:
+      context: ./infra/mlflow
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      MLFLOW_SERVER_ALLOWED_HOSTS: ${MLFLOW_SERVER_ALLOWED_HOSTS:?Set MLFLOW_SERVER_ALLOWED_HOSTS in .env}
+    command:
+      - mlflow
+      - server
+      - --host
+      - 0.0.0.0
+      - --port
+      - "5000"
+      - --backend-store-uri
+      - postgresql+psycopg2://mlflow:${MLFLOW_DB_PASSWORD:?Set MLFLOW_DB_PASSWORD in .env}@timescaledb:5432/mlflow
+      - --serve-artifacts
+      - --artifacts-destination
+      - /mlflow/artifacts
+    volumes:
+      - mlflow-artifacts:/mlflow/artifacts
+    ports:
+      - "127.0.0.1:5000:5000"
+    depends_on:
+      timescaledb:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - >-
+          import urllib.request;
+          urllib.request.urlopen('http://127.0.0.1:5000/health', timeout=3)
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    mem_limit: 512m
+    networks:
+      - wlm-net
+
   loader:
     profiles:
       - tools
@@ -184,3 +227,4 @@ volumes:
   mosquitto-data:
   nodered-data:
   grafana-data:
+  mlflow-artifacts:

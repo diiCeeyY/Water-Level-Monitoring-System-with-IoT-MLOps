@@ -1,27 +1,158 @@
 # Water Level Monitoring System with IoT and MLOps
 
-An IoT water-level monitoring project with telemetry ingestion, forecasting, and operational
-automation. The project is being built phase by phase; see the project guide and roadmap for the
-architecture and implementation plan.
+An end-to-end industrial IoT water-level monitoring, forecasting, and operational automation platform. The system ingests high-frequency ultrasonic telemetry, detects anomalies with rule-based and machine-learning diagnostics, forecasts water levels up to 24 hours ahead, and serves real-time predictions via an automated MLOps pipeline.
 
-## Development setup
+---
 
-Requires Python 3.11 or newer (up to 3.13).
+## 🏗 Architecture Overview
 
-```powershell
-python -m venv .venv              
-.\.venv\Scripts\Activate.ps1
-python -m pip install -e ".[dev]"
-python -m pytest
-ruff check .
-ruff format --check src tests
+```mermaid
+flowchart LR
+    subgraph IoT ["IoT & Edge"]
+        ESP32["ESP32 / Wokwi Simulator"] -->|MQTT| Mosquitto["Mosquitto Broker"]
+    end
+
+    subgraph Ingestion ["Ingestion & Storage"]
+        Mosquitto -->|MQTT Ingest| NodeRED["Node-RED Ingestion Flow"]
+        NodeRED -->|Relational & Time-Series| TimescaleDB[("TimescaleDB (PostgreSQL)")]
+    end
+
+    subgraph MLOps ["ML & MLOps Pipeline"]
+        TimescaleDB -.->|15-min Grid Resampling| DVC["DVC Pipeline (Data & Stages)"]
+        DVC --> TrainForecast["Forecasting (Ridge / LightGBM)"]
+        DVC --> TrainAnomaly["Anomaly Detection (IForest + Rules)"]
+        TrainForecast & TrainAnomaly --> MLflow[("MLflow Tracking & Registry")]
+        MLflow --> Gate["Automated Promotion Gate"]
+    end
+
+    subgraph Serving ["Serving & Application"]
+        Gate -->|Champion Model Bundle| FastAPI["FastAPI Serving API"]
+        FastAPI --> Endpoints["/v1/forecast\n/v1/anomaly\n/v1/models"]
+    end
 ```
 
-## Project documentation
+---
 
-- [Project guide](PROJECT_GUIDE.md)
-- [Roadmap](docs/ROADMAP.md)
+## 🚀 Key Implemented Features (Phases 1–6)
 
+* **IoT Telemetry & Ingestion**:
+  * JSON schema-validated distance and water level measurements.
+  * Virtual tank geometry conversions (volume, percentage, height).
+  * Node-RED flow routing valid telemetry to TimescaleDB and quarantining malformed messages.
+* **Feature Engineering & Leakage Prevention**:
+  * 15-minute right-edge grid resampling with median valid readings.
+  * Lags, rolling window statistics, expected demand profiles (fit on training split only), and calendar features.
+  * Comprehensive leakage and train/serving parity unit tests.
+* **Machine Learning Models**:
+  * **Forecasting (+6h & +24h)**: LightGBM and Ridge models strictly beating persistence and seasonal naive baselines.
+  * **Anomaly Detection**: Multimodal Isolation Forest combined with a deterministic rule-based diagnostic engine (`LEAK`, `FROZEN_SENSOR`, `SPIKE`, `PUMP_RUNNING_DRY`).
+  * **Autonomy Estimator**: Lead-time estimation (A1 current rate, A2 expected demand profile, A3 forecast crossing).
+* **MLOps & Deployment**:
+  * MLflow experiment tracking with nested hyperparameter search runs.
+  * Automated Promotion Gate verifying candidate accuracy, relative champion improvement (≥ 5%), bias boundaries, and feature-hash compatibility.
+  * High-performance FastAPI serving endpoints (`/v1/forecast`, `/v1/anomaly`, `/v1/models`, `/admin/reload`).
+  * DVC pipeline tracking reproducible data generation, validation, and training stages.
 
+---
 
+## 🛠 Quick Start
 
+### 1. Prerequisites & Virtual Environment
+
+Requires **Python 3.11, 3.12, or 3.13** and Docker.
+
+```bash
+# Clone the repository
+git clone https://github.com/diiCeeyY/Water-Level-Monitoring-System-with-IoT-MLOps.git
+cd Water-Level-Monitoring-System-with-IoT-MLOps
+
+# Create and activate virtual environment
+python3 -m venv .venv
+source .venv/bin/activate      # On Linux/macOS
+# .\.venv\Scripts\Activate.ps1 # On Windows PowerShell
+
+# Install dependencies in editable mode
+pip install --upgrade pip
+pip install -e ".[dev,ml,api]"
+```
+
+### 2. Code Quality & Unit Tests
+
+Run linting and the complete test suite (137 tests):
+
+```bash
+# Lint and format checks
+ruff check .
+ruff format --check src tests
+
+# Run all unit tests
+pytest -q
+```
+
+### 3. Training & Model Registration
+
+To run the forecasting and anomaly training pipelines with MLflow tracking:
+
+```bash
+# Start MLflow and TimescaleDB services via Docker
+docker compose up -d timescaledb mlflow
+
+# Train forecasting models and register candidate champions
+python -m wlm.training.train_forecast --params params.yaml --horizon both --register
+
+# Train anomaly detector
+python -m wlm.training.train_anomaly --params params.yaml
+
+# Evaluate early warning lead times
+python -m wlm.training.evaluate_early_warning --params params.yaml
+
+# Evaluate gate promotion for a model
+python -m wlm.training.gate --model wlm-forecast-6h
+```
+
+### 4. Running the Serving API
+
+Start the FastAPI inference application:
+
+```bash
+uvicorn wlm.serving.app:app --host 0.0.0.0 --port 8000 --reload
+```
+
+* **API Documentation**: Visit [http://localhost:8000/docs](http://localhost:8000/docs) (or inspect [docs/openapi.json](docs/openapi.json)).
+* **Healthcheck**: `curl http://localhost:8000/healthz`
+* **Models Status**: `curl http://localhost:8000/v1/models`
+* **Inference Endpoint**: `POST /v1/forecast` with `{"device_id": "tank-01"}`
+
+---
+
+## 📂 Project Structure
+
+```text
+├── config/              # Tank geometry (tank.yaml) and alert configurations
+├── data/                # Raw and processed datasets (DVC-tracked)
+├── docker-compose.yml   # Infrastructure orchestration (Mosquitto, Node-RED, TimescaleDB, Grafana, MLflow)
+├── docs/                # Architecture roadmap, Docker guides, and OpenAPI schemas
+├── dvc.yaml             # Reproducible DVC pipeline stages
+├── infra/               # Service configurations (Mosquitto, Node-RED, TimescaleDB, MLflow)
+├── iot/                 # Wokwi firmware sketch, diagram, and config
+├── notebooks/           # Exploratory data analysis and feature walkthrough notebooks
+├── params.yaml          # Pipeline hyperparameters and dataset split boundaries
+├── pyproject.toml       # Build configuration, dependencies, and tool settings
+├── reports/             # Metric evaluations, comparisons, and validation reports
+├── schemas/             # JSON Schema data contracts
+├── src/wlm/             # Core Python package
+│   ├── data/            # Synthetic data generation and validation
+│   ├── features/        # Shared grid resampling, forecasting & anomaly feature transforms
+│   ├── models/          # Baselines, anomaly detectors, autonomy models, rules & bundles
+│   ├── serving/         # FastAPI application, dependency injection, and model registry
+│   └── training/        # Split, training, evaluation, and automated promotion gates
+└── tests/               # Unit, integration, and contract test suites
+```
+
+---
+
+## 📚 Documentation Links
+
+* [Implementation Roadmap](docs/ROADMAP.md)
+* [Comprehensive Project Guide](PROJECT_GUIDE.md)
+* [OpenAPI Specification](docs/openapi.json)

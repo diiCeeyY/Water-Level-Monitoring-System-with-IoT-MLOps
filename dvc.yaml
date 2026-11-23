@@ -38,3 +38,48 @@ stages:
       - reports/data_validation/daily_profile.png
       - reports/data_validation/level_with_events.png
       - reports/data_validation/refill_timing.png
+
+  train_forecast:
+    cmd: python -m wlm.training.train_forecast --params params.yaml --horizon both --trials 5 --register
+    deps:
+      - data/raw/historical_90d.parquet
+      - params.yaml
+      - src/wlm/features/forecasting.py
+      - src/wlm/features/grid.py
+      - src/wlm/models/baselines.py
+      - src/wlm/training/evaluate.py
+      - src/wlm/training/split.py
+      - src/wlm/training/train_forecast.py
+    params:
+      - split
+    outs:
+      - reports/forecast_comparison_6h.csv
+      - reports/forecast_comparison_24h.csv
+
+  train_anomaly:
+    cmd: python -m wlm.training.train_anomaly --params params.yaml
+    deps:
+      - data/raw/events_90d.parquet
+      - data/raw/historical_90d.parquet
+      - params.yaml
+      - src/wlm/features/anomaly.py
+      - src/wlm/models/anomaly.py
+      - src/wlm/models/rules.py
+      - src/wlm/training/evaluate_anomaly.py
+      - src/wlm/training/train_anomaly.py
+    params:
+      - split
+    metrics:
+      - reports/anomaly_evaluation.json:
+          cache: false
+
+  early_warning:
+    cmd: python -m wlm.training.evaluate_early_warning --params params.yaml
+    deps:
+      - data/raw/historical_90d.parquet
+      - params.yaml
+      - src/wlm/models/autonomy.py
+      - src/wlm/training/evaluate_early_warning.py
+    metrics:
+      - reports/early_warning.json:
+          cache: false
