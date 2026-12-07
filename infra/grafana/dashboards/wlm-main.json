@@ -372,60 +372,196 @@
           },
           "editorMode": "code",
           "format": "table",
-          "rawSql": "SELECT NULL::timestamptz AS time, NULL::text AS alert, NULL::text AS severity WHERE FALSE",
+          "rawSql": "SELECT time, alert_type AS alert, severity, message FROM alerts WHERE device_id = '${device}' AND $__timeFilter(time) ORDER BY time DESC",
           "refId": "A"
         }
       ],
-      "title": "Alerts (not implemented yet)",
+      "title": "Alerts",
       "type": "table"
     },
     {
+      "datasource": {
+        "type": "postgres",
+        "uid": "timescaledb"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "max": 100,
+          "min": 0,
+          "unit": "percent"
+        },
+        "overrides": []
+      },
       "gridPos": {
-        "h": 5,
-        "w": 8,
+        "h": 9,
+        "w": 24,
         "x": 0,
         "y": 24
       },
       "id": 8,
       "options": {
-        "content": "### Forecast overlay\nPlanned for Phase 5. No forecast is available yet.",
-        "mode": "markdown"
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
       },
       "pluginVersion": "11.4.0",
       "title": "Forecast overlay",
-      "type": "text"
+      "targets": [
+        {
+          "datasource": {
+            "type": "postgres",
+            "uid": "timescaledb"
+          },
+          "editorMode": "code",
+          "format": "time_series",
+          "rawSql": "SELECT time AS time, level_pct AS \"Actual level\" FROM measurements WHERE device_id = '${device}' AND $__timeFilter(time) AND level_pct IS NOT NULL ORDER BY time",
+          "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "postgres",
+            "uid": "timescaledb"
+          },
+          "editorMode": "code",
+          "format": "time_series",
+          "rawSql": "SELECT target_time AS time, pred_level_pct AS \"Forecast +6 h\" FROM forecasts WHERE device_id = '${device}' AND horizon_h = 6 AND $__timeFilter(target_time) ORDER BY target_time",
+          "refId": "B"
+        },
+        {
+          "datasource": {
+            "type": "postgres",
+            "uid": "timescaledb"
+          },
+          "editorMode": "code",
+          "format": "time_series",
+          "rawSql": "SELECT target_time AS time, pred_level_pct AS \"Forecast +24 h\" FROM forecasts WHERE device_id = '${device}' AND horizon_h = 24 AND $__timeFilter(target_time) ORDER BY target_time",
+          "refId": "C"
+        }
+      ],
+      "type": "timeseries"
     },
     {
+      "datasource": {
+        "type": "postgres",
+        "uid": "timescaledb"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "h"
+        },
+        "overrides": []
+      },
       "gridPos": {
-        "h": 5,
+        "h": 8,
         "w": 8,
         "x": 8,
-        "y": 24
+        "y": 33
       },
       "id": 9,
       "options": {
-        "content": "### Autonomy\nPlanned for Phase 5. No autonomy estimate is available yet.",
-        "mode": "markdown"
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
       },
       "pluginVersion": "11.4.0",
       "title": "Autonomy",
-      "type": "text"
+      "targets": [
+        {
+          "datasource": {
+            "type": "postgres",
+            "uid": "timescaledb"
+          },
+          "editorMode": "code",
+          "format": "time_series",
+          "rawSql": "SELECT time AS time, value AS \"Rate-based (h)\" FROM monitoring_metrics WHERE device_id = '${device}' AND metric = 'autonomy_rate_h' AND $__timeFilter(time) ORDER BY time",
+          "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "postgres",
+            "uid": "timescaledb"
+          },
+          "editorMode": "code",
+          "format": "time_series",
+          "rawSql": "SELECT time AS time, value AS \"Profile-based (h)\" FROM monitoring_metrics WHERE device_id = '${device}' AND metric = 'autonomy_profile_h' AND $__timeFilter(time) ORDER BY time",
+          "refId": "B"
+        },
+        {
+          "datasource": {
+            "type": "postgres",
+            "uid": "timescaledb"
+          },
+          "editorMode": "code",
+          "format": "time_series",
+          "rawSql": "SELECT time AS time, value AS \"Forecast-based (h)\" FROM monitoring_metrics WHERE device_id = '${device}' AND metric = 'autonomy_forecast_eta_h' AND $__timeFilter(time) ORDER BY time",
+          "refId": "C"
+        }
+      ],
+      "type": "timeseries"
     },
     {
+      "datasource": {
+        "type": "postgres",
+        "uid": "timescaledb"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "min": 0
+        },
+        "overrides": []
+      },
       "gridPos": {
-        "h": 5,
+        "h": 8,
         "w": 8,
         "x": 16,
-        "y": 24
+        "y": 33
       },
       "id": 10,
       "options": {
-        "content": "### Anomaly score\nPlanned for Phase 5. No anomaly score is available yet.",
-        "mode": "markdown"
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
       },
       "pluginVersion": "11.4.0",
       "title": "Anomaly score",
-      "type": "text"
+      "targets": [
+        {
+          "datasource": {
+            "type": "postgres",
+            "uid": "timescaledb"
+          },
+          "editorMode": "code",
+          "format": "time_series",
+          "rawSql": "SELECT time AS time, score AS \"Anomaly score\" FROM anomaly_scores WHERE device_id = '${device}' AND $__timeFilter(time) ORDER BY time",
+          "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "postgres",
+            "uid": "timescaledb"
+          },
+          "editorMode": "code",
+          "format": "time_series",
+          "rawSql": "SELECT time AS time, (features->>'threshold')::double precision AS \"Threshold\" FROM anomaly_scores WHERE device_id = '${device}' AND $__timeFilter(time) ORDER BY time",
+          "refId": "B"
+        }
+      ],
+      "type": "timeseries"
     }
   ],
   "refresh": "5s",

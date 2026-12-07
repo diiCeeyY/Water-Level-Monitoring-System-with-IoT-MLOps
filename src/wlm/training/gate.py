@@ -1,26 +1,10 @@
-"""Automated model promotion gate (PROJECT_GUIDE.md §15.6).
-
-Evaluates whether a candidate challenger model beats naive baselines and the
-production champion on holdout/test data before promoting it to alias 'champion'.
-
-Forecast Gate Conditions (Guide §15.6):
-  A. MAE_challenger < MAE_persistence                     (absolute sanity)
-  B. MAE_challenger <= 0.95 * MAE_champion                (improvement >= 5%; skip if no champ)
-  C. |bias_challenger| <= 2.0 pp                          (systematic bias sanity)
-  D. feature_list.json compatible with serving code       (hash check)
-  E. smoke test: load bundle and predict 10 rows without error
-
-Anomaly Gate Conditions:
-  - leak_recall >= 0.90
-  - sensor_recall >= 0.95
-  - false_alarms_per_week <= 1.0
-"""
+"""Promotion gates for forecast and anomaly model challengers."""
 
 from __future__ import annotations
 
 import argparse
-import json
 import logging
+import math
 import os
 from dataclasses import dataclass
 from typing import Any
@@ -30,7 +14,7 @@ logger = logging.getLogger(__name__)
 
 @dataclass(frozen=True)
 class GateDecision:
-    """Result of gate evaluation."""
+    """Result of a model promotion evaluation."""
 
     promoted: bool
     reasons: list[str]
@@ -47,55 +31,56 @@ def evaluate_forecast_gate(
     max_abs_bias: float = 2.0,
     min_relative_improvement: float = 0.05,
 ) -> GateDecision:
-    """Evaluate conditions A-E for a forecasting challenger model."""
+    """Evaluate absolute baseline, champion, bias, compatibility, and smoke-test checks."""
     reasons: list[str] = []
-    c_mae = challenger_metrics.get("mae", float("inf"))
-    c_bias = abs(challenger_metrics.get("bias", 0.0))
-    p_mae = persistence_metrics.get("mae", float("inf"))
+    c_mae = challenger_metrics.get("mae", math.inf)
+    c_bias = abs(challenger_metrics.get("bias", math.inf))
+    p_mae = persistence_metrics.get("mae", math.inf)
 
-    # Condition A: Beats persistence baseline
+    if not all(map(math.isfinite, (c_mae, c_bias, p_mae))):
+        reasons.append("Required challenger and persistence metrics must be finite.")
+    if c_mae < 0 or p_mae < 0:
+        reasons.append("MAE metrics must be non-negative.")
     if c_mae >= p_mae:
         reasons.append(
             f"Condition A failed: challenger MAE ({c_mae:.2f}) >= persistence MAE ({p_mae:.2f})"
         )
 
-    # Condition B: Beats champion by at least 5% (if champion exists)
+    champ_mae = None
     if champion_metrics is not None:
-        champ_mae = champion_metrics.get("mae", float("inf"))
-        target_mae = (1.0 - min_relative_improvement) * champ_mae
-        if c_mae > target_mae:
+        champ_mae = champion_metrics.get("mae", math.inf)
+        if not math.isfinite(champ_mae) or champ_mae < 0:
+            reasons.append("Champion MAE is missing or invalid.")
+        elif c_mae > (1.0 - min_relative_improvement) * champ_mae:
+            target_mae = (1.0 - min_relative_improvement) * champ_mae
             reasons.append(
                 f"Condition B failed: challenger MAE ({c_mae:.2f}) > "
-                f"0.95 * champion MAE ({champ_mae:.2f}) = {target_mae:.2f}"
+                f"{1.0 - min_relative_improvement:.2f} * champion MAE "
+                f"({champ_mae:.2f}) = {target_mae:.2f}"
             )
 
-    # Condition C: Bias within bounds
     if c_bias > max_abs_bias:
         reasons.append(f"Condition C failed: |bias| ({c_bias:.2f}) > {max_abs_bias:.2f} pp")
-
-    # Condition D: Feature set hash compatibility
     if not feature_hash_match:
-        reasons.append(
-            "Condition D failed: feature_list.json incompatible with serving feature schema"
-        )
-
-    # Condition E: Smoke test passed
+        reasons.append("Condition D failed: feature schema hash is incompatible.")
     if not smoke_test_passed:
-        reasons.append("Condition E failed: smoke test failed during load/predict")
+        reasons.append("Condition E failed: bundle load/predict smoke test failed.")
 
-    promoted = len(reasons) == 0
+    promoted = not reasons
     if promoted:
-        reasons.append("All gate conditions passed. Candidate promoted.")
-
-    summary = {
-        "challenger_mae": c_mae,
-        "challenger_bias": c_bias,
-        "persistence_mae": p_mae,
-        "champion_mae": champion_metrics.get("mae") if champion_metrics else None,
-        "feature_hash_match": feature_hash_match,
-        "smoke_test_passed": smoke_test_passed,
-    }
-    return GateDecision(promoted=promoted, reasons=reasons, metrics_summary=summary)
+        reasons.append("All forecast gate conditions passed.")
+    return GateDecision(
+        promoted=promoted,
+        reasons=reasons,
+        metrics_summary={
+            "challenger_mae": c_mae,
+            "challenger_bias": c_bias,
+            "persistence_mae": p_mae,
+            "champion_mae": champ_mae,
+            "feature_hash_match": feature_hash_match,
+            "smoke_test_passed": smoke_test_passed,
+        },
+    )
 
 
 def evaluate_anomaly_gate(
@@ -105,35 +90,42 @@ def evaluate_anomaly_gate(
     min_sensor_recall: float = 0.95,
     max_false_alarms_per_week: float = 1.0,
     smoke_test_passed: bool = True,
+    feature_hash_match: bool = True,
 ) -> GateDecision:
-    """Evaluate conditions for an anomaly challenger model."""
+    """Require recall targets, a bounded false-alarm rate, and a valid bundle."""
     reasons: list[str] = []
-    leak_rec = challenger_metrics.get("leak_recall", 0.0)
-    sensor_rec = challenger_metrics.get("sensor_recall", 0.0)
-    fa_rate = challenger_metrics.get("false_alarms_per_week", float("inf"))
+    leak_recall = challenger_metrics.get("leak_recall", math.nan)
+    sensor_recall = challenger_metrics.get("sensor_recall", math.nan)
+    false_alarms = challenger_metrics.get("false_alarms_per_week", math.inf)
 
-    if leak_rec < min_leak_recall:
-        reasons.append(f"Leak recall ({leak_rec:.2%}) < target ({min_leak_recall:.2%})")
-    if sensor_rec < min_sensor_recall:
-        reasons.append(f"Sensor recall ({sensor_rec:.2%}) < target ({min_sensor_recall:.2%})")
-    if fa_rate > max_false_alarms_per_week:
+    if not all(map(math.isfinite, (leak_recall, sensor_recall, false_alarms))):
+        reasons.append("Required anomaly metrics must be finite.")
+    if not 0.0 <= leak_recall <= 1.0 or not 0.0 <= sensor_recall <= 1.0 or false_alarms < 0:
+        reasons.append("Anomaly recalls must be in [0, 1] and false alarms must be non-negative.")
+    if leak_recall < min_leak_recall:
+        reasons.append(f"Leak recall ({leak_recall:.2%}) < target ({min_leak_recall:.2%})")
+    if sensor_recall < min_sensor_recall:
+        reasons.append(f"Sensor recall ({sensor_recall:.2%}) < target ({min_sensor_recall:.2%})")
+    if false_alarms > max_false_alarms_per_week:
         reasons.append(
-            f"False alarms/wk ({fa_rate:.2f}) > target ({max_false_alarms_per_week:.2f})"
+            f"False alarms/wk ({false_alarms:.2f}) > target ({max_false_alarms_per_week:.2f})"
         )
+    if not feature_hash_match:
+        reasons.append("Anomaly feature schema hash is incompatible.")
     if not smoke_test_passed:
-        reasons.append("Smoke test failed for anomaly bundle")
+        reasons.append("Anomaly bundle load/score smoke test failed.")
 
-    promoted = len(reasons) == 0
+    promoted = not reasons
     if promoted:
-        reasons.append("All anomaly gate conditions passed. Candidate promoted.")
-
+        reasons.append("All anomaly gate conditions passed.")
     return GateDecision(
         promoted=promoted,
         reasons=reasons,
         metrics_summary={
-            "leak_recall": leak_rec,
-            "sensor_recall": sensor_rec,
-            "false_alarms_per_week": fa_rate,
+            "leak_recall": leak_recall,
+            "sensor_recall": sensor_recall,
+            "false_alarms_per_week": false_alarms,
+            "feature_hash_match": feature_hash_match,
             "smoke_test_passed": smoke_test_passed,
         },
     )
@@ -146,204 +138,217 @@ def promote_in_mlflow(
     *,
     tracking_uri: str | None = None,
 ) -> bool:
-    """Update model aliases in MLflow Model Registry based on gate decision."""
-    import socket
-    from urllib.parse import urlparse
+    """Tag a rejection or atomically move champion/previous aliases for a passed version."""
+    from mlflow import MlflowClient
 
     uri = tracking_uri or os.environ.get("MLFLOW_TRACKING_URI", "http://localhost:5000")
+    client = MlflowClient(tracking_uri=uri)
+    version = str(challenger_version)
+    if not version.isdigit():
+        raise ValueError("Promotion requires an explicit registered model version number.")
+
+    if not decision.promoted:
+        client.set_model_version_tag(model_name, version, "validated", "false")
+        client.set_model_version_tag(
+            model_name, version, "gate_status", f"REJECTED: {'; '.join(decision.reasons)}"
+        )
+        logger.warning("Rejected %s v%s: %s", model_name, version, decision.reasons)
+        return False
+
+    registered_model = client.get_registered_model(model_name)
+    current_version = registered_model.aliases.get("champion")
+    if current_version is not None and current_version != version:
+        client.set_registered_model_alias(model_name, "previous", current_version)
+
+    client.set_registered_model_alias(model_name, "champion", version)
+    client.set_model_version_tag(model_name, version, "validated", "true")
+    client.set_model_version_tag(model_name, version, "gate_status", "PROMOTED")
+    logger.info("Promoted %s v%s to 'champion'", model_name, version)
+    return True
+
+
+def _resolve_version(client: Any, model_name: str, requested: str) -> Any:
+    if requested in {"latest", "challenger"}:
+        alias = "challenger" if requested == "latest" else requested
+        return client.get_model_version_by_alias(model_name, alias)
+    if not requested.isdigit():
+        raise ValueError("--version must be a version number, 'challenger', or 'latest'.")
+    return client.get_model_version(model_name, requested)
+
+
+def _required_metric(run: Any, key: str) -> float:
+    value = run.data.metrics.get(key)
+    if value is None or not math.isfinite(value):
+        raise ValueError(f"MLflow run {run.info.run_id} is missing finite metric '{key}'.")
+    return float(value)
+
+
+def _forecast_context(data_path: str, params_path: str) -> tuple[Any, list[str]]:
+    import pandas as pd
+
+    from wlm.features.forecasting import build_forecasting_features, fit_consumption_profile
+    from wlm.features.grid import resample_to_grid
+    from wlm.training.split import load_split_boundaries
+    from wlm.training.train_forecast import NON_FEATURE_COLS
+
+    raw = pd.read_parquet(data_path)
+    grid = resample_to_grid(raw)
+    boundaries = load_split_boundaries(params_path)
+    profile = fit_consumption_profile(grid, train_end=boundaries.val_start)
+    features = build_forecasting_features(grid, profile=profile)
+    feature_cols = [col for col in features.columns if col not in NON_FEATURE_COLS]
+    return features, feature_cols
+
+
+def _forecast_decision(
+    client: Any,
+    model_name: str,
+    version: Any,
+    split: str,
+    data_path: str,
+    params_path: str,
+) -> GateDecision:
+    import pandas as pd
+
+    from wlm.models.bundle import ForecastBundle, compute_feature_set_hash
+
+    horizon = model_name.removeprefix("wlm-forecast-")
+    run = client.get_run(version.run_id)
+    metrics = {
+        "mae": _required_metric(run, f"{split}_mae"),
+        "bias": _required_metric(run, f"{split}_bias"),
+    }
+    comparison_path = client.download_artifacts(version.run_id, f"comparison_{horizon}.csv")
+    comparison = pd.read_csv(comparison_path, index_col="model")
+    if "persistence" not in comparison.index:
+        raise ValueError("Candidate comparison artifact has no persistence baseline.")
+    persistence_mae = float(comparison.loc["persistence", f"{split}_mae"])
+    if not math.isfinite(persistence_mae):
+        raise ValueError("Persistence baseline MAE is missing or non-finite.")
+
+    champion_metrics = None
     try:
-        parsed = urlparse(uri)
-        host = parsed.hostname or "localhost"
-        port = parsed.port or 5000
-        sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-        sock.settimeout(0.5)
-        res = sock.connect_ex((host, port))
-        sock.close()
-        if res != 0:
-            logger.info(
-                "MLflow server not reachable on %s:%s; skipping registry alias update.", host, port
-            )
-            return False
+        champion = client.get_model_version_by_alias(model_name, "champion")
     except Exception:
-        return False
+        champion = None
+    if champion is not None and champion.version != version.version:
+        champion_run = client.get_run(champion.run_id)
+        champion_metrics = {"mae": _required_metric(champion_run, f"{split}_mae")}
 
+    bundle_path = client.download_artifacts(version.run_id, "model_bundle")
+    bundle = ForecastBundle.load(bundle_path)
+    features, expected_cols = _forecast_context(data_path, params_path)
+    expected_hash = compute_feature_set_hash(expected_cols)
+    run_hash = run.data.tags.get("feature_set_hash")
+    metadata_hash = (bundle.metadata or {}).get("feature_set_hash", bundle.feature_set_hash)
+    feature_hash_match = (
+        bundle.feature_cols == expected_cols
+        and bundle.feature_set_hash == expected_hash
+        and run_hash == expected_hash
+        and metadata_hash == expected_hash
+    )
+
+    smoke_passed = False
     try:
-        from mlflow import MlflowClient
-
-        client = MlflowClient(tracking_uri=uri)
-        version_str = str(challenger_version)
-
-        # Resolve version if 'latest' or an alias string
-        if not version_str.isdigit():
-            resolved_version = None
-            try:
-                target_alias = version_str if version_str != "latest" else "challenger"
-                mv = client.get_model_version_by_alias(model_name, target_alias)
-                resolved_version = mv.version
-            except Exception:
-                pass
-            if resolved_version is None:
-                mvs = client.search_model_versions(f"name = '{model_name}'")
-                if mvs:
-                    resolved_version = max(mvs, key=lambda x: int(x.version)).version
-            if resolved_version is not None:
-                version_str = str(resolved_version)
-            else:
-                from pathlib import Path
-
-                local_bundle = Path("models") / model_name
-                if local_bundle.exists():
-                    import mlflow
-
-                    mlflow.set_tracking_uri(uri)
-                    try:
-                        client.create_registered_model(model_name)
-                    except Exception:
-                        pass
-                    with mlflow.start_run(run_name=f"register-{model_name}") as run:
-                        mlflow.log_artifacts(str(local_bundle), artifact_path="model_bundle")
-                        mv = client.create_model_version(
-                            name=model_name,
-                            source=f"runs:/{run.info.run_id}/model_bundle",
-                            run_id=run.info.run_id,
-                        )
-                        resolved_version = mv.version
-                        version_str = str(resolved_version)
-                        logger.info(
-                            "Registered local bundle %s as v%s in MLflow", model_name, version_str
-                        )
-                else:
-                    logger.error("Could not find any model version for %s", model_name)
-                    return False
-
-        if decision.promoted:
-            try:
-                current_champ = client.get_model_version_by_alias(model_name, "champion")
-                if current_champ.version != version_str:
-                    logger.info(
-                        "Moving previous champion (v%s) to alias 'previous'", current_champ.version
-                    )
-                    client.set_registered_model_alias(model_name, "previous", current_champ.version)
-            except Exception:
-                logger.info("No prior champion found for %s", model_name)
-
-            client.set_registered_model_alias(model_name, "champion", version_str)
-            client.set_model_version_tag(model_name, version_str, "validated", "true")
-            client.set_model_version_tag(model_name, version_str, "gate_status", "PROMOTED")
-            logger.info("Successfully promoted %s v%s to 'champion'", model_name, version_str)
-            return True
-        else:
-            client.set_model_version_tag(model_name, version_str, "validated", "false")
-            client.set_model_version_tag(
-                model_name, version_str, "gate_status", f"REJECTED: {'; '.join(decision.reasons)}"
-            )
-            logger.warning("Rejected %s v%s: %s", model_name, version_str, decision.reasons)
-            return False
-
+        sample = features.loc[:, bundle.feature_cols].tail(10)
+        predictions = bundle.predict(sample)
+        smoke_passed = len(predictions) == len(sample) and bool(pd.notna(predictions).all())
     except Exception as exc:
-        logger.error("Failed to update MLflow registry: %s", exc)
-        return False
+        logger.warning("Forecast bundle smoke test failed: %s", exc)
+
+    return evaluate_forecast_gate(
+        metrics,
+        {"mae": persistence_mae},
+        champion_metrics=champion_metrics,
+        feature_hash_match=feature_hash_match,
+        smoke_test_passed=smoke_passed,
+    )
+
+
+def _anomaly_decision(client: Any, version: Any, split: str, data_path: str) -> GateDecision:
+    import pandas as pd
+
+    from wlm.features.anomaly import build_anomaly_features
+    from wlm.features.grid import resample_to_grid
+    from wlm.models.bundle import AnomalyBundle, compute_feature_set_hash
+
+    run = client.get_run(version.run_id)
+    prefix = f"{split}_"
+    metrics = {
+        "leak_recall": _required_metric(run, f"{prefix}leak_recall"),
+        "sensor_recall": _required_metric(run, f"{prefix}sensor_recall"),
+        "false_alarms_per_week": _required_metric(run, f"{prefix}false_alarms_per_week"),
+    }
+    bundle_path = client.download_artifacts(version.run_id, "model_bundle")
+    bundle = AnomalyBundle.load(bundle_path)
+    expected_hash = compute_feature_set_hash(list(bundle.detector.feature_cols))
+    run_hash = run.data.tags.get("feature_set_hash")
+    metadata_hash = (bundle.metadata or {}).get("feature_set_hash")
+    feature_hash_match = run_hash == expected_hash and metadata_hash == expected_hash
+
+    smoke_passed = False
+    try:
+        raw = pd.read_parquet(data_path)
+        features = build_anomaly_features(resample_to_grid(raw), raw=raw, profile=bundle.profile)
+        sample = features.loc[:, bundle.detector.feature_cols].tail(10)
+        scores = bundle.detector.score(sample)
+        smoke_passed = len(scores) == len(sample) and bool(pd.notna(scores).all())
+    except Exception as exc:
+        logger.warning("Anomaly bundle smoke test failed: %s", exc)
+
+    return evaluate_anomaly_gate(
+        metrics,
+        smoke_test_passed=smoke_passed,
+        feature_hash_match=feature_hash_match,
+    )
 
 
 def main() -> None:
-    from pathlib import Path
-
-    import pandas as pd
-
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
-    parser = argparse.ArgumentParser(description="Evaluate model promotion gate")
+    parser = argparse.ArgumentParser(description="Evaluate and promote an MLflow challenger")
     parser.add_argument(
-        "--model", required=True, help="Model name (e.g. wlm-forecast-6h, wlm-anomaly-iforest)"
+        "--model",
+        required=True,
+        choices=["wlm-forecast-6h", "wlm-forecast-24h", "wlm-anomaly-iforest"],
     )
-    parser.add_argument("--version", default="latest", help="Challenger version to evaluate")
-    parser.add_argument(
-        "--split", default="val", choices=["val", "test"], help="Holdout split to evaluate on"
-    )
+    parser.add_argument("--version", default="challenger")
+    parser.add_argument("--split", default="val", choices=["val", "test"])
     parser.add_argument("--mlflow-uri", default=None, help="MLflow tracking URI")
+    parser.add_argument("--data", default="data/raw/historical_90d.parquet")
+    parser.add_argument("--params", default="params.yaml")
     args = parser.parse_args()
 
-    print(f"\n{'=' * 60}")
-    print(f"PROMOTION GATE EVALUATION: {args.model} (split: {args.split})")
-    print(f"{'=' * 60}")
+    tracking_uri = args.mlflow_uri or os.environ.get("MLFLOW_TRACKING_URI", "http://localhost:5000")
+    try:
+        from mlflow import MlflowClient
 
-    if args.model.startswith("wlm-forecast-"):
-        horizon = "6h" if "6h" in args.model else "24h"
-        comp_file = Path("reports") / f"forecast_comparison_{horizon}.csv"
-        if not comp_file.exists():
-            print(f"Error: Comparison report {comp_file} not found. Run train_forecast first.")
-            return
-
-        comp_df = pd.read_csv(comp_file, index_col="model")
-        p_mae = float(comp_df.loc["persistence", f"{args.split}_mae"])
-
-        # Best non-naive model
-        ml_candidates = [m for m in ("lgbm_l1", "lgbm_l2", "ridge") if m in comp_df.index]
-        best_name = min(ml_candidates, key=lambda m: comp_df.loc[m, f"{args.split}_mae"])
-        c_mae = float(comp_df.loc[best_name, f"{args.split}_mae"])
-        c_bias = (
-            float(comp_df.loc[best_name, f"{args.split}_bias"])
-            if f"{args.split}_bias" in comp_df.columns
-            else 0.0
-        )
-
-        c_metrics = {"mae": c_mae, "bias": c_bias}
-        p_metrics = {"mae": p_mae}
-
-        # Check smoke test
-        bundle_path = Path("models") / args.model
-        smoke_passed = False
-        feature_hash_match = True
-        if bundle_path.exists() and (bundle_path / "model.joblib").exists():
-            try:
-                from wlm.models.bundle import ForecastBundle
-
-                bundle = ForecastBundle.load(bundle_path)
-                test_X = pd.DataFrame([{col: 20.0 for col in bundle.feature_cols}])
-                bundle.predict(test_X)
-                smoke_passed = True
-            except Exception as e:
-                logger.warning("Smoke test error: %s", e)
+        client = MlflowClient(tracking_uri=tracking_uri)
+        version = _resolve_version(client, args.model, args.version)
+        if args.model.startswith("wlm-forecast-"):
+            decision = _forecast_decision(
+                client,
+                args.model,
+                version,
+                args.split,
+                args.data,
+                args.params,
+            )
         else:
-            smoke_passed = True  # Not yet exported locally
+            decision = _anomaly_decision(client, version, args.split, args.data)
 
-        decision = evaluate_forecast_gate(
-            c_metrics,
-            p_metrics,
-            champion_metrics=None,
-            feature_hash_match=feature_hash_match,
-            smoke_test_passed=smoke_passed,
-        )
+        print(f"\nPROMOTION GATE: {args.model} v{version.version} ({args.split})")
+        print(f"Decision: {'PROMOTED' if decision.promoted else 'REJECTED'}")
+        print(f"Metrics: {decision.metrics_summary}")
+        for reason in decision.reasons:
+            print(f"- {reason}")
 
-    elif args.model == "wlm-anomaly-iforest":
-        anom_file = Path("reports") / "anomaly_evaluation.json"
-        if not anom_file.exists():
-            print(f"Error: Anomaly report {anom_file} not found. Run train_anomaly first.")
-            return
-
-        anom_data = json.loads(anom_file.read_text())
-        test_data = anom_data.get("test_split", {})
-        c_metrics = {
-            "leak_recall": test_data.get("event_recall_by_type", {}).get("leak", 1.0),
-            "sensor_recall": test_data.get("event_recall_by_type", {}).get("sensor_frozen", 1.0),
-            "false_alarms_per_week": test_data.get("false_alarms_per_week", 0.0),
-        }
-        decision = evaluate_anomaly_gate(c_metrics)
-
-    else:
-        print(f"Unknown model name: {args.model}")
-        return
-
-    # Print summary
-    status_str = "PROMOTED TO CHAMPION" if decision.promoted else "REJECTED"
-    print(f"Gate Decision:       {status_str}")
-    print(f"Metrics Summary:     {decision.metrics_summary}")
-    print("Gate Details:")
-    for r in decision.reasons:
-        print(f"  - {r}")
-
-    # Update MLflow if available
-    promote_in_mlflow(args.model, args.version, decision, tracking_uri=args.mlflow_uri)
-    print(f"{'=' * 60}\n")
+        if not promote_in_mlflow(args.model, version.version, decision, tracking_uri=tracking_uri):
+            raise SystemExit(1)
+    except SystemExit:
+        raise
+    except Exception as exc:
+        logger.error("Promotion gate could not complete: %s", exc)
+        raise SystemExit(2) from exc
 
 
 if __name__ == "__main__":

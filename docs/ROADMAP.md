@@ -298,6 +298,11 @@ docker compose down ; docker compose up -d       # volumes keep your data
 
 - **Expected output:** `forecasts` gets a pair of rows every 15 min of data time; Grafana overlay follows the level; `/ready` OK; totals within the budget of Guide Appendix D.
 - **Tests:** stack tests; parity through the container; data-time behaviour (accelerated replay does not trigger offline alerts).
+- **Completed and verified locally:** API and jobs images/services build and run; `/ready` reports models loaded and database reachable; worker writes two horizon forecasts, anomaly scores, and autonomy metrics; data-time bootstrap/catch-up behavior is covered by unit tests. Grafana provisions dashboard `wlm-main`, and forecast, autonomy, anomaly, and alert queries execute against TimescaleDB.
+- **Integration checks:** a one-day accelerated replay published 1,438 messages; it did not change the live-source offline-alert count. Worker restart, TimescaleDB restart, and full `docker compose down`/`up -d` retained the 2 forecast, 1 anomaly, and 2 autonomy rows; `/ready` remained healthy after restart. Full Python suite: 149 passed. Ruff lint passed; formatting was applied to the three flagged Python files.
+- **Measured RAM:** post-restart default stack totaled approximately 1,061 MiB in `docker stats`; MLflow used 482.1 MiB of its 512 MiB cap, so keep an eye on that service during training.
+- **Forecast follow-up:** the 24-hour raw model still misses the test-bias target. Keep `revalidate-24h-bias` pending until after Phase 7 and before any production promotion; the test-informed blend remains exploratory and ineligible for promotion.
+- **Phase 7 status:** complete for the local Compose stack; criterion 8 remains partial because deployment is local-only.
 - **Definition of Done:** FR-19 · criterion 3 · criterion 8 (partially: runs from your machine) · RAM table updated.
 
 ---

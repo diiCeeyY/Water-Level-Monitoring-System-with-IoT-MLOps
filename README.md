@@ -53,6 +53,12 @@ flowchart LR
   * High-performance FastAPI serving endpoints (`/v1/forecast`, `/v1/anomaly`, `/v1/models`, `/admin/reload`).
   * DVC pipeline tracking reproducible data generation, validation, and training stages.
 
+**24-hour forecast status:** the 35% persistence-blend run is logged in MLflow
+as exploratory only. Its blend weight was fixed after examining test results,
+so its test bias is not independent promotion evidence. Do not promote this
+candidate; choose any calibration using validation data only and evaluate it
+on a fresh holdout period.
+
 ---
 
 ## 🛠 Quick Start
@@ -73,12 +79,12 @@ source .venv/bin/activate      # On Linux/macOS
 
 # Install dependencies in editable mode
 pip install --upgrade pip
-pip install -e ".[dev,ml,api]"
+pip install -e ".[dev,ml,api,data]"
 ```
 
 ### 2. Code Quality & Unit Tests
 
-Run linting and the complete test suite (137 tests):
+Run linting and the complete unit-test suite:
 
 ```bash
 # Lint and format checks
@@ -97,29 +103,35 @@ To run the forecasting and anomaly training pipelines with MLflow tracking:
 # Start MLflow and TimescaleDB services via Docker
 docker compose up -d timescaledb mlflow
 
-# Train forecasting models and register candidate champions
+# Train forecasting models and register challengers
 python -m wlm.training.train_forecast --params params.yaml --horizon both --register
 
-# Train anomaly detector
-python -m wlm.training.train_anomaly --params params.yaml
+# Train and register the anomaly challenger
+python -m wlm.training.train_anomaly --params params.yaml --register
 
 # Evaluate early warning lead times
 python -m wlm.training.evaluate_early_warning --params params.yaml
 
-# Evaluate gate promotion for a model
-python -m wlm.training.gate --model wlm-forecast-6h
+# Evaluate/promote only models that pass their gate
+python -m wlm.training.gate --model wlm-forecast-6h --version challenger
+python -m wlm.training.gate --model wlm-forecast-24h --version challenger
+python -m wlm.training.gate --model wlm-anomaly-iforest --version challenger
 ```
 
 ### 4. Running the Serving API
 
-Start the FastAPI inference application:
+Start the FastAPI inference application after all three champion aliases are
+available. Override the container-only MLflow hostname when running on the host:
+replace the `CHANGEME` placeholder in `.env` with a unique admin token before
+using `/admin/reload`.
 
 ```bash
-uvicorn wlm.serving.app:app --host 0.0.0.0 --port 8000 --reload
+export MLFLOW_TRACKING_URI=http://127.0.0.1:5000
+python -m uvicorn wlm.serving.app:app --host 127.0.0.1 --port 8000 --reload
 ```
 
 * **API Documentation**: Visit [http://localhost:8000/docs](http://localhost:8000/docs) (or inspect [docs/openapi.json](docs/openapi.json)).
-* **Healthcheck**: `curl http://localhost:8000/healthz`
+* **Healthcheck**: `curl http://localhost:8000/health`
 * **Models Status**: `curl http://localhost:8000/v1/models`
 * **Inference Endpoint**: `POST /v1/forecast` with `{"device_id": "tank-01"}`
 
@@ -155,4 +167,5 @@ uvicorn wlm.serving.app:app --host 0.0.0.0 --port 8000 --reload
 
 * [Implementation Roadmap](docs/ROADMAP.md)
 * [Comprehensive Project Guide](PROJECT_GUIDE.md)
+* [Project command reference (Windows PowerShell)](docs/PROJECT_COMMANDS.md)
 * [OpenAPI Specification](docs/openapi.json)

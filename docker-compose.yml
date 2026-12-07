@@ -9,6 +9,7 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
       POSTGRES_DB: ${POSTGRES_DB:?Set POSTGRES_DB in .env}
       DB_PASS_INGEST: ${DB_PASS_INGEST:?Set DB_PASS_INGEST in .env}
+      DB_PASS_ML: ${DB_PASS_ML:?Set DB_PASS_ML in .env}
       DB_PASS_GRAFANA: ${DB_PASS_GRAFANA:?Set DB_PASS_GRAFANA in .env}
       MLFLOW_DB_PASSWORD: ${MLFLOW_DB_PASSWORD:?Set MLFLOW_DB_PASSWORD in .env}
     command:
@@ -166,13 +167,141 @@ services:
     networks:
       - wlm-net
 
+  api:
+    build:
+      context: .
+      dockerfile: docker/api.Dockerfile
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: wlm_ml
+      POSTGRES_PASSWORD: ${DB_PASS_ML:?Set DB_PASS_ML in .env}
+      POSTGRES_DB: ${POSTGRES_DB:?Set POSTGRES_DB in .env}
+      POSTGRES_HOST: timescaledb
+      POSTGRES_PORT: "5432"
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      MODEL_CACHE_DIR: /models
+      API_ADMIN_TOKEN: ${API_ADMIN_TOKEN:?Set API_ADMIN_TOKEN in .env}
+    volumes:
+      - model-cache:/models
+    ports:
+      - "127.0.0.1:${API_HOST_PORT:-8000}:8000"
+    depends_on:
+      timescaledb:
+        condition: service_healthy
+      mlflow:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - >-
+          import urllib.request;
+          urllib.request.urlopen('http://127.0.0.1:8000/ready', timeout=3)
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    mem_limit: 512m
+    networks:
+      - wlm-net
+
+  db-migrate:
+    profiles:
+      - migrate
+    image: timescale/timescaledb:2.17.2-pg17
+    entrypoint:
+      - psql
+    command:
+      - -h
+      - timescaledb
+      - -U
+      - ${POSTGRES_USER:?Set POSTGRES_USER in .env}
+      - -d
+      - ${POSTGRES_DB:?Set POSTGRES_DB in .env}
+      - -v
+      - ON_ERROR_STOP=1
+      - -f
+      - /migrations/006_model_outputs.sql
+    environment:
+      PGPASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      DB_PASS_ML: ${DB_PASS_ML:?Set DB_PASS_ML in .env}
+    volumes:
+      - ./infra/timescaledb/init:/migrations:ro
+    depends_on:
+      timescaledb:
+        condition: service_healthy
+    mem_limit: 128m
+    networks:
+      - wlm-net
+
+  worker:
+    build:
+      context: .
+      dockerfile: docker/jobs.Dockerfile
+    command:
+      - python
+      - -m
+      - wlm.worker.scheduler
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: wlm_ml
+      POSTGRES_PASSWORD: ${DB_PASS_ML:?Set DB_PASS_ML in .env}
+      POSTGRES_DB: ${POSTGRES_DB:?Set POSTGRES_DB in .env}
+      POSTGRES_HOST: timescaledb
+      POSTGRES_PORT: "5432"
+      API_BASE_URL: http://api:8000
+      DEVICE_ID: ${DEVICE_ID:-tank-01}
+      CLOCK_MODE: ${CLOCK_MODE:-data}
+      PREDICT_POLL_SECONDS: "5"
+    depends_on:
+      timescaledb:
+        condition: service_healthy
+      api:
+        condition: service_healthy
+    mem_limit: 768m
+    networks:
+      - wlm-net
+
+  trainer:
+    profiles:
+      - train
+    build:
+      context: .
+      dockerfile: docker/jobs.Dockerfile
+    command:
+      - python
+      - -m
+      - wlm.training.train_forecast
+      - --params
+      - /app/params.yaml
+      - --data
+      - /app/data/raw/historical_90d.parquet
+      - --horizon
+      - both
+      - --trials
+      - "20"
+      - --save-bundle
+    environment:
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+    volumes:
+      - ./data:/app/data:ro
+      - ./reports:/app/reports
+      - ./models:/app/models
+    depends_on:
+      mlflow:
+        condition: service_healthy
+    mem_limit: 1536m
+    networks:
+      - wlm-net
+
   loader:
     profiles:
       - tools
-    image: wlm-tools:local
+    image: wlm-jobs:local
     build:
       context: .
-      dockerfile: infra/tools/Dockerfile
+      dockerfile: docker/jobs.Dockerfile
     entrypoint:
       - python
       - -m
@@ -194,10 +323,10 @@ services:
   replay:
     profiles:
       - tools
-    image: wlm-tools:local
+    image: wlm-jobs:local
     build:
       context: .
-      dockerfile: infra/tools/Dockerfile
+      dockerfile: docker/jobs.Dockerfile
     entrypoint:
       - python
       - -m
@@ -228,3 +357,4 @@ volumes:
   nodered-data:
   grafana-data:
   mlflow-artifacts:
+  model-cache:

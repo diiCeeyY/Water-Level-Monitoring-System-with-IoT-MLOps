@@ -13,8 +13,11 @@ python -m wlm.training.train_anomaly --params params.yaml
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import logging
+import os
+import subprocess
 from pathlib import Path
 from typing import Any
 
@@ -25,6 +28,7 @@ from wlm.features.anomaly import ANOMALY_FEATURE_COLS, build_anomaly_features
 from wlm.features.forecasting import fit_consumption_profile
 from wlm.features.grid import resample_to_grid
 from wlm.models.anomaly import AnomalyDetector
+from wlm.models.bundle import AnomalyBundle, compute_feature_set_hash
 from wlm.models.rules import diagnose_dataframe
 from wlm.training.evaluate_anomaly import evaluate_anomalies
 from wlm.training.split import load_split_boundaries
@@ -32,12 +36,12 @@ from wlm.training.split import load_split_boundaries
 logger = logging.getLogger(__name__)
 
 
-def train_and_evaluate_anomaly(
+def _train_anomaly(
     raw_path: str | Path = "data/raw/historical_90d.parquet",
     events_path: str | Path = "data/raw/events_90d.parquet",
     params_path: str | Path = "params.yaml",
-) -> dict[str, Any]:
-    """Train Isolation Forest and evaluate the hybrid detector."""
+) -> tuple[dict[str, Any], AnomalyDetector, pd.DataFrame]:
+    """Train Isolation Forest and return the evaluation report and fitted state."""
     logger.info("Loading raw telemetry from %s and events from %s...", raw_path, events_path)
     raw = pd.read_parquet(raw_path)
     events = pd.read_parquet(events_path)
@@ -118,6 +122,161 @@ def train_and_evaluate_anomaly(
         json.dump(results, f, indent=2)
 
     logger.info("Saved anomaly evaluation report to %s", out_file)
+    return results, detector, profile
+
+
+def _git_commit() -> str:
+    try:
+        return subprocess.check_output(["git", "rev-parse", "--short", "HEAD"], text=True).strip()
+    except Exception:
+        return "unknown"
+
+
+def _data_sha256(*paths: str | Path) -> str:
+    digest = hashlib.sha256()
+    for path in paths:
+        digest.update(Path(path).read_bytes())
+    return digest.hexdigest()[:16]
+
+
+def train_and_evaluate_anomaly(
+    raw_path: str | Path = "data/raw/historical_90d.parquet",
+    events_path: str | Path = "data/raw/events_90d.parquet",
+    params_path: str | Path = "params.yaml",
+    *,
+    mlflow_uri: str | None = None,
+    no_mlflow: bool = False,
+    save_bundle: bool = False,
+    register: bool = False,
+) -> dict[str, Any]:
+    """Train, evaluate, optionally track, save, and register the anomaly detector."""
+    if register and no_mlflow:
+        raise ValueError("--register cannot be used with --no-mlflow")
+
+    mlflow = None
+    tracking_uri = mlflow_uri or os.environ.get("MLFLOW_TRACKING_URI", "http://localhost:5000")
+    if not no_mlflow:
+        try:
+            import mlflow as mlflow_client
+
+            mlflow_client.set_tracking_uri(tracking_uri)
+            mlflow_client.set_experiment("wlm-anomaly")
+            mlflow = mlflow_client
+        except Exception as exc:
+            if register:
+                raise RuntimeError(f"Cannot connect to MLflow for registration: {exc}") from exc
+            logger.warning("MLflow unavailable; continuing without run tracking: %s", exc)
+
+    run_context = None
+    if mlflow is not None:
+        try:
+            run_context = mlflow.start_run(run_name="anomaly-manual")
+        except Exception as exc:
+            if register:
+                raise RuntimeError(f"Cannot start MLflow run for registration: {exc}") from exc
+            logger.warning("Could not start MLflow run; training without tracking: %s", exc)
+
+    if run_context is None:
+        results, detector, profile = _train_anomaly(raw_path, events_path, params_path)
+        run_id = None
+    else:
+        with run_context as run:
+            results, detector, profile = _train_anomaly(raw_path, events_path, params_path)
+            test_report = results["test"]
+            val_report = results["validation"]
+            sensor_recalls = [
+                recall
+                for event_type, recall in test_report["event_recall_by_type"].items()
+                if event_type.startswith("sensor_")
+            ]
+            val_sensor_recalls = [
+                recall
+                for event_type, recall in val_report["event_recall_by_type"].items()
+                if event_type.startswith("sensor_")
+            ]
+            feature_hash = compute_feature_set_hash(list(ANOMALY_FEATURE_COLS))
+            mlflow.set_tags(
+                {
+                    "git_commit": _git_commit(),
+                    "data_sha256": _data_sha256(raw_path, events_path),
+                    "trigger": "manual",
+                    "feature_set_hash": feature_hash,
+                }
+            )
+            mlflow.log_params(
+                {
+                    "model": "IsolationForest",
+                    "n_features": len(ANOMALY_FEATURE_COLS),
+                    "threshold": float(detector.threshold),
+                }
+            )
+            mlflow.log_metrics(
+                {
+                    "val_overall_event_recall": val_report["overall_event_recall"],
+                    "val_leak_recall": val_report["event_recall_by_type"].get("leak", 0.0),
+                    "val_sensor_recall": min(val_sensor_recalls, default=0.0),
+                    "val_false_alarms_per_week": val_report["false_alarms_per_week"],
+                    "test_overall_event_recall": test_report["overall_event_recall"],
+                    "test_leak_recall": test_report["event_recall_by_type"].get("leak", 0.0),
+                    "test_sensor_recall": min(sensor_recalls, default=0.0),
+                    "test_false_alarms_per_week": test_report["false_alarms_per_week"],
+                }
+            )
+            mlflow.log_artifact(str(Path("reports") / "anomaly_evaluation.json"))
+            mlflow.log_artifact(str(params_path))
+
+            if save_bundle or register:
+                bundle_dir = Path("models") / "wlm-anomaly-iforest"
+                bundle = AnomalyBundle(
+                    detector=detector,
+                    model_name="wlm-anomaly-iforest",
+                    version="1",
+                    metadata={
+                        "feature_set_hash": feature_hash,
+                        "test_leak_recall": test_report["event_recall_by_type"].get("leak", 0.0),
+                        "test_sensor_recall": min(sensor_recalls, default=0.0),
+                        "test_false_alarms_per_week": test_report["false_alarms_per_week"],
+                    },
+                    profile=profile,
+                )
+                bundle.save(bundle_dir)
+                if register:
+                    from mlflow import MlflowClient
+                    from mlflow.exceptions import MlflowException
+
+                    client = MlflowClient(tracking_uri=tracking_uri)
+                    client.log_artifacts(
+                        run.info.run_id, str(bundle_dir), artifact_path="model_bundle"
+                    )
+                    model_name = "wlm-anomaly-iforest"
+                    try:
+                        client.create_registered_model(model_name)
+                    except MlflowException:
+                        client.get_registered_model(model_name)
+                    version = client.create_model_version(
+                        name=model_name,
+                        source=f"runs:/{run.info.run_id}/model_bundle",
+                        run_id=run.info.run_id,
+                    )
+                    client.set_registered_model_alias(model_name, "challenger", version.version)
+                    logger.info(
+                        "Registered %s v%s with alias 'challenger'",
+                        model_name,
+                        version.version,
+                    )
+        run_id = run.info.run_id
+
+    if run_context is None and (save_bundle or register):
+        AnomalyBundle(
+            detector=detector,
+            model_name="wlm-anomaly-iforest",
+            profile=profile,
+        ).save(Path("models") / "wlm-anomaly-iforest")
+
+    if run_id is not None:
+        logger.info("Anomaly MLflow run: %s", run_id)
+    elif not no_mlflow:
+        logger.warning("Anomaly evaluation completed without an MLflow run.")
     return results
 
 
@@ -131,9 +290,23 @@ def main() -> None:
     parser.add_argument(
         "--events", default="data/raw/events_90d.parquet", help="Path to events parquet"
     )
+    parser.add_argument("--mlflow-uri", default=None, help="MLflow tracking URI")
+    parser.add_argument("--save-bundle", action="store_true", help="Save bundle under models/")
+    parser.add_argument("--register", action="store_true", help="Register challenger in MLflow")
+    parser.add_argument(
+        "--no-mlflow", action="store_true", help="Disable tracking for reproducible DVC runs"
+    )
     args = parser.parse_args()
 
-    results = train_and_evaluate_anomaly(args.data, args.events, args.params)
+    results = train_and_evaluate_anomaly(
+        args.data,
+        args.events,
+        args.params,
+        mlflow_uri=args.mlflow_uri,
+        no_mlflow=args.no_mlflow,
+        save_bundle=args.save_bundle,
+        register=args.register,
+    )
 
     test_rep = results["test"]
     print("\n" + "=" * 60)

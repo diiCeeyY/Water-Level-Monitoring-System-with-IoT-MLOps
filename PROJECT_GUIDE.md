@@ -2310,7 +2310,7 @@ Branch protection on `main` requiring `lint-test`; no secrets needed by CI (Tele
 - [ ] `.env` and `infra/mosquitto/passwd` in `.gitignore`; `git log -p | gitleaks` clean
 - [ ] Mosquitto: auth + ACL tested (T1b in Section 10.5)
 - [ ] DB roles verified (`wlm_grafana` cannot `INSERT`)
-- [ ] `API_ADMIN_TOKEN` set; `/admin/reload` rejects missing/wrong token
+- [ ] Replace the `CHANGEME` `API_ADMIN_TOKEN` placeholder with a unique secret; `/admin/reload` rejects missing, wrong, and placeholder tokens
 - [ ] Node-RED `credentialSecret` set; `flows_cred.json` git-ignored
 - [ ] No secret in the Wokwi project; topic prefix considered public
 - [ ] Containers run as non-root (`docker compose exec api id`)
@@ -2655,25 +2655,29 @@ Avoided on purpose: one folder per microservice, a separate `models/` folder (th
 
 ## Appendix D — Resource budget
 
-Approximate figures to be **verified with `docker stats`** on your machine in Phase 2 and Phase 7.
+Approximate figures; the observed column is one post-restart `docker stats` snapshot from the Phase 7 local stack. Values vary with workload.
 
-| Service | Idle RAM | Busy RAM | Cap (`mem_limit`) | Disk |
-|---|---|---|---|---|
-| mosquitto | 5-15 MB | 20 MB | 64 MB | < 50 MB |
-| nodered | 100-150 MB | 200 MB | 384 MB | image ≈ 0.5 GB |
-| timescaledb | 150-300 MB | 400 MB | 512 MB | image ≈ 0.5 GB; data < 200 MB |
-| grafana | 100-150 MB | 250 MB | 384 MB | image ≈ 0.5 GB |
-| mlflow | 250-350 MB | 450 MB | 512 MB | image ≈ 1 GB; artifacts < 200 MB |
-| api | 250-350 MB | 450 MB | 512 MB | image ≈ 1 GB |
-| worker | 250-350 MB | 600 MB (monitor/Evidently) | 768 MB | shares `jobs` image ≈ 1.3 GB |
-| trainer (on demand) | — | 0.8-1.5 GB | 1.5 GB | — |
-| replay (on demand) | — | 100-200 MB | 256 MB | — |
+| Service | Idle RAM | Busy RAM | Cap (`mem_limit`) | Observed (MiB) | Disk |
+|---|---|---|---|---|---|
+| mosquitto | 5-15 MB | 20 MB | 64 MB | 3.27 | < 50 MB |
+| nodered | 100-150 MB | 200 MB | 384 MB | 61.14 | image ≈ 0.5 GB |
+| timescaledb | 150-300 MB | 400 MB | 512 MB | 76.51 | image ≈ 0.5 GB; data < 200 MB |
+| grafana | 100-150 MB | 250 MB | 384 MB | 67.96 | image ≈ 0.5 GB |
+| mlflow | 250-350 MB | 450 MB | 512 MB | 482.1 | image ≈ 1 GB; artifacts < 200 MB |
+| api | 250-350 MB | 450 MB | 512 MB | 260.2 | image ≈ 1 GB |
+| worker | 250-350 MB | 600 MB (monitor/Evidently) | 768 MB | 109.6 | shares `jobs` image ≈ 1.3 GB |
+| trainer (on demand) | — | 0.8-1.5 GB | 1.5 GB | not running | — |
+| replay (on demand) | — | 100-200 MB | 256 MB | not running | — |
 
-| Scenario | Containers running | Approx. total |
-|---|---|---|
-| Daily dev (no training) | all default services | ≈ 1.5-2.2 GB |
-| Training day | + trainer; stop `grafana`, `nodered` if tight | ≈ 2.5-3.2 GB |
-| Demo | all default + replay | ≈ 2-2.6 GB |
+| Scenario | Containers running | Approx. total | Observed (MiB) |
+|---|---|---|---|
+| Daily dev (no training) | all default services | ≈ 1.5-2.2 GB | 1,061 |
+| Training day | + trainer; stop `grafana`, `nodered` if tight | ≈ 2.5-3.2 GB | not measured |
+| Demo | all default + replay | ≈ 2-2.6 GB | not measured |
+
+The observed MLflow process was at about 94% of its 512 MiB cap in this
+snapshot; recheck it during training and increase/adjust the budget if it
+approaches the limit.
 
 **Plus** Docker/WSL2 overhead (≈ 0.5-1 GB), VS Code (≈ 1 GB) and a browser (1-2 GB). With a 4 GB WSL2 cap, containers fit; the host stays usable if you keep browser tabs under control. **16 GB** removes the pressure; **8 GB** works with discipline.
 

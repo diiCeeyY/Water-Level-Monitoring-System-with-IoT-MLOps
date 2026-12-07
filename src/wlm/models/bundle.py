@@ -50,15 +50,18 @@ class ForecastBundle:
             raise ValueError(f"Features missing required columns for {self.horizon}: {missing}")
 
         X = features_df[self.feature_cols].to_numpy(dtype=float, copy=True)
-        # Impute any NaNs with column medians or 0.0
-        nan_mask = np.isnan(X)
-        if np.any(nan_mask):
-            col_means = np.nanmean(X, axis=0)
-            col_means = np.nan_to_num(col_means, nan=0.0)
-            inds = np.where(nan_mask)
-            X[inds] = np.take(col_means, inds[1])
-
         preds = self.model.predict(X)
+        extra = self.metadata or {}
+        blend_weight = float(extra.get("bias_blend_weight", 0.0))
+        if blend_weight:
+            blend_feature = str(extra.get("bias_blend_feature", "level"))
+            if blend_feature not in features_df.columns:
+                raise ValueError(
+                    f"Bias calibration requires missing column '{blend_feature}' "
+                    f"for the {self.horizon} forecast"
+                )
+            persistence = features_df[blend_feature].to_numpy(dtype=float)
+            preds = (1.0 - blend_weight) * preds + blend_weight * persistence
         return np.clip(preds, 0.0, 100.0)
 
     def save(self, bundle_dir: str | Path) -> Path:
@@ -122,6 +125,7 @@ class AnomalyBundle:
     model_name: str = "wlm-anomaly-iforest"
     version: str = "1"
     metadata: dict[str, Any] | None = None
+    profile: pd.DataFrame | None = None
 
     def score_step(self, anomaly_features_df: pd.DataFrame) -> dict[str, Any]:
         """Compute anomaly score and is_anomaly flag for input features."""
@@ -151,6 +155,8 @@ class AnomalyBundle:
             "feature_names": feature_cols,
         }
         (path / "thresholds.json").write_text(json.dumps(thresholds, indent=2), encoding="utf-8")
+        if self.profile is not None:
+            self.profile.to_json(path / "profile.json", orient="records", indent=2)
 
         meta = {
             "model_name": self.model_name,
@@ -171,10 +177,17 @@ class AnomalyBundle:
         detector = joblib.load(path / "detector.joblib")
         meta_path = path / "metadata.json"
         meta = json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.exists() else {}
+        profile_path = path / "profile.json"
+        profile = (
+            pd.DataFrame(json.loads(profile_path.read_text(encoding="utf-8")))
+            if profile_path.exists()
+            else None
+        )
 
         return cls(
             detector=detector,
             model_name=meta.get("model_name", "wlm-anomaly-iforest"),
             version=meta.get("version", "1"),
             metadata=meta.get("extra", {}),
+            profile=profile,
         )

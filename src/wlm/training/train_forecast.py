@@ -24,7 +24,9 @@ import json
 import logging
 import os
 import subprocess
+import tempfile
 import warnings
+from contextlib import nullcontext
 from pathlib import Path
 from typing import Any
 
@@ -43,6 +45,7 @@ from wlm.models.baselines import (
     RateExtrapolationBaseline,
     SeasonalNaiveBaseline,
 )
+from wlm.models.bundle import compute_feature_set_hash
 from wlm.training.evaluate import compute_metrics
 from wlm.training.split import apply_split, load_split_boundaries
 
@@ -109,7 +112,7 @@ def _data_sha256(path: Path) -> str:
 
 
 def _feature_set_hash(feature_cols: list[str]) -> str:
-    return hashlib.sha256("|".join(sorted(feature_cols)).encode()).hexdigest()[:12]
+    return compute_feature_set_hash(feature_cols)
 
 
 # ---------------------------------------------------------------------------
@@ -276,8 +279,8 @@ def _log_trial_to_mlflow(
         with mlflow.start_run(run_name=f"trial_{trial_idx:03d}", nested=True):
             mlflow.log_params(params)
             mlflow.log_metric("val_mae", val_mae)
-    except Exception:
-        pass  # Never break training over MLflow failures
+    except Exception as exc:
+        logger.warning("Could not log MLflow search trial %d: %s", trial_idx, exc)
 
 
 # ---------------------------------------------------------------------------
@@ -444,6 +447,13 @@ def train_one_horizon(
     best_model_name = min(ml_models, key=lambda k: ml_models[k][1])
     best_model = ml_models[best_model_name][0]
 
+    val_pred = (
+        best_model.predict(X_va) if hasattr(best_model, "predict") else np.full(len(y_va), np.nan)
+    )
+    test_pred = (
+        best_model.predict(X_te) if hasattr(best_model, "predict") else np.full(len(y_te), np.nan)
+    )
+
     # --- Feature importance (LightGBM only) ---
     feat_importance: dict[str, float] = {}
     if "lgbm" in best_model_name and hasattr(best_model, "feature_importances_"):
@@ -458,19 +468,16 @@ def train_one_horizon(
         "comparison": comparison,
         "val_metrics": compute_metrics(
             y_va,
-            ml_models[best_model_name][0].predict(X_va)
-            if hasattr(ml_models[best_model_name][0], "predict")
-            else np.full(len(y_va), np.nan),
+            val_pred,
             val_df["level"].to_numpy(),
             naive_mae=best_naive_mae_val,
         ),
         "test_metrics": compute_metrics(
             y_te,
-            ml_models[best_model_name][0].predict(X_te)
-            if hasattr(ml_models[best_model_name][0], "predict")
-            else np.full(len(y_te), np.nan),
+            test_pred,
             test_df["level"].to_numpy(),
         ),
+        "bias_blend_weight": 0.0,
         "best_naive_name": best_naive_name_val,
         "best_naive_mae_val": best_naive_mae_val,
         "feature_importance": feat_importance,
@@ -489,7 +496,7 @@ def log_to_mlflow(
     data_path: Path,
     trigger: str = "manual",
 ) -> str | None:
-    """Log a training result to MLflow. Returns run_id or None on failure."""
+    """Log training results to the active MLflow run or create one if needed."""
     try:
         import mlflow
     except ImportError:
@@ -504,8 +511,13 @@ def log_to_mlflow(
     feature_cols = result["feature_cols"]
 
     try:
-        with mlflow.start_run(run_name=f"forecast-{horizon}-{trigger}") as run:
-            # Tags
+        active_run = mlflow.active_run()
+        run_context = (
+            nullcontext(active_run)
+            if active_run is not None
+            else mlflow.start_run(run_name=f"forecast-{horizon}-{trigger}")
+        )
+        with run_context as run:
             mlflow.set_tags(
                 {
                     "git_commit": _git_commit(),
@@ -516,18 +528,16 @@ def log_to_mlflow(
                     "best_model": result["best_model_name"],
                 }
             )
-
-            # Params
             mlflow.log_params(
                 {
                     "horizon": horizon,
                     "best_model": result["best_model_name"],
                     "n_features": len(feature_cols),
                     "best_naive": result.get("best_naive_name", "?"),
+                    "bias_blend_weight": result.get("bias_blend_weight", 0.0),
                 }
             )
 
-            # Metrics
             vm = result["val_metrics"]
             tm = result["test_metrics"]
             mlflow.log_metrics(
@@ -542,22 +552,24 @@ def log_to_mlflow(
                     "test_bias": tm["bias"],
                 }
             )
-
-            # Artifacts
             mlflow.log_artifact(str(params_path))
 
-            comp_path = Path(f"/tmp/comparison_{horizon}.csv")
-            result["comparison"].to_csv(comp_path)
-            mlflow.log_artifact(str(comp_path))
+            with tempfile.TemporaryDirectory(prefix=f"wlm-forecast-{horizon}-") as temp_dir:
+                temp_path = Path(temp_dir)
+                comp_path = temp_path / f"comparison_{horizon}.csv"
+                result["comparison"].to_csv(comp_path)
+                mlflow.log_artifact(str(comp_path))
 
-            feat_path = Path(f"/tmp/feature_list_{horizon}.json")
-            feat_path.write_text(json.dumps(feature_cols))
-            mlflow.log_artifact(str(feat_path))
+                feat_path = temp_path / f"feature_list_{horizon}.json"
+                feat_path.write_text(json.dumps(feature_cols), encoding="utf-8")
+                mlflow.log_artifact(str(feat_path))
 
-            if result["feature_importance"]:
-                fi_path = Path(f"/tmp/feature_importance_{horizon}.json")
-                fi_path.write_text(json.dumps(result["feature_importance"], indent=2))
-                mlflow.log_artifact(str(fi_path))
+                if result["feature_importance"]:
+                    fi_path = temp_path / f"feature_importance_{horizon}.json"
+                    fi_path.write_text(
+                        json.dumps(result["feature_importance"], indent=2), encoding="utf-8"
+                    )
+                    mlflow.log_artifact(str(fi_path))
 
             logger.info("MLflow run logged: %s", run.info.run_id)
             return run.info.run_id
@@ -588,13 +600,37 @@ def main() -> None:
     parser.add_argument(
         "--register", action="store_true", help="Register best model as challenger in MLflow"
     )
+    parser.add_argument(
+        "--save-bundle", action="store_true", help="Save best model bundles under models/"
+    )
+    parser.add_argument(
+        "--no-mlflow",
+        action="store_true",
+        help="Disable MLflow tracking (for reproducible DVC runs)",
+    )
     args = parser.parse_args()
+
+    if args.trials < 1:
+        parser.error("--trials must be at least 1")
+    if args.register and args.no_mlflow:
+        parser.error("--register cannot be used with --no-mlflow")
 
     params_path = Path(args.params)
     data_path = Path(args.data)
 
-    if args.mlflow_uri:
-        os.environ["MLFLOW_TRACKING_URI"] = args.mlflow_uri
+    tracking_uri = args.mlflow_uri or os.environ.get("MLFLOW_TRACKING_URI", "http://localhost:5000")
+    mlflow = None
+    if not args.no_mlflow:
+        try:
+            import mlflow as mlflow_client
+
+            mlflow_client.set_tracking_uri(tracking_uri)
+            mlflow_client.set_experiment("wlm-forecast")
+            mlflow = mlflow_client
+        except Exception as exc:
+            if args.register:
+                parser.error(f"Cannot connect to MLflow for registration: {exc}")
+            logger.warning("MLflow unavailable; continuing without run tracking: %s", exc)
 
     # Load dataset and build features
     logger.info("Loading dataset from %s …", data_path)
@@ -608,13 +644,29 @@ def main() -> None:
     horizons = ["6h", "24h"] if args.horizon == "both" else [args.horizon]
 
     for horizon in horizons:
-        result = train_one_horizon(
-            features,
-            horizon,
-            params=yaml.safe_load(params_path.read_text()),
-            profile=profile,
-            n_lgbm_trials=args.trials,
-        )
+        run_context = nullcontext(None)
+        if mlflow is not None:
+            try:
+                run_context = mlflow.start_run(run_name=f"forecast-{horizon}-manual")
+            except Exception as exc:
+                if args.register:
+                    raise RuntimeError(f"Cannot start MLflow run for registration: {exc}") from exc
+                logger.warning("Could not start MLflow run; training without tracking: %s", exc)
+
+        with run_context as active_run:
+            result = train_one_horizon(
+                features,
+                horizon,
+                params=yaml.safe_load(params_path.read_text(encoding="utf-8")),
+                profile=profile,
+                mlflow_run=active_run,
+                n_lgbm_trials=args.trials,
+            )
+            run_id = (
+                log_to_mlflow(result, params_path=params_path, data_path=data_path)
+                if active_run is not None
+                else None
+            )
 
         # Print comparison table
         print(f"\n{'=' * 60}")
@@ -627,17 +679,18 @@ def main() -> None:
         )
 
         # Log to MLflow
-        run_id = log_to_mlflow(result, params_path=params_path, data_path=data_path)
         if run_id:
             print(f"\nMLflow run ID: {run_id}")
+        elif not args.no_mlflow:
+            logger.warning("No MLflow run was created for the %s forecast.", horizon)
 
         # Persist comparison to reports/
         reports_dir = Path("reports")
         reports_dir.mkdir(exist_ok=True)
         result["comparison"].to_csv(reports_dir / f"forecast_comparison_{horizon}.csv")
 
-        # Save model bundle & register if requested
-        if args.register:
+        # Save model bundles independently from registry side effects.
+        if args.save_bundle or args.register:
             from wlm.models.bundle import ForecastBundle
 
             models_dir = Path("models")
@@ -653,23 +706,26 @@ def main() -> None:
                     "val_mae": result["val_metrics"]["mae"],
                     "test_mae": result["test_metrics"]["mae"],
                     "best_model_name": result["best_model_name"],
+                    "feature_set_hash": _feature_set_hash(result["feature_cols"]),
+                    "bias_blend_weight": result["bias_blend_weight"],
+                    "bias_blend_feature": "level",
                 },
             )
             bundle.save(bundle_dir)
             logger.info("Saved forecast bundle to %s", bundle_dir)
 
-            if run_id:
+            if args.register and run_id:
                 try:
-                    import mlflow
                     from mlflow import MlflowClient
+                    from mlflow.exceptions import MlflowException
 
-                    client = MlflowClient()
-                    mlflow.log_artifacts(str(bundle_dir), artifact_path="model_bundle")
+                    client = MlflowClient(tracking_uri=tracking_uri)
+                    client.log_artifacts(run_id, str(bundle_dir), artifact_path="model_bundle")
                     model_name = f"wlm-forecast-{horizon}"
                     try:
                         client.create_registered_model(model_name)
-                    except Exception:
-                        pass
+                    except MlflowException:
+                        client.get_registered_model(model_name)
 
                     model_source = f"runs:/{run_id}/model_bundle"
                     mv = client.create_model_version(
@@ -682,7 +738,13 @@ def main() -> None:
                         f"Registered {model_name} v{mv.version} with alias 'challenger' in MLflow"
                     )
                 except Exception as reg_err:
-                    logger.warning("Could not register in MLflow Model Registry: %s", reg_err)
+                    raise RuntimeError(
+                        f"Could not register {model_name} in MLflow Model Registry: {reg_err}"
+                    ) from reg_err
+            elif args.register:
+                raise RuntimeError(
+                    f"Model {horizon} was not registered because no MLflow run was available."
+                )
 
     print("\nDone.")
 

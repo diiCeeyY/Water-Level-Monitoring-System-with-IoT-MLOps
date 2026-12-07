@@ -164,7 +164,7 @@ class InferenceService:
         latest_grid_row = grid.iloc[-1]
         t_as_of = pd.to_datetime(latest_grid_row["time"], utc=True)
 
-        anom_features = build_anomaly_features(grid, raw=raw)
+        anom_features = build_anomaly_features(grid, raw=raw, profile=models.anomaly.profile)
         latest_step = anom_features.iloc[[-1]]
 
         score_dict = models.anomaly.score_step(latest_step)

@@ -40,10 +40,11 @@ stages:
       - reports/data_validation/refill_timing.png
 
   train_forecast:
-    cmd: python -m wlm.training.train_forecast --params params.yaml --horizon both --trials 5 --register
+    cmd: python -m wlm.training.train_forecast --params params.yaml --horizon both --trials 5 --save-bundle --no-mlflow
     deps:
       - data/raw/historical_90d.parquet
       - params.yaml
+      - src/wlm/models/bundle.py
       - src/wlm/features/forecasting.py
       - src/wlm/features/grid.py
       - src/wlm/models/baselines.py
@@ -53,22 +54,33 @@ stages:
     params:
       - split
     outs:
-      - reports/forecast_comparison_6h.csv
-      - reports/forecast_comparison_24h.csv
+      - models/wlm-forecast-6h
+      - models/wlm-forecast-24h
+    metrics:
+      - reports/forecast_comparison_6h.csv:
+          cache: false
+      - reports/forecast_comparison_24h.csv:
+          cache: false
 
   train_anomaly:
-    cmd: python -m wlm.training.train_anomaly --params params.yaml
+    cmd: python -m wlm.training.train_anomaly --params params.yaml --save-bundle --no-mlflow
     deps:
       - data/raw/events_90d.parquet
       - data/raw/historical_90d.parquet
       - params.yaml
       - src/wlm/features/anomaly.py
+      - src/wlm/features/forecasting.py
+      - src/wlm/features/grid.py
       - src/wlm/models/anomaly.py
+      - src/wlm/models/bundle.py
       - src/wlm/models/rules.py
       - src/wlm/training/evaluate_anomaly.py
+      - src/wlm/training/split.py
       - src/wlm/training/train_anomaly.py
     params:
       - split
+    outs:
+      - models/wlm-anomaly-iforest
     metrics:
       - reports/anomaly_evaluation.json:
           cache: false
@@ -78,8 +90,12 @@ stages:
     deps:
       - data/raw/historical_90d.parquet
       - params.yaml
+      - src/wlm/features/forecasting.py
+      - src/wlm/features/grid.py
       - src/wlm/models/autonomy.py
+      - src/wlm/models/rules.py
       - src/wlm/training/evaluate_early_warning.py
+      - src/wlm/training/split.py
     metrics:
       - reports/early_warning.json:
           cache: false

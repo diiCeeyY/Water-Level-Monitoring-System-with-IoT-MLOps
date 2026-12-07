@@ -16,7 +16,7 @@ logger = logging.getLogger(__name__)
 class Settings(BaseSettings):
     """Runtime configuration for FastAPI inference service."""
 
-    model_config = {"extra": "ignore"}
+    model_config = {"extra": "ignore", "env_file": ".env"}
 
     postgres_user: str = Field(default="postgres", alias="POSTGRES_USER")
     postgres_password: str = Field(default="postgres", alias="POSTGRES_PASSWORD")
@@ -25,8 +25,8 @@ class Settings(BaseSettings):
     postgres_port: int = Field(default=5433, alias="POSTGRES_PORT")
 
     mlflow_tracking_uri: str = Field(default="http://localhost:5000", alias="MLFLOW_TRACKING_URI")
-    model_cache_dir: str = Field(default="models", alias="MODEL_CACHE_DIR")
-    admin_token: str = Field(default="wlm-admin-secret", alias="ADMIN_TOKEN")
+    model_cache_dir: str = Field(default="models/serving_cache", alias="MODEL_CACHE_DIR")
+    admin_token: str = Field(default="", alias="API_ADMIN_TOKEN")
     data_fallback_path: str = Field(
         default="data/raw/historical_90d.parquet", alias="DATA_FALLBACK_PATH"
     )
@@ -89,12 +89,12 @@ def fetch_recent_telemetry(
         engine = create_engine(s.database_url, connect_args={"connect_timeout": 2})
         query = text(
             """
-            SELECT ts, device_id, distance_cm, level_pct, volume_l, pump_on, sensor_ok, rssi
+            SELECT time AS ts, device_id, distance_cm, level_pct, volume_l, pump_on, sensor_ok, rssi
             FROM measurements
             WHERE device_id = :device_id
-              AND ts >= :start_time
-              AND ts <= :target_time
-            ORDER BY ts ASC
+              AND time >= :start_time
+              AND time <= :target_time
+            ORDER BY time ASC
             """
         )
         with engine.connect() as conn:

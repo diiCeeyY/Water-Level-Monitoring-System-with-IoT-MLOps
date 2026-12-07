@@ -30,6 +30,8 @@ api = [
     "scikit-learn",
     "lightgbm",
     "fastapi",
+    "pydantic-settings>=2",
+    "python-dotenv>=1",
     "uvicorn[standard]",
     "mlflow-skinny",
 ]

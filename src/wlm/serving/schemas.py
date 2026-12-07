@@ -10,7 +10,7 @@ from pydantic import BaseModel, Field
 class ForecastRequest(BaseModel):
     """Input payload for /v1/forecast."""
 
-    device_id: str = Field(default="tank-01", description="Device ID")
+    device_id: str = Field(default="tank-01", min_length=1, description="Device ID")
     as_of: datetime | None = Field(
         default=None, description="Inference time (UTC). None for latest."
     )
@@ -57,7 +57,7 @@ class ForecastResponse(BaseModel):
 class AnomalyRequest(BaseModel):
     """Input payload for /v1/anomaly."""
 
-    device_id: str = Field(default="tank-01", description="Device ID")
+    device_id: str = Field(default="tank-01", min_length=1, description="Device ID")
     as_of: datetime | None = Field(
         default=None, description="Inference time (UTC). None for latest."
     )

@@ -8,9 +8,6 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
 
-import numpy as np
-import pandas as pd
-
 from wlm.models.bundle import AnomalyBundle, ForecastBundle
 from wlm.serving.deps import Settings, get_settings
 
@@ -25,7 +22,7 @@ class LoadedModelContainer:
     forecast_24h: ForecastBundle
     anomaly: AnomalyBundle
     loaded_at: datetime
-    source: str  # 'mlflow' or 'local_cache' or 'fallback'
+    source: str  # 'mlflow' or 'local_cache'
 
 
 class ModelRegistryService:
@@ -84,7 +81,7 @@ class ModelRegistryService:
                 def _load_mlflow_model(name: str):
                     mv = client.get_model_version_by_alias(name, "champion")
                     local_path = mlflow.artifacts.download_artifacts(
-                        artifact_uri=f"models:/{name}@{mv.version}",
+                        artifact_uri=f"models:/{name}/{mv.version}",
                         dst_path=str(cache_dir / name),
                     )
                     return mv.version, Path(local_path)
@@ -130,11 +127,20 @@ class ModelRegistryService:
             if dir_anom.exists() and (dir_anom / "detector.joblib").exists():
                 loaded_anom = AnomalyBundle.load(dir_anom)
 
-        # 3. If any model is still missing, synthesize a robust baseline bundle from historical data
+        missing_models = [
+            name
+            for name, model in (
+                ("wlm-forecast-6h", loaded_6h),
+                ("wlm-forecast-24h", loaded_24h),
+                ("wlm-anomaly-iforest", loaded_anom),
+            )
+            if model is None
+        ]
         if loaded_6h is None or loaded_24h is None or loaded_anom is None:
-            logger.info("Synthesizing missing model bundles from dataset...")
-            loaded_6h, loaded_24h, loaded_anom = self._build_default_bundles(cache_dir)
-            source = "synthesized_fallback"
+            raise FileNotFoundError(
+                "No champion or approved local-cache bundle is available for: "
+                + ", ".join(missing_models)
+            )
 
         new_container = LoadedModelContainer(
             forecast_6h=loaded_6h,
@@ -149,88 +155,6 @@ class ModelRegistryService:
 
         logger.info("Models loaded successfully (source: %s)", source)
         return new_container
-
-    def _build_default_bundles(
-        self, cache_dir: Path
-    ) -> tuple[ForecastBundle, ForecastBundle, AnomalyBundle]:
-        """Build initial champion model bundles from historical data and save to cache."""
-        from sklearn.linear_model import Ridge
-
-        from wlm.features.anomaly import build_anomaly_features
-        from wlm.features.forecasting import build_forecasting_features, fit_consumption_profile
-        from wlm.features.grid import resample_to_grid
-        from wlm.models.anomaly import AnomalyDetector
-
-        raw_path = Path(self.settings.data_fallback_path)
-        if not raw_path.exists():
-            raise FileNotFoundError(f"Cannot initialize models: {raw_path} not found")
-
-        raw = pd.read_parquet(raw_path)
-        grid = resample_to_grid(raw)
-        train_end = grid["time"].iloc[int(len(grid) * 0.7)]
-        profile = fit_consumption_profile(grid, train_end=train_end)
-        forecasting_features = build_forecasting_features(grid, profile=profile)
-
-        # Build feature columns
-        feat_cols = [
-            col
-            for col in forecasting_features.columns
-            if col not in ("time", "device_id", "target_level_6h", "target_level_24h")
-        ]
-
-        # 6h model
-        valid_6h = forecasting_features["target_level_6h"].notna()
-        X_6h = forecasting_features.loc[valid_6h, feat_cols].to_numpy(dtype=float)
-        y_6h = forecasting_features.loc[valid_6h, "target_level_6h"].to_numpy(dtype=float)
-        X_6h = np.nan_to_num(X_6h, nan=0.0)
-
-        m6 = Ridge(alpha=100.0)
-        m6.fit(X_6h, y_6h)
-
-        b6 = ForecastBundle(
-            model=m6,
-            horizon="6h",
-            feature_cols=feat_cols,
-            profile=profile,
-            model_name="wlm-forecast-6h",
-            version="1",
-        )
-        b6.save(cache_dir / "wlm-forecast-6h")
-
-        # 24h model
-        valid_24h = forecasting_features["target_level_24h"].notna()
-        X_24h = forecasting_features.loc[valid_24h, feat_cols].to_numpy(dtype=float)
-        y_24h = forecasting_features.loc[valid_24h, "target_level_24h"].to_numpy(dtype=float)
-        X_24h = np.nan_to_num(X_24h, nan=0.0)
-
-        m24 = Ridge(alpha=100.0)
-        m24.fit(X_24h, y_24h)
-
-        b24 = ForecastBundle(
-            model=m24,
-            horizon="24h",
-            feature_cols=feat_cols,
-            profile=profile,
-            model_name="wlm-forecast-24h",
-            version="1",
-        )
-        b24.save(cache_dir / "wlm-forecast-24h")
-
-        # Anomaly model
-        anom_features = build_anomaly_features(grid, raw=raw)
-        anom_cols = [
-            c
-            for c in anom_features.columns
-            if c not in ("time", "device_id", "level", "volume_l", "pump_frac", "valid_frac")
-        ]
-        detector = AnomalyDetector.create(anom_cols, n_estimators=50)
-        detector.fit(anom_features)
-        detector.calibrate_threshold(anom_features)
-
-        ba = AnomalyBundle(detector=detector, model_name="wlm-anomaly-iforest", version="1")
-        ba.save(cache_dir / "wlm-anomaly-iforest")
-
-        return b6, b24, ba
 
 
 _registry_service: ModelRegistryService | None = None

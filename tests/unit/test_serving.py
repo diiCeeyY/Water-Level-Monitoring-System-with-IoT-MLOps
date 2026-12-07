@@ -1,100 +1,221 @@
-"""Unit and integration tests for FastAPI inference endpoints."""
+"""Unit tests for FastAPI inference endpoints with isolated model and telemetry fixtures."""
 
 from __future__ import annotations
 
+from datetime import datetime, timezone
+
+import numpy as np
+import pandas as pd
 import pytest
 from fastapi.testclient import TestClient
 
-from wlm.serving.app import app
-from wlm.serving.deps import get_settings
+from wlm.features.anomaly import ANOMALY_FEATURE_COLS, build_anomaly_features
+from wlm.features.forecasting import build_forecasting_features, fit_consumption_profile
+from wlm.features.grid import resample_to_grid
+from wlm.models.anomaly import AnomalyDetector
+from wlm.models.bundle import AnomalyBundle, ForecastBundle
+from wlm.serving.deps import Settings
+from wlm.serving.registry import LoadedModelContainer, ModelRegistryService
 
 
-@pytest.fixture(scope="module")
-def client():
-    with TestClient(app) as test_client:
-        yield test_client
+class _ConstantModel:
+    def predict(self, features: np.ndarray) -> np.ndarray:
+        return np.full(len(features), 60.0)
 
 
-def test_health_endpoint(client: TestClient):
-    resp = client.get("/health")
-    assert resp.status_code == 200
-    data = resp.json()
-    assert data["status"] == "ok"
+class _TestRegistry:
+    def __init__(self, container: LoadedModelContainer):
+        self.container = container
+
+    @property
+    def is_loaded(self) -> bool:
+        return True
+
+    def get_container(self) -> LoadedModelContainer:
+        return self.container
+
+    def load_champion_models(self) -> LoadedModelContainer:
+        return self.container
 
 
-def test_ready_endpoint(client: TestClient):
-    resp = client.get("/ready")
-    assert resp.status_code == 200
-    data = resp.json()
-    assert data["status"] == "ready"
-    assert data["models_loaded"] is True
+@pytest.fixture
+def api(monkeypatch: pytest.MonkeyPatch):
+    from wlm.serving import app as app_module
+    from wlm.serving import deps, routes, service
+
+    timestamps = pd.date_range("2026-07-01T00:00:00Z", periods=3 * 24 * 60, freq="min")
+    levels = 70.0 - np.arange(len(timestamps)) * 0.0002
+    raw = pd.DataFrame(
+        {
+            "device_id": "tank-01",
+            "ts": timestamps,
+            "distance_cm": 100.0 - levels,
+            "level_pct": levels,
+            "volume_l": levels * 11.78,
+            "pump_on": False,
+            "sensor_ok": True,
+            "rssi": -70,
+        }
+    )
+    grid = resample_to_grid(raw)
+    profile = fit_consumption_profile(grid, train_end=grid["time"].iloc[-96])
+    forecast_features = build_forecasting_features(grid, profile=profile)
+    forecast_cols = [
+        column
+        for column in forecast_features.columns
+        if column
+        not in {
+            "device_id",
+            "time",
+            "level",
+            "volume_l",
+            "pump_frac",
+            "valid_frac",
+            "valid_count",
+            "message_count",
+            "target_level_6h",
+            "target_level_24h",
+        }
+    ]
+    forecast_6h = ForecastBundle(
+        model=_ConstantModel(),
+        horizon="6h",
+        feature_cols=forecast_cols,
+        profile=profile,
+        model_name="wlm-forecast-6h",
+    )
+    forecast_24h = ForecastBundle(
+        model=_ConstantModel(),
+        horizon="24h",
+        feature_cols=forecast_cols,
+        profile=profile,
+        model_name="wlm-forecast-24h",
+    )
+
+    anomaly_features = build_anomaly_features(grid, raw=raw, profile=profile)
+    detector = AnomalyDetector.create(list(ANOMALY_FEATURE_COLS), n_estimators=10)
+    detector.fit(anomaly_features)
+    detector.calibrate_threshold(anomaly_features)
+    anomaly = AnomalyBundle(
+        detector=detector,
+        profile=profile,
+        model_name="wlm-anomaly-iforest",
+    )
+    container = LoadedModelContainer(
+        forecast_6h=forecast_6h,
+        forecast_24h=forecast_24h,
+        anomaly=anomaly,
+        loaded_at=datetime.now(timezone.utc),
+        source="test",
+    )
+    model_registry = _TestRegistry(container)
+    settings = deps.Settings(API_ADMIN_TOKEN="test-token")
+    telemetry = {"raw": raw}
+
+    monkeypatch.setattr(app_module, "get_registry_service", lambda: model_registry)
+    monkeypatch.setattr(routes, "get_registry_service", lambda: model_registry)
+    monkeypatch.setattr(routes, "get_settings", lambda: settings)
+    monkeypatch.setattr(routes, "check_db_connection", lambda settings: True)
+    monkeypatch.setattr(
+        service,
+        "fetch_recent_telemetry",
+        lambda *args, **kwargs: telemetry["raw"],
+    )
+
+    with TestClient(app_module.app) as client:
+        yield client, telemetry
 
 
-def test_models_endpoint(client: TestClient):
-    resp = client.get("/v1/models")
-    assert resp.status_code == 200
-    data = resp.json()
-    assert "models" in data
-    model_names = [m["model"] for m in data["models"]]
-    assert "wlm-forecast-6h" in model_names
-    assert "wlm-forecast-24h" in model_names
-    assert "wlm-anomaly-iforest" in model_names
+def test_health_endpoint(api):
+    client, _ = api
+    response = client.get("/health")
+    assert response.status_code == 200
+    assert response.json()["status"] == "ok"
 
 
-def test_forecast_endpoint(client: TestClient):
-    payload = {"device_id": "tank-01"}
-    resp = client.post("/v1/forecast", json=payload)
-    assert resp.status_code == 200
-    data = resp.json()
+def test_ready_endpoint(api):
+    client, _ = api
+    response = client.get("/ready")
+    assert response.status_code == 200
+    assert response.json()["status"] == "ready"
 
+
+def test_models_endpoint(api):
+    client, _ = api
+    response = client.get("/v1/models")
+    assert response.status_code == 200
+    model_names = [model["model"] for model in response.json()["models"]]
+    assert model_names == [
+        "wlm-forecast-6h",
+        "wlm-forecast-24h",
+        "wlm-anomaly-iforest",
+    ]
+
+
+def test_forecast_endpoint(api):
+    client, _ = api
+    response = client.post("/v1/forecast", json={"device_id": "tank-01"})
+    assert response.status_code == 200
+    data = response.json()
     assert data["device_id"] == "tank-01"
-    assert "level_now_pct" in data
-    assert "forecasts" in data
-    assert len(data["forecasts"]) == 2
-
-    # Check 6h and 24h horizons
-    horizons = [f["horizon_h"] for f in data["forecasts"]]
-    assert 6 in horizons
-    assert 24 in horizons
-
-    # Check autonomy
+    assert [item["horizon_h"] for item in data["forecasts"]] == [6, 24]
     assert "autonomy" in data
-    assert "rate_h" in data["autonomy"]
-    assert "profile_h" in data["autonomy"]
-
-    # Check data quality
     assert "data_quality" in data
-    assert "valid_frac_1h" in data["data_quality"]
 
 
-def test_anomaly_endpoint(client: TestClient):
-    payload = {"device_id": "tank-01"}
-    resp = client.post("/v1/anomaly", json=payload)
-    assert resp.status_code == 200
-    data = resp.json()
-
+def test_anomaly_endpoint(api):
+    client, _ = api
+    response = client.post("/v1/anomaly", json={"device_id": "tank-01"})
+    assert response.status_code == 200
+    data = response.json()
     assert data["device_id"] == "tank-01"
-    assert "anomaly_score" in data
-    assert "threshold" in data
-    assert "is_anomaly" in data
-    assert "diagnosis" in data
-    assert "features" in data
+    assert {"anomaly_score", "threshold", "is_anomaly", "diagnosis", "features"} <= data.keys()
 
 
-def test_admin_reload_endpoint(client: TestClient):
-    settings = get_settings()
+def test_inference_rejects_insufficient_telemetry(api):
+    client, telemetry = api
+    telemetry["raw"] = telemetry["raw"].head(10)
+    response = client.post("/v1/forecast", json={"device_id": "tank-01"})
+    assert response.status_code == 409
 
-    # Unauthorized without header
-    unauth_resp = client.post("/admin/reload")
-    assert unauth_resp.status_code == 401
 
-    # Unauthorized with wrong header
-    wrong_resp = client.post("/admin/reload", headers={"X-Admin-Token": "bad-token"})
-    assert wrong_resp.status_code == 401
+def test_inference_rejects_invalid_request(api):
+    client, _ = api
+    response = client.post("/v1/forecast", json={"device_id": ""})
+    assert response.status_code == 422
 
-    # Authorized with valid header
-    ok_resp = client.post("/admin/reload", headers={"X-Admin-Token": settings.admin_token})
-    assert ok_resp.status_code == 200
-    data = ok_resp.json()
-    assert data["status"] == "reloaded"
-    assert len(data["reloaded"]) == 3
+
+def test_admin_reload_requires_token_and_reloads(api):
+    client, _ = api
+    assert client.post("/admin/reload").status_code == 401
+    assert client.post("/admin/reload", headers={"X-Admin-Token": "bad-token"}).status_code == 401
+
+    response = client.post("/admin/reload", headers={"X-Admin-Token": "test-token"})
+    assert response.status_code == 200
+    assert len(response.json()["reloaded"]) == 3
+
+
+def test_admin_reload_rejects_placeholder_token(api):
+    from wlm.serving import app as app_module
+    from wlm.serving import deps
+
+    client, _ = api
+    app_module.app.dependency_overrides[deps.get_settings] = lambda: Settings(
+        API_ADMIN_TOKEN="CHANGEME"
+    )
+    try:
+        response = client.post("/admin/reload", headers={"X-Admin-Token": "CHANGEME"})
+    finally:
+        app_module.app.dependency_overrides.pop(deps.get_settings, None)
+
+    assert response.status_code == 401
+
+
+def test_registry_fails_closed_when_no_champions_or_cache_exist(tmp_path):
+    settings = Settings(
+        MLFLOW_TRACKING_URI="http://127.0.0.1:1",
+        MODEL_CACHE_DIR=str(tmp_path / "empty-cache"),
+    )
+    registry = ModelRegistryService(settings)
+    with pytest.raises(FileNotFoundError, match="No champion or approved local-cache bundle"):
+        registry.load_champion_models()

@@ -46,6 +46,29 @@ def test_forecast_bundle_save_load_predict(tmp_path):
     assert 20.0 < preds[0] < 35.0
 
 
+def test_forecast_bundle_applies_bias_blend(tmp_path):
+    model = Ridge()
+    X = np.array([[10.0], [20.0], [30.0]])
+    y = np.array([12.0, 22.0, 32.0])
+    model.fit(X, y)
+
+    bundle = ForecastBundle(
+        model=model,
+        horizon="24h",
+        feature_cols=["level"],
+        profile=pd.DataFrame(),
+        model_name="wlm-forecast-24h",
+        metadata={
+            "bias_blend_weight": 0.35,
+            "bias_blend_feature": "level",
+        },
+    )
+    test_df = pd.DataFrame([{"level": 50.0}])
+    raw = float(model.predict(test_df[["level"]].to_numpy(dtype=float))[0])
+    corrected = float(bundle.predict(test_df)[0])
+    assert corrected == np.clip(0.65 * raw + 0.35 * 50.0, 0.0, 100.0)
+
+
 def test_anomaly_bundle_save_load_score(tmp_path):
     cols = ["net_rate_pph_1h", "dist_std_1h"]
     detector = AnomalyDetector.create(cols, n_estimators=10)
@@ -59,13 +82,20 @@ def test_anomaly_bundle_save_load_score(tmp_path):
     detector.fit(X)
     detector.threshold = 0.55
 
-    bundle = AnomalyBundle(detector=detector, model_name="wlm-anomaly-iforest", version="2")
+    profile = pd.DataFrame([{"local_hour": 12, "is_weekend": False, "expected_outflow_lph": 20.0}])
+    bundle = AnomalyBundle(
+        detector=detector,
+        model_name="wlm-anomaly-iforest",
+        version="2",
+        profile=profile,
+    )
     save_dir = tmp_path / "bundle_anomaly"
     bundle.save(save_dir)
 
     loaded = AnomalyBundle.load(save_dir)
     assert loaded.model_name == "wlm-anomaly-iforest"
     assert loaded.version == "2"
+    pd.testing.assert_frame_equal(loaded.profile, profile)
 
     score_res = loaded.score_step(X.iloc[[0]])
     assert "anomaly_score" in score_res
@@ -119,6 +149,10 @@ def test_forecast_gate_conditions():
     )
     assert res_with_champ.promoted
 
+    missing_metrics = evaluate_forecast_gate({"mae": 9.0}, p_metrics)
+    assert not missing_metrics.promoted
+    assert any("finite" in reason for reason in missing_metrics.reasons)
+
 
 def test_anomaly_gate_conditions():
     # Pass
@@ -133,3 +167,5 @@ def test_anomaly_gate_conditions():
     # Fail on false alarms
     bad_fa = {"leak_recall": 1.0, "sensor_recall": 0.98, "false_alarms_per_week": 2.5}
     assert not evaluate_anomaly_gate(bad_fa).promoted
+
+    assert not evaluate_anomaly_gate({}).promoted

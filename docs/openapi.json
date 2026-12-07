@@ -213,6 +213,7 @@
         "properties": {
           "device_id": {
             "type": "string",
+            "minLength": 1,
             "title": "Device Id",
             "description": "Device ID",
             "default": "tank-01"
@@ -398,6 +399,7 @@
         "properties": {
           "device_id": {
             "type": "string",
+            "minLength": 1,
             "title": "Device Id",
             "description": "Device ID",
             "default": "tank-01"

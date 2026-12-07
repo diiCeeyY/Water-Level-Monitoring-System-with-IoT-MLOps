@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hmac
 import logging
 from typing import Annotated
 
@@ -153,7 +154,16 @@ def reload_models(
 ) -> ReloadResponse:
     """Atomically reload champion models from MLflow registry or local cache."""
     expected_token = settings.admin_token
-    if not x_admin_token or x_admin_token != expected_token:
+    token_is_placeholder = expected_token.strip().casefold() == "changeme"
+    if (
+        not expected_token.strip()
+        or token_is_placeholder
+        or not x_admin_token
+        or not hmac.compare_digest(
+            x_admin_token.encode("utf-8"),
+            expected_token.encode("utf-8"),
+        )
+    ):
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Invalid or missing X-Admin-Token",
