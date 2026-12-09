@@ -11,9 +11,13 @@ import pandas as pd
 from sqlalchemy import create_engine, text
 from sqlalchemy.engine import URL, Engine
 
+from wlm.alerts.engine import dispatch_pending_alerts
+from wlm.alerts.service import process_device_offline_alert, process_forecast_alerts
+
 logger = logging.getLogger(__name__)
 
 PREDICTION_INTERVAL = pd.Timedelta(minutes=15)
+MAX_CATCH_UP_AGE = pd.Timedelta(hours=24)
 
 
 def due_data_times(
@@ -22,7 +26,7 @@ def due_data_times(
     *,
     last_tick_has_autonomy: bool = True,
 ) -> list[pd.Timestamp]:
-    """Return unprocessed 15-minute data-time ticks, bootstrapping at latest on first run."""
+    """Return unprocessed ticks, limiting stale catch-up to the latest tick."""
     latest = pd.Timestamp(latest_time)
     latest = latest.tz_localize("UTC") if latest.tzinfo is None else latest.tz_convert("UTC")
     latest = latest.floor("15min")
@@ -31,6 +35,14 @@ def due_data_times(
 
     last = pd.Timestamp(last_forecast_time)
     last = last.tz_localize("UTC") if last.tzinfo is None else last.tz_convert("UTC")
+    if latest - last > MAX_CATCH_UP_AGE:
+        logger.warning(
+            "Forecast backlog from %s to %s exceeds 24 hours; processing latest tick only",
+            last,
+            latest,
+        )
+        return [latest]
+
     due = [] if last_tick_has_autonomy else [last]
     next_time = last + PREDICTION_INTERVAL
 
@@ -217,9 +229,16 @@ def predict_job() -> int:
                         },
                     )
 
+            process_forecast_alerts(
+                engine,
+                device_id=device_id,
+                as_of=as_of.to_pydatetime(),
+                forecast=forecast,
+            )
             processed += 1
 
     logger.info("Stored %d forecast/anomaly sets for %s", processed, device_id)
+    dispatch_pending_alerts(engine)
     return processed
 
 
@@ -246,42 +265,14 @@ def watchdog_job() -> None:
     last_data_time = row["last_data_time"]
     last_ingested_at = row["last_ingested_at"]
     if last_ingested_at is None:
+        dispatch_pending_alerts(engine)
         return
 
     is_offline = (datetime.now(timezone.utc) - last_ingested_at).total_seconds() > 5 * 60
-    with engine.begin() as connection:
-        active_alert = connection.execute(
-            text(
-                """
-                SELECT id FROM alerts
-                WHERE device_id = :device_id
-                  AND alert_type = 'device_offline'
-                  AND resolved_at IS NULL
-                ORDER BY id DESC LIMIT 1
-                """
-            ),
-            {"device_id": device_id},
-        ).scalar_one_or_none()
-
-        if is_offline and active_alert is None:
-            connection.execute(
-                text(
-                    """
-                    INSERT INTO alerts (time, device_id, alert_type, severity, message)
-                    VALUES (:time, :device_id, 'device_offline', 'warning', :message)
-                    """
-                ),
-                {
-                    "time": last_data_time,
-                    "device_id": device_id,
-                    "message": f"No live telemetry received for {device_id} in over five minutes.",
-                },
-            )
-        elif not is_offline and active_alert is not None:
-            connection.execute(
-                text("UPDATE alerts SET resolved_at = :time WHERE id = :id"),
-                {"time": last_data_time, "id": active_alert},
-            )
-
-    if is_offline:
-        logger.warning("Live telemetry for %s is offline", device_id)
+    process_device_offline_alert(
+        engine,
+        device_id=device_id,
+        last_data_time=last_data_time,
+        offline=is_offline,
+    )
+    dispatch_pending_alerts(engine)

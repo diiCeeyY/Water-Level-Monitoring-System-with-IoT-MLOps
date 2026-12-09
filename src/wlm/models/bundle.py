@@ -38,6 +38,7 @@ class ForecastBundle:
     model_name: str
     version: str = "1"
     metadata: dict[str, Any] | None = None
+    reference_features: pd.DataFrame | None = None
 
     @property
     def feature_set_hash(self) -> str:
@@ -76,6 +77,10 @@ class ForecastBundle:
         )
 
         self.profile.to_json(path / "profile.json", orient="records", indent=2)
+        if self.reference_features is not None:
+            if self.reference_features.empty or self.reference_features.columns.has_duplicates:
+                raise ValueError("reference_features must be non-empty with unique columns.")
+            self.reference_features.to_parquet(path / "reference_features.parquet", index=False)
 
         meta = {
             "model_name": self.model_name,
@@ -99,6 +104,10 @@ class ForecastBundle:
         feature_cols = json.loads((path / "feature_list.json").read_text(encoding="utf-8"))
         profile_data = json.loads((path / "profile.json").read_text(encoding="utf-8"))
         profile = pd.DataFrame(profile_data)
+        reference_features_path = path / "reference_features.parquet"
+        reference_features = (
+            pd.read_parquet(reference_features_path) if reference_features_path.exists() else None
+        )
 
         meta_path = path / "metadata.json"
         if meta_path.exists():
@@ -114,6 +123,7 @@ class ForecastBundle:
             model_name=meta.get("model_name", "unknown"),
             version=meta.get("version", "1"),
             metadata=meta.get("extra", {}),
+            reference_features=reference_features,
         )
 
 

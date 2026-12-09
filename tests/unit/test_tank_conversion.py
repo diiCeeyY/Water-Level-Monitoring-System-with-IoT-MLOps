@@ -1,7 +1,9 @@
 import math
+from pathlib import Path
 
 import pytest
 
+import wlm.tank as tank_module
 from wlm.tank import (
     distance_to_level_height_cm,
     distance_to_level_pct,
@@ -32,6 +34,23 @@ def test_midpoint_conversion(tank):
 def test_empty_distance_conversion(tank):
     assert distance_to_level_pct(tank.distance_empty_cm, tank) == pytest.approx(0)
     assert distance_to_volume_l(tank.distance_empty_cm, tank) == pytest.approx(0)
+
+
+def test_tank_config_falls_back_to_workspace_when_installed_default_is_missing(
+    tmp_path, monkeypatch
+):
+    config_dir = tmp_path / "config"
+    config_dir.mkdir()
+    workspace_config = Path(__file__).resolve().parents[2] / "config" / "tank.yaml"
+    (config_dir / "tank.yaml").write_text(
+        workspace_config.read_text(encoding="utf-8"), encoding="utf-8"
+    )
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(
+        tank_module, "DEFAULT_TANK_CONFIG", tmp_path / "package-config" / "tank.yaml"
+    )
+
+    assert load_tank_config().device_id == "tank-01"
 
 
 @pytest.mark.parametrize(

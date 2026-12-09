@@ -67,11 +67,12 @@ def apply_split(
     *,
     horizon_col: str,
     time_col: str = "time",
+    horizon_steps: int = 0,
 ) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
     """Split a feature DataFrame into (train, val, test) using boundaries.
 
-    Rows without a valid target are dropped *after* splitting, so the
-    validation set is never contaminated by training targets.
+    Rows without valid targets are dropped *after* splitting. Set
+    ``horizon_steps`` to purge samples whose future targets cross a split edge.
 
     Parameters
     ----------
@@ -79,16 +80,22 @@ def apply_split(
     boundaries:  Output of load_split_boundaries().
     horizon_col: Target column to check for NaN (e.g. 'target_level_6h').
     time_col:    Column holding the grid timestamp.
+    horizon_steps: Purge this many 15-minute rows from each split end so
+        future targets cannot cross into the next split.
 
     Returns
     -------
     (train, val, test) DataFrames, each with valid targets only.
     """
+    if horizon_steps < 0:
+        raise ValueError("horizon_steps must be non-negative.")
+
+    embargo = pd.Timedelta(minutes=15 * horizon_steps)
     t = features[time_col]
 
-    train = features.loc[t.ge(boundaries.train_start) & t.lt(boundaries.val_start)].copy()
-    val = features.loc[t.ge(boundaries.val_start) & t.lt(boundaries.test_start)].copy()
-    test = features.loc[t.ge(boundaries.test_start) & t.lt(boundaries.end)].copy()
+    train = features.loc[t.ge(boundaries.train_start) & t.lt(boundaries.val_start - embargo)].copy()
+    val = features.loc[t.ge(boundaries.val_start) & t.lt(boundaries.test_start - embargo)].copy()
+    test = features.loc[t.ge(boundaries.test_start) & t.lt(boundaries.end - embargo)].copy()
 
     # Drop rows where the target is NaN (last h steps of each split)
     train = train.dropna(subset=[horizon_col])

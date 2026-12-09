@@ -29,6 +29,15 @@ def test_due_data_times_returns_empty_when_current_tick_was_processed():
     assert due_data_times(latest, last_forecast) == []
 
 
+def test_due_data_times_skips_backlog_older_than_24_hours():
+    last_forecast = datetime(2026, 11, 14, 18, 0, tzinfo=timezone.utc)
+    latest = datetime(2026, 12, 7, 23, 1, tzinfo=timezone.utc)
+
+    assert due_data_times(latest, last_forecast) == [
+        datetime(2026, 12, 7, 23, 0, tzinfo=timezone.utc)
+    ]
+
+
 def test_due_data_times_reprocesses_latest_tick_if_autonomy_is_missing():
     last_forecast = datetime(2026, 11, 14, 17, 45, tzinfo=timezone.utc)
     latest = datetime(2026, 11, 14, 17, 57, tzinfo=timezone.utc)

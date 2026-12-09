@@ -1,0 +1,25 @@
+name: wlm-replay
+
+services:
+  nodered:
+    environment:
+      REPLAY_MAX_FUTURE_HOURS: "576"
+    volumes:
+      - ./infra/nodered/flows.json:/data/flows.json:ro
+
+  worker:
+    environment:
+      TELEGRAM_BOT_TOKEN: ""
+      TELEGRAM_CHAT_ID: ""
+      TELEGRAM_ENABLED: "false"
+
+volumes:
+  pgdata:
+    external: true
+    name: wlm-replay_pgdata
+  mlflow-artifacts:
+    external: true
+    name: wlm-replay_mlflow-artifacts
+  nodered-data:
+    external: true
+    name: wlm-replay_nodered-data

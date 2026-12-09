@@ -28,6 +28,12 @@ def test_forecast_bundle_save_load_predict(tmp_path):
         profile=profile,
         model_name="wlm-forecast-6h",
         version="1",
+        reference_features=pd.DataFrame(
+            {
+                "level": [10.0, 20.0],
+                "pump_frac_6h": [0.0, 0.1],
+            }
+        ),
     )
 
     save_dir = tmp_path / "bundle_6h"
@@ -38,6 +44,7 @@ def test_forecast_bundle_save_load_predict(tmp_path):
     assert loaded.model_name == "wlm-forecast-6h"
     assert loaded.feature_cols == feature_cols
     assert loaded.feature_set_hash == bundle.feature_set_hash
+    pd.testing.assert_frame_equal(loaded.reference_features, bundle.reference_features)
 
     # Predict on test features
     test_df = pd.DataFrame([{"level": 25.0, "pump_frac_now": 1.5}])
@@ -67,6 +74,21 @@ def test_forecast_bundle_applies_bias_blend(tmp_path):
     raw = float(model.predict(test_df[["level"]].to_numpy(dtype=float))[0])
     corrected = float(bundle.predict(test_df)[0])
     assert corrected == np.clip(0.65 * raw + 0.35 * 50.0, 0.0, 100.0)
+
+
+def test_forecast_bundle_loads_legacy_bundle_without_reference_features(tmp_path):
+    model = Ridge().fit(np.array([[0.0], [1.0]]), np.array([0.0, 1.0]))
+    bundle = ForecastBundle(
+        model=model,
+        horizon="6h",
+        feature_cols=["level"],
+        profile=pd.DataFrame(),
+        model_name="wlm-forecast-6h",
+    )
+
+    loaded = ForecastBundle.load(bundle.save(tmp_path / "legacy"))
+
+    assert loaded.reference_features is None
 
 
 def test_anomaly_bundle_save_load_score(tmp_path):

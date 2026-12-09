@@ -9,7 +9,7 @@ description = "IoT water-level monitoring and low-water prediction"
 readme = "README.md"
 requires-python = ">=3.11,<3.14"
 dependencies = [
-    "pandas",
+    "pandas<3",
     "numpy",
     "pyarrow",
     "pyyaml",

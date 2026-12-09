@@ -8,7 +8,7 @@ from typing import Final
 import pandas as pd
 
 GRID_STEP: Final = pd.Timedelta(minutes=15)
-LAGS: Final = (1, 2, 3, 4, 8, 12, 24, 48, 96, 192, 672)
+LAGS: Final = (1, 2, 3, 4, 8, 12, 24, 48, 72, 96, 192, 672)
 ROLLING_WINDOWS: Final = {"1h": 4, "6h": 24, "24h": 96}
 TARGET_HORIZONS: Final = {"6h": 24, "24h": 96}
 PROFILE_COLUMNS: Final = ("local_hour", "is_weekend", "expected_outflow_lph")
@@ -42,6 +42,7 @@ def fit_consumption_profile(
     grid: pd.DataFrame,
     *,
     train_end: str | pd.Timestamp,
+    train_start: str | pd.Timestamp | None = None,
     timezone: str = "Africa/Casablanca",
 ) -> pd.DataFrame:
     """Fit an hour/weekend expected-demand profile using training rows only."""
@@ -59,6 +60,17 @@ def fit_consumption_profile(
     frame["local_hour"] = local_time.dt.hour
     frame["is_weekend"] = local_time.dt.day_of_week.ge(5)
     frame["outflow_lph"] = _outflow_lph(frame)
+    if train_start is not None:
+        start = pd.Timestamp(train_start)
+        if start.tzinfo is None:
+            start = start.tz_localize("UTC")
+        else:
+            start = start.tz_convert("UTC")
+        frame = frame.loc[frame["time"].ge(start + GRID_STEP)].copy()
+        if frame.empty:
+            raise ValueError(
+                "training profile requires rows after train_start and at or before train_end"
+            )
     global_rate = frame["outflow_lph"].median()
     if pd.isna(global_rate):
         global_rate = 0.0

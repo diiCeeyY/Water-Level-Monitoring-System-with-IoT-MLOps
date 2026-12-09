@@ -1,0 +1,36 @@
+{
+  "scenario": "isolated_regime_change_21d",
+  "replay_data_end": "2026-12-29T01:28:23Z",
+  "messages_sent": 30108,
+  "messages_persisted": 30108,
+  "quarantined_messages": 0,
+  "normal_ingress_future_limit_hours": 24,
+  "forecast_counts_per_horizon": {
+    "6h": 2017,
+    "24h": 2017
+  },
+  "forecast_gaps_over_15m_per_horizon": {
+    "6h": 0,
+    "24h": 0
+  },
+  "forecast_max_gap_minutes_per_horizon": {
+    "6h": 15,
+    "24h": 15
+  },
+  "performance_checks_6h": 20,
+  "reference_mae_6h_pp": 8.99364134600565,
+  "retrain_threshold_6h_pp": 13.490462019008474,
+  "first_two_degraded_checks_6h_pp": [13.616666666666667, 14.459895833333334],
+  "drift_reports": 18,
+  "latest_drift_share": 0.75,
+  "latest_drifted_features": 6,
+  "latest_tested_features": 8,
+  "retrain_events": 28,
+  "insufficient_training_sample_failures": 18,
+  "insufficient_24h_split_failures": 4,
+  "promotion_gate_evaluations": 6,
+  "registered_challenger_versions": 8,
+  "promoted_candidates": 0,
+  "api_champion_version_after_replay": "3",
+  "telegram_enabled": false
+}

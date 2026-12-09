@@ -92,5 +92,5 @@ GRANT SELECT ON measurements, devices, device_status, ground_truth_events TO wlm
 GRANT SELECT, INSERT, UPDATE ON forecasts, anomaly_scores TO wlm_ml;
 GRANT SELECT, INSERT ON alerts, retrain_events TO wlm_ml;
 GRANT SELECT, INSERT, UPDATE ON monitoring_metrics TO wlm_ml;
-GRANT UPDATE (resolved_at) ON alerts TO wlm_ml;
+GRANT UPDATE (resolved_at, notified, telegram_message_id) ON alerts TO wlm_ml;
 GRANT USAGE, SELECT ON SEQUENCE alerts_id_seq, retrain_events_id_seq TO wlm_ml;

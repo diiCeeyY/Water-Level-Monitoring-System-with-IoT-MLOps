@@ -9,24 +9,24 @@ stages:
       size: 448
     - path: pyproject.toml
       hash: md5
-      md5: eaf404d2fbc0ffc74c0f193879037389
-      size: 1347
+      md5: 599a3fdd65d1453e1409a70b25aedaf5
+      size: 1349
     - path: src/wlm/data/generate.py
       hash: md5
       md5: 15ef9f9778dbb9a92b260b79dbfcb10f
       size: 1568
     - path: src/wlm/data/generator.py
       hash: md5
-      md5: 92f1d6d85f8303018ec228b8587ae6ea
-      size: 10399
+      md5: 355d0f6e4bfae1105ac02153186ae569
+      size: 12313
     - path: src/wlm/data/scenarios.py
       hash: md5
       md5: 7f2523cd7873cf747acfffc08117f7ea
       size: 4631
     - path: src/wlm/tank.py
       hash: md5
-      md5: a21891cad032759dc6ab3e5ed1e2bf3c
-      size: 5908
+      md5: 22e6c9e870150abd84454f8e76bf0933
+      size: 6019
     params:
       params.yaml:
         generator:
@@ -144,11 +144,11 @@ stages:
     outs:
     - path: data/raw/events_90d.parquet
       hash: md5
-      md5: ad75b2c81848cd584ecbe2eb0643cb20
+      md5: a875d304b0d3469c171be48cf4dca640
       size: 6693
     - path: data/raw/historical_90d.parquet
       hash: md5
-      md5: 1d494777c585d40b7ba6c5a488a6870d
+      md5: 6167222cbeed1b7354dbde95690ebf78
       size: 2029726
   validate:
     cmd: python -m wlm.data.validate --data data/raw/historical_90d.parquet 
@@ -161,16 +161,16 @@ stages:
       size: 448
     - path: data/raw/events_90d.parquet
       hash: md5
-      md5: ad75b2c81848cd584ecbe2eb0643cb20
+      md5: a875d304b0d3469c171be48cf4dca640
       size: 6693
     - path: data/raw/historical_90d.parquet
       hash: md5
-      md5: 1d494777c585d40b7ba6c5a488a6870d
+      md5: 6167222cbeed1b7354dbde95690ebf78
       size: 2029726
     - path: pyproject.toml
       hash: md5
-      md5: eaf404d2fbc0ffc74c0f193879037389
-      size: 1347
+      md5: 599a3fdd65d1453e1409a70b25aedaf5
+      size: 1349
     - path: schemas/measurement.v1.schema.json
       hash: md5
       md5: e4831df07ed35c8ef194c97ffce88ee4
@@ -181,12 +181,12 @@ stages:
       size: 11377
     - path: src/wlm/schema.py
       hash: md5
-      md5: a5f9f8e0c7c3e66ee42e6a25a7684160
-      size: 3831
+      md5: 512344ec41452162eaf946f709c66776
+      size: 3974
     - path: src/wlm/tank.py
       hash: md5
-      md5: a21891cad032759dc6ab3e5ed1e2bf3c
-      size: 5908
+      md5: 22e6c9e870150abd84454f8e76bf0933
+      size: 6019
     params:
       params.yaml:
         generator:
@@ -320,16 +320,16 @@ stages:
     deps:
     - path: data/raw/historical_90d.parquet
       hash: md5
-      md5: 1d494777c585d40b7ba6c5a488a6870d
+      md5: 6167222cbeed1b7354dbde95690ebf78
       size: 2029726
     - path: params.yaml
       hash: md5
-      md5: 93282edeb7ac41e513d33905c95ac560
-      size: 1584
+      md5: de19bb0b51a67e28826d2c415efc6804
+      size: 1989
     - path: src/wlm/features/forecasting.py
       hash: md5
-      md5: 6a0babae1724ae9265eb7ab83758ebc1
-      size: 7494
+      md5: 41fb39246dade74004da84d5ce91a80f
+      size: 7991
     - path: src/wlm/features/grid.py
       hash: md5
       md5: ce57527c4f2312fb1a8bba1d574b7322
@@ -340,20 +340,20 @@ stages:
       size: 5973
     - path: src/wlm/models/bundle.py
       hash: md5
-      md5: a3ba3118cd196b80b66042789933bde0
-      size: 6421
+      md5: f614402de8c18e9996a09ca247e0f57f
+      size: 7669
     - path: src/wlm/training/evaluate.py
       hash: md5
       md5: 553267dfa70682eb6263e97f84c2e43b
       size: 7053
     - path: src/wlm/training/split.py
       hash: md5
-      md5: 11feed793ffe1a347d6d90c1ed707f8d
-      size: 3330
+      md5: d3c9fba28ab194fc3bce8532bb5ea0b6
+      size: 3678
     - path: src/wlm/training/train_forecast.py
       hash: md5
-      md5: f785d5589c7bfa968c0e1d876419c8a1
-      size: 26086
+      md5: a7dff2723857ed52d9ac754f482025c8
+      size: 27128
     params:
       params.yaml:
         split:
@@ -368,46 +368,46 @@ stages:
     outs:
     - path: models/wlm-forecast-24h
       hash: md5
-      md5: b7d2d3ceef7ab5d5b9ccb155157f705b.dir
-      size: 244534
-      nfiles: 4
+      md5: 7d7bd0c214f39ae97ec9e0def0f1d49a.dir
+      size: 348264
+      nfiles: 5
     - path: models/wlm-forecast-6h
       hash: md5
-      md5: 284abd1e07b106481b1cab5e4c4ee2cc.dir
-      size: 1464134
-      nfiles: 4
+      md5: f050ca167080208f075edff2cad53b7d.dir
+      size: 1459427
+      nfiles: 5
     - path: reports/forecast_comparison_24h.csv
       hash: md5
-      md5: e28de2d41a812ac54583c4a270a839db
-      size: 1568
+      md5: a7b3795908100dc2c3c6731c8daeb9fd
+      size: 1570
     - path: reports/forecast_comparison_6h.csv
       hash: md5
-      md5: f1d81cf3153cb35793d8d3a6db3784c8
-      size: 1372
+      md5: 23b5f407a4ed872b573b9fbdc7adde0d
+      size: 1571
   train_anomaly:
     cmd: python -m wlm.training.train_anomaly --params params.yaml --save-bundle
       --no-mlflow
     deps:
     - path: data/raw/events_90d.parquet
       hash: md5
-      md5: ad75b2c81848cd584ecbe2eb0643cb20
+      md5: a875d304b0d3469c171be48cf4dca640
       size: 6693
     - path: data/raw/historical_90d.parquet
       hash: md5
-      md5: 1d494777c585d40b7ba6c5a488a6870d
+      md5: 6167222cbeed1b7354dbde95690ebf78
       size: 2029726
     - path: params.yaml
       hash: md5
-      md5: 93282edeb7ac41e513d33905c95ac560
-      size: 1584
+      md5: de19bb0b51a67e28826d2c415efc6804
+      size: 1989
     - path: src/wlm/features/anomaly.py
       hash: md5
       md5: b49119b4d481a8f718812f083e900cd1
       size: 8153
     - path: src/wlm/features/forecasting.py
       hash: md5
-      md5: 6a0babae1724ae9265eb7ab83758ebc1
-      size: 7494
+      md5: 41fb39246dade74004da84d5ce91a80f
+      size: 7991
     - path: src/wlm/features/grid.py
       hash: md5
       md5: ce57527c4f2312fb1a8bba1d574b7322
@@ -418,8 +418,8 @@ stages:
       size: 5349
     - path: src/wlm/models/bundle.py
       hash: md5
-      md5: a3ba3118cd196b80b66042789933bde0
-      size: 6421
+      md5: f614402de8c18e9996a09ca247e0f57f
+      size: 7669
     - path: src/wlm/models/rules.py
       hash: md5
       md5: 16d777893fd317879525fd857eb778ec
@@ -430,8 +430,8 @@ stages:
       size: 6130
     - path: src/wlm/training/split.py
       hash: md5
-      md5: 11feed793ffe1a347d6d90c1ed707f8d
-      size: 3330
+      md5: d3c9fba28ab194fc3bce8532bb5ea0b6
+      size: 3678
     - path: src/wlm/training/train_anomaly.py
       hash: md5
       md5: 64000c75f82715f3a51793705f8f23f0
@@ -462,16 +462,16 @@ stages:
     deps:
     - path: data/raw/historical_90d.parquet
       hash: md5
-      md5: 1d494777c585d40b7ba6c5a488a6870d
+      md5: 6167222cbeed1b7354dbde95690ebf78
       size: 2029726
     - path: params.yaml
       hash: md5
-      md5: 93282edeb7ac41e513d33905c95ac560
-      size: 1584
+      md5: de19bb0b51a67e28826d2c415efc6804
+      size: 1989
     - path: src/wlm/features/forecasting.py
       hash: md5
-      md5: 6a0babae1724ae9265eb7ab83758ebc1
-      size: 7494
+      md5: 41fb39246dade74004da84d5ce91a80f
+      size: 7991
     - path: src/wlm/features/grid.py
       hash: md5
       md5: ce57527c4f2312fb1a8bba1d574b7322
@@ -490,8 +490,8 @@ stages:
       size: 9296
     - path: src/wlm/training/split.py
       hash: md5
-      md5: 11feed793ffe1a347d6d90c1ed707f8d
-      size: 3330
+      md5: d3c9fba28ab194fc3bce8532bb5ea0b6
+      size: 3678
     outs:
     - path: reports/early_warning.json
       hash: md5

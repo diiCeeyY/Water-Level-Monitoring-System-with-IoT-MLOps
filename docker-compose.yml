@@ -48,7 +48,7 @@ services:
       - ./schemas/examples:/examples:ro
       - mosquitto-data:/mosquitto/data
     ports:
-      - "127.0.0.1:1883:1883"
+      - "127.0.0.1:${MQTT_HOST_PORT:-1883}:1883"
     healthcheck:
       test:
         - CMD-SHELL
@@ -80,7 +80,7 @@ services:
       - nodered-data:/data
       - ./infra/nodered/settings.js:/data/settings.js:ro
     ports:
-      - "127.0.0.1:1880:1880"
+      - "127.0.0.1:${NODERED_HOST_PORT:-1880}:1880"
     depends_on:
       timescaledb:
         condition: service_healthy
@@ -147,7 +147,7 @@ services:
     volumes:
       - mlflow-artifacts:/mlflow/artifacts
     ports:
-      - "127.0.0.1:5000:5000"
+      - "127.0.0.1:${MLFLOW_HOST_PORT:-5000}:5000"
     depends_on:
       timescaledb:
         condition: service_healthy
@@ -164,6 +164,31 @@ services:
       retries: 10
       start_period: 30s
     mem_limit: 512m
+    networks:
+      - wlm-net
+
+  bootstrap:
+    build:
+      context: .
+      dockerfile: docker/jobs.Dockerfile
+    command:
+      - python
+      - -m
+      - wlm.bootstrap
+    restart: "no"
+    environment:
+      DB_HOST: timescaledb
+      DB_PORT: "5432"
+      POSTGRES_USER: ${POSTGRES_USER:?Set POSTGRES_USER in .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:?Set POSTGRES_DB in .env}
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+    depends_on:
+      timescaledb:
+        condition: service_healthy
+      mlflow:
+        condition: service_healthy
+    mem_limit: 1536m
     networks:
       - wlm-net
 
@@ -190,6 +215,8 @@ services:
         condition: service_healthy
       mlflow:
         condition: service_healthy
+      bootstrap:
+        condition: service_completed_successfully
     healthcheck:
       test:
         - CMD
@@ -222,7 +249,11 @@ services:
       - -v
       - ON_ERROR_STOP=1
       - -f
-      - /migrations/006_model_outputs.sql
+      - /migrations/007_forecast_errors.sql
+      - -f
+      - /migrations/008_retrain_events_update.sql
+      - -f
+      - /migrations/009_grafana_mlops_read.sql
     environment:
       PGPASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
       DB_PASS_ML: ${DB_PASS_ML:?Set DB_PASS_ML in .env}
@@ -250,10 +281,19 @@ services:
       POSTGRES_DB: ${POSTGRES_DB:?Set POSTGRES_DB in .env}
       POSTGRES_HOST: timescaledb
       POSTGRES_PORT: "5432"
+      MLFLOW_TRACKING_URI: http://mlflow:5000
       API_BASE_URL: http://api:8000
+      API_ADMIN_TOKEN: ${API_ADMIN_TOKEN:?Set API_ADMIN_TOKEN in .env}
       DEVICE_ID: ${DEVICE_ID:-tank-01}
       CLOCK_MODE: ${CLOCK_MODE:-data}
       PREDICT_POLL_SECONDS: "5"
+      RETRAIN_TIMEOUT_SECONDS: "1800"
+      PARAMS_PATH: /app/params.yaml
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      TELEGRAM_CHAT_ID: ${TELEGRAM_CHAT_ID:-}
+      TELEGRAM_ENABLED: ${TELEGRAM_ENABLED:-false}
+    volumes:
+      - snapshots:/data/snapshots
     depends_on:
       timescaledb:
         condition: service_healthy
@@ -358,3 +398,4 @@ volumes:
   grafana-data:
   mlflow-artifacts:
   model-cache:
+  snapshots:

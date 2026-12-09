@@ -194,7 +194,11 @@ def _forecast_context(data_path: str, params_path: str) -> tuple[Any, list[str]]
     raw = pd.read_parquet(data_path)
     grid = resample_to_grid(raw)
     boundaries = load_split_boundaries(params_path)
-    profile = fit_consumption_profile(grid, train_end=boundaries.val_start)
+    profile = fit_consumption_profile(
+        grid,
+        train_start=boundaries.train_start,
+        train_end=boundaries.val_start - pd.Timedelta(minutes=15),
+    )
     features = build_forecasting_features(grid, profile=profile)
     feature_cols = [col for col in features.columns if col not in NON_FEATURE_COLS]
     return features, feature_cols

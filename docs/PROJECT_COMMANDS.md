@@ -1,12 +1,16 @@
-# Project command reference (Phases 0–7)
+# Project command reference (Phases 0–10)
 
 Windows PowerShell command sheet for the implemented project so far. Run commands
 from the repository root unless stated otherwise. Values in angle brackets are
 placeholders: replace them with your own non-secret values.
 
-This file documents the current commands and services. Phase 7 adds the
-containerized API and worker integration; Phases 8–10 remain planned. Never
-paste `.env` contents into Git, chat, screenshots, or the public Wokwi project.
+This file documents the current commands and services. Phase 7's local Compose
+stack and first-run bootstrap are implemented; a fresh Git-clone startup test
+and the separate three-day replay remain outstanding. Phase 8 alerting and
+Phase 9 monitoring/retraining are implemented, but some end-to-end alert,
+promotion, and reload evidence is still incomplete. Phase 10 validation is in
+progress; hosted CI, the fresh-clone test, and demo sign-off remain. Never paste
+`.env` contents into Git, chat, screenshots, or the public Wokwi project.
 
 ## 1. Python environment and tests
 
@@ -93,6 +97,15 @@ docker compose ps
 docker compose logs --tail 50 timescaledb mosquitto nodered grafana mlflow
 docker stats --no-stream
 ```
+
+On a brand-new deployment, Compose runs a one-shot bootstrap before starting
+the API. It seeds synthetic telemetry and trains, registers, and gates the
+initial forecast and anomaly champions. Existing deployments with telemetry
+and all three champions are left unchanged. If a previous bootstrap was
+interrupted, it resumes; an unmarked partial database or registry fails
+explicitly rather than mixing seed data with existing state. The anomaly
+bootstrap uses the untouched test partition for its one-time release gate,
+because its threshold is calibrated on validation data.
 
 Start only the database and MLflow for local model training:
 
@@ -290,6 +303,14 @@ For the ground-truth event table and Grafana read-only role, use
 roadmap. For the MLflow role/database, see the Phase 6 command above. Init
 scripts are not automatically reapplied to an existing Postgres volume.
 
+The Phase 9 forecast-error view, retraining-event update grant, and Grafana
+read access to the forecast/monitoring panels are additive migrations. Apply
+them to an existing database without deleting its volume:
+
+```powershell
+docker compose --profile migrate run --rm db-migrate
+```
+
 ## 9. FastAPI serving (after model registration)
 
 The API defines `/health`, `/ready`, `/v1/models`, `/v1/forecast`,
@@ -350,7 +371,32 @@ To check persistence, `docker compose down` followed by `docker compose up -d`
 preserves named volumes. Do not add `-v` unless you intend to delete database,
 Grafana, broker, MLflow artifact, and model-cache data.
 
-## 11. Helpful links in the repository
+## 11. Phase 8 alerts and Telegram
+
+The worker writes alerts to TimescaleDB. Telegram is disabled by default. To
+enable it, set `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, and
+`TELEGRAM_ENABLED=true` in the local `.env` file; never paste the token into
+commands, Git, chat, or logs. Apply the idempotent database role grants, then
+recreate the worker after changing `.env`:
+
+```powershell
+docker compose --profile migrate run --rm db-migrate
+docker compose up -d --build worker
+```
+
+Preview the test message without contacting Telegram, then send a real test
+only after you have configured the bot and chat:
+
+```powershell
+docker compose run --rm worker python -m wlm.alerts.telegram --test --dry-run
+docker compose run --rm worker python -m wlm.alerts.telegram --test
+```
+
+The sender retries transient failures and Telegram rate limits. Failed
+deliveries remain unnotified in the `alerts` table and are retried by the
+worker. The Grafana **Alerts** panel shows persisted events.
+
+## 12. Helpful links in the repository
 
 - [Phase 1 Wokwi command sheet](../iot/wokwi/COMMANDS.md)
 - [Phase 2 Docker walkthrough](./PHASE2-DOCKER.md)

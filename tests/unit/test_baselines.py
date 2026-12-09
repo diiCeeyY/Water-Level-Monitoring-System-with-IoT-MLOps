@@ -89,9 +89,10 @@ class TestSeasonalNaiveBaseline:
         b2 = SeasonalNaiveBaseline(horizon_h=6)
         preds = b2.predict(features)
 
-        if "lag_72" in features.columns:
-            expected = features["lag_72"].to_numpy(dtype=float)
-            np.testing.assert_array_equal(preds, expected)
+        assert "lag_72" in features.columns
+        expected = features["lag_72"].to_numpy(dtype=float)
+        np.testing.assert_array_equal(preds, expected)
+        assert np.isfinite(preds[72:]).all()
 
     def test_missing_lag_column_returns_nan_array(self):
         """If the required lag is not in the DataFrame, return NaNs gracefully."""

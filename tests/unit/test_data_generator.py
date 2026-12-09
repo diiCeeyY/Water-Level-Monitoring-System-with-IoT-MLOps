@@ -6,6 +6,7 @@ import numpy as np
 import pandas as pd
 import yaml
 
+from wlm.data.generate_regime_change import build_regime_change_dataset
 from wlm.data.generator import _consumption, generate_dataset
 from wlm.data.scenarios import allocate_events
 from wlm.data.validate import save_validation_plots, validate_frames
@@ -122,6 +123,69 @@ def test_seeded_consumption_has_daily_volume_and_peak_hours():
     by_hour = demand.reshape(90, 24, 60).mean(axis=(0, 2))
     assert by_hour[7:10].mean() > by_hour[0:6].mean()
     assert by_hour[18:21].mean() > by_hour[0:6].mean()
+
+
+def test_regime_change_dataset_appends_repeatable_changed_consumption():
+    params = _params()
+    params["days"] = 2
+    params["split"] = {"names": ["train", "validation", "test"], "days": [1, 1, 0]}
+    params["event_catalogue"] = {}
+    params["network_gap_count"] = 0
+    params["message_loss_fraction"] = 0
+    baseline, _ = generate_dataset(params, load_tank_config())
+    config = {"generator": params}
+
+    changed = build_regime_change_dataset(
+        baseline,
+        config,
+        days=2,
+        consumption_multiplier=1.5,
+        morning_shift_hours=1.5,
+        evening_peak_multiplier=1.3,
+        night_usage_share=0.04,
+    )
+    repeat = build_regime_change_dataset(
+        baseline,
+        config,
+        days=2,
+        consumption_multiplier=1.5,
+        morning_shift_hours=1.5,
+        evening_peak_multiplier=1.3,
+        night_usage_share=0.04,
+    )
+
+    pd.testing.assert_frame_equal(changed, repeat)
+    pd.testing.assert_frame_equal(changed.iloc[: len(baseline)].reset_index(drop=True), baseline)
+    changed_times = pd.to_datetime(changed["ts"], utc=True)
+    assert changed_times.is_monotonic_increasing
+    assert changed_times.is_unique
+    assert changed["seq"].is_monotonic_increasing
+    assert changed.iloc[len(baseline) :]["source"].eq("synthetic").all()
+
+
+def test_scenario_only_can_start_after_existing_data():
+    params = _params()
+    params["days"] = 2
+    params["split"] = {"names": ["train", "validation", "test"], "days": [1, 1, 0]}
+    params["event_catalogue"] = {}
+    params["network_gap_count"] = 0
+    params["message_loss_fraction"] = 0
+    baseline, _ = generate_dataset(params, load_tank_config())
+
+    scenario = build_regime_change_dataset(
+        baseline,
+        {"generator": params},
+        days=2,
+        scenario_start_time="2026-07-04T00:00:00Z",
+        initial_level_pct=43.5,
+        initial_seq=2100,
+        scenario_only=True,
+    )
+
+    assert len(scenario) == 2 * 1440
+    assert scenario["ts"].iloc[0] == "2026-07-04T00:00:00Z"
+    assert scenario["seq"].iloc[0] == 2100
+    assert scenario["ts"].is_monotonic_increasing
 
 
 def test_validation_plots_are_written(tmp_path):

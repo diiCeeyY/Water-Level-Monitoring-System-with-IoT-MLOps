@@ -1,10 +1,12 @@
 import json
+import shutil
 from pathlib import Path
 
 import pytest
 from jsonschema import ValidationError as JsonSchemaValidationError
 from pydantic import ValidationError as PydanticValidationError
 
+import wlm.schema as schema_module
 from wlm.schema import validate_json_schema, validate_measurement, validate_payload
 from wlm.tank import load_tank_config
 
@@ -54,3 +56,25 @@ def test_measurement_rejects_non_utc_timestamp():
         validate_json_schema(payload)
     with pytest.raises(PydanticValidationError):
         validate_measurement(payload)
+
+
+def test_schema_loader_falls_back_to_workspace_when_installed_default_is_missing(
+    tmp_path, monkeypatch
+):
+    schema_dir = tmp_path / "schemas"
+    schema_dir.mkdir()
+    shutil.copyfile(
+        ROOT / "schemas" / "measurement.v1.schema.json",
+        schema_dir / "measurement.v1.schema.json",
+    )
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(
+        schema_module, "DEFAULT_SCHEMA_PATH", tmp_path / "package-schemas" / "measurement.json"
+    )
+    schema_module._json_schema_validator.cache_clear()
+    payload = json.loads((EXAMPLES / "valid_midlevel.json").read_text(encoding="utf-8"))
+
+    try:
+        validate_json_schema(payload)
+    finally:
+        schema_module._json_schema_validator.cache_clear()

@@ -95,7 +95,21 @@ ruff format --check src tests
 pytest -q
 ```
 
-### 3. Training & Model Registration
+### 3. Success-Criteria Evidence
+
+Generate `reports/success_criteria.md` from the saved model-evaluation reports
+and recorded replay and MLflow/DVC evidence:
+
+```bash
+python -m wlm.validation.report
+```
+
+Missing end-to-end evidence is marked `NOT VERIFIED` rather than inferred from
+implemented features. The MLflow/DVC snapshot in
+`reports/success/07_mlops_versioning.json` is time-stamped; recapture it after
+the MLflow registry or DVC pipeline changes.
+
+### 4. Training & Model Registration
 
 To run the forecasting and anomaly training pipelines with MLflow tracking:
 
@@ -118,7 +132,7 @@ python -m wlm.training.gate --model wlm-forecast-24h --version challenger
 python -m wlm.training.gate --model wlm-anomaly-iforest --version challenger
 ```
 
-### 4. Running the Serving API
+### 5. Running the Serving API
 
 Start the FastAPI inference application after all three champion aliases are
 available. Override the container-only MLflow hostname when running on the host:

@@ -1,0 +1,51 @@
+{
+  "captured_at_utc": "2026-12-09T12:53:56Z",
+  "mlflow": {
+    "forecast_experiment": {
+      "total_runs": 168,
+      "by_horizon": {
+        "6h": {
+          "total": 43,
+          "finished": 43,
+          "running": 0,
+          "failed": 0
+        },
+        "24h": {
+          "total": 125,
+          "finished": 85,
+          "running": 40,
+          "failed": 0
+        }
+      }
+    },
+    "anomaly_experiment": {
+      "total_runs": 1,
+      "finished": 1
+    },
+    "registered_models": [
+      {
+        "name": "wlm-anomaly-iforest",
+        "champion_version": "1",
+        "challenger_version": "1"
+      },
+      {
+        "name": "wlm-forecast-24h",
+        "champion_version": "2",
+        "challenger_version": "2"
+      },
+      {
+        "name": "wlm-forecast-6h",
+        "champion_version": "2",
+        "challenger_version": "2"
+      }
+    ]
+  },
+  "dvc": {
+    "status_clean": true,
+    "status_exit_code": 0,
+    "changed_stages": [],
+    "repro_completed": true,
+    "dag_printed": true,
+    "dag_exit_code": 0
+  }
+}

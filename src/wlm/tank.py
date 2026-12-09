@@ -69,6 +69,8 @@ class TankConfig:
 def load_tank_config(path: str | Path | None = None) -> TankConfig:
     """Load and validate tank.yaml."""
     config_path = Path(path) if path is not None else DEFAULT_TANK_CONFIG
+    if path is None and not config_path.is_file():
+        config_path = Path.cwd() / "config" / "tank.yaml"
     with config_path.open(encoding="utf-8") as file:
         raw: Any = yaml.safe_load(file)
 

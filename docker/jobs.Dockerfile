@@ -15,7 +15,7 @@ COPY schemas ./schemas
 RUN python -m pip install --no-cache-dir ".[jobs]"
 
 RUN useradd --create-home app \
-    && mkdir -p /data/snapshots /reports /app/models \
-    && chown -R app:app /data /reports /app/models
+    && mkdir -p /data/snapshots /reports /app/models /app/reports \
+    && chown -R app:app /data /reports /app/models /app/reports
 
 USER app

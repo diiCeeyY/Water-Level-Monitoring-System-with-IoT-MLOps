@@ -62,9 +62,43 @@ def _consumption(
     day_sigma: float,
     draw_mean_l: float,
     rng: np.random.Generator,
+    daily_consumption_multiplier: float = 1.0,
+    morning_peak_shift_hours: float = 0.0,
+    evening_peak_multiplier: float = 1.0,
+    night_usage_share: float = 0.0,
 ) -> np.ndarray:
+    if not np.isfinite(
+        [
+            daily_consumption_multiplier,
+            morning_peak_shift_hours,
+            evening_peak_multiplier,
+            night_usage_share,
+        ]
+    ).all():
+        raise ValueError("consumption regime parameters must be finite")
+    if daily_consumption_multiplier <= 0 or evening_peak_multiplier <= 0:
+        raise ValueError("consumption multipliers must be greater than zero")
+    if not 0 <= night_usage_share < 1:
+        raise ValueError("night_usage_share must be in [0, 1)")
     minutes_per_step = interval_seconds / 60
     hourly_shares = np.asarray(_DAILY_SHARES, dtype=float)
+    hourly_shares /= hourly_shares.sum()
+    if morning_peak_shift_hours:
+        shifted = hourly_shares.copy()
+        shifted[6:10] = 0
+        for hour in range(6, 10):
+            shifted_hour = (hour + morning_peak_shift_hours) % 24
+            lower_hour = int(np.floor(shifted_hour))
+            fraction = shifted_hour - lower_hour
+            shifted[lower_hour] += hourly_shares[hour] * (1 - fraction)
+            shifted[(lower_hour + 1) % 24] += hourly_shares[hour] * fraction
+        hourly_shares = shifted
+    hourly_shares[17:22] *= evening_peak_multiplier
+    if night_usage_share:
+        hourly_shares *= 1 - night_usage_share
+        night_profile = hourly_shares[:6]
+        night_profile = night_profile / night_profile.sum()
+        hourly_shares[:6] += night_profile * night_usage_share
     hourly_shares /= hourly_shares.sum()
     demand = np.zeros(steps, dtype=float)
     local_times = pd.date_range(
@@ -80,7 +114,7 @@ def _consumption(
             day_factor *= weekend_factor
         day_factors[day_date] = day_factor
     for step, local_time in enumerate(local_times):
-        target_l = daily_mean_l * day_factors[local_dates[step]]
+        target_l = daily_mean_l * daily_consumption_multiplier * day_factors[local_dates[step]]
         rate_per_minute = target_l * hourly_shares[local_time.hour] / 60 / draw_mean_l
         draw_count = rng.poisson(rate_per_minute * minutes_per_step)
         if draw_count:
@@ -131,6 +165,10 @@ def generate_dataset(
         day_sigma=float(params["consumption_day_sigma"]),
         draw_mean_l=float(params["draw_mean_l"]),
         rng=rng,
+        daily_consumption_multiplier=float(params.get("daily_consumption_multiplier", 1.0)),
+        morning_peak_shift_hours=float(params.get("morning_peak_shift_hours", 0.0)),
+        evening_peak_multiplier=float(params.get("evening_peak_multiplier", 1.0)),
+        night_usage_share=float(params.get("night_usage_share", 0.0)),
     )
 
     event_at_step: list[list[dict[str, Any]]] = [[] for _ in range(steps)]

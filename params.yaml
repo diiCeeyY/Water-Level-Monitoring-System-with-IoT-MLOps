@@ -57,3 +57,24 @@ generator:
 split:
   names: [train, validation, test]
   days: [63, 14, 13]
+
+monitoring:
+  drift_share_warn: 0.5
+  drift_window_days: 7
+  drift_min_rows: 96
+  mae_window_h: 48
+  mae_min_points: 96
+  poll_seconds: 60
+
+retrain:
+  check_every: 1d
+  metric: mae_6h_rolling
+  threshold_ratio: 1.5
+  threshold_abs_pp: 1.0
+  consecutive_checks: 2
+  holdout_days: 2
+  train_window_days: 60
+  lgbm_trials: 2
+  cooldown_days: 3
+  max_attempts: 7
+  timeout_seconds: 1800

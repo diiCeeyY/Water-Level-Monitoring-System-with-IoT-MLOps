@@ -46,8 +46,9 @@ from wlm.models.baselines import (
     SeasonalNaiveBaseline,
 )
 from wlm.models.bundle import compute_feature_set_hash
+from wlm.monitoring.drift import DRIFT_FEATURES
 from wlm.training.evaluate import compute_metrics
-from wlm.training.split import apply_split, load_split_boundaries
+from wlm.training.split import SplitBoundaries, apply_split, load_split_boundaries
 
 logger = logging.getLogger(__name__)
 
@@ -296,6 +297,8 @@ def train_one_horizon(
     profile: pd.DataFrame | None = None,
     mlflow_run=None,
     n_lgbm_trials: int = 20,
+    boundaries: SplitBoundaries | None = None,
+    purge_split_boundaries: bool = False,
 ) -> dict[str, Any]:
     """Train all models for one horizon; return a results dict.
 
@@ -306,6 +309,8 @@ def train_one_horizon(
     params:    Loaded params.yaml dict.
     mlflow_run: Active MLflow run object (or None).
     n_lgbm_trials: Number of LightGBM random-search trials.
+    boundaries: Optional chronological boundaries; defaults to params.yaml.
+    purge_split_boundaries: Exclude samples whose future targets cross a split.
 
     Returns
     -------
@@ -320,8 +325,13 @@ def train_one_horizon(
     logger.info("=== Training horizon %s ===", horizon)
 
     # --- Split ---
-    boundaries = load_split_boundaries()
-    train_df, val_df, test_df = apply_split(features, boundaries, horizon_col=horizon_col)
+    split_boundaries = boundaries or load_split_boundaries()
+    train_df, val_df, test_df = apply_split(
+        features,
+        split_boundaries,
+        horizon_col=horizon_col,
+        horizon_steps=h_steps if purge_split_boundaries else 0,
+    )
     logger.info(
         "Split sizes — train: %d, val: %d, test: %d",
         len(train_df),
@@ -459,9 +469,13 @@ def train_one_horizon(
     if "lgbm" in best_model_name and hasattr(best_model, "feature_importances_"):
         feat_importance = dict(zip(feature_cols, best_model.feature_importances_.tolist()))
 
+    reference_columns = [column for column in DRIFT_FEATURES if column in train_df.columns]
     return {
         "horizon": horizon,
         "feature_cols": feature_cols,
+        "reference_features": (
+            train_df.loc[:, reference_columns].copy() if reference_columns else None
+        ),
         "profile": profile,
         "best_model": best_model,
         "best_model_name": best_model_name,
@@ -637,7 +651,11 @@ def main() -> None:
     raw = pd.read_parquet(data_path)
     grid = resample_to_grid(raw)
     boundaries = load_split_boundaries(params_path)
-    profile = fit_consumption_profile(grid, train_end=boundaries.val_start)
+    profile = fit_consumption_profile(
+        grid,
+        train_start=boundaries.train_start,
+        train_end=boundaries.val_start - pd.Timedelta(minutes=15),
+    )
     features = build_forecasting_features(grid, profile=profile)
     logger.info("Grid rows: %d, feature columns: %d", len(features), len(features.columns))
 
@@ -661,6 +679,7 @@ def main() -> None:
                 profile=profile,
                 mlflow_run=active_run,
                 n_lgbm_trials=args.trials,
+                boundaries=boundaries,
             )
             run_id = (
                 log_to_mlflow(result, params_path=params_path, data_path=data_path)
@@ -710,6 +729,7 @@ def main() -> None:
                     "bias_blend_weight": result["bias_blend_weight"],
                     "bias_blend_feature": "level",
                 },
+                reference_features=result["reference_features"],
             )
             bundle.save(bundle_dir)
             logger.info("Saved forecast bundle to %s", bundle_dir)

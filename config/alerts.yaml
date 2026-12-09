@@ -1,0 +1,29 @@
+tank_capacity_l: 1178.097
+
+thresholds:
+  level_warning_pct: 25
+  level_warning_rearm_pct: 35
+  level_critical_pct: 15
+  level_critical_rearm_pct: 25
+  predicted_warning_hours: 24
+  predicted_critical_hours: 6
+  autonomy_low_hours: 12
+  autonomy_rearm_hours: 12
+  autonomy_rearm_level_pct: 40
+  pump_no_flow_confirmation_steps: 2
+  leak_confirmation_steps: 2
+  sensor_spikes_per_hour: 5
+
+cooldowns_hours:
+  LEVEL_WARNING: 3
+  LEVEL_CRITICAL: 3
+  LEVEL_LOW_PREDICTED: 6
+  AUTONOMY_LOW: 3
+  PUMP_NO_FLOW: 2
+  ANOMALY_LEAK: 6
+  ANOMALY_CONSUMPTION: 3
+  SENSOR_FROZEN: 6
+  SENSOR_BLOCKED: 6
+  SENSOR_INVALID: 6
+  DEVICE_OFFLINE: 1
+  SENSOR_SPIKE: 6
