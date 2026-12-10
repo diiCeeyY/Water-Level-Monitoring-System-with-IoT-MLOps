@@ -59,14 +59,15 @@ so its test bias is not independent promotion evidence. Do not promote this
 candidate; choose any calibration using validation data only and evaluate it
 on a fresh holdout period.
 
-**Sealed evaluation status:** the registered forecast v2 candidates were fixed
-before generating the holdout. The one allowed scoring attempt failed during
-production-alert replay (`KeyError: volume_l`) after forecast predictions had
-been computed; no metrics report was saved. The holdout is considered consumed,
-so no retry or seed change was made. Results are **NOT VERIFIED**; see
-[reports/success/sealed_evaluation.json](reports/success/sealed_evaluation.json)
-and the frozen criteria in
-[docs/SEALED_EVALUATION.md](docs/SEALED_EVALUATION.md).
+**Sealed evaluation status:** the earlier model-selection test split is
+**development test (burned)**; replacement seed-`20261210` is the **sealed
+holdout (used once)**.
+Both horizons beat the best naive MAE and pass the low-level MAE comparison, but
+normal-regime bias fails at both horizons and production alerts missed one of
+two critical crossings. Overall acceptance is **FAIL**; false alarms were
+0.47/week. See the [replacement report](reports/success/sealed_evaluation_replacement_20261210.json),
+[original failed-attempt report](reports/success/sealed_evaluation.json), and
+[frozen replacement policy](docs/SEALED_EVALUATION_REPLACEMENT.md).
 
 ---
 

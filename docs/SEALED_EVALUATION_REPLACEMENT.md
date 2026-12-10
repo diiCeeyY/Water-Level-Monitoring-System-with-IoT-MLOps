@@ -41,3 +41,23 @@ All acceptance criteria, bias thresholds, outage definition, and false-alarm
 reporting rules are unchanged from [SEALED_EVALUATION.md](./SEALED_EVALUATION.md).
 A failed replacement is final; do not tune, change gates, or generate another
 seed.
+
+## Final result
+
+The replacement was scored once on 2026-12-10 and is recorded in MLflow run
+`4a007a9da0f74daa96d9cd56e3081f07`.
+
+- MAE beat the best naive baseline: 6 h `10.30` vs `14.38` pp; 24 h `19.71`
+  vs `27.81` pp.
+- Low-level MAE was no worse than the best naive baseline at either horizon.
+- Normal-regime bias failed: 6 h `-4.23` pp (limit `±2`); 24 h `-5.90` pp
+  (limit `±3`). Outage bias was `+4.76` pp and `+24.95` pp respectively.
+- Production alerts warned 14.1 h before the first crossing but missed the
+  second crossing. The lead-time criterion failed.
+- False alarms were `0.47` episodes/week. The former pooled `±2` pp diagnostic
+  failed for both horizons.
+
+Overall acceptance is **FAIL**. The JSON report contains the row counts and
+complete metrics. The scorer had completed and persisted its report and metrics
+before a Windows console encoding error while printing MLflow's run link; the
+MLflow run was then finalized as `FINISHED`. No second score was run.
