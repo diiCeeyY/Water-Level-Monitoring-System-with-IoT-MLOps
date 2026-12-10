@@ -1,6 +1,6 @@
 outs:
-- md5: daf5f768711e62b289aabef4de46d9a7.dir
-  size: 579274
-  nfiles: 2
+- md5: a1143c1dcfcd14ace6996b69b0a26648.dir
+  size: 1153647
+  nfiles: 4
   hash: md5
   path: sealed
