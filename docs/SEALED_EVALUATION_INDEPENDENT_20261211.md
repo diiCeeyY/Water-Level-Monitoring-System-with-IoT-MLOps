@@ -70,6 +70,11 @@ data was generated. The preflight result was not saved or logged.
 
 ## Result
 
-The data is generated and DVC-tracked, but not yet scored. The report will be
-written to `reports/success/sealed_evaluation_independent_20261211.json`. Record
-every gate outcome, including failures, without changing this policy.
+The scorer was invoked once and stopped at its telemetry-boundary precondition
+before feature construction or prediction. The retained telemetry began at
+`2026-09-06T00:01:00Z`, one minute after the required context start,
+`2026-09-06T00:00:00Z`. MLflow run
+`11554bb3e47a431d832551eafed39abe` is `FAILED` with
+`sealed_eval_status=failed`; no evaluation report or metrics were produced.
+This is a failed evaluation attempt, not a model pass or failure. Do not retry
+this seed or run. The original 2026-12-10 evaluation remains unchanged.
