@@ -534,6 +534,8 @@ def main() -> None:
         default=os.environ.get("MLFLOW_TRACKING_URI", "http://127.0.0.1:5000"),
     )
     args = parser.parse_args()
+    if args.output.exists():
+        raise FileExistsError(f"Refusing to overwrite sealed evaluation report: {args.output}")
 
     from mlflow import MlflowClient
 
