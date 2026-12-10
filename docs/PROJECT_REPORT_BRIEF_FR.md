@@ -345,4 +345,3 @@ GitHub.
 8. MLflow, FastAPI, Docker, CI, Evidently et réentraînement.
 9. Tableau de conformité par exigence, avec PASS/PARTIAL/FAIL/NOT VERIFIED.
 10. Limites, travail restant et conclusion honnête.
-
