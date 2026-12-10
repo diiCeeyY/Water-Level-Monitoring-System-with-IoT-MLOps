@@ -54,6 +54,9 @@ which remains **FAIL**. Report all three records distinctly.
   test ends at `2026-09-29T00:00:00Z`. The preparation CLI includes the last
   generated observation at or before the context boundary, even when simulated
   message loss removes the exact boundary minute.
+- Preparation code commit: `22a2399`. DVC directory object:
+  `md5:59de545cbe52e68507800c905439a3f3.dir` (8 files, 2,425,467 bytes),
+  committed in `8d8fa7a`.
 - Scoring command, after replacing `<MLFLOW_RUN_ID>` with the recorded ID:
 
   ```powershell
@@ -62,5 +65,6 @@ which remains **FAIL**. Report all three records distinctly.
 
 ## Result
 
-Not yet generated or scored. Preserve this policy and report every result,
-including failures, without changing its acceptance criteria.
+The corrected dataset is generated and DVC-tracked. It has not yet been scored.
+Preserve this policy and report every result, including failures, without
+changing its acceptance criteria.
