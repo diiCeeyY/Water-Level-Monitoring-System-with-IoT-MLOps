@@ -116,6 +116,13 @@ def _feature_set_hash(feature_cols: list[str]) -> str:
     return compute_feature_set_hash(feature_cols)
 
 
+def _validation_predictions(model: Any, features: np.ndarray) -> np.ndarray:
+    predictions = getattr(model, "validation_predictions_", None)
+    if predictions is None:
+        return model.predict(features)
+    return np.asarray(predictions, dtype=float)
+
+
 # ---------------------------------------------------------------------------
 # Ridge training
 # ---------------------------------------------------------------------------
@@ -127,12 +134,14 @@ def train_ridge(
     X_val: np.ndarray,
     y_val: np.ndarray,
 ) -> Pipeline:
-    """Fit an imputer → scaler → Ridge pipeline, choosing alpha by val MAE.
+    """Choose Ridge alpha on validation, then refit on train + validation.
 
-    Uses a small fixed grid search over alpha values.
+    ``validation_predictions_`` retains predictions from the selected model
+    fitted on training data only, before the final train + validation refit.
     """
     best_alpha: float = 1.0
     best_mae: float = float("inf")
+    best_val_predictions: np.ndarray | None = None
 
     for alpha in [0.01, 0.1, 1.0, 10.0, 100.0, 1000.0]:
         pipe = Pipeline(
@@ -148,6 +157,7 @@ def train_ridge(
         if mae < best_mae:
             best_mae = mae
             best_alpha = alpha
+            best_val_predictions = preds.copy()
 
     # Refit with best alpha on train+val combined
     pipe = Pipeline(
@@ -161,7 +171,10 @@ def train_ridge(
         np.vstack([X_train, X_val]),
         np.concatenate([y_train, y_val]),
     )
+    if best_val_predictions is None:
+        raise RuntimeError("Ridge validation produced no finite model selection result.")
     pipe._best_alpha = best_alpha  # type: ignore[attr-defined]
+    pipe.validation_predictions_ = best_val_predictions
     return pipe
 
 
@@ -190,7 +203,8 @@ def train_lgbm(
 
     Returns
     -------
-    Fitted LGBMRegressor with the best hyper-parameters found.
+    Fitted LGBMRegressor with the best hyper-parameters found. The returned
+    model retains ``validation_predictions_`` from its train-only fit.
     """
     try:
         import lightgbm as lgb
@@ -201,6 +215,7 @@ def train_lgbm(
     best_model = None
     best_val_mae: float = float("inf")
     best_params: dict[str, Any] = {}
+    best_val_predictions: np.ndarray | None = None
 
     # Param search space
     search_space: dict[str, Any] = {
@@ -242,6 +257,7 @@ def train_lgbm(
             best_val_mae = val_mae
             best_model = model
             best_params = trial_params
+            best_val_predictions = preds.copy()
 
     # Refit best params on train+val combined (fixed n_estimators from early stopping)
     if best_model is not None:
@@ -261,7 +277,10 @@ def train_lgbm(
                 np.vstack([X_train, X_val]),
                 np.concatenate([y_train, y_val]),
             )
+        if best_val_predictions is None:
+            raise RuntimeError("LightGBM validation produced no finite model selection result.")
         final_model._best_params = best_params  # type: ignore[attr-defined]
+        final_model.validation_predictions_ = best_val_predictions
         return final_model
 
     return best_model
@@ -421,13 +440,16 @@ def train_one_horizon(
             baseline_preds_val["rate_extrap"],
             baseline_preds_test["rate_extrap"],
         ),
-        "ridge": (ridge_pipe.predict(X_va), ridge_pipe.predict(X_te)),
+        "ridge": (
+            _validation_predictions(ridge_pipe, X_va),
+            ridge_pipe.predict(X_te),
+        ),
         "lgbm_l2": (
-            lgbm_l2.predict(X_va) if lgbm_l2 else np.full(len(y_va), np.nan),
+            _validation_predictions(lgbm_l2, X_va) if lgbm_l2 else np.full(len(y_va), np.nan),
             lgbm_l2.predict(X_te) if lgbm_l2 else np.full(len(y_te), np.nan),
         ),
         "lgbm_l1": (
-            lgbm_l1.predict(X_va) if lgbm_l1 else np.full(len(y_va), np.nan),
+            _validation_predictions(lgbm_l1, X_va) if lgbm_l1 else np.full(len(y_va), np.nan),
             lgbm_l1.predict(X_te) if lgbm_l1 else np.full(len(y_te), np.nan),
         ),
     }
@@ -457,9 +479,7 @@ def train_one_horizon(
     best_model_name = min(ml_models, key=lambda k: ml_models[k][1])
     best_model = ml_models[best_model_name][0]
 
-    val_pred = (
-        best_model.predict(X_va) if hasattr(best_model, "predict") else np.full(len(y_va), np.nan)
-    )
+    val_pred = _validation_predictions(best_model, X_va)
     test_pred = (
         best_model.predict(X_te) if hasattr(best_model, "predict") else np.full(len(y_te), np.nan)
     )

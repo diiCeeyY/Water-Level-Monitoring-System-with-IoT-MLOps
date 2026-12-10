@@ -113,6 +113,10 @@ def test_train_one_horizon_uses_custom_boundaries_and_horizon_purge(monkeypatch)
         def predict(self, values):
             return np.zeros(len(values))
 
+        @property
+        def validation_predictions_(self):
+            return np.full(4, 52.0)
+
     class FakeBaseline:
         def __init__(self, *args, **kwargs):
             pass
@@ -144,6 +148,8 @@ def test_train_one_horizon_uses_custom_boundaries_and_horizon_purge(monkeypatch)
         "horizon_col": "target_level_6h",
         "horizon_steps": 24,
     }
+    assert result["val_metrics"]["bias"] == -0.5
+    assert result["test_metrics"]["bias"] == -52.5
     assert result["reference_features"].columns.tolist() == ["level"]
 
 

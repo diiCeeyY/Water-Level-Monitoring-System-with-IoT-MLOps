@@ -116,10 +116,13 @@ class TestRidgeTraining:
         y_va = val["target_level_6h"].to_numpy(dtype=float)
 
         pipe = train_ridge(X_tr, y_tr, X_va, y_va)
-        preds = pipe.predict(X_va)
+        preds = pipe.validation_predictions_
+        final_preds = pipe.predict(X_va)
 
         assert len(preds) == len(y_va)
         assert np.isfinite(preds).all(), "Ridge produced non-finite predictions"
+        assert len(final_preds) == len(y_va)
+        assert np.isfinite(final_preds).all()
 
     def test_ridge_mae_beats_or_matches_persistence_on_val(self, tiny_features):
         """Ridge should not be dramatically worse than persistence."""
@@ -135,7 +138,7 @@ class TestRidgeTraining:
         y_va = val["target_level_6h"].to_numpy(dtype=float)
 
         pipe = train_ridge(X_tr, y_tr, X_va, y_va)
-        ridge_mae = float(np.mean(np.abs(y_va - pipe.predict(X_va))))
+        ridge_mae = float(np.mean(np.abs(y_va - pipe.validation_predictions_)))
 
         # Persistence baseline
         persist_mae = float(np.mean(np.abs(y_va - val["level"].to_numpy())))
@@ -184,9 +187,12 @@ class TestLGBMTraining:
 
         model = train_lgbm(X_tr, y_tr, X_va, y_va, objective="regression", n_trials=3)
         assert model is not None
-        preds = model.predict(X_va)
+        preds = model.validation_predictions_
+        final_preds = model.predict(X_va)
         assert len(preds) == len(y_va)
         assert np.isfinite(preds).all()
+        assert len(final_preds) == len(y_va)
+        assert np.isfinite(final_preds).all()
 
     def test_lgbm_beats_persistence_on_val(self, tiny_features):
         """LightGBM MAE must be < persistence MAE on val (the mandatory criterion)."""
@@ -202,7 +208,7 @@ class TestLGBMTraining:
         y_va = val["target_level_6h"].to_numpy(dtype=float)
 
         model = train_lgbm(X_tr, y_tr, X_va, y_va, objective="regression", n_trials=5)
-        lgbm_mae = float(np.mean(np.abs(y_va - model.predict(X_va))))
+        lgbm_mae = float(np.mean(np.abs(y_va - model.validation_predictions_)))
         persist_mae = float(np.mean(np.abs(y_va - val["level"].to_numpy())))
 
         assert lgbm_mae < persist_mae, (
