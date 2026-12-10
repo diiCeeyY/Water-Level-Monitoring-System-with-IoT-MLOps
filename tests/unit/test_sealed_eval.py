@@ -2,10 +2,14 @@ from __future__ import annotations
 
 import numpy as np
 import pandas as pd
+import pytest
 
 from wlm.models.bundle import ForecastBundle
 from wlm.validation.sealed_eval import (
+    FROZEN_RUNS,
+    SEED,
     _attach_grid_volume,
+    _validate_evaluation_run,
     replay_production_alerts,
     summarize_horizon,
 )
@@ -14,6 +18,30 @@ from wlm.validation.sealed_eval import (
 class _ConstantModel:
     def predict(self, features: np.ndarray) -> np.ndarray:
         return np.full(len(features), 50.0)
+
+
+class _EvaluationRunClient:
+    def __init__(self, tags: dict[str, str], duplicate: bool = False) -> None:
+        self.run = type(
+            "Run",
+            (),
+            {
+                "info": type("Info", (), {"run_id": "evaluation-run", "experiment_id": "1"})(),
+                "data": type("Data", (), {"tags": tags})(),
+            },
+        )()
+        self.duplicate = duplicate
+
+    def get_run(self, _run_id: str):
+        return self.run
+
+    def get_experiment(self, _experiment_id: str):
+        return type("Experiment", (), {"name": "wlm-sealed-evaluation"})()
+
+    def search_runs(self, _experiment_ids, filter_string: str, max_results: int):
+        assert filter_string == f"tags.evaluation_seed = '{SEED}'"
+        assert max_results == 1000
+        return [self.run, self.run] if self.duplicate else [self.run]
 
 
 def test_attach_grid_volume_adds_serving_volume_by_timestamp() -> None:
@@ -25,6 +53,22 @@ def test_attach_grid_volume_adds_serving_volume_by_timestamp() -> None:
 
     assert enriched["volume_l"].tolist() == [589.0, 577.22]
     assert "volume_l" not in features
+
+
+def test_replacement_evaluation_run_must_be_unique_for_frozen_seed() -> None:
+    tags = {
+        "evaluation_type": "sealed_holdout_replacement",
+        "evaluation_seed": str(SEED),
+        "candidate_6h_run_id": FROZEN_RUNS["6h"][2],
+        "candidate_24h_run_id": FROZEN_RUNS["24h"][2],
+        "candidate_anomaly_run_id": FROZEN_RUNS["anomaly"][2],
+        "evaluation_policy": "docs/SEALED_EVALUATION_REPLACEMENT.md",
+    }
+
+    _validate_evaluation_run(_EvaluationRunClient(tags), "evaluation-run")
+
+    with pytest.raises(RuntimeError, match="different MLflow run already exists"):
+        _validate_evaluation_run(_EvaluationRunClient(tags, duplicate=True), "evaluation-run")
 
 
 def test_summarize_horizon_applies_naive_low_level_and_regime_gates() -> None:

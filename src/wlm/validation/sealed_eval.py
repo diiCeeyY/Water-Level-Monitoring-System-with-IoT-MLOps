@@ -29,7 +29,7 @@ from wlm.training.sealed import evaluate_sealed_once
 
 logger = logging.getLogger(__name__)
 
-SEED = 20261
+SEED = 20261210
 SPLIT_DAYS = (63, 12, 15)
 CONTEXT_DAYS = 8
 FROZEN_RUNS = {
@@ -531,12 +531,68 @@ def _validate_frozen_candidates(client: Any) -> None:
             raise RuntimeError(f"Frozen {model_name} v{version} has a different champion run.")
 
 
+def _validate_evaluation_run(client: Any, run_id: str) -> None:
+    run = client.get_run(run_id)
+    tags = run.data.tags
+    expected_tags = {
+        "evaluation_type": "sealed_holdout_replacement",
+        "evaluation_seed": str(SEED),
+        "candidate_6h_run_id": FROZEN_RUNS["6h"][2],
+        "candidate_24h_run_id": FROZEN_RUNS["24h"][2],
+        "candidate_anomaly_run_id": FROZEN_RUNS["anomaly"][2],
+        "evaluation_policy": "docs/SEALED_EVALUATION_REPLACEMENT.md",
+    }
+    if any(tags.get(key) != value for key, value in expected_tags.items()):
+        raise RuntimeError("The MLflow run is not the frozen replacement evaluation run.")
+    experiment = client.get_experiment(run.info.experiment_id)
+    if experiment.name != "wlm-sealed-evaluation":
+        raise RuntimeError("Replacement evaluation run belongs to the wrong experiment.")
+    matching_runs = client.search_runs(
+        [run.info.experiment_id],
+        filter_string=f"tags.evaluation_seed = '{SEED}'",
+        max_results=1000,
+    )
+    if len(matching_runs) != 1 or matching_runs[0].info.run_id != run_id:
+        raise RuntimeError("A different MLflow run already exists for this replacement seed.")
+
+
+def _log_evaluation_metrics(client: Any, run_id: str, report: dict[str, Any]) -> None:
+    for horizon, metrics in report["forecast"].items():
+        names = {
+            "mae_pp": "model_mae_pp",
+            "best_naive_mae_pp": "best_baseline_mae_pp",
+            "low_level_mae_pp": "low_level_model_mae_pp",
+            "normal_bias_pp": "normal_bias_pp",
+            "outage_bias_pp": "outage_bias_pp",
+            "pooled_bias_pp": "pooled_bias_pp",
+        }
+        for metric_name, report_key in names.items():
+            value = metrics[report_key]
+            if value is not None and np.isfinite(value):
+                client.log_metric(run_id, f"sealed_{horizon}_{metric_name}", float(value))
+    client.log_metric(
+        run_id,
+        "sealed_early_warning_false_alarms_per_week",
+        float(report["production_alert_replay"]["false_alarms_per_week"]),
+    )
+    client.set_tag(run_id, "overall_acceptance", report["overall_acceptance"])
+    for criterion, result in report["acceptance_criteria"].items():
+        client.set_tag(run_id, f"criterion_{criterion}", str(result))
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--data-dir", type=Path, default=Path("data/sealed"))
-    parser.add_argument("--params", type=Path, default=Path("params.yaml"))
     parser.add_argument(
-        "--output", type=Path, default=Path("reports/success/sealed_evaluation.json")
+        "--data-dir",
+        type=Path,
+        default=Path("data/sealed/replacement-20261210"),
+    )
+    parser.add_argument("--params", type=Path, default=Path("params.yaml"))
+    parser.add_argument("--evaluation-run-id", required=True)
+    parser.add_argument(
+        "--output",
+        type=Path,
+        default=Path("reports/success/sealed_evaluation_replacement_20261210.json"),
     )
     parser.add_argument(
         "--tracking-uri",
@@ -550,7 +606,13 @@ def main() -> None:
 
     client = MlflowClient(tracking_uri=args.tracking_uri)
     _validate_frozen_candidates(client)
-    run_ids = [details[2] for details in FROZEN_RUNS.values()]
+    _validate_evaluation_run(client, args.evaluation_run_id)
+    for required_file in ("historical_90d.parquet", "events_90d.parquet"):
+        if not (args.data_dir / required_file).is_file():
+            raise FileNotFoundError(
+                f"Replacement holdout is missing {args.data_dir / required_file}"
+            )
+    evaluation_run_id = args.evaluation_run_id
 
     def score() -> dict[str, Any]:
         with TemporaryDirectory(prefix="wlm-sealed-models-") as temp:
@@ -563,11 +625,19 @@ def main() -> None:
                 bundles["24h"],
                 anomaly_bundle,
             )
+            result["evaluation_run_id"] = evaluation_run_id
             args.output.parent.mkdir(parents=True, exist_ok=True)
             args.output.write_text(json.dumps(result, indent=2, allow_nan=False), encoding="utf-8")
+            client.log_artifact(evaluation_run_id, str(args.output), artifact_path="evaluation")
+            _log_evaluation_metrics(client, evaluation_run_id, result)
             return result
 
-    result = evaluate_sealed_once(run_ids, score, client=client)
+    try:
+        result = evaluate_sealed_once([evaluation_run_id], score, client=client)
+    except Exception:
+        client.set_terminated(evaluation_run_id, status="FAILED")
+        raise
+    client.set_terminated(evaluation_run_id, status="FINISHED")
     print(json.dumps(result, indent=2, allow_nan=False))
 
 
