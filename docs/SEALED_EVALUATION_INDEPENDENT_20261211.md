@@ -60,6 +60,8 @@ data was generated. The preflight result was not saved or logged.
   `2026-09-14T00:00:00Z` and `start_time` is before `2026-09-29T00:00:00Z`.
   Write only those filtered frames to the destination above. The existing
   `params.yaml` start time is `2026-07-01T00:00:00Z`.
+- DVC directory object: `md5:4ce78bf552bc79aebae012e9721d257a.dir`
+  (6 files, 1,790,148 bytes), committed in `7ef0f8e`.
 - Scoring command, after replacing `<MLFLOW_RUN_ID>` with the recorded ID:
 
   ```powershell
@@ -68,6 +70,6 @@ data was generated. The preflight result was not saved or logged.
 
 ## Result
 
-Not yet scored. The report will be written to
-`reports/success/sealed_evaluation_independent_20261211.json`. Record every
-gate outcome, including failures, without changing this policy.
+The data is generated and DVC-tracked, but not yet scored. The report will be
+written to `reports/success/sealed_evaluation_independent_20261211.json`. Record
+every gate outcome, including failures, without changing this policy.
