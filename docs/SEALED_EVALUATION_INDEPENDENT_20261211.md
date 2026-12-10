@@ -78,3 +78,12 @@ before feature construction or prediction. The retained telemetry began at
 `sealed_eval_status=failed`; no evaluation report or metrics were produced.
 This is a failed evaluation attempt, not a model pass or failure. Do not retry
 this seed or run. The original 2026-12-10 evaluation remains unchanged.
+
+## Post-attempt preparation note
+
+The generator can omit the exact context-start minute because it simulates
+message loss. The crop used for this attempt retained rows at or after the
+boundary but did not include the immediately preceding observation. Any future,
+separately authorized evaluation must retain the latest telemetry row at or
+before the context start as well as later rows. This note does not authorize
+reusing this seed, data, or MLflow run.

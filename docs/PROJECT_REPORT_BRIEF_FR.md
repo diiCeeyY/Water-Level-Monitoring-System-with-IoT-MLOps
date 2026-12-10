@@ -174,6 +174,12 @@ n'apporte donc aucune preuve sur la qualité des modèles ; il ne remplace ni
 n'efface le verdict FAIL du holdout `20261210`. Ne pas relancer le seed
 `20261211`.
 
+Cause de préparation identifiée pour un éventuel protocole futur : le générateur
+simule des pertes de messages ; le filtrage `ts >= début_contexte` n'a donc pas
+garanti une mesure exactement à cette borne. Un protocole distinct, s'il est
+autorisé ultérieurement, devra aussi conserver la dernière mesure antérieure ou
+égale à cette borne. Cela ne permet pas de réutiliser le seed ou le run échoué.
+
 ### Isolation Forest
 
 Le rapport d'évaluation d'anomalies documente, sur son split test, 4 événements
