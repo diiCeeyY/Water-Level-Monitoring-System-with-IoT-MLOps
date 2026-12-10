@@ -55,7 +55,12 @@ def evaluate_sealed_once(
         client.set_tag(run_id, "sealed_eval_started", "true")
         client.set_tag(run_id, "sealed_eval_status", "started")
 
-    result = score_fn()
+    try:
+        result = score_fn()
+    except Exception:
+        for run_id in run_ids:
+            client.set_tag(run_id, "sealed_eval_status", "failed")
+        raise
 
     for run_id in run_ids:
         client.set_tag(run_id, "sealed_eval_done", "true")

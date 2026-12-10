@@ -174,6 +174,14 @@ def _pump_window_stats(raw: pd.DataFrame) -> dict[pd.Timestamp, tuple[float, flo
     }
 
 
+def _attach_grid_volume(features: pd.DataFrame, grid: pd.DataFrame) -> pd.DataFrame:
+    if "volume_l" in features:
+        return features
+    result = features.copy()
+    result["volume_l"] = result["time"].map(grid.set_index("time")["volume_l"])
+    return result
+
+
 def replay_production_alerts(
     raw: pd.DataFrame,
     forecast_features: pd.DataFrame,
@@ -400,6 +408,7 @@ def score_sealed_holdout(
 
     grid = resample_to_grid(raw)
     forecast_features = build_forecasting_features(grid, profile=forecast_6h.profile)
+    forecast_features = _attach_grid_volume(forecast_features, grid)
     prediction_rows: dict[str, pd.DataFrame] = {}
     for horizon, bundle in (("6h", forecast_6h), ("24h", forecast_24h)):
         target = f"target_level_{horizon}"

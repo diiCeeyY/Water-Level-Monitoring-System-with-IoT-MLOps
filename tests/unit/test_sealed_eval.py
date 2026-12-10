@@ -2,7 +2,18 @@ from __future__ import annotations
 
 import pandas as pd
 
-from wlm.validation.sealed_eval import summarize_horizon
+from wlm.validation.sealed_eval import _attach_grid_volume, summarize_horizon
+
+
+def test_attach_grid_volume_adds_serving_volume_by_timestamp() -> None:
+    times = pd.date_range("2026-09-14T12:00:00Z", periods=2, freq="15min")
+    features = pd.DataFrame({"time": times, "level": [50.0, 49.0]})
+    grid = pd.DataFrame({"time": times, "volume_l": [589.0, 577.22]})
+
+    enriched = _attach_grid_volume(features, grid)
+
+    assert enriched["volume_l"].tolist() == [589.0, 577.22]
+    assert "volume_l" not in features
 
 
 def test_summarize_horizon_applies_naive_low_level_and_regime_gates() -> None:

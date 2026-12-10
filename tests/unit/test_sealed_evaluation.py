@@ -148,6 +148,7 @@ def test_sealed_evaluation_does_not_retry_after_scoring_failure() -> None:
         evaluate_sealed_once(["run"], fail, client=client)
 
     assert client.tags["run"]["sealed_eval_started"] == "true"
+    assert client.tags["run"]["sealed_eval_status"] == "failed"
     assert "sealed_eval_done" not in client.tags["run"]
     with pytest.raises(RuntimeError, match="already claimed"):
         evaluate_sealed_once(["run"], lambda: pytest.fail("must not retry"), client=client)
