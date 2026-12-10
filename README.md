@@ -59,13 +59,14 @@ so its test bias is not independent promotion evidence. Do not promote this
 candidate; choose any calibration using validation data only and evaluate it
 on a fresh holdout period.
 
-**Frozen sealed evaluation:** the registered forecast v2 candidates will be
-judged on one fresh holdout using MAE against naive baselines, low-level MAE,
-and normal-regime bias (±2 pp at 6 h; ±3 pp at 24 h). Pooled bias is retained
-as a diagnostic, not as the sealed acceptance gate, because outage episodes
-dominate that aggregate. The candidate, seed, split, and complete criteria are
-frozen in [docs/SEALED_EVALUATION.md](docs/SEALED_EVALUATION.md) before the
-holdout is generated.
+**Sealed evaluation status:** the registered forecast v2 candidates were fixed
+before generating the holdout. The one allowed scoring attempt failed during
+production-alert replay (`KeyError: volume_l`) after forecast predictions had
+been computed; no metrics report was saved. The holdout is considered consumed,
+so no retry or seed change was made. Results are **NOT VERIFIED**; see
+[reports/success/sealed_evaluation.json](reports/success/sealed_evaluation.json)
+and the frozen criteria in
+[docs/SEALED_EVALUATION.md](docs/SEALED_EVALUATION.md).
 
 ---
 

@@ -27,6 +27,8 @@ htmlcov/
 data/*
 !data/*/
 !data/**/.gitkeep
+!data/.gitignore
+!data/*.dvc
 data/raw/*.parquet
 mlruns/
 reports/evidently/

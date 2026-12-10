@@ -1,0 +1,27 @@
+{
+  "attempt_status": "FAILED",
+  "evaluation_status": "NOT VERIFIED",
+  "evaluation_complete": false,
+  "sealed_holdout_consumed": true,
+  "seed": 20261,
+  "split_days": [63, 12, 15],
+  "test_start": "2026-09-14T00:00:00+00:00",
+  "test_end_exclusive": "2026-09-29T00:00:00+00:00",
+  "candidate_runs": {
+    "6h": "d6b1f595469c4faaabcd920732e55b54",
+    "24h": "d3c227ba8314471b84533739891e0a59",
+    "anomaly": "f9f212d4674d4a9abe7e9134a7754c04"
+  },
+  "failed_stage": "production-alert-replay",
+  "error": "KeyError: volume_l",
+  "partial_forecast_metrics_persisted": false,
+  "overall_acceptance": "NOT VERIFIED",
+  "criterion_status": {
+    "mae_below_best_naive": "NOT VERIFIED",
+    "low_level_mae_not_worse_than_best_naive": "NOT VERIFIED",
+    "normal_regime_bias_within_limit": "NOT VERIFIED",
+    "critical_crossings_have_6h_warning": "NOT VERIFIED",
+    "false_alarms_per_week": "NOT VERIFIED"
+  },
+  "note": "The scorer computed forecast predictions before alert replay failed. No aggregate metrics were saved. The single-use MLflow tags remain started and failed; this holdout must not be rescored."
+}

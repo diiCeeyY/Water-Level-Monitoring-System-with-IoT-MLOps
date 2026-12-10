@@ -34,6 +34,15 @@ sample weights, objective changes, or bias corrections are part of this candidat
 - Run the scorer exactly once with
   `python -m wlm.validation.sealed_eval --tracking-uri http://127.0.0.1:5000`.
 
+## Attempt status
+
+The one allowed attempt ran on 2026-12-10. Forecast predictions were computed,
+but production-alert replay stopped with `KeyError: volume_l` before the scorer
+could write its report. The attempt is marked failed in MLflow and is considered
+consumed; do not retry or change the seed. The missing output metrics are
+**NOT VERIFIED**, not a model pass or failure. The scoring bug was fixed in code
+after the attempt, but the frozen holdout was not read or scored again.
+
 ## Frozen acceptance criteria
 
 1. For both horizons, model MAE is strictly below the best of persistence and
