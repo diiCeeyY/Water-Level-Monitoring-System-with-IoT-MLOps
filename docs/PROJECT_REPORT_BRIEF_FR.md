@@ -22,10 +22,10 @@
    datées et non modifiées des interfaces et rapports.
 5. Ne pas afficher de secrets, jetons, mots de passe, identifiants de bot ou
    contenu de `.env`. Masquer les identifiants personnels dans les captures.
-6. L'évaluation complète scellée (seed `20261210`) a déjà été utilisée une fois ;
-   l'essai indépendant (seed `20261211`) a aussi consommé son run sans calcul de
-   métriques. Ne rescoring aucun des deux et ne régler aucun modèle/règle sur
-   leurs lignes.
+6. Les évaluations scellées `20261210` et `20261212` ont chacune été scorées
+   une fois ; l'essai `20261211` a consommé son run avant les prédictions, sans
+   métriques. Ne rescoring aucun de ces seeds et ne régler aucun modèle/règle
+   sur leurs lignes.
 
 ## 1. Résumé exécutif
 
@@ -48,6 +48,9 @@ prévision/anomalie, suivi MLOps, service d'inférence et alertes.
   le scorer s'est arrêté avant prédiction car la première mesure retenue était
   à 00:01, après la limite de contexte attendue à 00:00. Ce n'est ni un succès ni
   un échec du modèle ; ne pas relancer ce seed.
+- Le tirage indépendant corrigé (seed `20261212`) bat aussi la baseline MAE aux
+  deux horizons, mais manque une traversée critique sur quatre. Son verdict est
+  également **FAIL**.
 
 Le système est donc une réalisation intégrée importante et démontrable, mais le
 critère de réussite d'alerte anticipée n'est pas satisfait. Ne pas présenter le
@@ -174,11 +177,33 @@ n'apporte donc aucune preuve sur la qualité des modèles ; il ne remplace ni
 n'efface le verdict FAIL du holdout `20261210`. Ne pas relancer le seed
 `20261211`.
 
-Cause de préparation identifiée pour un éventuel protocole futur : le générateur
-simule des pertes de messages ; le filtrage `ts >= début_contexte` n'a donc pas
-garanti une mesure exactement à cette borne. Un protocole distinct, s'il est
-autorisé ultérieurement, devra aussi conserver la dernière mesure antérieure ou
-égale à cette borne. Cela ne permet pas de réutiliser le seed ou le run échoué.
+Cause de préparation identifiée : le générateur simule des pertes de messages ;
+le filtrage `ts >= début_contexte` n'a donc pas garanti une mesure exactement à
+cette borne. Le nouveau CLI testé `wlm.validation.prepare_sealed` conserve la
+dernière mesure antérieure ou égale à la borne ; il a été utilisé pour le seed
+`20261212`. Cela ne permet pas de réutiliser le seed ou le run échoué `20261211`.
+
+### Holdout indépendant seed `20261212` — résultat final
+
+Le dataset corrigé, avec la mesure de contexte à la borne, a été scoré une seule
+fois avec les mêmes champions, seuils et séparation `[63, 12, 15]`.
+
+| Horizon | MAE modèle | Meilleur MAE naïf | Biais normal | Verdict |
+|---|---:|---:|---:|---|
+| 6 h | 14,00 pp | 18,63 pp | −0,47 pp (limite ±2) | MAE et biais passent |
+| 24 h | 22,39 pp | 29,92 pp | −12,28 pp (limite ±3) | MAE passe ; biais échoue |
+
+La MAE de bas niveau passe aussi aux deux horizons (23,26 vs 28,95 pp à 6 h ;
+30,18 vs 42,96 pp à 24 h). Quatre traversées critiques ont été recensées :
+trois ont reçu une alerte 9,55 h, 29,28 h et 12,37 h à l'avance ; la première,
+le 2026-09-15, n'a reçu aucune alerte admissible. Les fausses alertes sont de
+0,00 épisode/semaine. Le critère d'alerte anticipée et l'acceptation globale
+échouent.
+
+Le résultat est enregistré dans
+`reports/success/sealed_evaluation_independent_20261212.json` et MLflow run
+`6309837c8b4d4595beb9edcf62806ab8` (`FINISHED`). Il constitue une preuve
+supplémentaire, pas une annulation du verdict du seed `20261210`.
 
 ### Isolation Forest
 
@@ -202,6 +227,9 @@ une installation réelle.
 - Tentative indépendante seed `20261211` :
   `11554bb3e47a431d832551eafed39abe`, statut MLflow `FAILED` avant prédiction ;
   aucun rapport/métrique n'existe.
+- Holdout indépendant seed `20261212` :
+  `6309837c8b4d4595beb9edcf62806ab8`, statut `FINISHED`, verdict **FAIL** ;
+  métriques et rapport enregistrés.
 - Attention : le document de gel indique que l'API en service utilisait encore
   les prévisions v1/1 ; ne pas affirmer que les champions v2 évalués étaient
   déployés dans l'API.
@@ -299,6 +327,8 @@ holdout de remplacement.
 | `reports/success/sealed_evaluation_replacement_20261210.json` | Résultat définitif MAE, biais et lead-time |
 | `docs/SEALED_EVALUATION.md`, `docs/SEALED_EVALUATION_REPLACEMENT.md` | Protocole gelé, limites et statut du holdout de remplacement |
 | `docs/SEALED_EVALUATION_INDEPENDENT_20261211.md` | Protocole et échec de précondition du tirage indépendant ; pas de métriques |
+| `reports/success/sealed_evaluation_independent_20261212.json` | Résultat du second tirage ; MAE passe, mais lead-time échoue |
+| `docs/SEALED_EVALUATION_INDEPENDENT_20261212.md` | Politique gelée et verdict du second tirage indépendant |
 | `reports/success_criteria.md` | Tableau régénéré après l'évaluation scellée ; les critères 4 et 5 utilisent le résultat final, tandis que les autres lignes restent liées à leurs preuves datées respectives |
 
 **Incohérence de dates à vérifier :** `docs/ROADMAP.md` contient une entrée de
@@ -309,11 +339,11 @@ limité aux résultats du tableau de critères horodaté et aux autres preuves
 antérieures à la date du dossier.
 
 Le premier holdout, seed `20261`, a été consommé lors d'une tentative interrompue
-par un défaut du scorer. Le remplacement seed `20261210` est la seule évaluation
-complète et n'a été noté qu'une fois. La tentative indépendante seed `20261211`
-a échoué avant les prédictions et ne fournit aucun résultat modèle. Ne jamais
-présenter les tentatives interrompues comme des résultats valides ni rescoring
-un holdout consommé.
+par un défaut du scorer. Le remplacement seed `20261210` et l'évaluation
+indépendante `20261212` ont tous deux été scorés une fois et ont échoué au
+critère d'alerte anticipée. La tentative `20261211` a échoué avant les
+prédictions et ne fournit aucun résultat modèle. Ne jamais présenter cette
+tentative interrompue comme un résultat valide ni rescoring un holdout consommé.
 
 ## 10. Plan de figures et preuves visuelles à préparer
 

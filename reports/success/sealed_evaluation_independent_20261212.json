@@ -1,0 +1,127 @@
+{
+  "seed": 20261212,
+  "split_days": [
+    63,
+    12,
+    15
+  ],
+  "test_start": "2026-09-14T00:00:00+00:00",
+  "test_end_exclusive": "2026-09-29T00:00:00+00:00",
+  "context_start": "2026-09-06T00:00:00+00:00",
+  "candidate_runs": {
+    "6h": "d6b1f595469c4faaabcd920732e55b54",
+    "24h": "d3c227ba8314471b84533739891e0a59",
+    "anomaly": "f9f212d4674d4a9abe7e9134a7754c04"
+  },
+  "forecast": {
+    "6h": {
+      "rows": 1413,
+      "model_mae_pp": 14.003711702020752,
+      "baseline_mae_pp": {
+        "persistence": 18.631245576786977,
+        "seasonal_naive": 29.618471337579624
+      },
+      "best_baseline": "persistence",
+      "best_baseline_mae_pp": 18.631245576786977,
+      "mae_beats_best_naive": true,
+      "low_level_rows": 299,
+      "low_level_model_mae_pp": 23.257955082474695,
+      "low_level_baseline_mae_pp": {
+        "persistence": 28.947491638795984,
+        "seasonal_naive": 35.183444816053516
+      },
+      "best_low_level_baseline": "persistence",
+      "best_low_level_baseline_mae_pp": 28.947491638795984,
+      "low_level_mae_not_worse_than_best_naive": true,
+      "normal_rows": 1072,
+      "normal_bias_pp": -0.4700563313319395,
+      "normal_bias_limit_pp": 2.0,
+      "normal_bias_passed": true,
+      "outage_rows": 341,
+      "outage_bias_pp": 3.330429794280368,
+      "outage_model_mae_pp": 23.194420917339716,
+      "pooled_bias_pp": 0.447116895018943,
+      "pooled_bias_within_old_2pp_gate": true
+    },
+    "24h": {
+      "rows": 1342,
+      "model_mae_pp": 22.38718064520689,
+      "baseline_mae_pp": {
+        "persistence": 29.918293591654248,
+        "seasonal_naive": 29.918293591654248
+      },
+      "best_baseline": "persistence",
+      "best_baseline_mae_pp": 29.918293591654248,
+      "mae_beats_best_naive": true,
+      "low_level_rows": 293,
+      "low_level_model_mae_pp": 30.17949501411435,
+      "low_level_baseline_mae_pp": {
+        "persistence": 42.96399317406143,
+        "seasonal_naive": 42.96399317406143
+      },
+      "best_low_level_baseline": "persistence",
+      "best_low_level_baseline_mae_pp": 42.96399317406143,
+      "low_level_mae_not_worse_than_best_naive": true,
+      "normal_rows": 1001,
+      "normal_bias_pp": -12.279169464484681,
+      "normal_bias_limit_pp": 3.0,
+      "normal_bias_passed": false,
+      "outage_rows": 341,
+      "outage_bias_pp": 11.738129970755715,
+      "outage_model_mae_pp": 28.25829199803844,
+      "pooled_bias_pp": -6.176413050612122,
+      "pooled_bias_within_old_2pp_gate": false
+    }
+  },
+  "production_alert_replay": {
+    "status": "FAIL",
+    "critical_crossings": [
+      {
+        "crossing_time": "2026-09-15T22:06:00+00:00",
+        "first_alert_time": null,
+        "first_alert_type": "NONE",
+        "lead_time_hours": 0.0,
+        "meets_6h_target": false
+      },
+      {
+        "crossing_time": "2026-09-17T15:18:00+00:00",
+        "first_alert_time": "2026-09-17T05:45:00+00:00",
+        "first_alert_type": "PUMP_NO_FLOW",
+        "lead_time_hours": 9.55,
+        "meets_6h_target": true
+      },
+      {
+        "crossing_time": "2026-09-18T11:02:00+00:00",
+        "first_alert_time": "2026-09-17T05:45:00+00:00",
+        "first_alert_type": "PUMP_NO_FLOW",
+        "lead_time_hours": 29.28,
+        "meets_6h_target": true
+      },
+      {
+        "crossing_time": "2026-09-26T08:52:00+00:00",
+        "first_alert_time": "2026-09-25T20:30:00+00:00",
+        "first_alert_type": "LEVEL_LOW_PREDICTED",
+        "lead_time_hours": 12.37,
+        "meets_6h_target": true
+      }
+    ],
+    "early_warning_alerts_in_test": 7,
+    "false_alarm_episodes_in_test": 0,
+    "false_alarms_per_week": 0.0,
+    "alert_types": [
+      "AUTONOMY_LOW",
+      "LEVEL_LOW_PREDICTED",
+      "PUMP_NO_FLOW"
+    ]
+  },
+  "acceptance_criteria": {
+    "mae_below_best_naive": true,
+    "low_level_mae_not_worse_than_best_naive": true,
+    "normal_regime_bias_within_limit": false,
+    "critical_crossings_have_6h_warning": "FAIL"
+  },
+  "overall_acceptance": "FAIL",
+  "evaluation_run_id": "6309837c8b4d4595beb9edcf62806ab8",
+  "evaluation_type": "sealed_holdout_independent",
+  "evaluation_policy": "docs/SEALED_EVALUATION_INDEPENDENT_20261212.md"
+}

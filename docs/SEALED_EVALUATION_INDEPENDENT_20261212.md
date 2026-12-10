@@ -65,6 +65,23 @@ which remains **FAIL**. Report all three records distinctly.
 
 ## Result
 
-The corrected dataset is generated and DVC-tracked. It has not yet been scored.
-Preserve this policy and report every result, including failures, without
-changing its acceptance criteria.
+The corrected dataset was scored once. The result is **FAIL**: both horizons
+beat the best naive MAE and meet the low-level MAE gate, but one of four
+critical crossings had no qualifying early warning. The separate normal-bias
+gate passed at 6 h and failed at 24 h.
+
+| Horizon | Model MAE | Best naive MAE | Low-level MAE vs naive | Normal bias |
+|---|---:|---:|---:|---:|
+| 6 h | 14.00 pp | 18.63 pp | 23.26 vs 28.95 pp | -0.47 pp (limit ±2, pass) |
+| 24 h | 22.39 pp | 29.92 pp | 30.18 vs 42.96 pp | -12.28 pp (limit ±3, fail) |
+
+Critical crossings were at 2026-09-15 22:06 (no alert), 2026-09-17 15:18
+(9.55 h warning), 2026-09-18 11:02 (29.28 h warning), and 2026-09-26 08:52
+(12.37 h warning). False alarms were 0.00 episodes/week. The first crossing
+miss keeps the six-hour warning criterion and overall acceptance at **FAIL**.
+
+The full report is `reports/success/sealed_evaluation_independent_20261212.json`;
+MLflow run `6309837c8b4d4595beb9edcf62806ab8` is `FINISHED` with metrics and the
+JSON artifact recorded. This result is additional evidence only: the
+2026-12-10 evaluation remains unchanged and **FAIL**, and the 2026-12-11 attempt
+remains an unscored preparation failure.
