@@ -188,9 +188,11 @@ def _forecast_context(data_path: str, params_path: str) -> tuple[Any, list[str]]
 
     from wlm.features.forecasting import build_forecasting_features, fit_consumption_profile
     from wlm.features.grid import resample_to_grid
+    from wlm.training.sealed import ensure_not_sealed_training_data
     from wlm.training.split import load_split_boundaries
     from wlm.training.train_forecast import NON_FEATURE_COLS
 
+    ensure_not_sealed_training_data(data_path)
     raw = pd.read_parquet(data_path)
     grid = resample_to_grid(raw)
     boundaries = load_split_boundaries(params_path)
@@ -275,7 +277,9 @@ def _anomaly_decision(client: Any, version: Any, split: str, data_path: str) -> 
     from wlm.features.anomaly import build_anomaly_features
     from wlm.features.grid import resample_to_grid
     from wlm.models.bundle import AnomalyBundle, compute_feature_set_hash
+    from wlm.training.sealed import ensure_not_sealed_training_data
 
+    ensure_not_sealed_training_data(data_path)
     run = client.get_run(version.run_id)
     prefix = f"{split}_"
     metrics = {

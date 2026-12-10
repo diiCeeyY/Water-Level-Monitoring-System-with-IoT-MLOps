@@ -48,6 +48,7 @@ from wlm.models.baselines import (
 from wlm.models.bundle import compute_feature_set_hash
 from wlm.monitoring.drift import DRIFT_FEATURES
 from wlm.training.evaluate import compute_metrics
+from wlm.training.sealed import ensure_not_sealed_training_data
 from wlm.training.split import SplitBoundaries, apply_split, load_split_boundaries
 
 logger = logging.getLogger(__name__)
@@ -651,6 +652,7 @@ def main() -> None:
 
     params_path = Path(args.params)
     data_path = Path(args.data)
+    ensure_not_sealed_training_data(data_path)
 
     tracking_uri = args.mlflow_uri or os.environ.get("MLFLOW_TRACKING_URI", "http://localhost:5000")
     mlflow = None

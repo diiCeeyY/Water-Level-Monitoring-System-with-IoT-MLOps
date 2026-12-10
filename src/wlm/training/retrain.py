@@ -30,6 +30,7 @@ from wlm.models.baselines import PersistenceBaseline
 from wlm.models.bundle import ForecastBundle, compute_feature_set_hash
 from wlm.training.evaluate import compute_metrics
 from wlm.training.gate import GateDecision, evaluate_forecast_gate, promote_in_mlflow
+from wlm.training.sealed import ensure_not_sealed_training_data
 from wlm.training.split import WARMUP_DAYS, SplitBoundaries, apply_split
 from wlm.training.train_forecast import HORIZONS, log_to_mlflow, train_one_horizon
 
@@ -590,6 +591,7 @@ def run_retraining(
             as_of=as_of_utc,
             output_dir=snapshot_dir,
         )
+        ensure_not_sealed_training_data(snapshot.path)
         raw = pd.read_parquet(snapshot.path)
         grid = resample_to_grid(raw)
         if grid.empty:

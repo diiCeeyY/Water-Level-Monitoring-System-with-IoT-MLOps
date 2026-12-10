@@ -49,7 +49,7 @@ flowchart LR
   * **Autonomy Estimator**: Lead-time estimation (A1 current rate, A2 expected demand profile, A3 forecast crossing).
 * **MLOps & Deployment**:
   * MLflow experiment tracking with nested hyperparameter search runs.
-  * Automated Promotion Gate verifying candidate accuracy, relative champion improvement (≥ 5%), bias boundaries, and feature-hash compatibility.
+  * Automated development Promotion Gate checking candidate accuracy, relative champion improvement (≥ 5%), bias boundaries, and feature-hash compatibility.
   * High-performance FastAPI serving endpoints (`/v1/forecast`, `/v1/anomaly`, `/v1/models`, `/admin/reload`).
   * DVC pipeline tracking reproducible data generation, validation, and training stages.
 
@@ -58,6 +58,14 @@ as exploratory only. Its blend weight was fixed after examining test results,
 so its test bias is not independent promotion evidence. Do not promote this
 candidate; choose any calibration using validation data only and evaluate it
 on a fresh holdout period.
+
+**Frozen sealed evaluation:** the registered forecast v2 candidates will be
+judged on one fresh holdout using MAE against naive baselines, low-level MAE,
+and normal-regime bias (±2 pp at 6 h; ±3 pp at 24 h). Pooled bias is retained
+as a diagnostic, not as the sealed acceptance gate, because outage episodes
+dominate that aggregate. The candidate, seed, split, and complete criteria are
+frozen in [docs/SEALED_EVALUATION.md](docs/SEALED_EVALUATION.md) before the
+holdout is generated.
 
 ---
 

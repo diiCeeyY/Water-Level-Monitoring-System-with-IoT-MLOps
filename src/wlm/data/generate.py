@@ -16,6 +16,20 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--params", type=Path, default=Path("params.yaml"))
     parser.add_argument("--out", type=Path, default=Path("data/raw"))
+    parser.add_argument(
+        "--seed",
+        type=int,
+        default=None,
+        help="Override the generator seed for a one-off dataset.",
+    )
+    parser.add_argument(
+        "--split-days",
+        type=int,
+        nargs=3,
+        metavar=("TRAIN", "VALIDATION", "TEST"),
+        default=None,
+        help="Override train/validation/test day counts (must sum to generator.days).",
+    )
     args = parser.parse_args()
 
     with args.params.open(encoding="utf-8") as file:
@@ -24,6 +38,14 @@ def main() -> None:
         raise ValueError("params file must contain a generator mapping")
     if not isinstance(config.get("split"), dict):
         raise ValueError("params file must contain a split mapping")
+    if args.seed is not None:
+        config["generator"]["seed"] = args.seed
+    if args.split_days is not None:
+        if any(days <= 0 for days in args.split_days):
+            raise ValueError("--split-days values must all be positive.")
+        if sum(args.split_days) != int(config["generator"]["days"]):
+            raise ValueError("--split-days values must sum to generator.days.")
+        config["split"]["days"] = args.split_days
     generator_params = {**config["generator"], "split": config["split"]}
     measurements, events = generate_dataset(generator_params, load_tank_config())
 

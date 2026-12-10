@@ -31,6 +31,7 @@ from wlm.models.anomaly import AnomalyDetector
 from wlm.models.bundle import AnomalyBundle, compute_feature_set_hash
 from wlm.models.rules import diagnose_dataframe
 from wlm.training.evaluate_anomaly import evaluate_anomalies
+from wlm.training.sealed import ensure_not_sealed_training_data
 from wlm.training.split import load_split_boundaries
 
 logger = logging.getLogger(__name__)
@@ -42,6 +43,8 @@ def _train_anomaly(
     params_path: str | Path = "params.yaml",
 ) -> tuple[dict[str, Any], AnomalyDetector, pd.DataFrame]:
     """Train Isolation Forest and return the evaluation report and fitted state."""
+    ensure_not_sealed_training_data(raw_path)
+    ensure_not_sealed_training_data(events_path)
     logger.info("Loading raw telemetry from %s and events from %s...", raw_path, events_path)
     raw = pd.read_parquet(raw_path)
     events = pd.read_parquet(events_path)
@@ -152,6 +155,8 @@ def train_and_evaluate_anomaly(
     """Train, evaluate, optionally track, save, and register the anomaly detector."""
     if register and no_mlflow:
         raise ValueError("--register cannot be used with --no-mlflow")
+    ensure_not_sealed_training_data(raw_path)
+    ensure_not_sealed_training_data(events_path)
 
     mlflow = None
     tracking_uri = mlflow_uri or os.environ.get("MLFLOW_TRACKING_URI", "http://localhost:5000")
