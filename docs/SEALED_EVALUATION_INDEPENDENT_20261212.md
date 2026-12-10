@@ -42,7 +42,7 @@ which remains **FAIL**. Report all three records distinctly.
 
 ## Exact run record
 
-- Dedicated MLflow evaluation run ID: pending creation before generation.
+- Dedicated MLflow evaluation run ID: `6309837c8b4d4595beb9edcf62806ab8`.
 - Generate and crop with the tested preparation CLI:
 
   ```powershell
