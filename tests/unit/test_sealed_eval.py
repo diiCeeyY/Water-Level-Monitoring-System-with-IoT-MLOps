@@ -21,7 +21,9 @@ class _ConstantModel:
 
 
 class _EvaluationRunClient:
-    def __init__(self, tags: dict[str, str], duplicate: bool = False) -> None:
+    def __init__(
+        self, tags: dict[str, str], duplicate: bool = False, expected_seed: int = SEED
+    ) -> None:
         self.run = type(
             "Run",
             (),
@@ -31,6 +33,7 @@ class _EvaluationRunClient:
             },
         )()
         self.duplicate = duplicate
+        self.expected_seed = expected_seed
 
     def get_run(self, _run_id: str):
         return self.run
@@ -39,7 +42,7 @@ class _EvaluationRunClient:
         return type("Experiment", (), {"name": "wlm-sealed-evaluation"})()
 
     def search_runs(self, _experiment_ids, filter_string: str, max_results: int):
-        assert filter_string == f"tags.evaluation_seed = '{SEED}'"
+        assert filter_string == f"tags.evaluation_seed = '{self.expected_seed}'"
         assert max_results == 1000
         return [self.run, self.run] if self.duplicate else [self.run]
 
@@ -69,6 +72,37 @@ def test_replacement_evaluation_run_must_be_unique_for_frozen_seed() -> None:
 
     with pytest.raises(RuntimeError, match="different MLflow run already exists"):
         _validate_evaluation_run(_EvaluationRunClient(tags, duplicate=True), "evaluation-run")
+
+
+def test_independent_evaluation_run_validates_its_own_seed_and_policy() -> None:
+    seed = 20261211
+    policy_path = "docs/SEALED_EVALUATION_INDEPENDENT_20261211.md"
+    tags = {
+        "evaluation_type": "sealed_holdout_independent",
+        "evaluation_seed": str(seed),
+        "candidate_6h_run_id": FROZEN_RUNS["6h"][2],
+        "candidate_24h_run_id": FROZEN_RUNS["24h"][2],
+        "candidate_anomaly_run_id": FROZEN_RUNS["anomaly"][2],
+        "evaluation_policy": policy_path,
+    }
+
+    client = _EvaluationRunClient(tags, expected_seed=seed)
+    _validate_evaluation_run(
+        client,
+        "evaluation-run",
+        seed=seed,
+        evaluation_type="sealed_holdout_independent",
+        evaluation_policy=policy_path,
+    )
+
+    with pytest.raises(RuntimeError, match=f"evaluation seed {seed}"):
+        _validate_evaluation_run(
+            _EvaluationRunClient(tags, duplicate=True, expected_seed=seed),
+            "evaluation-run",
+            seed=seed,
+            evaluation_type="sealed_holdout_independent",
+            evaluation_policy=policy_path,
+        )
 
 
 def test_summarize_horizon_applies_naive_low_level_and_regime_gates() -> None:

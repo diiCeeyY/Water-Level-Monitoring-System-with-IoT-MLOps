@@ -33,6 +33,8 @@ logger = logging.getLogger(__name__)
 SEED = 20261210
 SPLIT_DAYS = (63, 12, 15)
 CONTEXT_DAYS = 8
+DEFAULT_EVALUATION_TYPE = "sealed_holdout_replacement"
+DEFAULT_EVALUATION_POLICY = "docs/SEALED_EVALUATION_REPLACEMENT.md"
 FROZEN_RUNS = {
     "6h": ("wlm-forecast-6h", "2", "d6b1f595469c4faaabcd920732e55b54"),
     "24h": ("wlm-forecast-24h", "2", "d3c227ba8314471b84533739891e0a59"),
@@ -382,6 +384,8 @@ def score_sealed_holdout(
     forecast_6h: ForecastBundle,
     forecast_24h: ForecastBundle,
     anomaly: AnomalyBundle,
+    *,
+    evaluation_seed: int = SEED,
 ) -> dict[str, Any]:
     """Compute every frozen sealed metric from the holdout and its unscored context."""
     with Path(params_path).open(encoding="utf-8") as file:
@@ -470,7 +474,7 @@ def score_sealed_holdout(
     else:
         overall = "PASS"
     return {
-        "seed": SEED,
+        "seed": evaluation_seed,
         "split_days": list(SPLIT_DAYS),
         "test_start": test_start.isoformat(),
         "test_end_exclusive": test_end.isoformat(),
@@ -532,29 +536,36 @@ def _validate_frozen_candidates(client: Any) -> None:
             raise RuntimeError(f"Frozen {model_name} v{version} has a different champion run.")
 
 
-def _validate_evaluation_run(client: Any, run_id: str) -> None:
+def _validate_evaluation_run(
+    client: Any,
+    run_id: str,
+    *,
+    seed: int = SEED,
+    evaluation_type: str = DEFAULT_EVALUATION_TYPE,
+    evaluation_policy: str = DEFAULT_EVALUATION_POLICY,
+) -> None:
     run = client.get_run(run_id)
     tags = run.data.tags
     expected_tags = {
-        "evaluation_type": "sealed_holdout_replacement",
-        "evaluation_seed": str(SEED),
+        "evaluation_type": evaluation_type,
+        "evaluation_seed": str(seed),
         "candidate_6h_run_id": FROZEN_RUNS["6h"][2],
         "candidate_24h_run_id": FROZEN_RUNS["24h"][2],
         "candidate_anomaly_run_id": FROZEN_RUNS["anomaly"][2],
-        "evaluation_policy": "docs/SEALED_EVALUATION_REPLACEMENT.md",
+        "evaluation_policy": evaluation_policy,
     }
     if any(tags.get(key) != value for key, value in expected_tags.items()):
-        raise RuntimeError("The MLflow run is not the frozen replacement evaluation run.")
+        raise RuntimeError("The MLflow run does not match the frozen evaluation configuration.")
     experiment = client.get_experiment(run.info.experiment_id)
     if experiment.name != "wlm-sealed-evaluation":
-        raise RuntimeError("Replacement evaluation run belongs to the wrong experiment.")
+        raise RuntimeError("Evaluation run belongs to the wrong experiment.")
     matching_runs = client.search_runs(
         [run.info.experiment_id],
-        filter_string=f"tags.evaluation_seed = '{SEED}'",
+        filter_string=f"tags.evaluation_seed = '{seed}'",
         max_results=1000,
     )
     if len(matching_runs) != 1 or matching_runs[0].info.run_id != run_id:
-        raise RuntimeError("A different MLflow run already exists for this replacement seed.")
+        raise RuntimeError(f"A different MLflow run already exists for evaluation seed {seed}.")
 
 
 def _log_evaluation_metrics(client: Any, run_id: str, report: dict[str, Any]) -> None:
@@ -585,23 +596,33 @@ def main() -> None:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(errors="backslashreplace")
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
-        "--data-dir",
-        type=Path,
-        default=Path("data/sealed/replacement-20261210"),
-    )
+    parser.add_argument("--data-dir", type=Path)
     parser.add_argument("--params", type=Path, default=Path("params.yaml"))
     parser.add_argument("--evaluation-run-id", required=True)
-    parser.add_argument(
-        "--output",
-        type=Path,
-        default=Path("reports/success/sealed_evaluation_replacement_20261210.json"),
-    )
+    parser.add_argument("--output", type=Path)
+    parser.add_argument("--seed", type=int, default=SEED)
+    parser.add_argument("--evaluation-type")
+    parser.add_argument("--evaluation-policy")
     parser.add_argument(
         "--tracking-uri",
         default=os.environ.get("MLFLOW_TRACKING_URI", "http://127.0.0.1:5000"),
     )
     args = parser.parse_args()
+    if args.seed == SEED:
+        args.data_dir = args.data_dir or Path("data/sealed/replacement-20261210")
+        args.output = args.output or Path(
+            "reports/success/sealed_evaluation_replacement_20261210.json"
+        )
+        args.evaluation_type = args.evaluation_type or DEFAULT_EVALUATION_TYPE
+        args.evaluation_policy = args.evaluation_policy or DEFAULT_EVALUATION_POLICY
+    elif any(
+        value is None
+        for value in (args.data_dir, args.output, args.evaluation_type, args.evaluation_policy)
+    ):
+        parser.error(
+            "A non-default --seed requires explicit --data-dir, --output, "
+            "--evaluation-type, and --evaluation-policy."
+        )
     if args.output.exists():
         raise FileExistsError(f"Refusing to overwrite sealed evaluation report: {args.output}")
 
@@ -609,7 +630,13 @@ def main() -> None:
 
     client = MlflowClient(tracking_uri=args.tracking_uri)
     _validate_frozen_candidates(client)
-    _validate_evaluation_run(client, args.evaluation_run_id)
+    _validate_evaluation_run(
+        client,
+        args.evaluation_run_id,
+        seed=args.seed,
+        evaluation_type=args.evaluation_type,
+        evaluation_policy=args.evaluation_policy,
+    )
     for required_file in ("historical_90d.parquet", "events_90d.parquet"):
         if not (args.data_dir / required_file).is_file():
             raise FileNotFoundError(
@@ -627,8 +654,11 @@ def main() -> None:
                 bundles["6h"],
                 bundles["24h"],
                 anomaly_bundle,
+                evaluation_seed=args.seed,
             )
             result["evaluation_run_id"] = evaluation_run_id
+            result["evaluation_type"] = args.evaluation_type
+            result["evaluation_policy"] = args.evaluation_policy
             args.output.parent.mkdir(parents=True, exist_ok=True)
             args.output.write_text(json.dumps(result, indent=2, allow_nan=False), encoding="utf-8")
             client.log_artifact(evaluation_run_id, str(args.output), artifact_path="evaluation")
