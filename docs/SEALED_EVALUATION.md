@@ -31,6 +31,8 @@ sample weights, objective changes, or bias corrections are part of this candidat
   tuning commands must reject paths under `data/sealed/`.
 - The holdout can be scored once for this frozen run set. The MLflow runs are
   marked `sealed_eval_started` before scoring and `sealed_eval_done` on success.
+- Run the scorer exactly once with
+  `python -m wlm.validation.sealed_eval --tracking-uri http://127.0.0.1:5000`.
 
 ## Frozen acceptance criteria
 
@@ -45,7 +47,11 @@ sample weights, objective changes, or bias corrections are part of this candidat
 4. Every critical crossing in the sealed interval has a production-rule alert
    at least 6 h beforehand. If there are no critical crossings, this criterion
    is **NOT VERIFIED**, not a pass.
-5. Report false alarms per week against the existing 1/week target.
+5. Report false alarm episodes per week for `LEVEL_LOW_PREDICTED`,
+   `AUTONOMY_LOW`, and `PUMP_NO_FLOW` against the existing 1/week target.
+   Count an alert as false when it is outside every crossing window
+   (48 h before through 12 h after); group false alert starts less than 6 h
+   apart into one episode. This is reported, not an additional acceptance gate.
 
 Also report the former pooled absolute-bias `<= 2 pp` gate for both horizons
 as a diagnostic only. It is not a promotion criterion under this frozen,
