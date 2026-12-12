@@ -600,6 +600,18 @@ Trois alertes restent tardives. La variante reste hors ligne. Le [rapport
 expérimental](../reports/success/warning_history/README.md) conserve le
 benchmark gelé de 26/35 et ne valide pas la réception Telegram.
 
+### Diagnostic des trois retards après changement de consommation
+
+Les trois mesures respectaient les critères de qualité. Au dernier instant
+utile, les scores de risque restaient sous le seuil et aucun jour passé ne
+correspondait au créneau recherché. Sur douze nouvelles simulations
+appariées, la variante testée réduit les fausses alertes de 1,85 à 0,58
+par semaine, mais passe de 43/51 à 41/51 avertissements dans les délais.
+Dans cinq cas sur douze, le délai de six heures expirait avant la première
+décision possible sur des mesures différentes du témoin. Dans les sept
+autres cas, aucun avertissement en réaction au changement ne respectait
+le préavis pour le premier franchissement. [Variante rejetée](../reports/success/shift_deadlines/README.md).
+
 ### Isolation Forest
 
 Le rapport d'évaluation d'anomalies documente, sur son split test, 4 événements
