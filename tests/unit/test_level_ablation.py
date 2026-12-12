@@ -83,3 +83,25 @@ def test_independent_center_histories(study):
     )
     scored = apply(data, 65.0, 24, 1.0)
     assert scored.level_added.tolist() == [65.0, 65.0]
+
+
+def test_archive_verifies_both_studies(study):
+    from verify_forecast_archive import OUT, verify
+
+    assert verify(OUT, "level_added") == (12096, 8)
+    assert verify(OUT / "center", "centered") == (12096, 4)
+
+
+def test_archive_rejects_wrong_gate_count(study, tmp_path):
+    import json
+    import shutil
+
+    from verify_forecast_archive import OUT, verify
+
+    for name in ["protocol.json", "origins.csv.gz"]:
+        shutil.copyfile(OUT / name, tmp_path / name)
+    report = json.loads((OUT / "evaluation.json").read_bytes())
+    report["all_gates"] += 1
+    (tmp_path / "evaluation.json").write_text(json.dumps(report))
+    with pytest.raises(ValueError, match="decision mismatch"):
+        verify(tmp_path, "level_added")

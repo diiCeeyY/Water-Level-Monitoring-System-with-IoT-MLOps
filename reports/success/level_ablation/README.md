@@ -40,7 +40,13 @@ See the [model selection](selection.json), [calibration protocol](protocol.json)
 
 ## Reproduction
 
-Use the installed project and the cached 24-hour bundle. The audit checks the archived predictions directly. Regeneration overwrites local study artifacts, so use a separate checkout.
+After extracting the archive, run the following command from its root with Python 3.11 or later. It verifies checksums, timing, pooled and weekly errors and gate decisions using the standard library.
+
+```powershell
+python scripts/verify_forecast_archive.py
+```
+
+The full model audit below also checks the source and cached model hashes and the paired booster feature lists. It requires the installed project and original local 24-hour bundle. Regeneration overwrites local study artifacts, so use a separate checkout.
 
 ```powershell
 python scripts/audit_level_study.py
