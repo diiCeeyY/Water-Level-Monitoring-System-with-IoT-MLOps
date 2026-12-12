@@ -76,6 +76,13 @@ raised weekly bias passes from 45 to 48 of 72 versus the original calendar
 model. MAE rose from 11.31 to 11.37 pp. Only 39 weeks passed all gates.
 The adjustment stays offline.
 
+### Criterion 5 — synthetic planned-use notices
+
+The [paired usage-notice experiment](success/usage_notice/README.md) raised
+timely offline decisions from 107/135 to 125/135 under the assumed notice
+mix. Ten deadlines failed. No real booking source or delivery was tested.
+The separate frozen benchmark and production settings remain unchanged.
+
 ### Criterion 5 — abrupt demand changes
 
 The [draw-frequency experiment](success/draw_frequency/README.md) recorded

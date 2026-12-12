@@ -1,0 +1,119 @@
+{
+  "stages": {
+    "calibration": [
+      "2041-01-01",
+      941000,
+      8
+    ],
+    "evaluation": [
+      "2041-04-01",
+      942000,
+      16
+    ],
+    "replication": [
+      "2041-07-01",
+      943000,
+      16
+    ]
+  },
+  "hashes": {
+    "script": "785e43ff0355288be22294c2804b7d0e6be7718344cc0d99463a1ed0df813bdf",
+    "previous": "d6de6fc9550105df4d2d775e313779a932fd862b1fa2c5b18cacb06a96cb5f0a"
+  },
+  "minimum": 3,
+  "trials": [
+    {
+      "minimum": 1,
+      "crossings": 32,
+      "timely": 29,
+      "distinct": 22,
+      "first": 8,
+      "first_timely": 5,
+      "first_6_24h": 5,
+      "ordinary_days": 48,
+      "false": 3,
+      "weekly": 0.4375,
+      "ordinary_crossings": 0
+    },
+    {
+      "minimum": 2,
+      "crossings": 32,
+      "timely": 29,
+      "distinct": 22,
+      "first": 8,
+      "first_timely": 5,
+      "first_6_24h": 5,
+      "ordinary_days": 48,
+      "false": 3,
+      "weekly": 0.4375,
+      "ordinary_crossings": 0
+    },
+    {
+      "minimum": 3,
+      "crossings": 32,
+      "timely": 29,
+      "distinct": 22,
+      "first": 8,
+      "first_timely": 5,
+      "first_6_24h": 5,
+      "ordinary_days": 48,
+      "false": 3,
+      "weekly": 0.4375,
+      "ordinary_crossings": 0
+    },
+    {
+      "minimum": 4,
+      "crossings": 32,
+      "timely": 28,
+      "distinct": 21,
+      "first": 8,
+      "first_timely": 4,
+      "first_6_24h": 4,
+      "ordinary_days": 48,
+      "false": 2,
+      "weekly": 0.2916666666666667,
+      "ordinary_crossings": 0
+    },
+    {
+      "minimum": 5,
+      "crossings": 32,
+      "timely": 28,
+      "distinct": 21,
+      "first": 8,
+      "first_timely": 4,
+      "first_6_24h": 4,
+      "ordinary_days": 48,
+      "false": 2,
+      "weekly": 0.2916666666666667,
+      "ordinary_crossings": 0
+    },
+    {
+      "minimum": 6,
+      "crossings": 32,
+      "timely": 27,
+      "distinct": 20,
+      "first": 8,
+      "first_timely": 3,
+      "first_6_24h": 3,
+      "ordinary_days": 48,
+      "false": 2,
+      "weekly": 0.2916666666666667,
+      "ordinary_crossings": 0
+    },
+    {
+      "minimum": 7,
+      "crossings": 32,
+      "timely": 27,
+      "distinct": 20,
+      "first": 8,
+      "first_timely": 3,
+      "first_6_24h": 3,
+      "ordinary_days": 48,
+      "false": 2,
+      "weekly": 0.2916666666666667,
+      "ordinary_crossings": 0
+    }
+  ],
+  "selection": "Mixed <=1/week, maximize first 6-24h, timely, distinct, then fewer false and higher vote count.",
+  "gate": "Every crossing timely and <=1 false episode/week in each mixed window. Report early, late, missing and unreported cancellation sensitivity separately."
+}

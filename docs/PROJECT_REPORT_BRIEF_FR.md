@@ -651,6 +651,17 @@ La MAE globale est passée de 11,31 à 11,37 points. Les 3 886 prévisions
 Seules 39 semaines satisfont tous les critères. La correction reste hors
 production. Voir [la comparaison](../reports/success/level_ablation/calendar/band/README.md).
 
+### Préavis de consommation planifiée
+
+Un calendrier simulé de forte demande porte le nombre de décisions prises
+au moins six heures avant le passage critique de 107 à 125 sur 135.
+Sept décisions restent tardives et trois passages sans avertissement.
+Avec les préavis mixtes, les témoins enregistrent 0,73 puis 0,58 fausse
+alerte par semaine. Si chaque témoin conserve une réservation annulée sans
+que le système le sache, le plafond est dépassé. Aucun calendrier réel
+n’est connecté. La référence de 26/35 reste inchangée. Voir
+[l’expérience](../reports/success/usage_notice/README.md).
+
 ### Hausse brutale de consommation
 
 Sur deux séries indépendantes de simulations, la règle expérimentale fondée
