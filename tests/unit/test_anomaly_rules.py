@@ -71,3 +71,30 @@ def test_diagnose_leak_vs_surge():
 def test_diagnose_normal():
     row = {"dist_std_1h": 0.8, "min_outflow_6h": 0.0, "invalid_frac_1h": 0.0}
     assert diagnose_row(row, is_anomalous=False) == DIAGNOSIS_NORMAL
+
+
+def test_blockage_uses_last_half_hour_without_changing_frozen_or_leak_rules():
+    row = {"dist_std_1h": 8.0, "dist_std_30m": 0.05, "level": 98.0}
+    assert diagnose_row(row) == DIAGNOSIS_SENSOR_BLOCKED
+    assert diagnose_row(dict(row, dist_std_30m=0.10)) == DIAGNOSIS_NORMAL
+    assert diagnose_row(dict(row, pump_frac_1h=0.05)) == DIAGNOSIS_NORMAL
+    assert diagnose_row(dict(row, invalid_frac_1h=0.8)) == DIAGNOSIS_SENSOR_INVALID
+    frozen = dict(row, dist_std_1h=0, dist_nunique_1h=1)
+    assert diagnose_row(frozen) == DIAGNOSIS_SENSOR_FROZEN
+    leak = dict(row, level=50, min_outflow_6h=6.5, night_outflow_lph=8.0)
+    assert diagnose_row(leak, is_anomalous=True) == DIAGNOSIS_LEAK
+
+
+def test_recent_freeze_precedes_blockage_but_invalid_signal_wins():
+    row = {"frozen_30m": True, "level": 100, "dist_std_1h": 4, "dist_std_30m": 0}
+    assert diagnose_row(row) == DIAGNOSIS_SENSOR_FROZEN
+    assert diagnose_row(dict(row, invalid_frac_1h=0.75)) == DIAGNOSIS_SENSOR_INVALID
+
+
+def test_insufficient_coverage_does_not_trigger_flat_signal_rules():
+    row = {"dist_std_1h": 0, "dist_nunique_1h": 1, "level": 99}
+    assert (
+        diagnose_row(dict(row, dist_std_30m=float("nan"), frozen_30m=float("nan")))
+        == DIAGNOSIS_NORMAL
+    )
+    assert diagnose_row(row) == DIAGNOSIS_SENSOR_FROZEN

@@ -219,3 +219,16 @@ def test_registry_fails_closed_when_no_champions_or_cache_exist(tmp_path):
     registry = ModelRegistryService(settings)
     with pytest.raises(FileNotFoundError, match="No champion or approved local-cache bundle"):
         registry.load_champion_models()
+
+
+def test_blockage_uses_recent_raw_readings_in_api(api):
+    client, telemetry = api
+    raw = telemetry["raw"]
+    recent = raw.index[-30:]
+    raw.loc[recent, "distance_cm"] = [4.0, 4.1] * 15
+    raw.loc[recent, "level_pct"] = 100.0
+    raw.loc[recent, "volume_l"] = 1178.0
+    response = client.post("/v1/anomaly", json={"device_id": "tank-01"})
+    assert response.status_code == 200
+    assert response.json()["diagnosis"] == "sensor_blocked"
+    assert response.json()["features"]["dist_std_1h"] > 0.1

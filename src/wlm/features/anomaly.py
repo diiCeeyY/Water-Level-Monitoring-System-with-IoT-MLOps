@@ -64,7 +64,7 @@ def compute_raw_window_stats(
         else np.full(len(frame), np.nan)
     )
     sensor_ok_array = (
-        frame["sensor_ok"].to_numpy(dtype=bool)
+        frame["sensor_ok"].fillna(False).to_numpy(dtype=bool)
         if "sensor_ok" in frame.columns
         else np.ones(len(frame), dtype=bool)
     )
@@ -74,6 +74,9 @@ def compute_raw_window_stats(
         np.diff(dist_array, prepend=dist_array[0] if len(dist_array) > 0 else np.nan)
     )
 
+    # Rule-only statistic. Keep the trained 16-column detector schema intact.
+    minutes = ts_series.dt.floor("min").to_numpy(dtype="datetime64[m]")
+    blocked_window = pd.Timedelta(minutes=30)
     for target_t in grid_times:
         t_utc = pd.Timestamp(target_t)
         if t_utc.tzinfo is None:
@@ -106,10 +109,20 @@ def compute_raw_window_stats(
             invalid_frac = 1.0
             max_step = 0.0
 
+        short_start = int(ts_series.searchsorted(t_utc - blocked_window, side="right"))
+        recent = dist_array[short_start:idx_end]
+        valid = sensor_ok_array[short_start:idx_end] & np.isfinite(recent)
+        recent = recent[valid]
+        # At Wokwi's 5-second cadence, counts alone overstate temporal coverage.
+        covered = len(np.unique(minutes[short_start:idx_end][valid])) >= 24
+        short_std = float(np.std(recent)) if covered else np.nan
+
         records.append(
             {
                 "time": t_utc,
                 "dist_std_1h": std_val,
+                "dist_std_30m": short_std,
+                "frozen_30m": covered and np.ptp(recent) == 0,
                 "dist_nunique_1h": nunique_val,
                 "invalid_frac_1h": max(0.0, min(1.0, invalid_frac)),
                 "max_abs_step_1h": max_step,
@@ -199,6 +212,8 @@ def build_anomaly_features(
         # Raw window noise statistics
         if raw is not None:
             raw_stats = compute_raw_window_stats(raw, device["time"])
+            features["frozen_30m"] = raw_stats["frozen_30m"].values
+            features["dist_std_30m"] = raw_stats["dist_std_30m"].values
             features["dist_std_1h"] = raw_stats["dist_std_1h"].values
             features["dist_nunique_1h"] = raw_stats["dist_nunique_1h"].values
             features["invalid_frac_1h"] = raw_stats["invalid_frac_1h"].values

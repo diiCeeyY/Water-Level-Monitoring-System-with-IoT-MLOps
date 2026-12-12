@@ -36,7 +36,8 @@ def evaluate_seed(seed, bundle):
     features = build_anomaly_features(resample_to_grid(raw), raw=raw, profile=bundle.profile)
     times = features["time"]
     if_flags = bundle.detector.predict(features)
-    diagnoses = diagnose_dataframe(features, if_flags)
+    # Reproduce the original hourly benchmark after the rule change.
+    diagnoses = diagnose_dataframe(features.drop(columns=["dist_std_30m", "frozen_30m"]), if_flags)
     hybrid = diagnoses.ne("normal") | if_flags
     start = pd.Timestamp(START) + pd.Timedelta(days=3)
     stop = start + pd.Timedelta(days=14)

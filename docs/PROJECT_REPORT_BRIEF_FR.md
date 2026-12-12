@@ -595,6 +595,32 @@ du type : coupure 1 761 min, fuite 319 min, capteur figé 63 min, spike 13 min.
 Échantillon réduit : ne pas généraliser ces chiffres à tous les événements ou à
 une installation réelle.
 
+#### Délais de diagnostic en simulation
+
+Le contrôle de développement utilise six nouvelles simulations avec événements
+et quatre témoins de 28 jours. Les règles examinent les 30 dernières minutes
+avec des mesures valides sur au moins 24 minutes distinctes. Les 16 entrées
+de l’Isolation Forest restent inchangées.
+
+| Événement | Délai cible | Diagnostics corrects dans le délai |
+|---|---:|---:|
+| Capteur figé | 60 min | 30/30 (maximum 42 min) |
+| Capteur bloqué | 60 min | 24/24 (maximum 43 min) |
+| Fuite lente | 6 h | 5/18 |
+| Fuite brutale | 60 min | 0/18 |
+
+Sur la grille de 15 minutes, le premier diagnostic correct du capteur figé
+respectait le délai dans 5 cas sur 30 avant l’ajout de la règle courte.
+Aucun faux diagnostic de capteur figé sur les 16 semaines témoins.
+La variante expérimentale combinant les deux règles de fuite atteint 17/18
+dans chaque catégorie, mais produit 141 épisodes de fausse détection confirmée
+(au moins deux diagnostics sur trois). Elle reste hors application.
+Le critère 6 reste **PARTIAL**. Ces délais ne mesurent pas la réception Telegram.
+
+Reproduction avec `python scripts/evaluate_anomaly_timing.py`, puis avec
+`--fresh`. Voir `reports/success/anomaly_timing_selection.json` et
+`reports/success/anomaly_timing_fresh.json`, variante `frozen_only`.
+
 ### Identifiants MLflow du holdout
 
 - Champion prévision 6 h v2, run

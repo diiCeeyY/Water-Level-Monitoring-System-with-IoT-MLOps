@@ -2,8 +2,8 @@
 
 A priority-ordered decision list (first match wins) classifying grid intervals:
   1. sensor_invalid:          sensor_ok is false or valid_frac_1h < 0.5
-  2. sensor_frozen:           dist_std_1h < 0.02 and dist_nunique_1h <= 1 (no physical noise)
-  3. sensor_blocked:          dist_std_1h < 0.10 and level >= 90 and pump_frac_1h == 0
+  2. sensor_frozen:           identical recent readings or flat hourly signal
+  3. sensor_blocked:          dist_std_30m < 0.10 and level >= 90 and pump_frac_1h < 0.05
   4. sensor_spike:            max_abs_step_1h > 25.0 cm
   5. pump_no_flow:            pump_frac_1h > 0.6 and d_level_1h < 1.0 (dry-run condition)
   6. leak_suspected:          anomalous + (min_outflow_6h > leak_floor or night_outflow > night_thr)
@@ -66,11 +66,17 @@ def diagnose_row(
         return DIAGNOSIS_SENSOR_INVALID
 
     # 2. Frozen sensor (physical noise is missing: std ~ 0, identical readings)
-    if dist_std_1h < 0.02 and dist_nunique_1h <= 1:
+    flag = row.get("frozen_30m", False)
+    recent_frozen = pd.notna(flag) and bool(flag)
+    hourly_flat = dist_std_1h < 0.02 and dist_nunique_1h <= 1
+    covered = "dist_std_30m" not in row or pd.notna(row["dist_std_30m"])
+    if recent_frozen or (hourly_flat and covered):
         return DIAGNOSIS_SENSOR_FROZEN
 
     # 3. Blocked sensor (stuck high level >= 90 with tiny variance, pump idle)
-    if dist_std_1h < 0.10 and level >= 90.0 and pump_frac_1h < 0.05:
+    # Legacy feature rows only carry the hourly statistic.
+    blocked_std = float(row.get("dist_std_30m", dist_std_1h))
+    if blocked_std < 0.10 and level >= 90.0 and pump_frac_1h < 0.05:
         return DIAGNOSIS_SENSOR_BLOCKED
 
     # 4. Sensor spike (sudden reading step > 25 cm)

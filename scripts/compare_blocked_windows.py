@@ -9,7 +9,7 @@ import pandas as pd
 import yaml
 
 from wlm.data.generator import generate_dataset
-from wlm.features.anomaly import build_anomaly_features, compute_raw_window_stats
+from wlm.features.anomaly import build_anomaly_features
 from wlm.features.grid import resample_to_grid
 from wlm.models.bundle import AnomalyBundle
 from wlm.models.rules import diagnose_dataframe
@@ -21,21 +21,6 @@ SEEDS = range(781201, 781207)
 START = pd.Timestamp("2027-03-01", tz="UTC")
 EVAL_START = START + pd.Timedelta(days=3)
 STOP = EVAL_START + pd.Timedelta(days=14)
-
-
-def alternate_diagnosis(features, flags, baseline, distance_std):
-    # Leave the two higher-priority sensor rules and all IF inputs untouched.
-    eligible = ~baseline.isin(["sensor_invalid", "sensor_frozen"])
-    blocked = distance_std.lt(0.10) & features.level.ge(90) & features.pump_frac_1h.lt(0.05)
-    result = baseline.copy()
-    result.loc[eligible & blocked] = "sensor_blocked"
-    fallback = baseline.eq("sensor_blocked") & ~blocked
-    if fallback.any():
-        # At equality the blocked predicate is false. Rows previously diagnosed
-        # blocked already failed the higher-priority invalid and frozen predicates.
-        rest = features.loc[fallback].assign(dist_std_1h=0.10)
-        result.loc[fallback] = diagnose_dataframe(rest, flags[fallback])
-    return result
 
 
 def delays(times, mask, window, onset):
@@ -61,13 +46,13 @@ def evaluate(seed, control, bundle):
     raw, events = generate_dataset(config, load_tank_config(ROOT / "config/tank.yaml"))
     assert len(events) == count
     frame = build_anomaly_features(resample_to_grid(raw), raw=raw, profile=bundle.profile)
+    frame = frame.drop(columns="frozen_30m")
     times = frame.time
     flags = bundle.detector.predict(frame)
-    base = diagnose_dataframe(frame, flags)
-    short = compute_raw_window_stats(raw, times, window=pd.Timedelta(minutes=30))
-    assert times.equals(short.time)
-    assert alternate_diagnosis(frame, flags, base, frame.dist_std_1h).equals(base)
-    diagnoses = {"60min": base, "30min": alternate_diagnosis(frame, flags, base, short.dist_std_1h)}
+    diagnoses = {
+        "60min": diagnose_dataframe(frame.drop(columns="dist_std_30m"), flags),
+        "30min": diagnose_dataframe(frame, flags),
+    }
     records = []
     for event in events.itertuples():
         onset, end = pd.Timestamp(event.start_time), pd.Timestamp(event.end_time)

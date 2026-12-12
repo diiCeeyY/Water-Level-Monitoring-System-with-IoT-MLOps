@@ -62,3 +62,24 @@ def test_build_anomaly_features_contains_all_required_columns():
     for col in ANOMALY_FEATURE_COLS:
         assert col in features.columns, f"Missing anomaly feature column {col}"
     assert len(features) == len(grid)
+
+
+def test_frozen_rule_requires_enough_recent_identical_readings():
+    times = pd.date_range("2027-01-01T00:00:00Z", periods=62, freq="min")
+    raw = pd.DataFrame({"ts": times, "distance_cm": 42.0, "sensor_ok": True})
+    raw.loc[:30, "distance_cm"] = 50.0
+    raw.loc[61, "distance_cm"] = 80.0
+    target = times[60]
+    stats = compute_raw_window_stats(raw, [target])
+    assert stats.at[0, "frozen_30m"]
+    assert stats.at[0, "dist_nunique_1h"] == 2
+    raw.loc[31:37, "sensor_ok"] = False
+    assert not compute_raw_window_stats(raw, [target]).at[0, "frozen_30m"]
+
+
+def test_fast_samples_do_not_establish_half_hour_coverage():
+    times = pd.date_range("2027-01-01T00:00:00Z", periods=48, freq="5s")
+    raw = pd.DataFrame({"ts": times, "distance_cm": 42.0, "sensor_ok": True})
+    stats = compute_raw_window_stats(raw, [times[-1]])
+    assert not stats.at[0, "frozen_30m"]
+    assert pd.isna(stats.at[0, "dist_std_30m"])
