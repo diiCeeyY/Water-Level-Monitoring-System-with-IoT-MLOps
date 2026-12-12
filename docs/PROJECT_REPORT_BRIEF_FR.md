@@ -663,6 +663,8 @@ diagnostics consécutifs de pompe sans débit a donné 11/12 décisions dans
 les délais. La dernière a eu sept minutes de retard. Cette variante reste
 hors production. Voir [les vérifications](../reports/success/worker_warning/README.md).
 
+Dans [la comparaison des fréquences de contrôle](../reports/success/worker_warning/cadence/README.md), les deux cadences (5 et 15 minutes) donnent 21/23 décisions à temps sur de nouvelles coupures simulées. Le gain médian de 10 minutes ne suffit pas pour les deux retards. Dans un cas, le délai estimé dépasse 24 h. Dans l
+
 ### Préavis de consommation planifiée
 
 Un calendrier simulé de forte demande porte le nombre de décisions prises

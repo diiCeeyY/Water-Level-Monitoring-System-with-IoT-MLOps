@@ -84,6 +84,8 @@ checkpoint. An offline no-refill fallback gave 11/12 timely decisions in a
 fresh outage evaluation. One was seven minutes late. No production rule
 change, live delivery test or sealed re-evaluation was performed.
 
+The [paired cadence study](success/worker_warning/cadence/README.md) found 21/23 timely decisions at both 15 and 5 minutes on fresh simulated outages. The median gain was 10 minutes. One late case exceeded the profile ETA cutoff and the other lacked a no-flow diagnosis at the deadline. Each schedule produced zero false episodes in 144 ordinary days and one in an outage without a crossing. No policy change.
+
 ### Criterion 5 — synthetic planned-use notices
 
 The [paired usage-notice experiment](success/usage_notice/README.md) raised
