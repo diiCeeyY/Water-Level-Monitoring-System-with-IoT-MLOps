@@ -627,6 +627,17 @@ décision possible sur des mesures différentes du témoin. Dans les sept
 autres cas, aucun avertissement en réaction au changement ne respectait
 le préavis pour le premier franchissement. [Variante rejetée](../reports/success/shift_deadlines/README.md).
 
+### Hausse brutale de consommation
+
+Sur deux séries indépendantes de simulations, la règle expérimentale fondée
+sur la fréquence des puisages a averti à temps pour 55/66 puis 49/60 passages
+critiques. La règle de comparaison a obtenu 52/66 puis 49/60. Le gain initial
+ne se répète pas. Les témoins ordinaires ont produit 0,44 puis 0,51 fausse
+alerte par semaine avec la règle expérimentale. Dans 13 cas sur 32, les entrées
+de la règle étaient identiques à celles du témoin jusqu’à la dernière décision
+possible six heures avant le premier passage. La règle reste hors production.
+Voir [le rapport](../reports/success/draw_frequency/README.md).
+
 ### Contrôle des données utilisées pour les alertes
 
 Sur un instant simulé, les modèles v1 en cache ont donné des diagnostics

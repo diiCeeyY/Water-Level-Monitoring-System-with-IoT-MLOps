@@ -1,0 +1,133 @@
+{
+  "stages": {
+    "calibrate": [
+      "2034-01-01",
+      871000,
+      8
+    ],
+    "evaluate": [
+      "2034-04-01",
+      872000,
+      16
+    ]
+  },
+  "hashes": {
+    "scripts/study_warning_history.py": "da3885d23889958e721914a864e6acfc2e6cde5e7997b2f95994da90c7b68bee",
+    "scripts/evaluate_crossing_risk_followup.py": "0276a3ea2b30b54c54a73242cce3dcacd37b092649033a8863b66d4e430e9cfe",
+    "params.yaml": "e41e924074d26eac788bbe3ad9c6b2f79931a2fb14a4d3f06a7cb56f6a969931",
+    "config/tank.yaml": "a3e7e466bb80a8f2fd259f9d17bd6ceffe3545d18a27722881aa88c25112caee",
+    "reports/success/16_development_crossing_risk_v2_protocol_20261210.json": "7060b6479222b05d8b115aafe8a3fde4b2ea50f4ef451219d026be4073374fd9",
+    "src/wlm/models/rules.py": "e3a2776714432b43f5b31f65d9eb46be149932b6db673e1e36aaa656fa6a13f2",
+    "src/wlm/features/anomaly.py": "3a7074e2ed0f8958e66f3d6f1c0206a04f4722006a52274afc064edd3271c1ef",
+    "src/wlm/data/generator.py": "0024180b9a8f7a2b58e9bdafb8bb555cde4c22db38d0b4edea92f2bab4f086f3",
+    "src/wlm/features/forecasting.py": "8bf9591c44ca39edb7273cea345a2eea76016278650b22710edbbb459e8d2486",
+    "src/wlm/training/evaluate_early_warning.py": "c5b4a474f7ca6b8c5cf253c59b0a5efa6aac1b8eab5964a10bd8b7eb92d812af",
+    "v2": "1920951638c0a99b6ff6618f0172b37999373e9618f452b2325a7c78261cff6b",
+    "study_draw_frequency.py": "53658d6738a706f8266900d86a7adfacb14eff2fed9a1385f4c7c53cbd51be98",
+    "study_shift_deadlines.py": "0aad30b8ed3772b8783db7f87df3088d92e46705a7fe2fd9add74d4da27264ee",
+    "prepare_shift_windows.py": "39d720754ceccc992d0601b0a3c00452a4d740d33b3bc8b108c4cbbb9ae71f09"
+  },
+  "trials": [
+    {
+      "limit": 4,
+      "ordinary_days": 48,
+      "ordinary_false": 19,
+      "ordinary_crossings": 0,
+      "ordinary_rate": 2.7708333333333335,
+      "crossings": 32,
+      "timely": 25,
+      "post_change_timely": 23,
+      "first_crossings": 8,
+      "first_opportunities": 4,
+      "first_timely": 0,
+      "decisions": 46
+    },
+    {
+      "limit": 6,
+      "ordinary_days": 48,
+      "ordinary_false": 8,
+      "ordinary_crossings": 0,
+      "ordinary_rate": 1.1666666666666667,
+      "crossings": 32,
+      "timely": 24,
+      "post_change_timely": 24,
+      "first_crossings": 8,
+      "first_opportunities": 4,
+      "first_timely": 0,
+      "decisions": 44
+    },
+    {
+      "limit": 8,
+      "ordinary_days": 48,
+      "ordinary_false": 7,
+      "ordinary_crossings": 0,
+      "ordinary_rate": 1.0208333333333333,
+      "crossings": 32,
+      "timely": 24,
+      "post_change_timely": 24,
+      "first_crossings": 8,
+      "first_opportunities": 4,
+      "first_timely": 0,
+      "decisions": 47
+    },
+    {
+      "limit": 10,
+      "ordinary_days": 48,
+      "ordinary_false": 6,
+      "ordinary_crossings": 0,
+      "ordinary_rate": 0.875,
+      "crossings": 32,
+      "timely": 24,
+      "post_change_timely": 24,
+      "first_crossings": 8,
+      "first_opportunities": 4,
+      "first_timely": 0,
+      "decisions": 46
+    },
+    {
+      "limit": 12,
+      "ordinary_days": 48,
+      "ordinary_false": 6,
+      "ordinary_crossings": 0,
+      "ordinary_rate": 0.875,
+      "crossings": 32,
+      "timely": 24,
+      "post_change_timely": 24,
+      "first_crossings": 8,
+      "first_opportunities": 4,
+      "first_timely": 0,
+      "decisions": 45
+    },
+    {
+      "limit": 14,
+      "ordinary_days": 48,
+      "ordinary_false": 6,
+      "ordinary_crossings": 0,
+      "ordinary_rate": 0.875,
+      "crossings": 32,
+      "timely": 24,
+      "post_change_timely": 24,
+      "first_crossings": 8,
+      "first_opportunities": 4,
+      "first_timely": 0,
+      "decisions": 48
+    },
+    {
+      "limit": 16,
+      "ordinary_days": 48,
+      "ordinary_false": 6,
+      "ordinary_crossings": 0,
+      "ordinary_rate": 0.875,
+      "crossings": 32,
+      "timely": 24,
+      "post_change_timely": 24,
+      "first_crossings": 8,
+      "first_opportunities": 4,
+      "first_timely": 0,
+      "decisions": 47
+    }
+  ],
+  "limit": 16,
+  "selection": "Budget <=1/week, maximize first responses, all responses, timely, then fewer false episodes and higher threshold.",
+  "advance": "Budget <=1/week and more first responses than both comparators, without losing standard or post-change timely crossings against either."
+}
