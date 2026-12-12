@@ -694,6 +694,17 @@ Le détecteur a aussi confirmé 33/36 pics de consommation. La baisse de
 niveau seule ne permet donc pas de conclure à une fuite. Le détecteur reste
 hors production. Voir [les résultats](../reports/success/sustained_loss/README.md).
 
+### Simulation d’un débitmètre en sortie de cuve
+
+Lorsque la fuite se situe entre la cuve et le débitmètre, le détecteur
+confirme dans les délais 26/30 fuites brusques et 29/30 fuites lentes.
+Aucun des 36 pics de consommation ne déclenche de confirmation. Lorsque
+la fuite se situe après le débitmètre, son débit est comptabilisé comme
+une consommation et aucune des 60 fuites n’est confirmée. Le seuil
+expérimental de 90 % reste hors de portée pour les fuites brusques avec
+ce réglage. Le débitmètre est simulé et le système déployé reste inchangé.
+Voir [la comparaison des emplacements](../reports/success/outlet_meter/README.md).
+
 ### Isolation Forest
 
 Le rapport d'évaluation d'anomalies documente, sur son split test, 4 événements

@@ -33,6 +33,11 @@ confirmed 33/36 demand surges. During 24 weeks at 2.5 times ordinary demand,
 8 confirmed false episodes exceeded the experimental allowance of 6.
 This signal remains offline and does not count as a confirmed leak diagnosis.
 
+The [simulated second meter](success/outlet_meter/README.md) confirmed
+26/30 bursts and 29/30 slow leaks by deadline when the leak preceded
+the meter. No surge confirmations occurred in 36 trials. No leak beyond
+the meter was confirmed. The original single-sensor result remains partial.
+
 ### Criterion 10 — isolated worker dispatch
 
 A prediction job with a fixed 12-hour ETA and an overlapping watchdog sent
