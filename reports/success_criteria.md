@@ -1,6 +1,6 @@
 # Project success-criteria evidence
 
-Updated 12 December 2026
+Updated 13 December 2026
 
 Statuses are evidence-based: **PASS** meets the stated threshold, **PARTIAL** has some evidence but does not meet the full criterion, **FAIL** has measured evidence below threshold, and **NOT VERIFIED** means required evidence is absent.
 
@@ -26,6 +26,12 @@ found timely decisions for 32/32 blocked and 40/40 frozen sensors, 2/24 slow
 leaks and 0/24 bursts. Neither raw nor persistent Isolation Forest flags
 improved the counts. The six-hour minimum outflow stayed below the rule
 threshold until the deadline for 45/48 leaks. No live delivery was tested.
+
+The [standalone sustained-loss study](success/sustained_loss/README.md)
+confirmed loss by deadline for 20/30 bursts and 24/30 slow leaks. It also
+confirmed 33/36 demand surges. During 24 weeks at 2.5 times ordinary demand,
+8 confirmed false episodes exceeded the experimental allowance of 6.
+This signal remains offline and does not count as a confirmed leak diagnosis.
 
 ### Criterion 10 — isolated worker dispatch
 

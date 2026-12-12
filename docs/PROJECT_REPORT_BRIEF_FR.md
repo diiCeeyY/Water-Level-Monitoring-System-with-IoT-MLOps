@@ -684,6 +684,16 @@ Aucun signal brut de la forêt d’isolement n’est apparu à temps pour ces
 48 fuites. La réception Telegram reste à vérifier.
 Voir [le diagnostic](../reports/success/anomaly_dispatch/README.md).
 
+### Détection expérimentale des pertes prolongées
+
+Le détecteur a confirmé une baisse prolongée dans les délais pour 20/30
+fuites brusques et 24/30 fuites lentes. Sur 32 semaines témoins en régime
+ordinaire, aucune fausse alerte confirmée n’a été relevée. Avec une demande
+multipliée par 2,5, on en compte 8 en 24 semaines, au-delà du plafond de 6.
+Le détecteur a aussi confirmé 33/36 pics de consommation. La baisse de
+niveau seule ne permet donc pas de conclure à une fuite. Le détecteur reste
+hors production. Voir [les résultats](../reports/success/sustained_loss/README.md).
+
 ### Isolation Forest
 
 Le rapport d'évaluation d'anomalies documente, sur son split test, 4 événements
