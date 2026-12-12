@@ -482,6 +482,21 @@ reproductibles dans
 `reports/success/25_relay_demand_challenger_results_20261210.json` ;
 évaluateur dans `scripts/evaluate_relay_demand_challenger.py`.
 
+### Prévision à 24 h et niveau courant
+
+Deux essais de développement utilisent chacun six simulations indépendantes
+de trois semaines, soit 12 096 prévisions appariées par essai. Dans le premier,
+l'ajout du niveau courant aux 51 variables du modèle réentraîné fait passer
+la MAE de 11,66 à 11,64 pp. Les deux variantes respectent la limite de biais
+de ±3 pp pendant 13 semaines sur 18, contre 14 pour le modèle de référence.
+
+Sur six autres simulations, le recentrage sur les 72 heures de prévisions
+précédentes fait passer le nombre de semaines conformes de 15 à 16 sur 18.
+La MAE augmente dans les six simulations. Sous 40 % au moment de la prévision,
+elle passe de 8,03 à 9,26 pp. Aucun candidat ne satisfait tous les critères
+chaque semaine. Le modèle en service reste inchangé. Voir les [résultats
+et limites](../reports/success/level_ablation/README.md).
+
 ### Modèle direct de risque de traversée — développement uniquement
 
 Avec l'accord utilisateur qu'une alerte directe « traversée critique prévue »
