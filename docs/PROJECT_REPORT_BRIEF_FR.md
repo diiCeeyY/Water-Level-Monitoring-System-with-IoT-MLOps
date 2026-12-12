@@ -674,6 +674,16 @@ prévu si le signal est figé. Le seuil reste inchangé. Le résultat de 26/35
 reste la référence. Ce contrôle ne mesure ni le préavis ni la réception
 Telegram. Voir [les résultats](../reports/success/serving_quality.json)..
 
+### Délais de décision pour les anomalies
+
+Une nouvelle simulation a produit des décisions dans les délais pour 32/32
+capteurs obstrués et 40/40 capteurs figés, mais seulement 2/24 fuites lentes
+et 0/24 fuites brusques. Pour 45 des 48 fuites, le débit minimal sur six
+heures est resté sous le seuil de 2 L/h pendant toute la fenêtre de détection.
+Aucun signal brut de la forêt d’isolement n’est apparu à temps pour ces
+48 fuites. La réception Telegram reste à vérifier.
+Voir [le diagnostic](../reports/success/anomaly_dispatch/README.md).
+
 ### Isolation Forest
 
 Le rapport d'évaluation d'anomalies documente, sur son split test, 4 événements
