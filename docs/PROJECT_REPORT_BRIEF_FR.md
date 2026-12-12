@@ -586,6 +586,20 @@ La correction du dénominateur et les traces à l'échéance sont consignées da
 L'évaluateur versionné se trouve dans
 `scripts/evaluate_crossing_risk_followup.py`.
 
+### Alerte anticipée avec historique des franchissements
+
+Une variante hors ligne combine le score v2 et la récurrence des passages
+sous le seuil critique lorsque la pompe fonctionne au moins la moitié du temps.
+Sur six nouvelles simulations de forte demande récurrente, 161/161 décisions
+respectent le préavis de six heures, contre 113/161 pour v2. Avec une alerte
+distincte entre 6 et 24 heures avant chaque passage, le résultat est de 141/161.
+En régime ordinaire, les deux variantes donnent 15 faux épisodes en 24 semaines.
+
+Après une hausse soudaine de la demande, la variante atteint 105/108.
+Trois alertes restent tardives. La variante reste hors ligne. Le [rapport
+expérimental](../reports/success/warning_history/README.md) conserve le
+benchmark gelé de 26/35 et ne valide pas la réception Telegram.
+
 ### Isolation Forest
 
 Le rapport d'évaluation d'anomalies documente, sur son split test, 4 événements

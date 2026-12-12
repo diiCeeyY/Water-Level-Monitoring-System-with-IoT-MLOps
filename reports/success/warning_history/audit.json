@@ -1,0 +1,254 @@
+{
+  "calibrate/baseline/heavy": {
+    "crossings": 108,
+    "timely": 85,
+    "missed": 11,
+    "late": 12,
+    "alerts": 88,
+    "false_episodes": 0,
+    "no_next_24h": 21,
+    "distinct": {
+      "12": 5,
+      "24": 37,
+      "48": 77
+    }
+  },
+  "calibrate/baseline/moderate": {
+    "crossings": 94,
+    "timely": 91,
+    "missed": 0,
+    "late": 3,
+    "alerts": 144,
+    "false_episodes": 2,
+    "no_next_24h": 27,
+    "distinct": {
+      "12": 19,
+      "24": 60,
+      "48": 90
+    }
+  },
+  "calibrate/baseline/ordinary": {
+    "crossings": 0,
+    "timely": 0,
+    "missed": 0,
+    "late": 0,
+    "alerts": 6,
+    "false_episodes": 6,
+    "no_next_24h": 6,
+    "distinct": {
+      "12": 0,
+      "24": 0,
+      "48": 0
+    }
+  },
+  "calibrate/baseline/outage": {
+    "crossings": 7,
+    "timely": 7,
+    "missed": 0,
+    "late": 0,
+    "alerts": 11,
+    "false_episodes": 4,
+    "no_next_24h": 4,
+    "distinct": {
+      "12": 2,
+      "24": 7,
+      "48": 7
+    }
+  },
+  "calibrate/combined/heavy": {
+    "crossings": 108,
+    "timely": 108,
+    "missed": 0,
+    "late": 0,
+    "alerts": 198,
+    "false_episodes": 0,
+    "no_next_24h": 30,
+    "distinct": {
+      "12": 46,
+      "24": 93,
+      "48": 108
+    }
+  },
+  "calibrate/combined/moderate": {
+    "crossings": 94,
+    "timely": 94,
+    "missed": 0,
+    "late": 0,
+    "alerts": 226,
+    "false_episodes": 8,
+    "no_next_24h": 55,
+    "distinct": {
+      "12": 47,
+      "24": 90,
+      "48": 94
+    }
+  },
+  "calibrate/combined/ordinary": {
+    "crossings": 0,
+    "timely": 0,
+    "missed": 0,
+    "late": 0,
+    "alerts": 6,
+    "false_episodes": 6,
+    "no_next_24h": 6,
+    "distinct": {
+      "12": 0,
+      "24": 0,
+      "48": 0
+    }
+  },
+  "calibrate/combined/outage": {
+    "crossings": 7,
+    "timely": 7,
+    "missed": 0,
+    "late": 0,
+    "alerts": 11,
+    "false_episodes": 4,
+    "no_next_24h": 4,
+    "distinct": {
+      "12": 2,
+      "24": 7,
+      "48": 7
+    }
+  },
+  "evaluate/baseline/heavy": {
+    "crossings": 161,
+    "timely": 113,
+    "missed": 30,
+    "late": 18,
+    "alerts": 123,
+    "false_episodes": 0,
+    "no_next_24h": 24,
+    "distinct": {
+      "12": 4,
+      "24": 44,
+      "48": 103
+    }
+  },
+  "evaluate/baseline/moderate": {
+    "crossings": 145,
+    "timely": 141,
+    "missed": 0,
+    "late": 4,
+    "alerts": 205,
+    "false_episodes": 6,
+    "no_next_24h": 37,
+    "distinct": {
+      "12": 22,
+      "24": 82,
+      "48": 140
+    }
+  },
+  "evaluate/baseline/ordinary": {
+    "crossings": 0,
+    "timely": 0,
+    "missed": 0,
+    "late": 0,
+    "alerts": 15,
+    "false_episodes": 15,
+    "no_next_24h": 15,
+    "distinct": {
+      "12": 0,
+      "24": 0,
+      "48": 0
+    }
+  },
+  "evaluate/baseline/outage": {
+    "crossings": 11,
+    "timely": 11,
+    "missed": 0,
+    "late": 0,
+    "alerts": 20,
+    "false_episodes": 9,
+    "no_next_24h": 9,
+    "distinct": {
+      "12": 6,
+      "24": 11,
+      "48": 11
+    }
+  },
+  "evaluate/combined/heavy": {
+    "crossings": 161,
+    "timely": 161,
+    "missed": 0,
+    "late": 0,
+    "alerts": 292,
+    "false_episodes": 0,
+    "no_next_24h": 35,
+    "distinct": {
+      "12": 73,
+      "24": 141,
+      "48": 161
+    }
+  },
+  "evaluate/combined/moderate": {
+    "crossings": 145,
+    "timely": 145,
+    "missed": 0,
+    "late": 0,
+    "alerts": 339,
+    "false_episodes": 15,
+    "no_next_24h": 76,
+    "distinct": {
+      "12": 58,
+      "24": 139,
+      "48": 145
+    }
+  },
+  "evaluate/combined/ordinary": {
+    "crossings": 0,
+    "timely": 0,
+    "missed": 0,
+    "late": 0,
+    "alerts": 15,
+    "false_episodes": 15,
+    "no_next_24h": 15,
+    "distinct": {
+      "12": 0,
+      "24": 0,
+      "48": 0
+    }
+  },
+  "evaluate/combined/outage": {
+    "crossings": 11,
+    "timely": 11,
+    "missed": 0,
+    "late": 0,
+    "alerts": 20,
+    "false_episodes": 9,
+    "no_next_24h": 9,
+    "distinct": {
+      "12": 6,
+      "24": 11,
+      "48": 11
+    }
+  },
+  "shift/baseline/abrupt_shift": {
+    "crossings": 108,
+    "timely": 80,
+    "missed": 14,
+    "late": 14,
+    "alerts": 96,
+    "false_episodes": 0,
+    "no_next_24h": 20,
+    "distinct": {
+      "12": 9,
+      "24": 38,
+      "48": 74
+    }
+  },
+  "shift/combined/abrupt_shift": {
+    "crossings": 108,
+    "timely": 105,
+    "missed": 0,
+    "late": 3,
+    "alerts": 193,
+    "false_episodes": 0,
+    "no_next_24h": 35,
+    "distinct": {
+      "12": 43,
+      "24": 91,
+      "48": 103
+    }
+  }
+}

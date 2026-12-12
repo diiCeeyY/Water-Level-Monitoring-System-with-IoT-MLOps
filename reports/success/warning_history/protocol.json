@@ -1,0 +1,765 @@
+{
+  "choice": {
+    "days": 2,
+    "hours": 12
+  },
+  "trials": [
+    {
+      "candidate": {
+        "days": 2,
+        "hours": 12
+      },
+      "summary": {
+        "ordinary": {
+          "crossings": 0,
+          "timely": 0,
+          "late": 0,
+          "missed": 0,
+          "distinct_6_24": 0,
+          "alerts": 6,
+          "false_episodes": 6,
+          "no_next_24h": 6,
+          "weeks": 16,
+          "false_per_week": 0.375
+        },
+        "heavy": {
+          "crossings": 108,
+          "timely": 108,
+          "late": 0,
+          "missed": 0,
+          "distinct_6_24": 93,
+          "alerts": 198,
+          "false_episodes": 0,
+          "no_next_24h": 30,
+          "weeks": 16,
+          "false_per_week": 0.0
+        },
+        "moderate": {
+          "crossings": 94,
+          "timely": 94,
+          "late": 0,
+          "missed": 0,
+          "distinct_6_24": 90,
+          "alerts": 226,
+          "false_episodes": 8,
+          "no_next_24h": 55,
+          "weeks": 16,
+          "false_per_week": 0.5
+        },
+        "outage": {
+          "crossings": 7,
+          "timely": 7,
+          "late": 0,
+          "missed": 0,
+          "distinct_6_24": 7,
+          "alerts": 11,
+          "false_episodes": 4,
+          "no_next_24h": 4,
+          "weeks": 16,
+          "false_per_week": 0.25
+        }
+      }
+    },
+    {
+      "candidate": {
+        "days": 3,
+        "hours": 12
+      },
+      "summary": {
+        "ordinary": {
+          "crossings": 0,
+          "timely": 0,
+          "late": 0,
+          "missed": 0,
+          "distinct_6_24": 0,
+          "alerts": 6,
+          "false_episodes": 6,
+          "no_next_24h": 6,
+          "weeks": 16,
+          "false_per_week": 0.375
+        },
+        "heavy": {
+          "crossings": 108,
+          "timely": 108,
+          "late": 0,
+          "missed": 0,
+          "distinct_6_24": 86,
+          "alerts": 179,
+          "false_episodes": 0,
+          "no_next_24h": 28,
+          "weeks": 16,
+          "false_per_week": 0.0
+        },
+        "moderate": {
+          "crossings": 94,
+          "timely": 94,
+          "late": 0,
+          "missed": 0,
+          "distinct_6_24": 81,
+          "alerts": 204,
+          "false_episodes": 6,
+          "no_next_24h": 50,
+          "weeks": 16,
+          "false_per_week": 0.375
+        },
+        "outage": {
+          "crossings": 7,
+          "timely": 7,
+          "late": 0,
+          "missed": 0,
+          "distinct_6_24": 7,
+          "alerts": 11,
+          "false_episodes": 4,
+          "no_next_24h": 4,
+          "weeks": 16,
+          "false_per_week": 0.25
+        }
+      }
+    },
+    {
+      "candidate": {
+        "days": 4,
+        "hours": 12
+      },
+      "summary": {
+        "ordinary": {
+          "crossings": 0,
+          "timely": 0,
+          "late": 0,
+          "missed": 0,
+          "distinct_6_24": 0,
+          "alerts": 6,
+          "false_episodes": 6,
+          "no_next_24h": 6,
+          "weeks": 16,
+          "false_per_week": 0.375
+        },
+        "heavy": {
+          "crossings": 108,
+          "timely": 103,
+          "late": 3,
+          "missed": 2,
+          "distinct_6_24": 73,
+          "alerts": 145,
+          "false_episodes": 0,
+          "no_next_24h": 26,
+          "weeks": 16,
+          "false_per_week": 0.0
+        },
+        "moderate": {
+          "crossings": 94,
+          "timely": 93,
+          "late": 1,
+          "missed": 0,
+          "distinct_6_24": 72,
+          "alerts": 179,
+          "false_episodes": 5,
+          "no_next_24h": 41,
+          "weeks": 16,
+          "false_per_week": 0.3125
+        },
+        "outage": {
+          "crossings": 7,
+          "timely": 7,
+          "late": 0,
+          "missed": 0,
+          "distinct_6_24": 7,
+          "alerts": 11,
+          "false_episodes": 4,
+          "no_next_24h": 4,
+          "weeks": 16,
+          "false_per_week": 0.25
+        }
+      }
+    },
+    {
+      "candidate": {
+        "days": 5,
+        "hours": 12
+      },
+      "summary": {
+        "ordinary": {
+          "crossings": 0,
+          "timely": 0,
+          "late": 0,
+          "missed": 0,
+          "distinct_6_24": 0,
+          "alerts": 6,
+          "false_episodes": 6,
+          "no_next_24h": 6,
+          "weeks": 16,
+          "false_per_week": 0.375
+        },
+        "heavy": {
+          "crossings": 108,
+          "timely": 93,
+          "late": 10,
+          "missed": 5,
+          "distinct_6_24": 50,
+          "alerts": 106,
+          "false_episodes": 0,
+          "no_next_24h": 22,
+          "weeks": 16,
+          "false_per_week": 0.0
+        },
+        "moderate": {
+          "crossings": 94,
+          "timely": 93,
+          "late": 1,
+          "missed": 0,
+          "distinct_6_24": 63,
+          "alerts": 153,
+          "false_episodes": 2,
+          "no_next_24h": 31,
+          "weeks": 16,
+          "false_per_week": 0.125
+        },
+        "outage": {
+          "crossings": 7,
+          "timely": 7,
+          "late": 0,
+          "missed": 0,
+          "distinct_6_24": 7,
+          "alerts": 11,
+          "false_episodes": 4,
+          "no_next_24h": 4,
+          "weeks": 16,
+          "false_per_week": 0.25
+        }
+      }
+    },
+    {
+      "candidate": {
+        "days": 2,
+        "hours": 16
+      },
+      "summary": {
+        "ordinary": {
+          "crossings": 0,
+          "timely": 0,
+          "late": 0,
+          "missed": 0,
+          "distinct_6_24": 0,
+          "alerts": 6,
+          "false_episodes": 6,
+          "no_next_24h": 6,
+          "weeks": 16,
+          "false_per_week": 0.375
+        },
+        "heavy": {
+          "crossings": 108,
+          "timely": 102,
+          "late": 5,
+          "missed": 1,
+          "distinct_6_24": 65,
+          "alerts": 130,
+          "false_episodes": 0,
+          "no_next_24h": 20,
+          "weeks": 16,
+          "false_per_week": 0.0
+        },
+        "moderate": {
+          "crossings": 94,
+          "timely": 94,
+          "late": 0,
+          "missed": 0,
+          "distinct_6_24": 80,
+          "alerts": 201,
+          "false_episodes": 3,
+          "no_next_24h": 57,
+          "weeks": 16,
+          "false_per_week": 0.1875
+        },
+        "outage": {
+          "crossings": 7,
+          "timely": 7,
+          "late": 0,
+          "missed": 0,
+          "distinct_6_24": 7,
+          "alerts": 11,
+          "false_episodes": 4,
+          "no_next_24h": 4,
+          "weeks": 16,
+          "false_per_week": 0.25
+        }
+      }
+    },
+    {
+      "candidate": {
+        "days": 3,
+        "hours": 16
+      },
+      "summary": {
+        "ordinary": {
+          "crossings": 0,
+          "timely": 0,
+          "late": 0,
+          "missed": 0,
+          "distinct_6_24": 0,
+          "alerts": 6,
+          "false_episodes": 6,
+          "no_next_24h": 6,
+          "weeks": 16,
+          "false_per_week": 0.375
+        },
+        "heavy": {
+          "crossings": 108,
+          "timely": 107,
+          "late": 1,
+          "missed": 0,
+          "distinct_6_24": 76,
+          "alerts": 162,
+          "false_episodes": 0,
+          "no_next_24h": 26,
+          "weeks": 16,
+          "false_per_week": 0.0
+        },
+        "moderate": {
+          "crossings": 94,
+          "timely": 93,
+          "late": 1,
+          "missed": 0,
+          "distinct_6_24": 75,
+          "alerts": 193,
+          "false_episodes": 5,
+          "no_next_24h": 52,
+          "weeks": 16,
+          "false_per_week": 0.3125
+        },
+        "outage": {
+          "crossings": 7,
+          "timely": 7,
+          "late": 0,
+          "missed": 0,
+          "distinct_6_24": 7,
+          "alerts": 11,
+          "false_episodes": 4,
+          "no_next_24h": 4,
+          "weeks": 16,
+          "false_per_week": 0.25
+        }
+      }
+    },
+    {
+      "candidate": {
+        "days": 4,
+        "hours": 16
+      },
+      "summary": {
+        "ordinary": {
+          "crossings": 0,
+          "timely": 0,
+          "late": 0,
+          "missed": 0,
+          "distinct_6_24": 0,
+          "alerts": 6,
+          "false_episodes": 6,
+          "no_next_24h": 6,
+          "weeks": 16,
+          "false_per_week": 0.375
+        },
+        "heavy": {
+          "crossings": 108,
+          "timely": 104,
+          "late": 3,
+          "missed": 1,
+          "distinct_6_24": 72,
+          "alerts": 152,
+          "false_episodes": 0,
+          "no_next_24h": 26,
+          "weeks": 16,
+          "false_per_week": 0.0
+        },
+        "moderate": {
+          "crossings": 94,
+          "timely": 94,
+          "late": 0,
+          "missed": 0,
+          "distinct_6_24": 73,
+          "alerts": 177,
+          "false_episodes": 4,
+          "no_next_24h": 44,
+          "weeks": 16,
+          "false_per_week": 0.25
+        },
+        "outage": {
+          "crossings": 7,
+          "timely": 7,
+          "late": 0,
+          "missed": 0,
+          "distinct_6_24": 7,
+          "alerts": 11,
+          "false_episodes": 4,
+          "no_next_24h": 4,
+          "weeks": 16,
+          "false_per_week": 0.25
+        }
+      }
+    },
+    {
+      "candidate": {
+        "days": 5,
+        "hours": 16
+      },
+      "summary": {
+        "ordinary": {
+          "crossings": 0,
+          "timely": 0,
+          "late": 0,
+          "missed": 0,
+          "distinct_6_24": 0,
+          "alerts": 6,
+          "false_episodes": 6,
+          "no_next_24h": 6,
+          "weeks": 16,
+          "false_per_week": 0.375
+        },
+        "heavy": {
+          "crossings": 108,
+          "timely": 97,
+          "late": 7,
+          "missed": 4,
+          "distinct_6_24": 55,
+          "alerts": 119,
+          "false_episodes": 0,
+          "no_next_24h": 22,
+          "weeks": 16,
+          "false_per_week": 0.0
+        },
+        "moderate": {
+          "crossings": 94,
+          "timely": 93,
+          "late": 1,
+          "missed": 0,
+          "distinct_6_24": 63,
+          "alerts": 158,
+          "false_episodes": 3,
+          "no_next_24h": 36,
+          "weeks": 16,
+          "false_per_week": 0.1875
+        },
+        "outage": {
+          "crossings": 7,
+          "timely": 7,
+          "late": 0,
+          "missed": 0,
+          "distinct_6_24": 7,
+          "alerts": 11,
+          "false_episodes": 4,
+          "no_next_24h": 4,
+          "weeks": 16,
+          "false_per_week": 0.25
+        }
+      }
+    },
+    {
+      "candidate": {
+        "days": 2,
+        "hours": 20
+      },
+      "summary": {
+        "ordinary": {
+          "crossings": 0,
+          "timely": 0,
+          "late": 0,
+          "missed": 0,
+          "distinct_6_24": 0,
+          "alerts": 6,
+          "false_episodes": 6,
+          "no_next_24h": 6,
+          "weeks": 16,
+          "false_per_week": 0.375
+        },
+        "heavy": {
+          "crossings": 108,
+          "timely": 37,
+          "late": 6,
+          "missed": 65,
+          "distinct_6_24": 22,
+          "alerts": 37,
+          "false_episodes": 0,
+          "no_next_24h": 3,
+          "weeks": 16,
+          "false_per_week": 0.0
+        },
+        "moderate": {
+          "crossings": 94,
+          "timely": 61,
+          "late": 3,
+          "missed": 30,
+          "distinct_6_24": 40,
+          "alerts": 81,
+          "false_episodes": 2,
+          "no_next_24h": 17,
+          "weeks": 16,
+          "false_per_week": 0.125
+        },
+        "outage": {
+          "crossings": 7,
+          "timely": 7,
+          "late": 0,
+          "missed": 0,
+          "distinct_6_24": 7,
+          "alerts": 11,
+          "false_episodes": 4,
+          "no_next_24h": 4,
+          "weeks": 16,
+          "false_per_week": 0.25
+        }
+      }
+    },
+    {
+      "candidate": {
+        "days": 3,
+        "hours": 20
+      },
+      "summary": {
+        "ordinary": {
+          "crossings": 0,
+          "timely": 0,
+          "late": 0,
+          "missed": 0,
+          "distinct_6_24": 0,
+          "alerts": 6,
+          "false_episodes": 6,
+          "no_next_24h": 6,
+          "weeks": 16,
+          "false_per_week": 0.375
+        },
+        "heavy": {
+          "crossings": 108,
+          "timely": 83,
+          "late": 5,
+          "missed": 20,
+          "distinct_6_24": 48,
+          "alerts": 84,
+          "false_episodes": 0,
+          "no_next_24h": 10,
+          "weeks": 16,
+          "false_per_week": 0.0
+        },
+        "moderate": {
+          "crossings": 94,
+          "timely": 87,
+          "late": 2,
+          "missed": 5,
+          "distinct_6_24": 67,
+          "alerts": 157,
+          "false_episodes": 2,
+          "no_next_24h": 33,
+          "weeks": 16,
+          "false_per_week": 0.125
+        },
+        "outage": {
+          "crossings": 7,
+          "timely": 7,
+          "late": 0,
+          "missed": 0,
+          "distinct_6_24": 7,
+          "alerts": 11,
+          "false_episodes": 4,
+          "no_next_24h": 4,
+          "weeks": 16,
+          "false_per_week": 0.25
+        }
+      }
+    },
+    {
+      "candidate": {
+        "days": 4,
+        "hours": 20
+      },
+      "summary": {
+        "ordinary": {
+          "crossings": 0,
+          "timely": 0,
+          "late": 0,
+          "missed": 0,
+          "distinct_6_24": 0,
+          "alerts": 6,
+          "false_episodes": 6,
+          "no_next_24h": 6,
+          "weeks": 16,
+          "false_per_week": 0.375
+        },
+        "heavy": {
+          "crossings": 108,
+          "timely": 106,
+          "late": 1,
+          "missed": 1,
+          "distinct_6_24": 69,
+          "alerts": 127,
+          "false_episodes": 0,
+          "no_next_24h": 18,
+          "weeks": 16,
+          "false_per_week": 0.0
+        },
+        "moderate": {
+          "crossings": 94,
+          "timely": 94,
+          "late": 0,
+          "missed": 0,
+          "distinct_6_24": 73,
+          "alerts": 188,
+          "false_episodes": 4,
+          "no_next_24h": 43,
+          "weeks": 16,
+          "false_per_week": 0.25
+        },
+        "outage": {
+          "crossings": 7,
+          "timely": 7,
+          "late": 0,
+          "missed": 0,
+          "distinct_6_24": 7,
+          "alerts": 11,
+          "false_episodes": 4,
+          "no_next_24h": 4,
+          "weeks": 16,
+          "false_per_week": 0.25
+        }
+      }
+    },
+    {
+      "candidate": {
+        "days": 5,
+        "hours": 20
+      },
+      "summary": {
+        "ordinary": {
+          "crossings": 0,
+          "timely": 0,
+          "late": 0,
+          "missed": 0,
+          "distinct_6_24": 0,
+          "alerts": 6,
+          "false_episodes": 6,
+          "no_next_24h": 6,
+          "weeks": 16,
+          "false_per_week": 0.375
+        },
+        "heavy": {
+          "crossings": 108,
+          "timely": 107,
+          "late": 1,
+          "missed": 0,
+          "distinct_6_24": 77,
+          "alerts": 153,
+          "false_episodes": 0,
+          "no_next_24h": 21,
+          "weeks": 16,
+          "false_per_week": 0.0
+        },
+        "moderate": {
+          "crossings": 94,
+          "timely": 94,
+          "late": 0,
+          "missed": 0,
+          "distinct_6_24": 76,
+          "alerts": 196,
+          "false_episodes": 5,
+          "no_next_24h": 47,
+          "weeks": 16,
+          "false_per_week": 0.3125
+        },
+        "outage": {
+          "crossings": 7,
+          "timely": 7,
+          "late": 0,
+          "missed": 0,
+          "distinct_6_24": 7,
+          "alerts": 11,
+          "false_episodes": 4,
+          "no_next_24h": 4,
+          "weeks": 16,
+          "false_per_week": 0.25
+        }
+      }
+    }
+  ],
+  "hashes": {
+    "scripts/study_warning_history.py": "da3885d23889958e721914a864e6acfc2e6cde5e7997b2f95994da90c7b68bee",
+    "scripts/evaluate_crossing_risk_followup.py": "0276a3ea2b30b54c54a73242cce3dcacd37b092649033a8863b66d4e430e9cfe",
+    "params.yaml": "e41e924074d26eac788bbe3ad9c6b2f79931a2fb14a4d3f06a7cb56f6a969931",
+    "config/tank.yaml": "a3e7e466bb80a8f2fd259f9d17bd6ceffe3545d18a27722881aa88c25112caee",
+    "reports/success/16_development_crossing_risk_v2_protocol_20261210.json": "7060b6479222b05d8b115aafe8a3fde4b2ea50f4ef451219d026be4073374fd9",
+    "src/wlm/models/rules.py": "e3a2776714432b43f5b31f65d9eb46be149932b6db673e1e36aaa656fa6a13f2",
+    "src/wlm/features/anomaly.py": "3a7074e2ed0f8958e66f3d6f1c0206a04f4722006a52274afc064edd3271c1ef",
+    "src/wlm/data/generator.py": "0024180b9a8f7a2b58e9bdafb8bb555cde4c22db38d0b4edea92f2bab4f086f3",
+    "src/wlm/features/forecasting.py": "8bf9591c44ca39edb7273cea345a2eea76016278650b22710edbbb459e8d2486",
+    "src/wlm/training/evaluate_early_warning.py": "c5b4a474f7ca6b8c5cf253c59b0a5efa6aac1b8eab5964a10bd8b7eb92d812af",
+    "v2": "1920951638c0a99b6ff6618f0172b37999373e9618f452b2325a7c78261cff6b"
+  },
+  "stages": {
+    "calibrate": [
+      "2029-01-01",
+      821000,
+      4
+    ],
+    "evaluate": [
+      "2029-04-01",
+      822000,
+      6
+    ]
+  },
+  "scenarios": [
+    "ordinary",
+    "heavy",
+    "moderate",
+    "outage"
+  ],
+  "threshold": 0.9002503641550772,
+  "baseline": {
+    "ordinary": {
+      "crossings": 0,
+      "timely": 0,
+      "late": 0,
+      "missed": 0,
+      "distinct_6_24": 0,
+      "alerts": 6,
+      "false_episodes": 6,
+      "no_next_24h": 6,
+      "weeks": 16,
+      "false_per_week": 0.375
+    },
+    "heavy": {
+      "crossings": 108,
+      "timely": 85,
+      "late": 12,
+      "missed": 11,
+      "distinct_6_24": 37,
+      "alerts": 88,
+      "false_episodes": 0,
+      "no_next_24h": 21,
+      "weeks": 16,
+      "false_per_week": 0.0
+    },
+    "moderate": {
+      "crossings": 94,
+      "timely": 91,
+      "late": 3,
+      "missed": 0,
+      "distinct_6_24": 60,
+      "alerts": 144,
+      "false_episodes": 2,
+      "no_next_24h": 27,
+      "weeks": 16,
+      "false_per_week": 0.125
+    },
+    "outage": {
+      "crossings": 7,
+      "timely": 7,
+      "late": 0,
+      "missed": 0,
+      "distinct_6_24": 7,
+      "alerts": 11,
+      "false_episodes": 4,
+      "no_next_24h": 4,
+      "weeks": 16,
+      "false_per_week": 0.25
+    }
+  },
+  "ordinary_budget": 1,
+  "required_lead_hours": 6,
+  "selection": "Require ordinary budget and no ordinary or outage timely loss. Maximize heavy timely then distinct matches. Minimize moderate false episodes then heavy alerts. Prefer more days and shorter horizon on ties."
+}

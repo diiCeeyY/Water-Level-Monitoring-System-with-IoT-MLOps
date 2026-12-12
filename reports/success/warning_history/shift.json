@@ -1,0 +1,4267 @@
+{
+  "shift_at": "2029-07-10T00:00:00+00:00",
+  "choice": {
+    "days": 2,
+    "hours": 12
+  },
+  "hashes": {
+    "scripts/study_warning_history.py": "da3885d23889958e721914a864e6acfc2e6cde5e7997b2f95994da90c7b68bee",
+    "scripts/evaluate_crossing_risk_followup.py": "0276a3ea2b30b54c54a73242cce3dcacd37b092649033a8863b66d4e430e9cfe",
+    "params.yaml": "e41e924074d26eac788bbe3ad9c6b2f79931a2fb14a4d3f06a7cb56f6a969931",
+    "config/tank.yaml": "a3e7e466bb80a8f2fd259f9d17bd6ceffe3545d18a27722881aa88c25112caee",
+    "reports/success/16_development_crossing_risk_v2_protocol_20261210.json": "7060b6479222b05d8b115aafe8a3fde4b2ea50f4ef451219d026be4073374fd9",
+    "src/wlm/models/rules.py": "e3a2776714432b43f5b31f65d9eb46be149932b6db673e1e36aaa656fa6a13f2",
+    "src/wlm/features/anomaly.py": "3a7074e2ed0f8958e66f3d6f1c0206a04f4722006a52274afc064edd3271c1ef",
+    "src/wlm/data/generator.py": "0024180b9a8f7a2b58e9bdafb8bb555cde4c22db38d0b4edea92f2bab4f086f3",
+    "src/wlm/features/forecasting.py": "8bf9591c44ca39edb7273cea345a2eea76016278650b22710edbbb459e8d2486",
+    "src/wlm/training/evaluate_early_warning.py": "c5b4a474f7ca6b8c5cf253c59b0a5efa6aac1b8eab5964a10bd8b7eb92d812af",
+    "v2": "1920951638c0a99b6ff6618f0172b37999373e9618f452b2325a7c78261cff6b"
+  },
+  "runs": [
+    {
+      "path": "baseline",
+      "seed": 823000,
+      "scenario": "abrupt_shift",
+      "crossings": 27,
+      "timely": 15,
+      "late": 5,
+      "missed": 7,
+      "distinct_6_24": 10,
+      "alerts": 20,
+      "false_episodes": 0,
+      "no_next_24h": 3,
+      "decisions": [
+        {
+          "time": "2029-07-09T07:45:00+00:00",
+          "history": false,
+          "v2_score": 0.9015346383287508,
+          "in_window": false,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-10T06:30:00+00:00",
+          "history": false,
+          "v2_score": 0.9041663525210033,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-12T07:45:00+00:00",
+          "history": false,
+          "v2_score": 0.9847297976954476,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-13T15:30:00+00:00",
+          "history": false,
+          "v2_score": 0.9346304922207195,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-18T07:45:00+00:00",
+          "history": false,
+          "v2_score": 0.9232216212057134,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-18T17:30:00+00:00",
+          "history": false,
+          "v2_score": 0.9896948166297093,
+          "in_window": true,
+          "future_24h": false
+        },
+        {
+          "time": "2029-07-19T19:45:00+00:00",
+          "history": false,
+          "v2_score": 0.9038211042622616,
+          "in_window": true,
+          "future_24h": false
+        },
+        {
+          "time": "2029-07-20T19:30:00+00:00",
+          "history": false,
+          "v2_score": 0.9970983806726994,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-23T08:15:00+00:00",
+          "history": false,
+          "v2_score": 0.9982882558105712,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-23T20:15:00+00:00",
+          "history": false,
+          "v2_score": 0.9175819647530659,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-24T08:00:00+00:00",
+          "history": false,
+          "v2_score": 0.9948521343497507,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-24T17:00:00+00:00",
+          "history": false,
+          "v2_score": 0.9300337457379383,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-25T08:30:00+00:00",
+          "history": false,
+          "v2_score": 0.9974213565987065,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-25T15:30:00+00:00",
+          "history": false,
+          "v2_score": 0.9857469281246487,
+          "in_window": true,
+          "future_24h": false
+        },
+        {
+          "time": "2029-07-29T21:30:00+00:00",
+          "history": false,
+          "v2_score": 0.9759559749280217,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-30T08:15:00+00:00",
+          "history": false,
+          "v2_score": 0.9843424693335624,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-30T18:30:00+00:00",
+          "history": false,
+          "v2_score": 0.9050842061498958,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-31T07:45:00+00:00",
+          "history": false,
+          "v2_score": 0.9202832279006614,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-08-03T19:45:00+00:00",
+          "history": false,
+          "v2_score": 0.9306614612767676,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-08-06T07:45:00+00:00",
+          "history": false,
+          "v2_score": 0.9376114301484961,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-08-06T15:30:00+00:00",
+          "history": false,
+          "v2_score": 0.965357886160743,
+          "in_window": true,
+          "future_24h": true
+        }
+      ],
+      "matches": [
+        {
+          "crossing_time": "2029-07-10T06:57:00+00:00",
+          "first_alert_time": "2029-07-09T07:45:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 23.2,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-12T08:34:00+00:00",
+          "first_alert_time": "2029-07-12T07:45:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 0.82,
+          "meets_6h": false
+        },
+        {
+          "crossing_time": "2029-07-13T10:34:00+00:00",
+          "first_alert_time": "2029-07-12T07:45:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 26.82,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-14T07:37:00+00:00",
+          "first_alert_time": "2029-07-12T07:45:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 47.87,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-15T20:11:00+00:00",
+          "first_alert_time": null,
+          "first_alert_type": "NONE",
+          "lead_hours": null,
+          "meets_6h": false
+        },
+        {
+          "crossing_time": "2029-07-16T08:10:00+00:00",
+          "first_alert_time": null,
+          "first_alert_type": "NONE",
+          "lead_hours": null,
+          "meets_6h": false
+        },
+        {
+          "crossing_time": "2029-07-17T20:03:00+00:00",
+          "first_alert_time": null,
+          "first_alert_type": "NONE",
+          "lead_hours": null,
+          "meets_6h": false
+        },
+        {
+          "crossing_time": "2029-07-18T08:19:00+00:00",
+          "first_alert_time": "2029-07-18T07:45:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 0.57,
+          "meets_6h": false
+        },
+        {
+          "crossing_time": "2029-07-19T19:05:00+00:00",
+          "first_alert_time": "2029-07-18T07:45:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 35.33,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-20T20:12:00+00:00",
+          "first_alert_time": "2029-07-19T19:45:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 24.45,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-21T08:03:00+00:00",
+          "first_alert_time": "2029-07-19T19:45:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 36.3,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-22T21:01:00+00:00",
+          "first_alert_time": null,
+          "first_alert_type": "NONE",
+          "lead_hours": null,
+          "meets_6h": false
+        },
+        {
+          "crossing_time": "2029-07-23T09:34:00+00:00",
+          "first_alert_time": "2029-07-23T08:15:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 1.32,
+          "meets_6h": false
+        },
+        {
+          "crossing_time": "2029-07-23T21:00:00+00:00",
+          "first_alert_time": "2029-07-23T08:15:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 12.75,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-24T08:31:00+00:00",
+          "first_alert_time": "2029-07-23T08:15:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 24.27,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-25T08:40:00+00:00",
+          "first_alert_time": "2029-07-23T20:15:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 36.42,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-26T19:16:00+00:00",
+          "first_alert_time": "2029-07-25T08:30:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 34.77,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-27T18:22:00+00:00",
+          "first_alert_time": null,
+          "first_alert_type": "NONE",
+          "lead_hours": null,
+          "meets_6h": false
+        },
+        {
+          "crossing_time": "2029-07-28T08:20:00+00:00",
+          "first_alert_time": null,
+          "first_alert_type": "NONE",
+          "lead_hours": null,
+          "meets_6h": false
+        },
+        {
+          "crossing_time": "2029-07-30T08:35:00+00:00",
+          "first_alert_time": "2029-07-29T21:30:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 11.08,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-30T19:04:00+00:00",
+          "first_alert_time": "2029-07-29T21:30:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 21.57,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-31T07:54:00+00:00",
+          "first_alert_time": "2029-07-29T21:30:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 34.4,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-08-01T20:06:00+00:00",
+          "first_alert_time": "2029-07-31T07:45:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 36.35,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-08-02T08:38:00+00:00",
+          "first_alert_time": null,
+          "first_alert_type": "NONE",
+          "lead_hours": null,
+          "meets_6h": false
+        },
+        {
+          "crossing_time": "2029-08-03T20:43:00+00:00",
+          "first_alert_time": "2029-08-03T19:45:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 0.97,
+          "meets_6h": false
+        },
+        {
+          "crossing_time": "2029-08-04T18:16:00+00:00",
+          "first_alert_time": "2029-08-03T19:45:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 22.52,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-08-06T08:03:00+00:00",
+          "first_alert_time": "2029-08-06T07:45:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 0.3,
+          "meets_6h": false
+        }
+      ],
+      "distinct_pairs": [
+        [
+          "2029-07-09T07:45:00+00:00",
+          "2029-07-10T06:57:00+00:00"
+        ],
+        [
+          "2029-07-13T15:30:00+00:00",
+          "2029-07-14T07:37:00+00:00"
+        ],
+        [
+          "2029-07-20T19:30:00+00:00",
+          "2029-07-21T08:03:00+00:00"
+        ],
+        [
+          "2029-07-23T08:15:00+00:00",
+          "2029-07-23T21:00:00+00:00"
+        ],
+        [
+          "2029-07-23T20:15:00+00:00",
+          "2029-07-24T08:31:00+00:00"
+        ],
+        [
+          "2029-07-24T17:00:00+00:00",
+          "2029-07-25T08:40:00+00:00"
+        ],
+        [
+          "2029-07-29T21:30:00+00:00",
+          "2029-07-30T08:35:00+00:00"
+        ],
+        [
+          "2029-07-30T08:15:00+00:00",
+          "2029-07-30T19:04:00+00:00"
+        ],
+        [
+          "2029-07-30T18:30:00+00:00",
+          "2029-07-31T07:54:00+00:00"
+        ],
+        [
+          "2029-08-03T19:45:00+00:00",
+          "2029-08-04T18:16:00+00:00"
+        ]
+      ]
+    },
+    {
+      "path": "combined",
+      "seed": 823000,
+      "scenario": "abrupt_shift",
+      "crossings": 27,
+      "timely": 26,
+      "late": 1,
+      "missed": 0,
+      "distinct_6_24": 25,
+      "alerts": 46,
+      "false_episodes": 0,
+      "no_next_24h": 6,
+      "decisions": [
+        {
+          "time": "2029-07-09T07:45:00+00:00",
+          "history": false,
+          "v2_score": 0.9015346383287508,
+          "in_window": false,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-10T06:30:00+00:00",
+          "history": false,
+          "v2_score": 0.9041663525210033,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-12T07:45:00+00:00",
+          "history": false,
+          "v2_score": 0.9847297976954476,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-13T15:30:00+00:00",
+          "history": false,
+          "v2_score": 0.9346304922207195,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-14T01:15:00+00:00",
+          "history": true,
+          "v2_score": 0.07612253411540429,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-15T02:00:00+00:00",
+          "history": true,
+          "v2_score": 0.10910570475583595,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-15T19:45:00+00:00",
+          "history": true,
+          "v2_score": 0.59247918667914,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-17T01:00:00+00:00",
+          "history": true,
+          "v2_score": 0.09922787869161802,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-18T00:30:00+00:00",
+          "history": true,
+          "v2_score": 0.06403945292049965,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-18T07:45:00+00:00",
+          "history": false,
+          "v2_score": 0.9232216212057134,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-18T17:30:00+00:00",
+          "history": false,
+          "v2_score": 0.9896948166297093,
+          "in_window": true,
+          "future_24h": false
+        },
+        {
+          "time": "2029-07-19T08:15:00+00:00",
+          "history": true,
+          "v2_score": 0.18931981302504805,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-19T19:45:00+00:00",
+          "history": false,
+          "v2_score": 0.9038211042622616,
+          "in_window": true,
+          "future_24h": false
+        },
+        {
+          "time": "2029-07-20T08:15:00+00:00",
+          "history": true,
+          "v2_score": 0.01911778982417145,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-20T19:30:00+00:00",
+          "history": false,
+          "v2_score": 0.9970983806726994,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-22T01:15:00+00:00",
+          "history": true,
+          "v2_score": 0.09507312439874106,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-22T08:15:00+00:00",
+          "history": true,
+          "v2_score": 0.09278151119326715,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-22T20:15:00+00:00",
+          "history": true,
+          "v2_score": 0.7328737331527851,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-23T08:15:00+00:00",
+          "history": true,
+          "v2_score": 0.9982882558105712,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-23T20:15:00+00:00",
+          "history": false,
+          "v2_score": 0.9175819647530659,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-24T08:00:00+00:00",
+          "history": false,
+          "v2_score": 0.9948521343497507,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-24T17:00:00+00:00",
+          "history": false,
+          "v2_score": 0.9300337457379383,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-25T00:15:00+00:00",
+          "history": true,
+          "v2_score": 0.10203373666074432,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-25T08:15:00+00:00",
+          "history": true,
+          "v2_score": 0.8950161960089917,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-25T17:30:00+00:00",
+          "history": false,
+          "v2_score": 0.9661857546422923,
+          "in_window": true,
+          "future_24h": false
+        },
+        {
+          "time": "2029-07-26T08:15:00+00:00",
+          "history": true,
+          "v2_score": 0.08443660741987122,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-27T01:00:00+00:00",
+          "history": true,
+          "v2_score": 0.04977090337783749,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-27T08:15:00+00:00",
+          "history": true,
+          "v2_score": 0.01619865749071135,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-28T01:00:00+00:00",
+          "history": true,
+          "v2_score": 0.06100387070308974,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-28T07:30:00+00:00",
+          "history": true,
+          "v2_score": 0.1654172521472836,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-29T07:30:00+00:00",
+          "history": true,
+          "v2_score": 0.02028921114005442,
+          "in_window": true,
+          "future_24h": false
+        },
+        {
+          "time": "2029-07-29T20:45:00+00:00",
+          "history": true,
+          "v2_score": 0.32207617730528465,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-30T07:30:00+00:00",
+          "history": true,
+          "v2_score": 0.18557997664676282,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-30T18:30:00+00:00",
+          "history": false,
+          "v2_score": 0.9050842061498958,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-31T07:15:00+00:00",
+          "history": true,
+          "v2_score": 0.6455292304376502,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-08-01T07:15:00+00:00",
+          "history": true,
+          "v2_score": 0.07900170752042628,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-08-02T00:30:00+00:00",
+          "history": true,
+          "v2_score": 0.03228739707665828,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-08-02T07:15:00+00:00",
+          "history": true,
+          "v2_score": 0.02354981849860993,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-08-03T01:30:00+00:00",
+          "history": true,
+          "v2_score": 0.08378470940271815,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-08-03T07:30:00+00:00",
+          "history": true,
+          "v2_score": 4.646769001425888e-05,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-08-03T19:45:00+00:00",
+          "history": false,
+          "v2_score": 0.9306614612767676,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-08-04T08:15:00+00:00",
+          "history": true,
+          "v2_score": 0.09419483302466262,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-08-05T01:15:00+00:00",
+          "history": true,
+          "v2_score": 0.0872661225272778,
+          "in_window": true,
+          "future_24h": false
+        },
+        {
+          "time": "2029-08-05T07:15:00+00:00",
+          "history": true,
+          "v2_score": 0.048703501127214006,
+          "in_window": true,
+          "future_24h": false
+        },
+        {
+          "time": "2029-08-05T20:45:00+00:00",
+          "history": true,
+          "v2_score": 0.2004680440496311,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-08-06T07:15:00+00:00",
+          "history": true,
+          "v2_score": 0.15487978238346925,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-08-06T15:30:00+00:00",
+          "history": false,
+          "v2_score": 0.965357886160743,
+          "in_window": true,
+          "future_24h": true
+        }
+      ],
+      "matches": [
+        {
+          "crossing_time": "2029-07-10T06:57:00+00:00",
+          "first_alert_time": "2029-07-09T07:45:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 23.2,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-12T08:34:00+00:00",
+          "first_alert_time": "2029-07-12T07:45:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 0.82,
+          "meets_6h": false
+        },
+        {
+          "crossing_time": "2029-07-13T10:34:00+00:00",
+          "first_alert_time": "2029-07-12T07:45:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 26.82,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-14T07:37:00+00:00",
+          "first_alert_time": "2029-07-12T07:45:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 47.87,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-15T20:11:00+00:00",
+          "first_alert_time": "2029-07-14T01:15:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 42.93,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-16T08:10:00+00:00",
+          "first_alert_time": "2029-07-15T02:00:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 30.17,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-17T20:03:00+00:00",
+          "first_alert_time": "2029-07-17T01:00:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 19.05,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-18T08:19:00+00:00",
+          "first_alert_time": "2029-07-17T01:00:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 31.32,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-19T19:05:00+00:00",
+          "first_alert_time": "2029-07-18T00:30:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 42.58,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-20T20:12:00+00:00",
+          "first_alert_time": "2029-07-19T08:15:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 35.95,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-21T08:03:00+00:00",
+          "first_alert_time": "2029-07-19T08:15:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 47.8,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-22T21:01:00+00:00",
+          "first_alert_time": "2029-07-22T01:15:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 19.77,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-23T09:34:00+00:00",
+          "first_alert_time": "2029-07-22T01:15:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 32.32,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-23T21:00:00+00:00",
+          "first_alert_time": "2029-07-22T01:15:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 43.75,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-24T08:31:00+00:00",
+          "first_alert_time": "2029-07-22T20:15:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 36.27,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-25T08:40:00+00:00",
+          "first_alert_time": "2029-07-23T20:15:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 36.42,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-26T19:16:00+00:00",
+          "first_alert_time": "2029-07-25T00:15:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 43.02,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-27T18:22:00+00:00",
+          "first_alert_time": "2029-07-26T08:15:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 34.12,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-28T08:20:00+00:00",
+          "first_alert_time": "2029-07-27T01:00:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 31.33,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-30T08:35:00+00:00",
+          "first_alert_time": "2029-07-29T07:30:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 25.08,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-30T19:04:00+00:00",
+          "first_alert_time": "2029-07-29T07:30:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 35.57,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-31T07:54:00+00:00",
+          "first_alert_time": "2029-07-29T20:45:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 35.15,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-08-01T20:06:00+00:00",
+          "first_alert_time": "2029-07-31T07:15:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 36.85,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-08-02T08:38:00+00:00",
+          "first_alert_time": "2029-08-01T07:15:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 25.38,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-08-03T20:43:00+00:00",
+          "first_alert_time": "2029-08-02T00:30:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 44.22,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-08-04T18:16:00+00:00",
+          "first_alert_time": "2029-08-03T01:30:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 40.77,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-08-06T08:03:00+00:00",
+          "first_alert_time": "2029-08-04T08:15:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 47.8,
+          "meets_6h": true
+        }
+      ],
+      "distinct_pairs": [
+        [
+          "2029-07-09T07:45:00+00:00",
+          "2029-07-10T06:57:00+00:00"
+        ],
+        [
+          "2029-07-13T15:30:00+00:00",
+          "2029-07-14T07:37:00+00:00"
+        ],
+        [
+          "2029-07-15T02:00:00+00:00",
+          "2029-07-15T20:11:00+00:00"
+        ],
+        [
+          "2029-07-15T19:45:00+00:00",
+          "2029-07-16T08:10:00+00:00"
+        ],
+        [
+          "2029-07-17T01:00:00+00:00",
+          "2029-07-17T20:03:00+00:00"
+        ],
+        [
+          "2029-07-18T00:30:00+00:00",
+          "2029-07-18T08:19:00+00:00"
+        ],
+        [
+          "2029-07-19T08:15:00+00:00",
+          "2029-07-19T19:05:00+00:00"
+        ],
+        [
+          "2029-07-20T08:15:00+00:00",
+          "2029-07-20T20:12:00+00:00"
+        ],
+        [
+          "2029-07-20T19:30:00+00:00",
+          "2029-07-21T08:03:00+00:00"
+        ],
+        [
+          "2029-07-22T01:15:00+00:00",
+          "2029-07-22T21:01:00+00:00"
+        ],
+        [
+          "2029-07-22T20:15:00+00:00",
+          "2029-07-23T09:34:00+00:00"
+        ],
+        [
+          "2029-07-23T08:15:00+00:00",
+          "2029-07-23T21:00:00+00:00"
+        ],
+        [
+          "2029-07-23T20:15:00+00:00",
+          "2029-07-24T08:31:00+00:00"
+        ],
+        [
+          "2029-07-24T17:00:00+00:00",
+          "2029-07-25T08:40:00+00:00"
+        ],
+        [
+          "2029-07-26T08:15:00+00:00",
+          "2029-07-26T19:16:00+00:00"
+        ],
+        [
+          "2029-07-27T01:00:00+00:00",
+          "2029-07-27T18:22:00+00:00"
+        ],
+        [
+          "2029-07-28T01:00:00+00:00",
+          "2029-07-28T08:20:00+00:00"
+        ],
+        [
+          "2029-07-29T20:45:00+00:00",
+          "2029-07-30T08:35:00+00:00"
+        ],
+        [
+          "2029-07-30T07:30:00+00:00",
+          "2029-07-30T19:04:00+00:00"
+        ],
+        [
+          "2029-07-30T18:30:00+00:00",
+          "2029-07-31T07:54:00+00:00"
+        ],
+        [
+          "2029-08-01T07:15:00+00:00",
+          "2029-08-01T20:06:00+00:00"
+        ],
+        [
+          "2029-08-02T00:30:00+00:00",
+          "2029-08-02T08:38:00+00:00"
+        ],
+        [
+          "2029-08-03T01:30:00+00:00",
+          "2029-08-03T20:43:00+00:00"
+        ],
+        [
+          "2029-08-03T19:45:00+00:00",
+          "2029-08-04T18:16:00+00:00"
+        ],
+        [
+          "2029-08-05T20:45:00+00:00",
+          "2029-08-06T08:03:00+00:00"
+        ]
+      ]
+    },
+    {
+      "path": "baseline",
+      "seed": 823001,
+      "scenario": "abrupt_shift",
+      "crossings": 22,
+      "timely": 17,
+      "late": 3,
+      "missed": 2,
+      "distinct_6_24": 5,
+      "alerts": 23,
+      "false_episodes": 0,
+      "no_next_24h": 8,
+      "decisions": [
+        {
+          "time": "2029-07-08T20:45:00+00:00",
+          "history": false,
+          "v2_score": 0.9082294659477954,
+          "in_window": false,
+          "future_24h": false
+        },
+        {
+          "time": "2029-07-10T06:30:00+00:00",
+          "history": false,
+          "v2_score": 0.9737780438472894,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-11T18:45:00+00:00",
+          "history": false,
+          "v2_score": 0.9172543802141162,
+          "in_window": true,
+          "future_24h": false
+        },
+        {
+          "time": "2029-07-15T15:45:00+00:00",
+          "history": false,
+          "v2_score": 0.9196644198180993,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-16T18:30:00+00:00",
+          "history": false,
+          "v2_score": 0.9989169768705902,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-17T08:45:00+00:00",
+          "history": false,
+          "v2_score": 0.9938239378992098,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-17T18:00:00+00:00",
+          "history": false,
+          "v2_score": 0.9495830956463424,
+          "in_window": true,
+          "future_24h": false
+        },
+        {
+          "time": "2029-07-19T09:00:00+00:00",
+          "history": false,
+          "v2_score": 0.9974772948972067,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-20T07:30:00+00:00",
+          "history": false,
+          "v2_score": 0.9596126303169504,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-21T14:30:00+00:00",
+          "history": false,
+          "v2_score": 0.9569827567231645,
+          "in_window": true,
+          "future_24h": false
+        },
+        {
+          "time": "2029-07-23T07:30:00+00:00",
+          "history": false,
+          "v2_score": 0.9758049389938843,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-23T17:30:00+00:00",
+          "history": false,
+          "v2_score": 0.974166240415312,
+          "in_window": true,
+          "future_24h": false
+        },
+        {
+          "time": "2029-07-25T08:00:00+00:00",
+          "history": false,
+          "v2_score": 0.9950511507143247,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-27T08:30:00+00:00",
+          "history": false,
+          "v2_score": 0.992451876206183,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-27T17:45:00+00:00",
+          "history": false,
+          "v2_score": 0.9808631029107807,
+          "in_window": true,
+          "future_24h": false
+        },
+        {
+          "time": "2029-07-28T07:00:00+00:00",
+          "history": false,
+          "v2_score": 0.9079830715281629,
+          "in_window": true,
+          "future_24h": false
+        },
+        {
+          "time": "2029-07-30T15:15:00+00:00",
+          "history": false,
+          "v2_score": 0.9316376864213445,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-31T17:30:00+00:00",
+          "history": false,
+          "v2_score": 0.910836740890474,
+          "in_window": true,
+          "future_24h": false
+        },
+        {
+          "time": "2029-08-02T08:30:00+00:00",
+          "history": false,
+          "v2_score": 0.9633257815765209,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-08-02T20:00:00+00:00",
+          "history": false,
+          "v2_score": 0.9811900697160718,
+          "in_window": true,
+          "future_24h": false
+        },
+        {
+          "time": "2029-08-04T07:30:00+00:00",
+          "history": false,
+          "v2_score": 0.9259014897869811,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-08-04T14:15:00+00:00",
+          "history": false,
+          "v2_score": 0.911849706536988,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-08-04T20:15:00+00:00",
+          "history": false,
+          "v2_score": 0.913334996685407,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-08-06T19:30:00+00:00",
+          "history": false,
+          "v2_score": 0.9726343654623976,
+          "in_window": true,
+          "future_24h": true
+        }
+      ],
+      "matches": [
+        {
+          "crossing_time": "2029-07-10T06:47:00+00:00",
+          "first_alert_time": "2029-07-08T20:45:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 34.03,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-11T14:30:00+00:00",
+          "first_alert_time": "2029-07-10T06:30:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 32.0,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-12T20:10:00+00:00",
+          "first_alert_time": "2029-07-11T18:45:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 25.42,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-13T18:50:00+00:00",
+          "first_alert_time": null,
+          "first_alert_type": "NONE",
+          "lead_hours": null,
+          "meets_6h": false
+        },
+        {
+          "crossing_time": "2029-07-14T07:48:00+00:00",
+          "first_alert_time": null,
+          "first_alert_type": "NONE",
+          "lead_hours": null,
+          "meets_6h": false
+        },
+        {
+          "crossing_time": "2029-07-15T18:10:00+00:00",
+          "first_alert_time": "2029-07-15T15:45:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 2.42,
+          "meets_6h": false
+        },
+        {
+          "crossing_time": "2029-07-16T18:41:00+00:00",
+          "first_alert_time": "2029-07-15T15:45:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 26.93,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-17T10:39:00+00:00",
+          "first_alert_time": "2029-07-15T15:45:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 42.9,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-18T20:21:00+00:00",
+          "first_alert_time": "2029-07-17T08:45:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 35.6,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-20T07:39:00+00:00",
+          "first_alert_time": "2029-07-19T09:00:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 22.65,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-21T08:15:00+00:00",
+          "first_alert_time": "2029-07-19T09:00:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 47.25,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-23T08:00:00+00:00",
+          "first_alert_time": "2029-07-21T14:30:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 41.5,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-25T08:22:00+00:00",
+          "first_alert_time": "2029-07-23T17:30:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 38.87,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-27T09:13:00+00:00",
+          "first_alert_time": "2029-07-27T08:30:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 0.72,
+          "meets_6h": false
+        },
+        {
+          "crossing_time": "2029-07-29T08:35:00+00:00",
+          "first_alert_time": "2029-07-27T17:45:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 38.83,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-30T17:44:00+00:00",
+          "first_alert_time": "2029-07-30T15:15:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 2.48,
+          "meets_6h": false
+        },
+        {
+          "crossing_time": "2029-07-31T17:29:00+00:00",
+          "first_alert_time": "2029-07-30T15:15:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 26.23,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-08-02T19:59:00+00:00",
+          "first_alert_time": "2029-08-02T08:30:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 11.48,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-08-04T08:26:00+00:00",
+          "first_alert_time": "2029-08-02T08:30:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 47.93,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-08-04T20:44:00+00:00",
+          "first_alert_time": "2029-08-04T07:30:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 13.23,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-08-05T09:43:00+00:00",
+          "first_alert_time": "2029-08-04T07:30:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 26.22,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-08-06T20:06:00+00:00",
+          "first_alert_time": "2029-08-04T20:15:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 47.85,
+          "meets_6h": true
+        }
+      ],
+      "distinct_pairs": [
+        [
+          "2029-07-16T18:30:00+00:00",
+          "2029-07-17T10:39:00+00:00"
+        ],
+        [
+          "2029-07-19T09:00:00+00:00",
+          "2029-07-20T07:39:00+00:00"
+        ],
+        [
+          "2029-08-02T08:30:00+00:00",
+          "2029-08-02T19:59:00+00:00"
+        ],
+        [
+          "2029-08-04T07:30:00+00:00",
+          "2029-08-04T20:44:00+00:00"
+        ],
+        [
+          "2029-08-04T14:15:00+00:00",
+          "2029-08-05T09:43:00+00:00"
+        ]
+      ]
+    },
+    {
+      "path": "combined",
+      "seed": 823001,
+      "scenario": "abrupt_shift",
+      "crossings": 22,
+      "timely": 22,
+      "late": 0,
+      "missed": 0,
+      "distinct_6_24": 15,
+      "alerts": 45,
+      "false_episodes": 0,
+      "no_next_24h": 14,
+      "decisions": [
+        {
+          "time": "2029-07-08T20:45:00+00:00",
+          "history": false,
+          "v2_score": 0.9082294659477954,
+          "in_window": false,
+          "future_24h": false
+        },
+        {
+          "time": "2029-07-10T06:30:00+00:00",
+          "history": false,
+          "v2_score": 0.9737780438472894,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-11T18:45:00+00:00",
+          "history": false,
+          "v2_score": 0.9172543802141162,
+          "in_window": true,
+          "future_24h": false
+        },
+        {
+          "time": "2029-07-13T08:15:00+00:00",
+          "history": true,
+          "v2_score": 0.16994349901760428,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-14T07:00:00+00:00",
+          "history": true,
+          "v2_score": 0.25111035650855174,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-15T07:00:00+00:00",
+          "history": true,
+          "v2_score": 0.07463933649055869,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-15T15:45:00+00:00",
+          "history": false,
+          "v2_score": 0.9196644198180993,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-16T06:15:00+00:00",
+          "history": true,
+          "v2_score": 0.0002232733184958757,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-16T18:30:00+00:00",
+          "history": false,
+          "v2_score": 0.9989169768705902,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-17T06:15:00+00:00",
+          "history": true,
+          "v2_score": 0.004471196348526651,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-17T18:00:00+00:00",
+          "history": false,
+          "v2_score": 0.9495830956463424,
+          "in_window": true,
+          "future_24h": false
+        },
+        {
+          "time": "2029-07-18T02:30:00+00:00",
+          "history": true,
+          "v2_score": 0.016384694276929217,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-18T08:30:00+00:00",
+          "history": true,
+          "v2_score": 0.2770333453054588,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-19T00:30:00+00:00",
+          "history": true,
+          "v2_score": 0.03649796672444766,
+          "in_window": true,
+          "future_24h": false
+        },
+        {
+          "time": "2029-07-19T06:45:00+00:00",
+          "history": true,
+          "v2_score": 0.32098178699579766,
+          "in_window": true,
+          "future_24h": false
+        },
+        {
+          "time": "2029-07-19T22:45:00+00:00",
+          "history": true,
+          "v2_score": 0.051248558608964975,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-20T06:45:00+00:00",
+          "history": true,
+          "v2_score": 0.085227985924255,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-21T06:45:00+00:00",
+          "history": true,
+          "v2_score": 0.2560334985855982,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-21T14:30:00+00:00",
+          "history": false,
+          "v2_score": 0.9569827567231645,
+          "in_window": true,
+          "future_24h": false
+        },
+        {
+          "time": "2029-07-22T06:45:00+00:00",
+          "history": true,
+          "v2_score": 0.08001250673869251,
+          "in_window": true,
+          "future_24h": false
+        },
+        {
+          "time": "2029-07-22T20:15:00+00:00",
+          "history": true,
+          "v2_score": 0.0067293462514655235,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-23T07:30:00+00:00",
+          "history": false,
+          "v2_score": 0.9758049389938843,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-23T17:30:00+00:00",
+          "history": false,
+          "v2_score": 0.974166240415312,
+          "in_window": true,
+          "future_24h": false
+        },
+        {
+          "time": "2029-07-24T20:00:00+00:00",
+          "history": true,
+          "v2_score": 0.06449905818189251,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-25T08:00:00+00:00",
+          "history": false,
+          "v2_score": 0.9950511507143247,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-26T01:45:00+00:00",
+          "history": true,
+          "v2_score": 0.09601307626635153,
+          "in_window": true,
+          "future_24h": false
+        },
+        {
+          "time": "2029-07-26T20:00:00+00:00",
+          "history": true,
+          "v2_score": 0.03530124929948171,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-27T08:30:00+00:00",
+          "history": false,
+          "v2_score": 0.992451876206183,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-27T17:45:00+00:00",
+          "history": false,
+          "v2_score": 0.9808631029107807,
+          "in_window": true,
+          "future_24h": false
+        },
+        {
+          "time": "2029-07-28T07:00:00+00:00",
+          "history": false,
+          "v2_score": 0.9079830715281629,
+          "in_window": true,
+          "future_24h": false
+        },
+        {
+          "time": "2029-07-30T01:15:00+00:00",
+          "history": true,
+          "v2_score": 0.08081905391998392,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-30T15:15:00+00:00",
+          "history": false,
+          "v2_score": 0.9316376864213445,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-31T01:00:00+00:00",
+          "history": true,
+          "v2_score": 0.10008563990310043,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-31T17:30:00+00:00",
+          "history": false,
+          "v2_score": 0.910836740890474,
+          "in_window": true,
+          "future_24h": false
+        },
+        {
+          "time": "2029-08-01T05:45:00+00:00",
+          "history": true,
+          "v2_score": 0.0008281035602802298,
+          "in_window": true,
+          "future_24h": false
+        },
+        {
+          "time": "2029-08-01T21:15:00+00:00",
+          "history": true,
+          "v2_score": 0.1956123712620684,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-08-02T05:45:00+00:00",
+          "history": true,
+          "v2_score": 0.20134687827841258,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-08-02T20:00:00+00:00",
+          "history": false,
+          "v2_score": 0.9811900697160718,
+          "in_window": true,
+          "future_24h": false
+        },
+        {
+          "time": "2029-08-03T05:45:00+00:00",
+          "history": true,
+          "v2_score": 0.00031544697896821475,
+          "in_window": true,
+          "future_24h": false
+        },
+        {
+          "time": "2029-08-04T05:45:00+00:00",
+          "history": true,
+          "v2_score": 0.05811042322756317,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-08-04T14:15:00+00:00",
+          "history": false,
+          "v2_score": 0.911849706536988,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-08-04T20:15:00+00:00",
+          "history": false,
+          "v2_score": 0.913334996685407,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-08-05T05:45:00+00:00",
+          "history": true,
+          "v2_score": 0.0008912991650681042,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-08-06T01:15:00+00:00",
+          "history": true,
+          "v2_score": 0.07726700724657239,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-08-06T07:15:00+00:00",
+          "history": true,
+          "v2_score": 0.08045339906699274,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-08-06T19:30:00+00:00",
+          "history": false,
+          "v2_score": 0.9726343654623976,
+          "in_window": true,
+          "future_24h": true
+        }
+      ],
+      "matches": [
+        {
+          "crossing_time": "2029-07-10T06:47:00+00:00",
+          "first_alert_time": "2029-07-08T20:45:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 34.03,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-11T14:30:00+00:00",
+          "first_alert_time": "2029-07-10T06:30:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 32.0,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-12T20:10:00+00:00",
+          "first_alert_time": "2029-07-11T18:45:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 25.42,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-13T18:50:00+00:00",
+          "first_alert_time": "2029-07-13T08:15:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 10.58,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-14T07:48:00+00:00",
+          "first_alert_time": "2029-07-13T08:15:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 23.55,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-15T18:10:00+00:00",
+          "first_alert_time": "2029-07-14T07:00:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 35.17,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-16T18:41:00+00:00",
+          "first_alert_time": "2029-07-15T07:00:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 35.68,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-17T10:39:00+00:00",
+          "first_alert_time": "2029-07-15T15:45:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 42.9,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-18T20:21:00+00:00",
+          "first_alert_time": "2029-07-17T06:15:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 38.1,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-20T07:39:00+00:00",
+          "first_alert_time": "2029-07-18T08:30:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 47.15,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-21T08:15:00+00:00",
+          "first_alert_time": "2029-07-19T22:45:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 33.5,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-23T08:00:00+00:00",
+          "first_alert_time": "2029-07-21T14:30:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 41.5,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-25T08:22:00+00:00",
+          "first_alert_time": "2029-07-23T17:30:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 38.87,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-27T09:13:00+00:00",
+          "first_alert_time": "2029-07-26T01:45:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 31.47,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-29T08:35:00+00:00",
+          "first_alert_time": "2029-07-27T17:45:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 38.83,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-30T17:44:00+00:00",
+          "first_alert_time": "2029-07-30T01:15:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 16.48,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-31T17:29:00+00:00",
+          "first_alert_time": "2029-07-30T01:15:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 40.23,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-08-02T19:59:00+00:00",
+          "first_alert_time": "2029-08-01T05:45:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 38.23,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-08-04T08:26:00+00:00",
+          "first_alert_time": "2029-08-02T20:00:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 36.43,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-08-04T20:44:00+00:00",
+          "first_alert_time": "2029-08-03T05:45:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 38.98,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-08-05T09:43:00+00:00",
+          "first_alert_time": "2029-08-04T05:45:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 27.97,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-08-06T20:06:00+00:00",
+          "first_alert_time": "2029-08-04T20:15:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 47.85,
+          "meets_6h": true
+        }
+      ],
+      "distinct_pairs": [
+        [
+          "2029-07-13T08:15:00+00:00",
+          "2029-07-13T18:50:00+00:00"
+        ],
+        [
+          "2029-07-15T07:00:00+00:00",
+          "2029-07-15T18:10:00+00:00"
+        ],
+        [
+          "2029-07-16T06:15:00+00:00",
+          "2029-07-16T18:41:00+00:00"
+        ],
+        [
+          "2029-07-16T18:30:00+00:00",
+          "2029-07-17T10:39:00+00:00"
+        ],
+        [
+          "2029-07-18T02:30:00+00:00",
+          "2029-07-18T20:21:00+00:00"
+        ],
+        [
+          "2029-07-19T22:45:00+00:00",
+          "2029-07-20T07:39:00+00:00"
+        ],
+        [
+          "2029-07-22T20:15:00+00:00",
+          "2029-07-23T08:00:00+00:00"
+        ],
+        [
+          "2029-07-24T20:00:00+00:00",
+          "2029-07-25T08:22:00+00:00"
+        ],
+        [
+          "2029-07-26T20:00:00+00:00",
+          "2029-07-27T09:13:00+00:00"
+        ],
+        [
+          "2029-07-30T01:15:00+00:00",
+          "2029-07-30T17:44:00+00:00"
+        ],
+        [
+          "2029-07-31T01:00:00+00:00",
+          "2029-07-31T17:29:00+00:00"
+        ],
+        [
+          "2029-08-01T21:15:00+00:00",
+          "2029-08-02T19:59:00+00:00"
+        ],
+        [
+          "2029-08-04T05:45:00+00:00",
+          "2029-08-04T20:44:00+00:00"
+        ],
+        [
+          "2029-08-04T14:15:00+00:00",
+          "2029-08-05T09:43:00+00:00"
+        ],
+        [
+          "2029-08-06T01:15:00+00:00",
+          "2029-08-06T20:06:00+00:00"
+        ]
+      ]
+    },
+    {
+      "path": "baseline",
+      "seed": 823002,
+      "scenario": "abrupt_shift",
+      "crossings": 31,
+      "timely": 27,
+      "late": 3,
+      "missed": 1,
+      "distinct_6_24": 13,
+      "alerts": 29,
+      "false_episodes": 0,
+      "no_next_24h": 4,
+      "decisions": [
+        {
+          "time": "2029-07-08T07:00:00+00:00",
+          "history": false,
+          "v2_score": 0.901252004161335,
+          "in_window": false,
+          "future_24h": false
+        },
+        {
+          "time": "2029-07-10T08:00:00+00:00",
+          "history": false,
+          "v2_score": 0.914786762772895,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-10T15:45:00+00:00",
+          "history": false,
+          "v2_score": 0.9876593069233641,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-11T15:00:00+00:00",
+          "history": false,
+          "v2_score": 0.9822052586476522,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-12T09:45:00+00:00",
+          "history": false,
+          "v2_score": 0.9209553514684299,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-12T19:30:00+00:00",
+          "history": false,
+          "v2_score": 0.9436203703324616,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-13T07:45:00+00:00",
+          "history": false,
+          "v2_score": 0.9083899571330879,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-13T15:00:00+00:00",
+          "history": false,
+          "v2_score": 0.9603696250303481,
+          "in_window": true,
+          "future_24h": false
+        },
+        {
+          "time": "2029-07-14T18:45:00+00:00",
+          "history": false,
+          "v2_score": 0.9918209870384649,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-15T17:45:00+00:00",
+          "history": false,
+          "v2_score": 0.9196665367836606,
+          "in_window": true,
+          "future_24h": false
+        },
+        {
+          "time": "2029-07-16T18:45:00+00:00",
+          "history": false,
+          "v2_score": 0.9592205557496742,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-17T19:30:00+00:00",
+          "history": false,
+          "v2_score": 0.9932869941808161,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-18T08:15:00+00:00",
+          "history": false,
+          "v2_score": 0.9101808960715746,
+          "in_window": true,
+          "future_24h": false
+        },
+        {
+          "time": "2029-07-20T08:15:00+00:00",
+          "history": false,
+          "v2_score": 0.9014424015655624,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-20T16:00:00+00:00",
+          "history": false,
+          "v2_score": 0.9258858778366459,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-22T08:15:00+00:00",
+          "history": false,
+          "v2_score": 0.927296760024542,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-22T14:45:00+00:00",
+          "history": false,
+          "v2_score": 0.9488869295658809,
+          "in_window": true,
+          "future_24h": false
+        },
+        {
+          "time": "2029-07-24T07:30:00+00:00",
+          "history": false,
+          "v2_score": 0.9938258297582359,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-25T16:30:00+00:00",
+          "history": false,
+          "v2_score": 0.9231590493111529,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-28T07:15:00+00:00",
+          "history": false,
+          "v2_score": 0.9207343722310177,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-30T16:45:00+00:00",
+          "history": false,
+          "v2_score": 0.9803492092274653,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-31T08:15:00+00:00",
+          "history": false,
+          "v2_score": 0.9943827613462791,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-08-01T08:30:00+00:00",
+          "history": false,
+          "v2_score": 0.9973274778319408,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-08-01T14:45:00+00:00",
+          "history": false,
+          "v2_score": 0.9181686683864917,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-08-02T08:00:00+00:00",
+          "history": false,
+          "v2_score": 0.9238866328078552,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-08-02T20:00:00+00:00",
+          "history": false,
+          "v2_score": 0.915529019430155,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-08-03T17:30:00+00:00",
+          "history": false,
+          "v2_score": 0.9004956981846322,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-08-05T08:00:00+00:00",
+          "history": false,
+          "v2_score": 0.9321061109078682,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-08-06T08:00:00+00:00",
+          "history": false,
+          "v2_score": 0.9027164250656498,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-08-06T16:45:00+00:00",
+          "history": false,
+          "v2_score": 0.9014919278026585,
+          "in_window": true,
+          "future_24h": true
+        }
+      ],
+      "matches": [
+        {
+          "crossing_time": "2029-07-10T08:22:00+00:00",
+          "first_alert_time": "2029-07-10T08:00:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 0.37,
+          "meets_6h": false
+        },
+        {
+          "crossing_time": "2029-07-11T08:54:00+00:00",
+          "first_alert_time": "2029-07-10T08:00:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 24.9,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-12T09:43:00+00:00",
+          "first_alert_time": "2029-07-10T15:45:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 41.97,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-12T20:32:00+00:00",
+          "first_alert_time": "2029-07-11T15:00:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 29.53,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-13T08:20:00+00:00",
+          "first_alert_time": "2029-07-11T15:00:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 41.33,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-14T19:46:00+00:00",
+          "first_alert_time": "2029-07-13T07:45:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 36.02,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-15T08:45:00+00:00",
+          "first_alert_time": "2029-07-13T15:00:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 41.75,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-16T19:42:00+00:00",
+          "first_alert_time": "2029-07-15T17:45:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 25.95,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-17T19:48:00+00:00",
+          "first_alert_time": "2029-07-16T18:45:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 25.05,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-18T08:10:00+00:00",
+          "first_alert_time": "2029-07-16T18:45:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 37.42,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-20T08:44:00+00:00",
+          "first_alert_time": "2029-07-20T08:15:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 0.48,
+          "meets_6h": false
+        },
+        {
+          "crossing_time": "2029-07-20T19:58:00+00:00",
+          "first_alert_time": "2029-07-20T08:15:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 11.72,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-22T08:44:00+00:00",
+          "first_alert_time": "2029-07-20T16:00:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 40.73,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-24T07:56:00+00:00",
+          "first_alert_time": "2029-07-22T08:15:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 47.68,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-25T09:01:00+00:00",
+          "first_alert_time": "2029-07-24T07:30:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 25.52,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-25T19:20:00+00:00",
+          "first_alert_time": "2029-07-24T07:30:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 35.83,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-26T20:36:00+00:00",
+          "first_alert_time": "2029-07-25T16:30:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 28.1,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-28T07:46:00+00:00",
+          "first_alert_time": "2029-07-28T07:15:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 0.52,
+          "meets_6h": false
+        },
+        {
+          "crossing_time": "2029-07-29T18:45:00+00:00",
+          "first_alert_time": "2029-07-28T07:15:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 35.5,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-30T13:42:00+00:00",
+          "first_alert_time": null,
+          "first_alert_type": "NONE",
+          "lead_hours": null,
+          "meets_6h": false
+        },
+        {
+          "crossing_time": "2029-07-31T08:56:00+00:00",
+          "first_alert_time": "2029-07-30T16:45:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 16.18,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-31T20:16:00+00:00",
+          "first_alert_time": "2029-07-30T16:45:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 27.52,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-08-01T08:47:00+00:00",
+          "first_alert_time": "2029-07-30T16:45:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 40.03,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-08-02T08:46:00+00:00",
+          "first_alert_time": "2029-08-01T08:30:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 24.27,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-08-02T21:10:00+00:00",
+          "first_alert_time": "2029-08-01T08:30:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 36.67,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-08-03T09:23:00+00:00",
+          "first_alert_time": "2029-08-01T14:45:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 42.63,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-08-03T17:39:00+00:00",
+          "first_alert_time": "2029-08-02T08:00:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 33.65,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-08-04T21:01:00+00:00",
+          "first_alert_time": "2029-08-03T17:30:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 27.52,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-08-05T09:20:00+00:00",
+          "first_alert_time": "2029-08-03T17:30:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 39.83,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-08-06T08:42:00+00:00",
+          "first_alert_time": "2029-08-05T08:00:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 24.7,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-08-06T19:13:00+00:00",
+          "first_alert_time": "2029-08-05T08:00:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 35.22,
+          "meets_6h": true
+        }
+      ],
+      "distinct_pairs": [
+        [
+          "2029-07-10T15:45:00+00:00",
+          "2029-07-11T08:54:00+00:00"
+        ],
+        [
+          "2029-07-11T15:00:00+00:00",
+          "2029-07-12T09:43:00+00:00"
+        ],
+        [
+          "2029-07-12T09:45:00+00:00",
+          "2029-07-12T20:32:00+00:00"
+        ],
+        [
+          "2029-07-12T19:30:00+00:00",
+          "2029-07-13T08:20:00+00:00"
+        ],
+        [
+          "2029-07-14T18:45:00+00:00",
+          "2029-07-15T08:45:00+00:00"
+        ],
+        [
+          "2029-07-17T19:30:00+00:00",
+          "2029-07-18T08:10:00+00:00"
+        ],
+        [
+          "2029-07-20T08:15:00+00:00",
+          "2029-07-20T19:58:00+00:00"
+        ],
+        [
+          "2029-07-30T16:45:00+00:00",
+          "2029-07-31T08:56:00+00:00"
+        ],
+        [
+          "2029-07-31T08:15:00+00:00",
+          "2029-07-31T20:16:00+00:00"
+        ],
+        [
+          "2029-08-01T14:45:00+00:00",
+          "2029-08-02T08:46:00+00:00"
+        ],
+        [
+          "2029-08-02T08:00:00+00:00",
+          "2029-08-02T21:10:00+00:00"
+        ],
+        [
+          "2029-08-02T20:00:00+00:00",
+          "2029-08-03T09:23:00+00:00"
+        ],
+        [
+          "2029-08-06T08:00:00+00:00",
+          "2029-08-06T19:13:00+00:00"
+        ]
+      ]
+    },
+    {
+      "path": "combined",
+      "seed": 823002,
+      "scenario": "abrupt_shift",
+      "crossings": 31,
+      "timely": 30,
+      "late": 1,
+      "missed": 0,
+      "distinct_6_24": 28,
+      "alerts": 56,
+      "false_episodes": 0,
+      "no_next_24h": 8,
+      "decisions": [
+        {
+          "time": "2029-07-08T07:00:00+00:00",
+          "history": false,
+          "v2_score": 0.901252004161335,
+          "in_window": false,
+          "future_24h": false
+        },
+        {
+          "time": "2029-07-10T08:00:00+00:00",
+          "history": false,
+          "v2_score": 0.914786762772895,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-10T15:45:00+00:00",
+          "history": false,
+          "v2_score": 0.9876593069233641,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-11T15:00:00+00:00",
+          "history": false,
+          "v2_score": 0.9822052586476522,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-12T01:15:00+00:00",
+          "history": true,
+          "v2_score": 0.14071073038457452,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-12T09:45:00+00:00",
+          "history": false,
+          "v2_score": 0.9209553514684299,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-12T19:30:00+00:00",
+          "history": false,
+          "v2_score": 0.9436203703324616,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-13T01:30:00+00:00",
+          "history": true,
+          "v2_score": 0.03794595139362995,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-13T07:45:00+00:00",
+          "history": false,
+          "v2_score": 0.9083899571330879,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-13T15:00:00+00:00",
+          "history": false,
+          "v2_score": 0.9603696250303481,
+          "in_window": true,
+          "future_24h": false
+        },
+        {
+          "time": "2029-07-14T01:30:00+00:00",
+          "history": true,
+          "v2_score": 0.12594599147389654,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-14T18:45:00+00:00",
+          "history": false,
+          "v2_score": 0.9918209870384649,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-15T08:45:00+00:00",
+          "history": true,
+          "v2_score": 0.6392299378902303,
+          "in_window": true,
+          "future_24h": false
+        },
+        {
+          "time": "2029-07-15T17:45:00+00:00",
+          "history": false,
+          "v2_score": 0.9196665367836606,
+          "in_window": true,
+          "future_24h": false
+        },
+        {
+          "time": "2029-07-16T08:45:00+00:00",
+          "history": true,
+          "v2_score": 0.1291189894175398,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-16T18:45:00+00:00",
+          "history": false,
+          "v2_score": 0.9592205557496742,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-17T08:00:00+00:00",
+          "history": true,
+          "v2_score": 0.04932867594726476,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-17T19:30:00+00:00",
+          "history": false,
+          "v2_score": 0.9932869941808161,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-18T08:00:00+00:00",
+          "history": true,
+          "v2_score": 0.8941062542397126,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-19T08:00:00+00:00",
+          "history": true,
+          "v2_score": 0.1618215404980858,
+          "in_window": true,
+          "future_24h": false
+        },
+        {
+          "time": "2029-07-19T20:30:00+00:00",
+          "history": true,
+          "v2_score": 0.00015743758134696516,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-20T08:00:00+00:00",
+          "history": true,
+          "v2_score": 0.6369981475401651,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-20T16:00:00+00:00",
+          "history": false,
+          "v2_score": 0.9258858778366459,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-21T02:15:00+00:00",
+          "history": true,
+          "v2_score": 0.043304571731128075,
+          "in_window": true,
+          "future_24h": false
+        },
+        {
+          "time": "2029-07-21T08:15:00+00:00",
+          "history": true,
+          "v2_score": 0.05759251048454421,
+          "in_window": true,
+          "future_24h": false
+        },
+        {
+          "time": "2029-07-21T20:45:00+00:00",
+          "history": true,
+          "v2_score": 0.008506424099760965,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-22T08:00:00+00:00",
+          "history": true,
+          "v2_score": 0.2691727800843587,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-22T18:00:00+00:00",
+          "history": false,
+          "v2_score": 0.9278786998515968,
+          "in_window": true,
+          "future_24h": false
+        },
+        {
+          "time": "2029-07-23T08:00:00+00:00",
+          "history": true,
+          "v2_score": 0.057444833863242964,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-23T20:45:00+00:00",
+          "history": true,
+          "v2_score": 0.4177696163632644,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-24T07:30:00+00:00",
+          "history": false,
+          "v2_score": 0.9938258297582359,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-25T01:00:00+00:00",
+          "history": true,
+          "v2_score": 0.11625012901629521,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-25T16:30:00+00:00",
+          "history": false,
+          "v2_score": 0.9231590493111529,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-26T01:00:00+00:00",
+          "history": true,
+          "v2_score": 0.07511048785846695,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-26T08:00:00+00:00",
+          "history": true,
+          "v2_score": 0.06984591417431507,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-26T20:45:00+00:00",
+          "history": true,
+          "v2_score": 0.7541671159720914,
+          "in_window": true,
+          "future_24h": false
+        },
+        {
+          "time": "2029-07-27T08:00:00+00:00",
+          "history": true,
+          "v2_score": 0.01727429041720457,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-27T20:45:00+00:00",
+          "history": true,
+          "v2_score": 0.0075858855868534605,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-28T07:15:00+00:00",
+          "history": false,
+          "v2_score": 0.9207343722310177,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-29T08:45:00+00:00",
+          "history": true,
+          "v2_score": 0.15517013272091718,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-30T00:45:00+00:00",
+          "history": true,
+          "v2_score": 0.0939641819296765,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-30T07:30:00+00:00",
+          "history": true,
+          "v2_score": 0.06392187818757894,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-30T16:45:00+00:00",
+          "history": false,
+          "v2_score": 0.9803492092274653,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-31T06:45:00+00:00",
+          "history": true,
+          "v2_score": 0.6065378211571534,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-08-01T00:30:00+00:00",
+          "history": true,
+          "v2_score": 0.025223530606589394,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-08-01T06:45:00+00:00",
+          "history": true,
+          "v2_score": 0.3885209901173781,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-08-01T17:45:00+00:00",
+          "history": false,
+          "v2_score": 0.9791639492975629,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-08-02T06:45:00+00:00",
+          "history": true,
+          "v2_score": 0.2561993713255672,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-08-02T20:00:00+00:00",
+          "history": false,
+          "v2_score": 0.915529019430155,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-08-03T02:00:00+00:00",
+          "history": true,
+          "v2_score": 0.09183862561354159,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-08-03T08:30:00+00:00",
+          "history": true,
+          "v2_score": 0.11772890544152492,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-08-03T17:30:00+00:00",
+          "history": false,
+          "v2_score": 0.9004956981846322,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-08-04T05:45:00+00:00",
+          "history": true,
+          "v2_score": 0.0002119587061413568,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-08-04T21:00:00+00:00",
+          "history": true,
+          "v2_score": 0.5971082075991612,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-08-05T05:45:00+00:00",
+          "history": true,
+          "v2_score": 0.00017228778256346753,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-08-06T05:45:00+00:00",
+          "history": true,
+          "v2_score": 0.0009409317255784929,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-08-06T16:45:00+00:00",
+          "history": false,
+          "v2_score": 0.9014919278026585,
+          "in_window": true,
+          "future_24h": true
+        }
+      ],
+      "matches": [
+        {
+          "crossing_time": "2029-07-10T08:22:00+00:00",
+          "first_alert_time": "2029-07-10T08:00:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 0.37,
+          "meets_6h": false
+        },
+        {
+          "crossing_time": "2029-07-11T08:54:00+00:00",
+          "first_alert_time": "2029-07-10T08:00:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 24.9,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-12T09:43:00+00:00",
+          "first_alert_time": "2029-07-10T15:45:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 41.97,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-12T20:32:00+00:00",
+          "first_alert_time": "2029-07-11T15:00:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 29.53,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-13T08:20:00+00:00",
+          "first_alert_time": "2029-07-11T15:00:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 41.33,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-14T19:46:00+00:00",
+          "first_alert_time": "2029-07-13T01:30:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 42.27,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-15T08:45:00+00:00",
+          "first_alert_time": "2029-07-13T15:00:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 41.75,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-16T19:42:00+00:00",
+          "first_alert_time": "2029-07-15T08:45:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 34.95,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-17T19:48:00+00:00",
+          "first_alert_time": "2029-07-16T08:45:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 35.05,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-18T08:10:00+00:00",
+          "first_alert_time": "2029-07-16T08:45:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 47.42,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-20T08:44:00+00:00",
+          "first_alert_time": "2029-07-19T08:00:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 24.73,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-20T19:58:00+00:00",
+          "first_alert_time": "2029-07-19T08:00:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 35.97,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-22T08:44:00+00:00",
+          "first_alert_time": "2029-07-20T16:00:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 40.73,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-24T07:56:00+00:00",
+          "first_alert_time": "2029-07-22T08:00:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 47.93,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-25T09:01:00+00:00",
+          "first_alert_time": "2029-07-23T20:45:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 36.27,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-25T19:20:00+00:00",
+          "first_alert_time": "2029-07-23T20:45:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 46.58,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-26T20:36:00+00:00",
+          "first_alert_time": "2029-07-25T01:00:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 43.6,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-28T07:46:00+00:00",
+          "first_alert_time": "2029-07-26T08:00:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 47.77,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-29T18:45:00+00:00",
+          "first_alert_time": "2029-07-27T20:45:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 46.0,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-30T13:42:00+00:00",
+          "first_alert_time": "2029-07-29T08:45:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 28.95,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-31T08:56:00+00:00",
+          "first_alert_time": "2029-07-30T00:45:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 32.18,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-31T20:16:00+00:00",
+          "first_alert_time": "2029-07-30T00:45:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 43.52,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-08-01T08:47:00+00:00",
+          "first_alert_time": "2029-07-30T16:45:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 40.03,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-08-02T08:46:00+00:00",
+          "first_alert_time": "2029-08-01T00:30:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 32.27,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-08-02T21:10:00+00:00",
+          "first_alert_time": "2029-08-01T00:30:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 44.67,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-08-03T09:23:00+00:00",
+          "first_alert_time": "2029-08-01T17:45:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 39.63,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-08-03T17:39:00+00:00",
+          "first_alert_time": "2029-08-01T17:45:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 47.9,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-08-04T21:01:00+00:00",
+          "first_alert_time": "2029-08-03T02:00:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 43.02,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-08-05T09:20:00+00:00",
+          "first_alert_time": "2029-08-03T17:30:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 39.83,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-08-06T08:42:00+00:00",
+          "first_alert_time": "2029-08-04T21:00:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 35.7,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-08-06T19:13:00+00:00",
+          "first_alert_time": "2029-08-04T21:00:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 46.22,
+          "meets_6h": true
+        }
+      ],
+      "distinct_pairs": [
+        [
+          "2029-07-10T15:45:00+00:00",
+          "2029-07-11T08:54:00+00:00"
+        ],
+        [
+          "2029-07-11T15:00:00+00:00",
+          "2029-07-12T09:43:00+00:00"
+        ],
+        [
+          "2029-07-12T01:15:00+00:00",
+          "2029-07-12T20:32:00+00:00"
+        ],
+        [
+          "2029-07-12T09:45:00+00:00",
+          "2029-07-13T08:20:00+00:00"
+        ],
+        [
+          "2029-07-14T01:30:00+00:00",
+          "2029-07-14T19:46:00+00:00"
+        ],
+        [
+          "2029-07-14T18:45:00+00:00",
+          "2029-07-15T08:45:00+00:00"
+        ],
+        [
+          "2029-07-16T08:45:00+00:00",
+          "2029-07-16T19:42:00+00:00"
+        ],
+        [
+          "2029-07-17T08:00:00+00:00",
+          "2029-07-17T19:48:00+00:00"
+        ],
+        [
+          "2029-07-17T19:30:00+00:00",
+          "2029-07-18T08:10:00+00:00"
+        ],
+        [
+          "2029-07-19T20:30:00+00:00",
+          "2029-07-20T08:44:00+00:00"
+        ],
+        [
+          "2029-07-20T08:00:00+00:00",
+          "2029-07-20T19:58:00+00:00"
+        ],
+        [
+          "2029-07-21T20:45:00+00:00",
+          "2029-07-22T08:44:00+00:00"
+        ],
+        [
+          "2029-07-23T08:00:00+00:00",
+          "2029-07-24T07:56:00+00:00"
+        ],
+        [
+          "2029-07-25T01:00:00+00:00",
+          "2029-07-25T09:01:00+00:00"
+        ],
+        [
+          "2029-07-26T01:00:00+00:00",
+          "2029-07-26T20:36:00+00:00"
+        ],
+        [
+          "2029-07-27T08:00:00+00:00",
+          "2029-07-28T07:46:00+00:00"
+        ],
+        [
+          "2029-07-29T08:45:00+00:00",
+          "2029-07-29T18:45:00+00:00"
+        ],
+        [
+          "2029-07-30T00:45:00+00:00",
+          "2029-07-30T13:42:00+00:00"
+        ],
+        [
+          "2029-07-30T16:45:00+00:00",
+          "2029-07-31T08:56:00+00:00"
+        ],
+        [
+          "2029-07-31T06:45:00+00:00",
+          "2029-07-31T20:16:00+00:00"
+        ],
+        [
+          "2029-08-01T00:30:00+00:00",
+          "2029-08-01T08:47:00+00:00"
+        ],
+        [
+          "2029-08-01T17:45:00+00:00",
+          "2029-08-02T08:46:00+00:00"
+        ],
+        [
+          "2029-08-02T06:45:00+00:00",
+          "2029-08-02T21:10:00+00:00"
+        ],
+        [
+          "2029-08-02T20:00:00+00:00",
+          "2029-08-03T09:23:00+00:00"
+        ],
+        [
+          "2029-08-03T02:00:00+00:00",
+          "2029-08-03T17:39:00+00:00"
+        ],
+        [
+          "2029-08-04T05:45:00+00:00",
+          "2029-08-04T21:01:00+00:00"
+        ],
+        [
+          "2029-08-04T21:00:00+00:00",
+          "2029-08-05T09:20:00+00:00"
+        ],
+        [
+          "2029-08-06T05:45:00+00:00",
+          "2029-08-06T19:13:00+00:00"
+        ]
+      ]
+    },
+    {
+      "path": "baseline",
+      "seed": 823003,
+      "scenario": "abrupt_shift",
+      "crossings": 28,
+      "timely": 21,
+      "late": 3,
+      "missed": 4,
+      "distinct_6_24": 10,
+      "alerts": 24,
+      "false_episodes": 0,
+      "no_next_24h": 5,
+      "decisions": [
+        {
+          "time": "2029-07-10T06:45:00+00:00",
+          "history": false,
+          "v2_score": 0.957031728576409,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-10T17:45:00+00:00",
+          "history": false,
+          "v2_score": 0.9573007058200964,
+          "in_window": true,
+          "future_24h": false
+        },
+        {
+          "time": "2029-07-12T10:00:00+00:00",
+          "history": false,
+          "v2_score": 0.9130987401898715,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-13T08:45:00+00:00",
+          "history": false,
+          "v2_score": 0.9976487994623726,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-13T17:45:00+00:00",
+          "history": false,
+          "v2_score": 0.9289731145935227,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-15T14:00:00+00:00",
+          "history": false,
+          "v2_score": 0.926794641318671,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-16T18:15:00+00:00",
+          "history": false,
+          "v2_score": 0.9133782521700821,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-17T00:30:00+00:00",
+          "history": false,
+          "v2_score": 0.9230761152326262,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-21T08:00:00+00:00",
+          "history": false,
+          "v2_score": 0.9712793066918681,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-21T16:15:00+00:00",
+          "history": false,
+          "v2_score": 0.976063195432439,
+          "in_window": true,
+          "future_24h": false
+        },
+        {
+          "time": "2029-07-22T19:15:00+00:00",
+          "history": false,
+          "v2_score": 0.9668050246147919,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-25T15:45:00+00:00",
+          "history": false,
+          "v2_score": 0.9853117479732827,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-28T08:15:00+00:00",
+          "history": false,
+          "v2_score": 0.9978517232150276,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-28T17:30:00+00:00",
+          "history": false,
+          "v2_score": 0.98518552433036,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-29T08:15:00+00:00",
+          "history": false,
+          "v2_score": 0.9978325770205538,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-29T17:30:00+00:00",
+          "history": false,
+          "v2_score": 0.9759784252377041,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-30T17:15:00+00:00",
+          "history": false,
+          "v2_score": 0.9107008847480631,
+          "in_window": true,
+          "future_24h": false
+        },
+        {
+          "time": "2029-08-01T08:15:00+00:00",
+          "history": false,
+          "v2_score": 0.9453645261966408,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-08-01T21:15:00+00:00",
+          "history": false,
+          "v2_score": 0.9033956427094233,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-08-02T08:45:00+00:00",
+          "history": false,
+          "v2_score": 0.944032648992329,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-08-03T08:15:00+00:00",
+          "history": false,
+          "v2_score": 0.9017399644236144,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-08-03T17:15:00+00:00",
+          "history": false,
+          "v2_score": 0.9211961010189463,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-08-04T08:15:00+00:00",
+          "history": false,
+          "v2_score": 0.9434112409034036,
+          "in_window": true,
+          "future_24h": false
+        },
+        {
+          "time": "2029-08-06T15:00:00+00:00",
+          "history": false,
+          "v2_score": 0.9590532542284123,
+          "in_window": true,
+          "future_24h": false
+        }
+      ],
+      "matches": [
+        {
+          "crossing_time": "2029-07-10T07:21:00+00:00",
+          "first_alert_time": "2029-07-10T06:45:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 0.6,
+          "meets_6h": false
+        },
+        {
+          "crossing_time": "2029-07-11T19:50:00+00:00",
+          "first_alert_time": "2029-07-10T06:45:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 37.08,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-12T21:21:00+00:00",
+          "first_alert_time": "2029-07-12T10:00:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 11.35,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-13T08:57:00+00:00",
+          "first_alert_time": "2029-07-12T10:00:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 22.95,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-14T08:22:00+00:00",
+          "first_alert_time": "2029-07-12T10:00:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 46.37,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-15T08:49:00+00:00",
+          "first_alert_time": "2029-07-13T17:45:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 39.07,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-16T08:29:00+00:00",
+          "first_alert_time": "2029-07-15T14:00:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 18.48,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-16T18:25:00+00:00",
+          "first_alert_time": "2029-07-15T14:00:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 28.42,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-17T18:13:00+00:00",
+          "first_alert_time": "2029-07-16T18:15:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 23.97,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-18T07:56:00+00:00",
+          "first_alert_time": "2029-07-16T18:15:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 37.68,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-19T07:37:00+00:00",
+          "first_alert_time": null,
+          "first_alert_type": "NONE",
+          "lead_hours": null,
+          "meets_6h": false
+        },
+        {
+          "crossing_time": "2029-07-21T08:09:00+00:00",
+          "first_alert_time": "2029-07-21T08:00:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 0.15,
+          "meets_6h": false
+        },
+        {
+          "crossing_time": "2029-07-22T19:36:00+00:00",
+          "first_alert_time": "2029-07-21T08:00:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 35.6,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-23T21:17:00+00:00",
+          "first_alert_time": "2029-07-22T19:15:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 26.03,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-24T08:44:00+00:00",
+          "first_alert_time": "2029-07-22T19:15:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 37.48,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-25T09:20:00+00:00",
+          "first_alert_time": null,
+          "first_alert_type": "NONE",
+          "lead_hours": null,
+          "meets_6h": false
+        },
+        {
+          "crossing_time": "2029-07-26T13:04:00+00:00",
+          "first_alert_time": "2029-07-25T15:45:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 21.32,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-27T22:17:00+00:00",
+          "first_alert_time": null,
+          "first_alert_type": "NONE",
+          "lead_hours": null,
+          "meets_6h": false
+        },
+        {
+          "crossing_time": "2029-07-28T09:04:00+00:00",
+          "first_alert_time": "2029-07-28T08:15:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 0.82,
+          "meets_6h": false
+        },
+        {
+          "crossing_time": "2029-07-29T08:35:00+00:00",
+          "first_alert_time": "2029-07-28T08:15:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 24.33,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-30T11:23:00+00:00",
+          "first_alert_time": "2029-07-28T17:30:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 41.88,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-08-01T08:50:00+00:00",
+          "first_alert_time": "2029-07-30T17:15:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 39.58,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-08-02T09:49:00+00:00",
+          "first_alert_time": "2029-08-01T08:15:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 25.57,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-08-03T08:55:00+00:00",
+          "first_alert_time": "2029-08-01T21:15:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 35.67,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-08-03T19:17:00+00:00",
+          "first_alert_time": "2029-08-01T21:15:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 46.03,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-08-04T08:09:00+00:00",
+          "first_alert_time": "2029-08-02T08:45:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 47.4,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-08-05T08:38:00+00:00",
+          "first_alert_time": "2029-08-03T17:15:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 39.38,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-08-06T08:49:00+00:00",
+          "first_alert_time": null,
+          "first_alert_type": "NONE",
+          "lead_hours": null,
+          "meets_6h": false
+        }
+      ],
+      "distinct_pairs": [
+        [
+          "2029-07-12T10:00:00+00:00",
+          "2029-07-12T21:21:00+00:00"
+        ],
+        [
+          "2029-07-13T08:45:00+00:00",
+          "2029-07-14T08:22:00+00:00"
+        ],
+        [
+          "2029-07-15T14:00:00+00:00",
+          "2029-07-16T08:29:00+00:00"
+        ],
+        [
+          "2029-07-16T18:15:00+00:00",
+          "2029-07-17T18:13:00+00:00"
+        ],
+        [
+          "2029-07-25T15:45:00+00:00",
+          "2029-07-26T13:04:00+00:00"
+        ],
+        [
+          "2029-07-28T17:30:00+00:00",
+          "2029-07-29T08:35:00+00:00"
+        ],
+        [
+          "2029-07-29T17:30:00+00:00",
+          "2029-07-30T11:23:00+00:00"
+        ],
+        [
+          "2029-08-01T21:15:00+00:00",
+          "2029-08-02T09:49:00+00:00"
+        ],
+        [
+          "2029-08-03T08:15:00+00:00",
+          "2029-08-03T19:17:00+00:00"
+        ],
+        [
+          "2029-08-03T17:15:00+00:00",
+          "2029-08-04T08:09:00+00:00"
+        ]
+      ]
+    },
+    {
+      "path": "combined",
+      "seed": 823003,
+      "scenario": "abrupt_shift",
+      "crossings": 28,
+      "timely": 27,
+      "late": 1,
+      "missed": 0,
+      "distinct_6_24": 23,
+      "alerts": 46,
+      "false_episodes": 0,
+      "no_next_24h": 7,
+      "decisions": [
+        {
+          "time": "2029-07-10T06:45:00+00:00",
+          "history": false,
+          "v2_score": 0.957031728576409,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-10T17:45:00+00:00",
+          "history": false,
+          "v2_score": 0.9573007058200964,
+          "in_window": true,
+          "future_24h": false
+        },
+        {
+          "time": "2029-07-12T10:00:00+00:00",
+          "history": false,
+          "v2_score": 0.9130987401898715,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-13T08:45:00+00:00",
+          "history": false,
+          "v2_score": 0.9976487994623726,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-13T17:45:00+00:00",
+          "history": false,
+          "v2_score": 0.9289731145935227,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-15T02:00:00+00:00",
+          "history": true,
+          "v2_score": 0.10738677019412425,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-15T12:30:00+00:00",
+          "history": true,
+          "v2_score": 0.02237790647410478,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-16T01:45:00+00:00",
+          "history": true,
+          "v2_score": 0.2358536957428026,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-16T11:00:00+00:00",
+          "history": true,
+          "v2_score": 0.05464155755330421,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-16T18:15:00+00:00",
+          "history": false,
+          "v2_score": 0.9133782521700821,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-17T08:00:00+00:00",
+          "history": true,
+          "v2_score": 0.072361173259138,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-18T02:00:00+00:00",
+          "history": true,
+          "v2_score": 0.09367643691543302,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-18T08:00:00+00:00",
+          "history": true,
+          "v2_score": 0.8142549273011116,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-19T06:30:00+00:00",
+          "history": true,
+          "v2_score": 0.26104309015744215,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-20T06:30:00+00:00",
+          "history": true,
+          "v2_score": 0.0018956879260924315,
+          "in_window": true,
+          "future_24h": false
+        },
+        {
+          "time": "2029-07-20T20:00:00+00:00",
+          "history": true,
+          "v2_score": 0.1455404821703117,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-21T06:30:00+00:00",
+          "history": true,
+          "v2_score": 0.17261791490009393,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-21T16:15:00+00:00",
+          "history": false,
+          "v2_score": 0.976063195432439,
+          "in_window": true,
+          "future_24h": false
+        },
+        {
+          "time": "2029-07-22T01:15:00+00:00",
+          "history": true,
+          "v2_score": 0.09362473920939052,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-22T07:15:00+00:00",
+          "history": true,
+          "v2_score": 0.039107181794506,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-22T19:15:00+00:00",
+          "history": false,
+          "v2_score": 0.9668050246147919,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-23T06:30:00+00:00",
+          "history": true,
+          "v2_score": 0.024652405013520864,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-23T20:00:00+00:00",
+          "history": true,
+          "v2_score": 0.14187740672844432,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-24T07:45:00+00:00",
+          "history": true,
+          "v2_score": 0.14941793726496297,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-25T09:30:00+00:00",
+          "history": true,
+          "v2_score": 0.7138645398237151,
+          "in_window": true,
+          "future_24h": false
+        },
+        {
+          "time": "2029-07-25T15:45:00+00:00",
+          "history": false,
+          "v2_score": 0.9853117479732827,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-26T01:00:00+00:00",
+          "history": true,
+          "v2_score": 0.08064600827974745,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-26T09:30:00+00:00",
+          "history": true,
+          "v2_score": 0.29568355737102137,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-27T09:30:00+00:00",
+          "history": true,
+          "v2_score": 0.0012663385492494498,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-27T20:45:00+00:00",
+          "history": true,
+          "v2_score": 0.12035136675684215,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-28T08:15:00+00:00",
+          "history": false,
+          "v2_score": 0.9978517232150276,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-28T17:30:00+00:00",
+          "history": false,
+          "v2_score": 0.98518552433036,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-29T08:15:00+00:00",
+          "history": false,
+          "v2_score": 0.9978325770205538,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-29T17:30:00+00:00",
+          "history": false,
+          "v2_score": 0.9759784252377041,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-30T10:30:00+00:00",
+          "history": true,
+          "v2_score": 0.592264757358203,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-07-30T17:15:00+00:00",
+          "history": false,
+          "v2_score": 0.9107008847480631,
+          "in_window": true,
+          "future_24h": false
+        },
+        {
+          "time": "2029-07-31T21:15:00+00:00",
+          "history": true,
+          "v2_score": 0.0535983440780136,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-08-01T08:15:00+00:00",
+          "history": false,
+          "v2_score": 0.9453645261966408,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-08-01T21:00:00+00:00",
+          "history": true,
+          "v2_score": 0.8249249214391055,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-08-02T08:45:00+00:00",
+          "history": false,
+          "v2_score": 0.944032648992329,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-08-02T21:00:00+00:00",
+          "history": true,
+          "v2_score": 0.3781136749755643,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-08-03T08:15:00+00:00",
+          "history": false,
+          "v2_score": 0.9017399644236144,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-08-03T17:15:00+00:00",
+          "history": false,
+          "v2_score": 0.9211961010189463,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-08-04T08:15:00+00:00",
+          "history": false,
+          "v2_score": 0.9434112409034036,
+          "in_window": true,
+          "future_24h": false
+        },
+        {
+          "time": "2029-08-06T01:15:00+00:00",
+          "history": true,
+          "v2_score": 0.07858538255055195,
+          "in_window": true,
+          "future_24h": true
+        },
+        {
+          "time": "2029-08-06T15:00:00+00:00",
+          "history": false,
+          "v2_score": 0.9590532542284123,
+          "in_window": true,
+          "future_24h": false
+        }
+      ],
+      "matches": [
+        {
+          "crossing_time": "2029-07-10T07:21:00+00:00",
+          "first_alert_time": "2029-07-10T06:45:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 0.6,
+          "meets_6h": false
+        },
+        {
+          "crossing_time": "2029-07-11T19:50:00+00:00",
+          "first_alert_time": "2029-07-10T06:45:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 37.08,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-12T21:21:00+00:00",
+          "first_alert_time": "2029-07-12T10:00:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 11.35,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-13T08:57:00+00:00",
+          "first_alert_time": "2029-07-12T10:00:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 22.95,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-14T08:22:00+00:00",
+          "first_alert_time": "2029-07-12T10:00:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 46.37,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-15T08:49:00+00:00",
+          "first_alert_time": "2029-07-13T17:45:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 39.07,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-16T08:29:00+00:00",
+          "first_alert_time": "2029-07-15T02:00:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 30.48,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-16T18:25:00+00:00",
+          "first_alert_time": "2029-07-15T02:00:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 40.42,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-17T18:13:00+00:00",
+          "first_alert_time": "2029-07-16T01:45:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 40.47,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-18T07:56:00+00:00",
+          "first_alert_time": "2029-07-16T11:00:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 44.93,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-19T07:37:00+00:00",
+          "first_alert_time": "2029-07-17T08:00:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 47.62,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-21T08:09:00+00:00",
+          "first_alert_time": "2029-07-20T06:30:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 25.65,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-22T19:36:00+00:00",
+          "first_alert_time": "2029-07-20T20:00:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 47.6,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-23T21:17:00+00:00",
+          "first_alert_time": "2029-07-22T01:15:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 44.03,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-24T08:44:00+00:00",
+          "first_alert_time": "2029-07-22T19:15:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 37.48,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-25T09:20:00+00:00",
+          "first_alert_time": "2029-07-23T20:00:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 37.33,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-26T13:04:00+00:00",
+          "first_alert_time": "2029-07-25T09:30:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 27.57,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-27T22:17:00+00:00",
+          "first_alert_time": "2029-07-26T01:00:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 45.28,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-28T09:04:00+00:00",
+          "first_alert_time": "2029-07-26T09:30:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 47.57,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-29T08:35:00+00:00",
+          "first_alert_time": "2029-07-27T09:30:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 47.08,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-07-30T11:23:00+00:00",
+          "first_alert_time": "2029-07-28T17:30:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 41.88,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-08-01T08:50:00+00:00",
+          "first_alert_time": "2029-07-30T10:30:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 46.33,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-08-02T09:49:00+00:00",
+          "first_alert_time": "2029-07-31T21:15:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 36.57,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-08-03T08:55:00+00:00",
+          "first_alert_time": "2029-08-01T21:00:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 35.92,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-08-03T19:17:00+00:00",
+          "first_alert_time": "2029-08-01T21:00:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 46.28,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-08-04T08:09:00+00:00",
+          "first_alert_time": "2029-08-02T08:45:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 47.4,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-08-05T08:38:00+00:00",
+          "first_alert_time": "2029-08-03T17:15:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 39.38,
+          "meets_6h": true
+        },
+        {
+          "crossing_time": "2029-08-06T08:49:00+00:00",
+          "first_alert_time": "2029-08-06T01:15:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 7.57,
+          "meets_6h": true
+        }
+      ],
+      "distinct_pairs": [
+        [
+          "2029-07-12T10:00:00+00:00",
+          "2029-07-12T21:21:00+00:00"
+        ],
+        [
+          "2029-07-13T08:45:00+00:00",
+          "2029-07-14T08:22:00+00:00"
+        ],
+        [
+          "2029-07-15T02:00:00+00:00",
+          "2029-07-15T08:49:00+00:00"
+        ],
+        [
+          "2029-07-15T12:30:00+00:00",
+          "2029-07-16T08:29:00+00:00"
+        ],
+        [
+          "2029-07-16T01:45:00+00:00",
+          "2029-07-16T18:25:00+00:00"
+        ],
+        [
+          "2029-07-16T18:15:00+00:00",
+          "2029-07-17T18:13:00+00:00"
+        ],
+        [
+          "2029-07-17T08:00:00+00:00",
+          "2029-07-18T07:56:00+00:00"
+        ],
+        [
+          "2029-07-18T08:00:00+00:00",
+          "2029-07-19T07:37:00+00:00"
+        ],
+        [
+          "2029-07-20T20:00:00+00:00",
+          "2029-07-21T08:09:00+00:00"
+        ],
+        [
+          "2029-07-22T01:15:00+00:00",
+          "2029-07-22T19:36:00+00:00"
+        ],
+        [
+          "2029-07-23T06:30:00+00:00",
+          "2029-07-23T21:17:00+00:00"
+        ],
+        [
+          "2029-07-23T20:00:00+00:00",
+          "2029-07-24T08:44:00+00:00"
+        ],
+        [
+          "2029-07-25T15:45:00+00:00",
+          "2029-07-26T13:04:00+00:00"
+        ],
+        [
+          "2029-07-27T09:30:00+00:00",
+          "2029-07-27T22:17:00+00:00"
+        ],
+        [
+          "2029-07-27T20:45:00+00:00",
+          "2029-07-28T09:04:00+00:00"
+        ],
+        [
+          "2029-07-28T17:30:00+00:00",
+          "2029-07-29T08:35:00+00:00"
+        ],
+        [
+          "2029-07-29T17:30:00+00:00",
+          "2029-07-30T11:23:00+00:00"
+        ],
+        [
+          "2029-07-31T21:15:00+00:00",
+          "2029-08-01T08:50:00+00:00"
+        ],
+        [
+          "2029-08-01T21:00:00+00:00",
+          "2029-08-02T09:49:00+00:00"
+        ],
+        [
+          "2029-08-02T21:00:00+00:00",
+          "2029-08-03T08:55:00+00:00"
+        ],
+        [
+          "2029-08-03T08:15:00+00:00",
+          "2029-08-03T19:17:00+00:00"
+        ],
+        [
+          "2029-08-03T17:15:00+00:00",
+          "2029-08-04T08:09:00+00:00"
+        ],
+        [
+          "2029-08-06T01:15:00+00:00",
+          "2029-08-06T08:49:00+00:00"
+        ]
+      ]
+    }
+  ]
+}
