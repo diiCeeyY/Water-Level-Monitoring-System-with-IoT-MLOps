@@ -76,6 +76,14 @@ raised weekly bias passes from 45 to 48 of 72 versus the original calendar
 model. MAE rose from 11.31 to 11.37 pp. Only 39 weeks passed all gates.
 The adjustment stays offline.
 
+### Criterion 5 — worker retry and outage ETA
+
+The [worker regression and outage trace](success/worker_warning/README.md)
+verified that a failed alert insert no longer leaves a completed forecast
+checkpoint. An offline no-refill fallback gave 11/12 timely decisions in a
+fresh outage evaluation. One was seven minutes late. No production rule
+change, live delivery test or sealed re-evaluation was performed.
+
 ### Criterion 5 — synthetic planned-use notices
 
 The [paired usage-notice experiment](success/usage_notice/README.md) raised

@@ -1,0 +1,245 @@
+{
+  "script": "9ed59ec09c71fed3abe606bcf0581e7392a888739e45bdb451f403bc5b9ed84a",
+  "summary": {
+    "baseline": {
+      "crossings": 4,
+      "timely": 0,
+      "timely_after_onset": 0,
+      "control_days": 24,
+      "false": 0,
+      "weekly": 0.0
+    },
+    "conditional": {
+      "crossings": 4,
+      "timely": 3,
+      "timely_after_onset": 3,
+      "control_days": 24,
+      "false": 0,
+      "weekly": 0.0
+    }
+  },
+  "runs": [
+    {
+      "seed": 952000,
+      "outage": false,
+      "onset": null,
+      "control_crossings": 0,
+      "eligible_dry_ticks": 0,
+      "baseline": {
+        "decisions": [],
+        "matches": [],
+        "false": 0
+      },
+      "conditional": {
+        "decisions": [],
+        "matches": [],
+        "false": 0
+      }
+    },
+    {
+      "seed": 952000,
+      "outage": true,
+      "onset": "2042-04-11T22:00:00+00:00",
+      "control_crossings": 0,
+      "eligible_dry_ticks": 121,
+      "baseline": {
+        "decisions": [],
+        "matches": [
+          {
+            "crossing_time": "2042-04-12T19:58:00+00:00",
+            "first_alert_time": null,
+            "first_alert_type": "NONE",
+            "lead_hours": null,
+            "meets_6h": false,
+            "after_onset_timely": false
+          }
+        ],
+        "false": 0
+      },
+      "conditional": {
+        "decisions": [
+          "2042-04-12T17:45:00+00:00"
+        ],
+        "matches": [
+          {
+            "crossing_time": "2042-04-12T19:58:00+00:00",
+            "first_alert_time": "2042-04-12T17:45:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 2.22,
+            "meets_6h": false,
+            "after_onset_timely": false
+          }
+        ],
+        "false": 0
+      }
+    },
+    {
+      "seed": 952001,
+      "outage": false,
+      "onset": null,
+      "control_crossings": 0,
+      "eligible_dry_ticks": 0,
+      "baseline": {
+        "decisions": [],
+        "matches": [],
+        "false": 0
+      },
+      "conditional": {
+        "decisions": [],
+        "matches": [],
+        "false": 0
+      }
+    },
+    {
+      "seed": 952001,
+      "outage": true,
+      "onset": "2042-04-11T22:00:00+00:00",
+      "control_crossings": 0,
+      "eligible_dry_ticks": 96,
+      "baseline": {
+        "decisions": [
+          "2042-04-13T11:00:00+00:00"
+        ],
+        "matches": [
+          {
+            "crossing_time": "2042-04-13T14:18:00+00:00",
+            "first_alert_time": "2042-04-13T11:00:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 3.3,
+            "meets_6h": false,
+            "after_onset_timely": false
+          }
+        ],
+        "false": 0
+      },
+      "conditional": {
+        "decisions": [
+          "2042-04-13T00:00:00+00:00"
+        ],
+        "matches": [
+          {
+            "crossing_time": "2042-04-13T14:18:00+00:00",
+            "first_alert_time": "2042-04-13T00:00:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 14.3,
+            "meets_6h": true,
+            "after_onset_timely": true
+          }
+        ],
+        "false": 0
+      }
+    },
+    {
+      "seed": 952002,
+      "outage": false,
+      "onset": null,
+      "control_crossings": 0,
+      "eligible_dry_ticks": 0,
+      "baseline": {
+        "decisions": [],
+        "matches": [],
+        "false": 0
+      },
+      "conditional": {
+        "decisions": [],
+        "matches": [],
+        "false": 0
+      }
+    },
+    {
+      "seed": 952002,
+      "outage": true,
+      "onset": "2042-04-11T22:00:00+00:00",
+      "control_crossings": 0,
+      "eligible_dry_ticks": 57,
+      "baseline": {
+        "decisions": [
+          "2042-04-13T15:45:00+00:00"
+        ],
+        "matches": [
+          {
+            "crossing_time": "2042-04-13T18:28:00+00:00",
+            "first_alert_time": "2042-04-13T15:45:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 2.72,
+            "meets_6h": false,
+            "after_onset_timely": false
+          }
+        ],
+        "false": 0
+      },
+      "conditional": {
+        "decisions": [
+          "2042-04-13T09:45:00+00:00"
+        ],
+        "matches": [
+          {
+            "crossing_time": "2042-04-13T18:28:00+00:00",
+            "first_alert_time": "2042-04-13T09:45:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 8.72,
+            "meets_6h": true,
+            "after_onset_timely": true
+          }
+        ],
+        "false": 0
+      }
+    },
+    {
+      "seed": 952003,
+      "outage": false,
+      "onset": null,
+      "control_crossings": 0,
+      "eligible_dry_ticks": 0,
+      "baseline": {
+        "decisions": [],
+        "matches": [],
+        "false": 0
+      },
+      "conditional": {
+        "decisions": [],
+        "matches": [],
+        "false": 0
+      }
+    },
+    {
+      "seed": 952003,
+      "outage": true,
+      "onset": "2042-04-11T22:00:00+00:00",
+      "control_crossings": 0,
+      "eligible_dry_ticks": 153,
+      "baseline": {
+        "decisions": [
+          "2042-04-12T20:30:00+00:00"
+        ],
+        "matches": [
+          {
+            "crossing_time": "2042-04-13T00:47:00+00:00",
+            "first_alert_time": "2042-04-12T20:30:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 4.28,
+            "meets_6h": false,
+            "after_onset_timely": false
+          }
+        ],
+        "false": 0
+      },
+      "conditional": {
+        "decisions": [
+          "2042-04-12T09:45:00+00:00"
+        ],
+        "matches": [
+          {
+            "crossing_time": "2042-04-13T00:47:00+00:00",
+            "first_alert_time": "2042-04-12T09:45:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 15.03,
+            "meets_6h": true,
+            "after_onset_timely": true
+          }
+        ],
+        "false": 0
+      }
+    }
+  ]
+}

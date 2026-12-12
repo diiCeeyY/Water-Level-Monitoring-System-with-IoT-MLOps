@@ -651,6 +651,18 @@ La MAE globale est passée de 11,31 à 11,37 points. Les 3 886 prévisions
 Seules 39 semaines satisfont tous les critères. La correction reste hors
 production. Voir [la comparaison](../reports/success/level_ablation/calendar/band/README.md).
 
+### Reprise après erreur et alerte en cas de coupure
+
+Une erreur pendant la création de l’alerte pouvait laisser la prévision
+enregistrée et empêcher une nouvelle tentative. Le correctif regroupe
+les écritures dans une seule transaction. En base isolée, la reprise crée
+une seule alerte. Le cas manqué de septembre reste inexpliqué.
+
+En simulation, une estimation conditionnelle sans remplissage après deux
+diagnostics consécutifs de pompe sans débit a donné 11/12 décisions dans
+les délais. La dernière a eu sept minutes de retard. Cette variante reste
+hors production. Voir [les vérifications](../reports/success/worker_warning/README.md).
+
 ### Préavis de consommation planifiée
 
 Un calendrier simulé de forte demande porte le nombre de décisions prises

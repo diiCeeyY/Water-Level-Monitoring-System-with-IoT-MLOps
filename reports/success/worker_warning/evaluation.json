@@ -1,0 +1,684 @@
+{
+  "script": "9ed59ec09c71fed3abe606bcf0581e7392a888739e45bdb451f403bc5b9ed84a",
+  "summary": {
+    "baseline": {
+      "crossings": 12,
+      "timely": 0,
+      "timely_after_onset": 0,
+      "control_days": 72,
+      "false": 0,
+      "weekly": 0.0
+    },
+    "conditional": {
+      "crossings": 12,
+      "timely": 11,
+      "timely_after_onset": 11,
+      "control_days": 72,
+      "false": 0,
+      "weekly": 0.0
+    }
+  },
+  "runs": [
+    {
+      "seed": 953000,
+      "outage": false,
+      "onset": null,
+      "control_crossings": 0,
+      "eligible_dry_ticks": 0,
+      "baseline": {
+        "decisions": [],
+        "matches": [],
+        "false": 0
+      },
+      "conditional": {
+        "decisions": [],
+        "matches": [],
+        "false": 0
+      }
+    },
+    {
+      "seed": 953000,
+      "outage": true,
+      "onset": "2042-07-11T22:00:00+00:00",
+      "control_crossings": 0,
+      "eligible_dry_ticks": 112,
+      "baseline": {
+        "decisions": [
+          "2042-07-13T03:15:00+00:00"
+        ],
+        "matches": [
+          {
+            "crossing_time": "2042-07-13T06:41:00+00:00",
+            "first_alert_time": "2042-07-13T03:15:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 3.43,
+            "meets_6h": false,
+            "after_onset_timely": false
+          }
+        ],
+        "false": 0
+      },
+      "conditional": {
+        "decisions": [
+          "2042-07-12T19:45:00+00:00"
+        ],
+        "matches": [
+          {
+            "crossing_time": "2042-07-13T06:41:00+00:00",
+            "first_alert_time": "2042-07-12T19:45:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 10.93,
+            "meets_6h": true,
+            "after_onset_timely": true
+          }
+        ],
+        "false": 0
+      }
+    },
+    {
+      "seed": 953001,
+      "outage": false,
+      "onset": null,
+      "control_crossings": 0,
+      "eligible_dry_ticks": 0,
+      "baseline": {
+        "decisions": [],
+        "matches": [],
+        "false": 0
+      },
+      "conditional": {
+        "decisions": [],
+        "matches": [],
+        "false": 0
+      }
+    },
+    {
+      "seed": 953001,
+      "outage": true,
+      "onset": "2042-07-11T22:00:00+00:00",
+      "control_crossings": 0,
+      "eligible_dry_ticks": 128,
+      "baseline": {
+        "decisions": [],
+        "matches": [
+          {
+            "crossing_time": "2042-07-12T21:38:00+00:00",
+            "first_alert_time": null,
+            "first_alert_type": "NONE",
+            "lead_hours": null,
+            "meets_6h": false,
+            "after_onset_timely": false
+          }
+        ],
+        "false": 0
+      },
+      "conditional": {
+        "decisions": [
+          "2042-07-12T15:45:00+00:00"
+        ],
+        "matches": [
+          {
+            "crossing_time": "2042-07-12T21:38:00+00:00",
+            "first_alert_time": "2042-07-12T15:45:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 5.88,
+            "meets_6h": false,
+            "after_onset_timely": false
+          }
+        ],
+        "false": 0
+      }
+    },
+    {
+      "seed": 953002,
+      "outage": false,
+      "onset": null,
+      "control_crossings": 0,
+      "eligible_dry_ticks": 0,
+      "baseline": {
+        "decisions": [],
+        "matches": [],
+        "false": 0
+      },
+      "conditional": {
+        "decisions": [],
+        "matches": [],
+        "false": 0
+      }
+    },
+    {
+      "seed": 953002,
+      "outage": true,
+      "onset": "2042-07-11T22:00:00+00:00",
+      "control_crossings": 0,
+      "eligible_dry_ticks": 140,
+      "baseline": {
+        "decisions": [],
+        "matches": [
+          {
+            "crossing_time": "2042-07-12T19:50:00+00:00",
+            "first_alert_time": null,
+            "first_alert_type": "NONE",
+            "lead_hours": null,
+            "meets_6h": false,
+            "after_onset_timely": false
+          }
+        ],
+        "false": 0
+      },
+      "conditional": {
+        "decisions": [
+          "2042-07-12T13:00:00+00:00"
+        ],
+        "matches": [
+          {
+            "crossing_time": "2042-07-12T19:50:00+00:00",
+            "first_alert_time": "2042-07-12T13:00:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 6.83,
+            "meets_6h": true,
+            "after_onset_timely": true
+          }
+        ],
+        "false": 0
+      }
+    },
+    {
+      "seed": 953003,
+      "outage": false,
+      "onset": null,
+      "control_crossings": 0,
+      "eligible_dry_ticks": 0,
+      "baseline": {
+        "decisions": [],
+        "matches": [],
+        "false": 0
+      },
+      "conditional": {
+        "decisions": [],
+        "matches": [],
+        "false": 0
+      }
+    },
+    {
+      "seed": 953003,
+      "outage": true,
+      "onset": "2042-07-11T22:00:00+00:00",
+      "control_crossings": 0,
+      "eligible_dry_ticks": 60,
+      "baseline": {
+        "decisions": [
+          "2042-07-13T14:00:00+00:00"
+        ],
+        "matches": [
+          {
+            "crossing_time": "2042-07-13T19:49:00+00:00",
+            "first_alert_time": "2042-07-13T14:00:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 5.82,
+            "meets_6h": false,
+            "after_onset_timely": false
+          }
+        ],
+        "false": 0
+      },
+      "conditional": {
+        "decisions": [
+          "2042-07-13T09:00:00+00:00"
+        ],
+        "matches": [
+          {
+            "crossing_time": "2042-07-13T19:49:00+00:00",
+            "first_alert_time": "2042-07-13T09:00:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 10.82,
+            "meets_6h": true,
+            "after_onset_timely": true
+          }
+        ],
+        "false": 0
+      }
+    },
+    {
+      "seed": 953004,
+      "outage": false,
+      "onset": null,
+      "control_crossings": 0,
+      "eligible_dry_ticks": 0,
+      "baseline": {
+        "decisions": [],
+        "matches": [],
+        "false": 0
+      },
+      "conditional": {
+        "decisions": [],
+        "matches": [],
+        "false": 0
+      }
+    },
+    {
+      "seed": 953004,
+      "outage": true,
+      "onset": "2042-07-11T22:00:00+00:00",
+      "control_crossings": 0,
+      "eligible_dry_ticks": 40,
+      "baseline": {
+        "decisions": [],
+        "matches": [
+          {
+            "crossing_time": "2042-07-13T22:19:00+00:00",
+            "first_alert_time": null,
+            "first_alert_type": "NONE",
+            "lead_hours": null,
+            "meets_6h": false,
+            "after_onset_timely": false
+          }
+        ],
+        "false": 0
+      },
+      "conditional": {
+        "decisions": [
+          "2042-07-13T14:00:00+00:00"
+        ],
+        "matches": [
+          {
+            "crossing_time": "2042-07-13T22:19:00+00:00",
+            "first_alert_time": "2042-07-13T14:00:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 8.32,
+            "meets_6h": true,
+            "after_onset_timely": true
+          }
+        ],
+        "false": 0
+      }
+    },
+    {
+      "seed": 953005,
+      "outage": false,
+      "onset": null,
+      "control_crossings": 0,
+      "eligible_dry_ticks": 0,
+      "baseline": {
+        "decisions": [],
+        "matches": [],
+        "false": 0
+      },
+      "conditional": {
+        "decisions": [],
+        "matches": [],
+        "false": 0
+      }
+    },
+    {
+      "seed": 953005,
+      "outage": true,
+      "onset": "2042-07-11T22:00:00+00:00",
+      "control_crossings": 0,
+      "eligible_dry_ticks": 109,
+      "baseline": {
+        "decisions": [
+          "2042-07-13T04:15:00+00:00"
+        ],
+        "matches": [
+          {
+            "crossing_time": "2042-07-13T06:11:00+00:00",
+            "first_alert_time": "2042-07-13T04:15:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 1.93,
+            "meets_6h": false,
+            "after_onset_timely": false
+          }
+        ],
+        "false": 0
+      },
+      "conditional": {
+        "decisions": [
+          "2042-07-12T20:15:00+00:00"
+        ],
+        "matches": [
+          {
+            "crossing_time": "2042-07-13T06:11:00+00:00",
+            "first_alert_time": "2042-07-12T20:15:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 9.93,
+            "meets_6h": true,
+            "after_onset_timely": true
+          }
+        ],
+        "false": 0
+      }
+    },
+    {
+      "seed": 953006,
+      "outage": false,
+      "onset": null,
+      "control_crossings": 0,
+      "eligible_dry_ticks": 0,
+      "baseline": {
+        "decisions": [],
+        "matches": [],
+        "false": 0
+      },
+      "conditional": {
+        "decisions": [],
+        "matches": [],
+        "false": 0
+      }
+    },
+    {
+      "seed": 953006,
+      "outage": true,
+      "onset": "2042-07-11T22:00:00+00:00",
+      "control_crossings": 0,
+      "eligible_dry_ticks": 108,
+      "baseline": {
+        "decisions": [],
+        "matches": [
+          {
+            "crossing_time": "2042-07-13T13:18:00+00:00",
+            "first_alert_time": null,
+            "first_alert_type": "NONE",
+            "lead_hours": null,
+            "meets_6h": false,
+            "after_onset_timely": false
+          }
+        ],
+        "false": 0
+      },
+      "conditional": {
+        "decisions": [
+          "2042-07-12T21:00:00+00:00"
+        ],
+        "matches": [
+          {
+            "crossing_time": "2042-07-13T13:18:00+00:00",
+            "first_alert_time": "2042-07-12T21:00:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 16.3,
+            "meets_6h": true,
+            "after_onset_timely": true
+          }
+        ],
+        "false": 0
+      }
+    },
+    {
+      "seed": 953007,
+      "outage": false,
+      "onset": null,
+      "control_crossings": 0,
+      "eligible_dry_ticks": 0,
+      "baseline": {
+        "decisions": [],
+        "matches": [],
+        "false": 0
+      },
+      "conditional": {
+        "decisions": [],
+        "matches": [],
+        "false": 0
+      }
+    },
+    {
+      "seed": 953007,
+      "outage": true,
+      "onset": "2042-07-11T22:00:00+00:00",
+      "control_crossings": 0,
+      "eligible_dry_ticks": 118,
+      "baseline": {
+        "decisions": [],
+        "matches": [
+          {
+            "crossing_time": "2042-07-13T07:04:00+00:00",
+            "first_alert_time": null,
+            "first_alert_type": "NONE",
+            "lead_hours": null,
+            "meets_6h": false,
+            "after_onset_timely": false
+          }
+        ],
+        "false": 0
+      },
+      "conditional": {
+        "decisions": [
+          "2042-07-12T18:30:00+00:00"
+        ],
+        "matches": [
+          {
+            "crossing_time": "2042-07-13T07:04:00+00:00",
+            "first_alert_time": "2042-07-12T18:30:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 12.57,
+            "meets_6h": true,
+            "after_onset_timely": true
+          }
+        ],
+        "false": 0
+      }
+    },
+    {
+      "seed": 953008,
+      "outage": false,
+      "onset": null,
+      "control_crossings": 0,
+      "eligible_dry_ticks": 0,
+      "baseline": {
+        "decisions": [],
+        "matches": [],
+        "false": 0
+      },
+      "conditional": {
+        "decisions": [],
+        "matches": [],
+        "false": 0
+      }
+    },
+    {
+      "seed": 953008,
+      "outage": true,
+      "onset": "2042-07-11T22:00:00+00:00",
+      "control_crossings": 0,
+      "eligible_dry_ticks": 105,
+      "baseline": {
+        "decisions": [
+          "2042-07-13T08:00:00+00:00"
+        ],
+        "matches": [
+          {
+            "crossing_time": "2042-07-13T08:12:00+00:00",
+            "first_alert_time": "2042-07-13T08:00:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 0.2,
+            "meets_6h": false,
+            "after_onset_timely": false
+          }
+        ],
+        "false": 0
+      },
+      "conditional": {
+        "decisions": [
+          "2042-07-12T21:00:00+00:00",
+          "2042-07-13T07:30:00+00:00"
+        ],
+        "matches": [
+          {
+            "crossing_time": "2042-07-13T08:12:00+00:00",
+            "first_alert_time": "2042-07-12T21:00:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 11.2,
+            "meets_6h": true,
+            "after_onset_timely": true
+          }
+        ],
+        "false": 0
+      }
+    },
+    {
+      "seed": 953009,
+      "outage": false,
+      "onset": null,
+      "control_crossings": 0,
+      "eligible_dry_ticks": 0,
+      "baseline": {
+        "decisions": [],
+        "matches": [],
+        "false": 0
+      },
+      "conditional": {
+        "decisions": [],
+        "matches": [],
+        "false": 0
+      }
+    },
+    {
+      "seed": 953009,
+      "outage": true,
+      "onset": "2042-07-11T22:00:00+00:00",
+      "control_crossings": 0,
+      "eligible_dry_ticks": 126,
+      "baseline": {
+        "decisions": [
+          "2042-07-13T04:15:00+00:00"
+        ],
+        "matches": [
+          {
+            "crossing_time": "2042-07-13T07:38:00+00:00",
+            "first_alert_time": "2042-07-13T04:15:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 3.38,
+            "meets_6h": false,
+            "after_onset_timely": false
+          }
+        ],
+        "false": 0
+      },
+      "conditional": {
+        "decisions": [
+          "2042-07-12T16:30:00+00:00"
+        ],
+        "matches": [
+          {
+            "crossing_time": "2042-07-13T07:38:00+00:00",
+            "first_alert_time": "2042-07-12T16:30:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 15.13,
+            "meets_6h": true,
+            "after_onset_timely": true
+          }
+        ],
+        "false": 0
+      }
+    },
+    {
+      "seed": 953010,
+      "outage": false,
+      "onset": null,
+      "control_crossings": 0,
+      "eligible_dry_ticks": 0,
+      "baseline": {
+        "decisions": [],
+        "matches": [],
+        "false": 0
+      },
+      "conditional": {
+        "decisions": [],
+        "matches": [],
+        "false": 0
+      }
+    },
+    {
+      "seed": 953010,
+      "outage": true,
+      "onset": "2042-07-11T22:00:00+00:00",
+      "control_crossings": 0,
+      "eligible_dry_ticks": 157,
+      "baseline": {
+        "decisions": [],
+        "matches": [
+          {
+            "crossing_time": "2042-07-12T18:26:00+00:00",
+            "first_alert_time": null,
+            "first_alert_type": "NONE",
+            "lead_hours": null,
+            "meets_6h": false,
+            "after_onset_timely": false
+          }
+        ],
+        "false": 0
+      },
+      "conditional": {
+        "decisions": [
+          "2042-07-12T08:30:00+00:00"
+        ],
+        "matches": [
+          {
+            "crossing_time": "2042-07-12T18:26:00+00:00",
+            "first_alert_time": "2042-07-12T08:30:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 9.93,
+            "meets_6h": true,
+            "after_onset_timely": true
+          }
+        ],
+        "false": 0
+      }
+    },
+    {
+      "seed": 953011,
+      "outage": false,
+      "onset": null,
+      "control_crossings": 0,
+      "eligible_dry_ticks": 0,
+      "baseline": {
+        "decisions": [],
+        "matches": [],
+        "false": 0
+      },
+      "conditional": {
+        "decisions": [],
+        "matches": [],
+        "false": 0
+      }
+    },
+    {
+      "seed": 953011,
+      "outage": true,
+      "onset": "2042-07-11T22:00:00+00:00",
+      "control_crossings": 0,
+      "eligible_dry_ticks": 160,
+      "baseline": {
+        "decisions": [
+          "2042-07-12T16:15:00+00:00"
+        ],
+        "matches": [
+          {
+            "crossing_time": "2042-07-12T18:07:00+00:00",
+            "first_alert_time": "2042-07-12T16:15:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 1.87,
+            "meets_6h": false,
+            "after_onset_timely": false
+          }
+        ],
+        "false": 0
+      },
+      "conditional": {
+        "decisions": [
+          "2042-07-12T08:00:00+00:00"
+        ],
+        "matches": [
+          {
+            "crossing_time": "2042-07-12T18:07:00+00:00",
+            "first_alert_time": "2042-07-12T08:00:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 10.12,
+            "meets_6h": true,
+            "after_onset_timely": true
+          }
+        ],
+        "false": 0
+      }
+    }
+  ]
+}
