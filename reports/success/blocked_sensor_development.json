@@ -1,0 +1,248 @@
+{
+  "scope": "Synthetic blocked-sensor development test; cached v1, offline batch",
+  "seeds": [
+    781101,
+    781102,
+    781103,
+    781104
+  ],
+  "start": "2027-01-01T00:00:00Z",
+  "warmup_days": 3,
+  "evaluation_days_per_seed": 14,
+  "tail_days": 1,
+  "grid_minutes": 15,
+  "event_grace_minutes": 30,
+  "threshold": 0.6991401955850717,
+  "model_version": "1",
+  "artifact_sha256": {
+    "detector.joblib": "394be8d11125c07d0050987c8f8328e5adf2ea4cd5647f23c6ea5f7f262d9b6b",
+    "metadata.json": "08a2b2ec0ad5e88fc65154bd4e46bce4b3df07b3205b21102017efef929b2017",
+    "profile.json": "003a5c6adbe8895ba04b96084323d19b733848d4f8f255312e5187c968ab1d07",
+    "thresholds.json": "1acd5ce23b7f97969775d8409581f13b07e600659b83a353b88b666b5a09a2e9"
+  },
+  "summary": {
+    "if": {
+      "detected": 3,
+      "events": 20,
+      "within_60_min": 0,
+      "median_minutes_among_hits": 371.0,
+      "max_minutes_among_hits": 416.0
+    },
+    "hybrid": {
+      "detected": 20,
+      "events": 20,
+      "within_60_min": 19,
+      "median_minutes_among_hits": 8.0,
+      "max_minutes_among_hits": 72.0
+    },
+    "correct": {
+      "detected": 20,
+      "events": 20,
+      "within_60_min": 5,
+      "median_minutes_among_hits": 66.0,
+      "max_minutes_among_hits": 73.0
+    }
+  },
+  "events": [
+    {
+      "seed": 781101,
+      "event_id": 1,
+      "start_utc": "2027-01-05 22:30:00+00:00",
+      "end_utc": "2027-01-06 09:12:00+00:00",
+      "if_delay_min": null,
+      "hybrid_delay_min": 0.0,
+      "first_hybrid_diagnosis": "sensor_spike",
+      "correct_delay_min": 60.0
+    },
+    {
+      "seed": 781101,
+      "event_id": 2,
+      "start_utc": "2027-01-08 21:08:00+00:00",
+      "end_utc": "2027-01-09 01:23:00+00:00",
+      "if_delay_min": null,
+      "hybrid_delay_min": 7.0,
+      "first_hybrid_diagnosis": "sensor_spike",
+      "correct_delay_min": 67.0
+    },
+    {
+      "seed": 781101,
+      "event_id": 3,
+      "start_utc": "2027-01-11 14:01:00+00:00",
+      "end_utc": "2027-01-12 06:37:00+00:00",
+      "if_delay_min": null,
+      "hybrid_delay_min": 14.0,
+      "first_hybrid_diagnosis": "sensor_spike",
+      "correct_delay_min": 59.0
+    },
+    {
+      "seed": 781101,
+      "event_id": 4,
+      "start_utc": "2027-01-14 20:40:00+00:00",
+      "end_utc": "2027-01-15 06:10:00+00:00",
+      "if_delay_min": null,
+      "hybrid_delay_min": 5.0,
+      "first_hybrid_diagnosis": "sensor_spike",
+      "correct_delay_min": 65.0
+    },
+    {
+      "seed": 781101,
+      "event_id": 5,
+      "start_utc": "2027-01-17 17:34:00+00:00",
+      "end_utc": "2027-01-18 00:00:00+00:00",
+      "if_delay_min": 416.0,
+      "hybrid_delay_min": 11.0,
+      "first_hybrid_diagnosis": "sensor_spike",
+      "correct_delay_min": 71.0
+    },
+    {
+      "seed": 781102,
+      "event_id": 1,
+      "start_utc": "2027-01-05 22:01:00+00:00",
+      "end_utc": "2027-01-06 13:26:00+00:00",
+      "if_delay_min": null,
+      "hybrid_delay_min": 14.0,
+      "first_hybrid_diagnosis": "sensor_spike",
+      "correct_delay_min": 59.0
+    },
+    {
+      "seed": 781102,
+      "event_id": 2,
+      "start_utc": "2027-01-09 00:20:00+00:00",
+      "end_utc": "2027-01-09 10:43:00+00:00",
+      "if_delay_min": null,
+      "hybrid_delay_min": 10.0,
+      "first_hybrid_diagnosis": "sensor_spike",
+      "correct_delay_min": 70.0
+    },
+    {
+      "seed": 781102,
+      "event_id": 3,
+      "start_utc": "2027-01-11 21:44:00+00:00",
+      "end_utc": "2027-01-12 15:28:00+00:00",
+      "if_delay_min": null,
+      "hybrid_delay_min": 1.0,
+      "first_hybrid_diagnosis": "sensor_spike",
+      "correct_delay_min": 61.0
+    },
+    {
+      "seed": 781102,
+      "event_id": 4,
+      "start_utc": "2027-01-15 02:45:00+00:00",
+      "end_utc": "2027-01-15 06:39:00+00:00",
+      "if_delay_min": null,
+      "hybrid_delay_min": 0.0,
+      "first_hybrid_diagnosis": "sensor_spike",
+      "correct_delay_min": 60.0
+    },
+    {
+      "seed": 781102,
+      "event_id": 5,
+      "start_utc": "2027-01-17 18:19:00+00:00",
+      "end_utc": "2027-01-18 00:00:00+00:00",
+      "if_delay_min": 371.0,
+      "hybrid_delay_min": 11.0,
+      "first_hybrid_diagnosis": "sensor_spike",
+      "correct_delay_min": 71.0
+    },
+    {
+      "seed": 781103,
+      "event_id": 1,
+      "start_utc": "2027-01-05 23:47:00+00:00",
+      "end_utc": "2027-01-06 03:51:00+00:00",
+      "if_delay_min": 268.0,
+      "hybrid_delay_min": 13.0,
+      "first_hybrid_diagnosis": "sensor_spike",
+      "correct_delay_min": 73.0
+    },
+    {
+      "seed": 781103,
+      "event_id": 2,
+      "start_utc": "2027-01-08 15:29:00+00:00",
+      "end_utc": "2027-01-08 23:15:00+00:00",
+      "if_delay_min": null,
+      "hybrid_delay_min": 1.0,
+      "first_hybrid_diagnosis": "sensor_spike",
+      "correct_delay_min": 61.0
+    },
+    {
+      "seed": 781103,
+      "event_id": 3,
+      "start_utc": "2027-01-11 12:22:00+00:00",
+      "end_utc": "2027-01-11 20:15:00+00:00",
+      "if_delay_min": null,
+      "hybrid_delay_min": 8.0,
+      "first_hybrid_diagnosis": "sensor_spike",
+      "correct_delay_min": 68.0
+    },
+    {
+      "seed": 781103,
+      "event_id": 4,
+      "start_utc": "2027-01-14 09:52:00+00:00",
+      "end_utc": "2027-01-14 23:28:00+00:00",
+      "if_delay_min": null,
+      "hybrid_delay_min": 8.0,
+      "first_hybrid_diagnosis": "sensor_spike",
+      "correct_delay_min": 68.0
+    },
+    {
+      "seed": 781103,
+      "event_id": 5,
+      "start_utc": "2027-01-17 12:22:00+00:00",
+      "end_utc": "2027-01-18 00:00:00+00:00",
+      "if_delay_min": null,
+      "hybrid_delay_min": 8.0,
+      "first_hybrid_diagnosis": "sensor_spike",
+      "correct_delay_min": 68.0
+    },
+    {
+      "seed": 781104,
+      "event_id": 1,
+      "start_utc": "2027-01-05 20:30:00+00:00",
+      "end_utc": "2027-01-06 09:41:00+00:00",
+      "if_delay_min": null,
+      "hybrid_delay_min": 0.0,
+      "first_hybrid_diagnosis": "sensor_spike",
+      "correct_delay_min": 60.0
+    },
+    {
+      "seed": 781104,
+      "event_id": 2,
+      "start_utc": "2027-01-08 19:59:00+00:00",
+      "end_utc": "2027-01-09 09:42:00+00:00",
+      "if_delay_min": null,
+      "hybrid_delay_min": 1.0,
+      "first_hybrid_diagnosis": "sensor_spike",
+      "correct_delay_min": 61.0
+    },
+    {
+      "seed": 781104,
+      "event_id": 3,
+      "start_utc": "2027-01-11 17:02:00+00:00",
+      "end_utc": "2027-01-12 04:39:00+00:00",
+      "if_delay_min": null,
+      "hybrid_delay_min": 13.0,
+      "first_hybrid_diagnosis": "sensor_spike",
+      "correct_delay_min": 73.0
+    },
+    {
+      "seed": 781104,
+      "event_id": 4,
+      "start_utc": "2027-01-14 12:13:00+00:00",
+      "end_utc": "2027-01-15 06:05:00+00:00",
+      "if_delay_min": null,
+      "hybrid_delay_min": 2.0,
+      "first_hybrid_diagnosis": "sensor_spike",
+      "correct_delay_min": 62.0
+    },
+    {
+      "seed": 781104,
+      "event_id": 5,
+      "start_utc": "2027-01-17 15:18:00+00:00",
+      "end_utc": "2027-01-18 00:00:00+00:00",
+      "if_delay_min": null,
+      "hybrid_delay_min": 72.0,
+      "first_hybrid_diagnosis": "sensor_blocked",
+      "correct_delay_min": 72.0
+    }
+  ]
+}

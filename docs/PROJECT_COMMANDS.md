@@ -5,11 +5,12 @@ from the repository root unless stated otherwise. Values in angle brackets are
 placeholders: replace them with your own non-secret values.
 
 This file documents the current commands and services. Phase 7's local Compose
-stack and first-run bootstrap are implemented; a fresh Git-clone startup test
-and the separate three-day replay remain outstanding. Phase 8 alerting and
+stack and first-run bootstrap are implemented; the fresh Git-clone startup
+test passed, and the separate three-day test-period replay passed with 4,308
+measurements and 288 paired forecasts per horizon. Phase 8 alerting and
 Phase 9 monitoring/retraining are implemented, but some end-to-end alert,
 promotion, and reload evidence is still incomplete. Phase 10 validation is in
-progress; hosted CI, the fresh-clone test, and demo sign-off remain. Never paste
+progress; hosted CI and demo sign-off remain. Never paste
 `.env` contents into Git, chat, screenshots, or the public Wokwi project.
 
 ## 1. Python environment and tests
@@ -288,6 +289,34 @@ training uses `--no-mlflow`; those stages save model bundles and metric reports
 without changing the MLflow registry. Manual registration remains a separate
 explicit operation.
 
+Run the development-only regime-change retraining check without starting
+MLflow, writing to a database, or promoting/reloading a model:
+
+```powershell
+.\.venv\Scripts\python.exe scripts\evaluate_retraining_regime_change.py
+```
+
+It reads the repository-local serving-cache bundles and historical dataset,
+then writes `reports/success/26_development_retraining_regime_change_20261211.json`.
+The cached v1 models are not assumed to be the MLflow v3 champion from the
+earlier isolated replay.
+
+Run the worker-trigger integration check against a dedicated disposable
+TimescaleDB and MLflow registry:
+
+```powershell
+docker compose --env-file scripts\retraining-test-empty.env -p wlm-retrain-integration-20261211 -f docker-compose.retraining-test.yml up -d --build timescaledb mlflow worker
+docker compose --env-file scripts\retraining-test-empty.env -p wlm-retrain-integration-20261211 -f docker-compose.retraining-test.yml run --rm fixture
+docker compose --env-file scripts\retraining-test-empty.env -p wlm-retrain-integration-20261211 -f docker-compose.retraining-test.yml down --volumes --remove-orphans
+```
+
+The empty explicit env file prevents Compose from using the workspace `.env`.
+The isolated worker runs the actual monitoring loop and retraining subprocess;
+the fixture releases measurements by data-time and seeds forecasts from local
+incumbent bundles. No host ports are published, the network has no egress, and
+the test never requests model promotion or Telegram delivery. The report is
+written to `reports/success/27_worker_retraining_integration_20261211.json`.
+
 ## 8. TimescaleDB migrations and database state
 
 For an already-initialized database, the Phase 2 guide documents applying
@@ -395,6 +424,19 @@ docker compose run --rm worker python -m wlm.alerts.telegram --test
 The sender retries transient failures and Telegram rate limits. Failed
 deliveries remain unnotified in the `alerts` table and are retried by the
 worker. The Grafana **Alerts** panel shows persisted events.
+
+For an arrival-timing test, the normal worker now logs `alert_decision` with
+the alert ID, forecast issue time, and decision wall-clock time, followed by
+`telegram_api_ack` with the alert ID, Telegram message ID, and API-ack
+wall-clock time. Record the receiving client's first-observed time separately;
+an API acknowledgment is not proof of receipt. Synchronize the worker and
+receiving-client clocks before the run. The standalone `--test` command only
+checks the test-message path and does not prove a predicted-low alert or its
+warning lead time. The worker currently accepts `CLOCK_MODE=data`, so a
+six-hour end-to-end claim requires wall-clock live telemetry, not accelerated
+replay. Current status: **pending destination and receiver verification**.
+Do not send until the intended private chat and synchronized receiving client
+are confirmed and one predicted-low test alert is explicitly authorized.
 
 ## 12. Helpful links in the repository
 

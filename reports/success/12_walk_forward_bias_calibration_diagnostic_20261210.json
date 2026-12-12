@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "evaluation_type": "development_only_nested_walk_forward_bias_alert_diagnostic",
+  "date": "2026-12-10",
+  "sealed_data_read": false,
+  "registered_models_modified": false,
+  "mlflow_logging_enabled": false,
+  "source": {
+    "measurements": "data/raw/historical_90d.parquet",
+    "events": "data/raw/events_90d.parquet",
+    "measurements_sha256": "931b173244c5db02f51dfc0670956d0e07285b0aa7e09f7745001bb7100aa688",
+    "exclusive_cutoff": "2026-09-23T00:00:00Z"
+  },
+  "method": {
+    "folds": 4,
+    "training_start": "2026-07-08T00:00:00Z",
+    "validation_days": 7,
+    "calibration_days": 7,
+    "evaluation_days": 7,
+    "target_embargo": "24h",
+    "model_selection": "Lowest validation MAE among Ridge, LightGBM L2, and LightGBM L1; two LightGBM trials per objective.",
+    "calibration": "For 24h only, choose a convex blend with current level from the normal-regime mean residual on the separate calibration window; clip weight to [0,1].",
+    "alert_policy": "Unchanged production policy; evaluated only on the final fold window."
+  },
+  "folds": [
+    {
+      "fold": 1,
+      "validation_start": "2026-08-12T00:00:00Z",
+      "calibration_start": "2026-08-19T00:00:00Z",
+      "evaluation_start": "2026-08-26T00:00:00Z",
+      "evaluation_end_exclusive": "2026-09-02T00:00:00Z",
+      "forecast_24h": {
+        "selected_model": "lgbm_l1",
+        "calibration_normal_bias_pp": -2.48,
+        "persistence_blend_weight": 0.0,
+        "evaluation": {
+          "uncalibrated_mae_pp": 16.38,
+          "calibrated_mae_pp": 16.38,
+          "best_naive_mae_pp": 28.54,
+          "uncalibrated_normal_bias_pp": -2.92,
+          "calibrated_normal_bias_pp": -2.92
+        }
+      },
+      "alerts": {
+        "critical_crossings": 0,
+        "status": "NOT VERIFIED",
+        "false_alarms_per_week_uncalibrated": 0.0,
+        "false_alarms_per_week_calibrated": 0.0
+      }
+    },
+    {
+      "fold": 2,
+      "validation_start": "2026-08-19T00:00:00Z",
+      "calibration_start": "2026-08-26T00:00:00Z",
+      "evaluation_start": "2026-09-02T00:00:00Z",
+      "evaluation_end_exclusive": "2026-09-09T00:00:00Z",
+      "forecast_24h": {
+        "selected_model": "lgbm_l2",
+        "calibration_normal_bias_pp": -6.01,
+        "persistence_blend_weight": 0.0,
+        "evaluation": {
+          "uncalibrated_mae_pp": 23.50,
+          "calibrated_mae_pp": 23.50,
+          "best_naive_mae_pp": 33.32,
+          "uncalibrated_normal_bias_pp": 0.94,
+          "calibrated_normal_bias_pp": 0.94
+        }
+      },
+      "alerts": {
+        "critical_crossings": 1,
+        "crossings_meeting_six_hours": 1,
+        "lead_time_hours": [17.28],
+        "status": "PASS",
+        "false_alarms_per_week_uncalibrated": 2.0,
+        "false_alarms_per_week_calibrated": 2.0
+      }
+    },
+    {
+      "fold": 3,
+      "validation_start": "2026-08-26T00:00:00Z",
+      "calibration_start": "2026-09-02T00:00:00Z",
+      "evaluation_start": "2026-09-09T00:00:00Z",
+      "evaluation_end_exclusive": "2026-09-16T00:00:00Z",
+      "forecast_24h": {
+        "selected_model": "lgbm_l1",
+        "calibration_normal_bias_pp": 2.03,
+        "persistence_blend_weight": 0.0,
+        "evaluation": {
+          "uncalibrated_mae_pp": 14.57,
+          "calibrated_mae_pp": 14.57,
+          "best_naive_mae_pp": 20.56,
+          "uncalibrated_normal_bias_pp": -5.49,
+          "calibrated_normal_bias_pp": -5.49
+        }
+      },
+      "alerts": {
+        "critical_crossings": 0,
+        "status": "NOT VERIFIED",
+        "false_alarms_per_week_uncalibrated": 0.0,
+        "false_alarms_per_week_calibrated": 0.0
+      }
+    },
+    {
+      "fold": 4,
+      "validation_start": "2026-09-02T00:00:00Z",
+      "calibration_start": "2026-09-09T00:00:00Z",
+      "evaluation_start": "2026-09-16T00:00:00Z",
+      "evaluation_end_exclusive": "2026-09-23T00:00:00Z",
+      "forecast_24h": {
+        "selected_model": "lgbm_l2",
+        "calibration_normal_bias_pp": -6.58,
+        "persistence_blend_weight": 1.0,
+        "evaluation": {
+          "uncalibrated_mae_pp": 29.61,
+          "calibrated_mae_pp": 38.03,
+          "best_naive_mae_pp": 38.03,
+          "uncalibrated_normal_bias_pp": -8.55,
+          "calibrated_normal_bias_pp": -12.62
+        }
+      },
+      "alerts": {
+        "critical_crossings": 1,
+        "crossings_meeting_six_hours": 1,
+        "lead_time_hours": [8.62],
+        "status": "PASS",
+        "false_alarms_per_week_uncalibrated": 1.0,
+        "false_alarms_per_week_calibrated": 0.0
+      }
+    }
+  ],
+  "conclusion": {
+    "uncalibrated_24h_normal_bias_negative_folds": "3/4",
+    "persistence_blend_recommendation": "Do not promote. Three folds learned weight 0; fold 4 learned weight 1, which worsened MAE to the naive baseline and worsened normal bias.",
+    "alert_policy_recommendation": "No rule change. Both crossing-bearing evaluation folds met six hours, but one fold had 2.0 false alarms/week and one had 1.0/week before blending. Two folds had no crossing and are NOT VERIFIED.",
+    "promotion": "None. This is a development-only diagnostic, not sealed evidence or approval to change/promote a model."
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "candidate_version": "crossing-risk-v2",
+  "feature_columns": [
+    "level",
+    "delta_1h",
+    "delta_3h",
+    "delta_6h",
+    "net_rate_pph_1h",
+    "net_rate_pph_6h",
+    "pump_frac_now",
+    "pump_frac_1h",
+    "pump_frac_6h",
+    "steps_since_pump_on",
+    "rise_during_pump_6h",
+    "pump_noflow_flag",
+    "pump_no_flow_now",
+    "valid_frac_1h"
+  ],
+  "training": {
+    "training_rows": 4560,
+    "positive_rows": 192,
+    "prevalence": 0.042105263157894736,
+    "training_issue_start": "2026-07-08T00:00:00+00:00",
+    "training_issue_end_exclusive": "2026-08-26T00:00:00+00:00",
+    "training_target_end_exclusive": "2026-08-27T00:00:00+00:00",
+    "features": [
+      "level",
+      "delta_1h",
+      "delta_3h",
+      "delta_6h",
+      "net_rate_pph_1h",
+      "net_rate_pph_6h",
+      "pump_frac_now",
+      "pump_frac_1h",
+      "pump_frac_6h",
+      "steps_since_pump_on",
+      "rise_during_pump_6h",
+      "pump_noflow_flag",
+      "pump_no_flow_now",
+      "valid_frac_1h"
+    ]
+  },
+  "calibration_threshold": 0.9002503641550772,
+  "calibration_metrics": {
+    "threshold": 0.9002503641550772,
+    "crossings_warned_at_least_6h": 1,
+    "crossing_count": 1,
+    "false_alarm_episodes": 1,
+    "false_alarms_per_week": 0.5384615384615384,
+    "duration_weeks": 1.8571428571428572,
+    "alerts": [
+      {
+        "time": "2026-09-03T23:30:00+00:00",
+        "risk_score": 0.9012214834128323,
+        "alert_type": "LEVEL_LOW_PREDICTED"
+      },
+      {
+        "time": "2026-09-04T05:30:00+00:00",
+        "risk_score": 0.996808060859467,
+        "alert_type": "LEVEL_LOW_PREDICTED"
+      },
+      {
+        "time": "2026-09-08T17:15:00+00:00",
+        "risk_score": 0.9896162792650448,
+        "alert_type": "LEVEL_LOW_PREDICTED"
+      }
+    ],
+    "crossing_matches": [
+      {
+        "crossing_time": "2026-09-04T19:32:00+00:00",
+        "first_alert_time": "2026-09-03T23:30:00+00:00",
+        "first_alert_type": "LEVEL_LOW_PREDICTED",
+        "risk_score": 0.9012214834128323,
+        "lead_hours": 20.03,
+        "meets_6h": true
+      }
+    ],
+    "threshold_selection": "Evaluate 101 score-quantile thresholds; maximize calibration crossings warned at least 6h ahead subject to <=1 false-alarm episode/week; ties prefer fewer false-alarm episodes/week, longer lead, then a higher score threshold.",
+    "eligible_issue_rows": 1077
+  },
+  "artifact_sha256": "1920951638c0a99b6ff6618f0172b37999373e9618f452b2325a7c78261cff6b",
+  "training_source": "data/raw/historical_90d.parquet",
+  "source_cutoff_exclusive": "2026-09-10T00:00:00+00:00"
+}

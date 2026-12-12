@@ -132,6 +132,38 @@ def generate_dataset(
     tank: TankConfig,
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Return schema-v1 synthetic measurements and a separate event truth table."""
+    measurements, events, _ = _generate_dataset(params, tank, record_water_balance=False)
+    return measurements, events
+
+
+def generate_dataset_with_water_balance(
+    params: dict[str, Any],
+    tank: TankConfig,
+    *,
+    consumption_override: np.ndarray | None = None,
+    stop_after_step: int | None = None,
+) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+    """Return generated data plus the simulator's per-step physical water balance."""
+    measurements, events, water_balance = _generate_dataset(
+        params,
+        tank,
+        record_water_balance=True,
+        consumption_override=consumption_override,
+        stop_after_step=stop_after_step,
+    )
+    if water_balance is None:
+        raise RuntimeError("water-balance recording was requested but no trace was produced")
+    return measurements, events, water_balance
+
+
+def _generate_dataset(
+    params: dict[str, Any],
+    tank: TankConfig,
+    *,
+    record_water_balance: bool,
+    consumption_override: np.ndarray | None = None,
+    stop_after_step: int | None = None,
+) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame | None]:
     seed = int(params["seed"])
     days = int(params["days"])
     interval_seconds = int(params["interval_seconds"])
@@ -140,6 +172,15 @@ def generate_dataset(
     start = _utc_datetime(str(params["start_time"]))
     steps_per_day = 86400 // interval_seconds
     steps = days * steps_per_day
+    steps_to_run = steps
+    if stop_after_step is not None:
+        if (
+            isinstance(stop_after_step, bool)
+            or not isinstance(stop_after_step, int)
+            or not 1 <= stop_after_step <= steps
+        ):
+            raise ValueError("stop_after_step must be an integer within the scenario steps")
+        steps_to_run = stop_after_step
     split = params["split"]
     split_days = [int(value) for value in split["days"]]
     if sum(split_days) != days:
@@ -170,6 +211,13 @@ def generate_dataset(
         evening_peak_multiplier=float(params.get("evening_peak_multiplier", 1.0)),
         night_usage_share=float(params.get("night_usage_share", 0.0)),
     )
+    if consumption_override is not None:
+        demand_override = np.asarray(consumption_override, dtype=float)
+        if demand_override.shape != (steps,):
+            raise ValueError(f"consumption_override must contain exactly {steps} values")
+        if not np.isfinite(demand_override).all() or (demand_override < 0).any():
+            raise ValueError("consumption_override values must be finite and non-negative")
+        demand = demand_override.copy()
 
     event_at_step: list[list[dict[str, Any]]] = [[] for _ in range(steps)]
     for event in events:
@@ -196,14 +244,14 @@ def generate_dataset(
     lockout_until = 0
     previous_distance = tank.distance_empty_cm - tank.usable_height_cm * (true_volume / capacity)
     rows: list[dict[str, Any]] = []
-    for step in range(steps):
+    water_balance_rows: list[dict[str, Any]] | None = [] if record_water_balance else None
+    for step in range(steps_to_run):
         step_events = event_at_step[step]
         true_level_pct = true_volume / capacity * 100
         true_distance = tank.distance_empty_cm - tank.usable_height_cm * true_level_pct / 100
         sensor_ok = True
-        measured_distance = round(
-            true_distance + rng.normal(0, float(params["sensor_noise_sigma_cm"])), 1
-        )
+        sensor_noise = float(rng.normal(0, float(params["sensor_noise_sigma_cm"])))
+        measured_distance = round(true_distance + sensor_noise, 1)
         leak_lpm = 0.0
         extra_demand = 0.0
         supply_ok = True
@@ -280,14 +328,34 @@ def generate_dataset(
 
         previous_distance = measured_distance
         inflow = flow_lpm if pump_on and supply_ok else 0.0
-        demand_this_step = demand[step] + extra_demand
-        true_volume = float(
-            np.clip(
-                true_volume + inflow - demand_this_step - leak_lpm * interval_seconds / 60,
-                0,
-                capacity,
+        consumption = float(demand[step] + extra_demand)
+        leak = leak_lpm * interval_seconds / 60
+        volume_before = true_volume
+        unclipped_volume = volume_before + inflow - consumption - leak
+        volume_after = float(np.clip(unclipped_volume, 0, capacity))
+        if water_balance_rows is not None:
+            water_balance_rows.append(
+                {
+                    "seq": step,
+                    "time": time_value,
+                    "volume_before_l": volume_before,
+                    "true_level_pct_before": true_level_pct,
+                    "pump_on": bool(pump_on),
+                    "pump_started_step": pump_started_step,
+                    "pump_start_level_pct": pump_start_level,
+                    "lockout_until": lockout_until,
+                    "previous_distance_cm": previous_distance,
+                    "measured_distance_cm": measured_distance,
+                    "measured_level_pct": measured_level,
+                    "sensor_noise_cm": sensor_noise,
+                    "pump_inflow_l": inflow,
+                    "consumption_l": consumption,
+                    "leak_l": leak,
+                    "volume_after_l": volume_after,
+                    "clipping_adjustment_l": volume_after - unclipped_volume,
+                }
             )
-        )
+        true_volume = volume_after
 
     event_rows = [
         {
@@ -301,7 +369,7 @@ def generate_dataset(
         }
         for event in events
     ]
-    return pd.DataFrame(rows), pd.DataFrame(
+    event_frame = pd.DataFrame(
         event_rows,
         columns=[
             "event_id",
@@ -313,3 +381,5 @@ def generate_dataset(
             "params",
         ],
     )
+    water_balance = pd.DataFrame(water_balance_rows) if water_balance_rows is not None else None
+    return pd.DataFrame(rows), event_frame, water_balance

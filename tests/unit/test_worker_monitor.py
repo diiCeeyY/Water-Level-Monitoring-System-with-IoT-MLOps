@@ -1,8 +1,10 @@
 from __future__ import annotations
 
+import json
 import subprocess
 from contextlib import contextmanager
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 from types import SimpleNamespace
 
 import numpy as np
@@ -10,7 +12,7 @@ import pandas as pd
 import pytest
 
 from wlm.models.bundle import ForecastBundle
-from wlm.monitoring.drift import DRIFT_FEATURES, DriftResult
+from wlm.monitoring.drift import DRIFT_FEATURES, DriftResult, FeatureDriftResult
 from wlm.worker import monitor, scheduler
 
 
@@ -182,7 +184,11 @@ def test_daily_monitor_uses_drift_as_diagnostic_and_mae_as_retrain_trigger(monke
         model_name="wlm-forecast-6h",
     )
     monkeypatch.setattr(monitor, "_daily_check_due", lambda *_args, **_kwargs: True)
-    monkeypatch.setattr(monitor, "_load_served_model", lambda _version: (bundle, 2.0))
+    monkeypatch.setattr(
+        monitor,
+        "_load_served_model",
+        lambda _version: (bundle, 2.0, "model-sha256"),
+    )
     monkeypatch.setattr(
         monitor,
         "_analyze_drift",
@@ -295,6 +301,17 @@ def test_drift_uses_training_reference_and_recent_data_time_window(monkeypatch, 
         feature_cols=[],
         profile=profile,
         model_name="wlm-forecast-6h",
+        metadata={
+            "reference_manifest": {
+                "sha256": "reference-sha256",
+                "rows": 100,
+                "feature_schema": list(DRIFT_FEATURES),
+                "training_window": {
+                    "start_inclusive": "2026-07-08T00:00:00+00:00",
+                    "end_exclusive": "2026-09-09T00:00:00+00:00",
+                },
+            }
+        },
         reference_features=reference,
     )
     observed = {}
@@ -305,9 +322,21 @@ def test_drift_uses_training_reference_and_recent_data_time_window(monkeypatch, 
         def connect(self):
             yield object()
 
+    feature_results = tuple(
+        FeatureDriftResult(
+            feature=column,
+            test_method="Wasserstein distance (normed)",
+            statistic=0.2 if index < 2 else 0.05,
+            threshold=0.1,
+            drift_detected=index < 2,
+        )
+        for index, column in enumerate(DRIFT_FEATURES)
+    )
+    expected_drift = DriftResult(0.25, 2, 8, feature_results)
+
     def run_drift(current, reference_features, *, report_path):
         observed.update(current=current, reference=reference_features, report_path=report_path)
-        return DriftResult(drift_share=0.25, n_drifted=2, n_tested=8)
+        return expected_drift
 
     monkeypatch.setattr(monitor, "run_data_drift", run_drift)
     monkeypatch.setenv("EVIDENTLY_REPORT_DIR", str(tmp_path))
@@ -317,12 +346,25 @@ def test_drift_uses_training_reference_and_recent_data_time_window(monkeypatch, 
         device_id="tank-01",
         as_of=as_of.to_pydatetime(),
         bundle=bundle,
+        model_sha256="loaded-model-sha256",
         window_days=7,
         min_rows=96,
     )
 
-    assert result == DriftResult(drift_share=0.25, n_drifted=2, n_tested=8)
+    assert result == expected_drift
     assert list(observed["current"].columns) == list(DRIFT_FEATURES)
     assert len(observed["current"]) == 672
     pd.testing.assert_frame_equal(observed["reference"], reference)
     assert str(observed["report_path"]).startswith(str(tmp_path))
+    sidecar = json.loads(Path(observed["report_path"]).with_suffix(".json").read_text())
+    assert sidecar["model"] == {
+        "name": "wlm-forecast-6h",
+        "version": "1",
+        "sha256": "loaded-model-sha256",
+    }
+    assert sidecar["reference"]["manifest"]["sha256"] == "reference-sha256"
+    assert sidecar["comparison"]["start_exclusive"] == "2026-12-01T00:00:00+00:00"
+    assert sidecar["comparison"]["end_inclusive"] == "2026-12-08T00:00:00+00:00"
+    assert sidecar["comparison"]["rows"] == 672
+    assert len(sidecar["result"]["feature_results"]) == 8
+    assert sum(item["drift_detected"] for item in sidecar["result"]["feature_results"]) == 2

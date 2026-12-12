@@ -1,4 +1,5 @@
 GRANT UPDATE (
+  champion_before,
   finished_at,
   reason,
   challenger_version,

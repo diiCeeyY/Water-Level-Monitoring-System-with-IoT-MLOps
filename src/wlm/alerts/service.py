@@ -34,6 +34,7 @@ def process_forecast_alerts(
     signal = _load_signal(engine, device_id, as_of, forecast, policy)
     candidates = evaluate_alerts(signal, policy)
     rearmed = rearmed_alert_types(signal, policy)
+    decision_time = datetime.now(timezone.utc)
     alert_ids = persist_alert_transitions(
         engine,
         device_id=device_id,
@@ -41,6 +42,8 @@ def process_forecast_alerts(
         rearmed_types=rearmed,
         policy=policy,
         event_time=as_of,
+        decision_time=decision_time,
+        forecast_issue_time=as_of,
     )
     if alert_ids:
         logger.info("Created %d alert(s) for %s", len(alert_ids), device_id)

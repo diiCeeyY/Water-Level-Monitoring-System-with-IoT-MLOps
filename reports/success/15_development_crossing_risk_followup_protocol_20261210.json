@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "protocol_type": "frozen_development_crossing_risk_followup",
+  "frozen_at": "2026-12-10",
+  "candidate_source": "reports/success/14_development_crossing_risk_experiment_20261210.json",
+  "sealed_data_access": "Prohibited",
+  "production_changes": "Prohibited",
+  "threshold_selection_on_followup_data": "Prohibited",
+  "candidate": {
+    "target": "Current level above 15% and a qualifying critical crossing in the next 24 hours.",
+    "model": "Median imputation, standard scaling, L2 LogisticRegression(C=1, class_weight=balanced, random_state=42).",
+    "features": [
+      "level",
+      "delta_1h",
+      "delta_3h",
+      "delta_6h",
+      "net_rate_pph_1h",
+      "net_rate_pph_6h",
+      "pump_frac_now",
+      "pump_frac_1h",
+      "pump_frac_6h",
+      "steps_since_pump_on",
+      "rise_during_pump_6h",
+      "pump_noflow_flag",
+      "pump_no_flow_now",
+      "valid_frac_1h"
+    ],
+    "frozen_risk_score_threshold": 0.913013,
+    "score_is_calibrated_probability": false,
+    "cooldown_hours": 6,
+    "risk_alert_rearm": "Two consecutive issue times with risk score below the frozen threshold.",
+    "low_confidence_suppression": "Same sensor-quality suppression as the prior development replay.",
+    "matching_window_hours": 48,
+    "minimum_qualifying_lead_hours": 6,
+    "false_alarm_episode_gap_hours": 6,
+    "maximum_ordinary_false_alarm_rate_per_week": 1.0,
+    "policy_semantics": "A direct crossing-risk alert qualifies as the professor-required predicted-low warning, per user decision."
+  },
+  "frozen_seeds_and_scenarios": {
+    "ordinary_operation": {
+      "seeds": [
+        20261213,
+        20261214,
+        20261215
+      ],
+      "days_per_seed": 36,
+      "events": "Disabled",
+      "tank_and_consumption": "Default project parameters",
+      "split_days": [
+        22,
+        7,
+        7
+      ],
+      "purpose": "After a 7-day feature warm-up and 24h target embargo at the dataset end, estimate false-alarm episodes per week across 12 ordinary simulated weeks."
+    },
+    "long_outage_start_level_stress": [
+      {
+        "seed": 20261216,
+        "days": 90,
+        "target_start_level_pct": "[25, 35)",
+        "outage_duration_hours": 50
+      },
+      {
+        "seed": 20261217,
+        "days": 90,
+        "target_start_level_pct": "[40, 70)",
+        "outage_duration_hours": 50
+      },
+      {
+        "seed": 20261218,
+        "days": 90,
+        "target_start_level_pct": "[70, 90)",
+        "outage_duration_hours": 50
+      }
+    ],
+    "long_outage_schedule_rule": "Generate an event-free baseline with the fixed seed, then place one 50h supply outage at the first valid baseline reading in the assigned level band between days 8 and 10. If a band is not reached, record the scenario as unavailable; do not replace the seed or select another time."
+  ,
+    "short_outage_recovery_stress": {
+      "seeds": [
+        20261219,
+        20261220,
+        20261221
+      ],
+      "days_per_seed": 30,
+      "events_per_seed": 1,
+      "event": "14h supply outage placed at the first valid event-free baseline reading at or above 70% between days 8 and 10.",
+      "recovery_definition": "At least 5 percentage points of measured-level increase within 24h after outage end, with no critical crossing from outage start through that recovery window."
+    },
+    "functioning_pump_heavy_demand_stress": {
+      "seed": 20261222,
+      "days": 40,
+      "events": "Disabled",
+      "initial_level_pct": 100,
+      "daily_consumption_multiplier": 10,
+      "nominal_pump_flow_lpm": 3,
+      "split_days": [
+        26,
+        7,
+        7
+      ],
+      "scenario_label": "Intentionally undersized but functioning pump under heavy demand; analyze separately from ordinary operation."
+    }
+  },
+  "evaluation_rules": {
+    "ordinary_metrics": "Report false-alarm episode count, total observed weeks, and rate. No crossing labels should occur in ordinary event-free runs; any risk alerts count as false alarms.",
+    "stress_metrics": "Report each scenario separately: outage start level/duration, recovery or crossing, pump state, alert path, first decision time, lead time, and false alarms.",
+    "paths": [
+      "Existing forecast-ETA predicted-low rule",
+      "Existing PUMP_NO_FLOW rule",
+      "Frozen direct crossing-risk model"
+    ],
+    "stress_results_do_not_change_ordinary_false_alarm_denominator": true,
+    "scoring": "Replay each path at identical issue timestamps using the existing alert transition planner and cooldown semantics. Exclude the first 7 days needed for the 7-day lag warm-up and the final 24h without complete targets. Decisions only; no Telegram delivery claim."
+  }
+}

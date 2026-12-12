@@ -1,0 +1,430 @@
+{
+  "schema_version": 1,
+  "experiment_type": "development_only_24h_relay_demand_challenger",
+  "created_at_utc": "2026-12-10T22:48:34.898298+00:00",
+  "protocol_sha256": "d1285cbf5eb24038376c0a7ca640a89dda090046600e9d9f78d94444ea652fab",
+  "purpose": "Compare a training-history demand-path ensemble and known relay simulator with the frozen incumbent and naive baselines on fresh synthetic cycles.",
+  "candidate_trained": false,
+  "incumbent_changed": false,
+  "production_model_changed": false,
+  "warning_benchmark_changed": false,
+  "sealed_data_access": false,
+  "mlflow_logging_enabled": false,
+  "selected_point_summary": "mean",
+  "selection": {
+    "scenario": {
+      "seed": 20261227,
+      "start_time": "2026-09-29T00:00:00+00:00",
+      "days": 21,
+      "initial_level_pct": 85.2,
+      "measurement_rows": 30092,
+      "events": 0,
+      "measurements_sha256": "abb2b169eb20105be2b7c9ee9932e713483f29d22e38336b2ee77c54f241de6f"
+    },
+    "selection_origins": [
+      {
+        "issue_time": "2026-10-01T12:00:00+00:00",
+        "cycle_id": "cycle-278",
+        "demand_path_count": 9,
+        "observed_target_pct": 80.0,
+        "path_mean_pct": 76.57663456708725,
+        "path_median_pct": 79.40770627331514,
+        "path_mean_absolute_error_pp": 3.423365432912746,
+        "path_median_absolute_error_pp": 0.5922937266848578
+      },
+      {
+        "issue_time": "2026-10-02T12:00:00+00:00",
+        "cycle_id": "cycle-279",
+        "demand_path_count": 9,
+        "observed_target_pct": 92.1,
+        "path_mean_pct": 47.372457022047826,
+        "path_median_pct": 45.30186300167681,
+        "path_mean_absolute_error_pp": 44.72754297795217,
+        "path_median_absolute_error_pp": 46.79813699832319
+      },
+      {
+        "issue_time": "2026-10-03T12:00:00+00:00",
+        "cycle_id": "cycle-280",
+        "demand_path_count": 9,
+        "observed_target_pct": 50.1,
+        "path_mean_pct": 50.48913122461054,
+        "path_median_pct": 48.00961910014623,
+        "path_mean_absolute_error_pp": 0.3891312246105372,
+        "path_median_absolute_error_pp": 2.09038089985377
+      },
+      {
+        "issue_time": "2026-10-04T12:00:00+00:00",
+        "cycle_id": "cycle-280",
+        "demand_path_count": 9,
+        "observed_target_pct": 70.8,
+        "path_mean_pct": 67.15334153948248,
+        "path_median_pct": 66.69228735322841,
+        "path_mean_absolute_error_pp": 3.6466584605175143,
+        "path_median_absolute_error_pp": 4.1077126467715885
+      },
+      {
+        "issue_time": "2026-10-05T12:00:00+00:00",
+        "cycle_id": "cycle-281",
+        "demand_path_count": 9,
+        "observed_target_pct": 84.1,
+        "path_mean_pct": 62.36704546274186,
+        "path_median_pct": 54.104192387611825,
+        "path_mean_absolute_error_pp": 21.732954537258138,
+        "path_median_absolute_error_pp": 29.99580761238817
+      },
+      {
+        "issue_time": "2026-10-06T12:00:00+00:00",
+        "cycle_id": "cycle-282",
+        "demand_path_count": 8,
+        "observed_target_pct": 52.1,
+        "path_mean_pct": 53.253960155792214,
+        "path_median_pct": 50.87971324057047,
+        "path_mean_absolute_error_pp": 1.1539601557922126,
+        "path_median_absolute_error_pp": 1.2202867594295341
+      },
+      {
+        "issue_time": "2026-10-07T12:00:00+00:00",
+        "cycle_id": "cycle-282",
+        "demand_path_count": 8,
+        "observed_target_pct": 70.8,
+        "path_mean_pct": 68.55044783964924,
+        "path_median_pct": 71.84466337758971,
+        "path_mean_absolute_error_pp": 2.2495521603507598,
+        "path_median_absolute_error_pp": 1.044663377589714
+      },
+      {
+        "issue_time": "2026-10-08T12:00:00+00:00",
+        "cycle_id": "cycle-283",
+        "demand_path_count": 9,
+        "observed_target_pct": 91.0,
+        "path_mean_pct": 60.429127718635556,
+        "path_median_pct": 47.733750532121675,
+        "path_mean_absolute_error_pp": 30.570872281364444,
+        "path_median_absolute_error_pp": 43.266249467878325
+      },
+      {
+        "issue_time": "2026-10-09T12:00:00+00:00",
+        "cycle_id": "cycle-284",
+        "demand_path_count": 9,
+        "observed_target_pct": 54.8,
+        "path_mean_pct": 58.373246688559256,
+        "path_median_pct": 56.302652668188735,
+        "path_mean_absolute_error_pp": 3.5732466885592586,
+        "path_median_absolute_error_pp": 1.5026526681887376
+      },
+      {
+        "issue_time": "2026-10-10T12:00:00+00:00",
+        "cycle_id": "cycle-284",
+        "demand_path_count": 9,
+        "observed_target_pct": 72.7,
+        "path_mean_pct": 70.87794046763611,
+        "path_median_pct": 68.39842834317338,
+        "path_mean_absolute_error_pp": 1.8220595323638946,
+        "path_median_absolute_error_pp": 4.301571656826624
+      },
+      {
+        "issue_time": "2026-10-11T12:00:00+00:00",
+        "cycle_id": "cycle-285",
+        "demand_path_count": 9,
+        "observed_target_pct": 36.4,
+        "path_mean_pct": 64.1720747239952,
+        "path_median_pct": 59.62729332608349,
+        "path_mean_absolute_error_pp": 27.772074723995196,
+        "path_median_absolute_error_pp": 23.22729332608349
+      },
+      {
+        "issue_time": "2026-10-12T12:00:00+00:00",
+        "cycle_id": "cycle-286",
+        "demand_path_count": 9,
+        "observed_target_pct": 63.9,
+        "path_mean_pct": 61.16265516746257,
+        "path_median_pct": 61.55688785612929,
+        "path_mean_absolute_error_pp": 2.737344832537431,
+        "path_median_absolute_error_pp": 2.343112143870705
+      },
+      {
+        "issue_time": "2026-10-13T12:00:00+00:00",
+        "cycle_id": "cycle-286",
+        "demand_path_count": 8,
+        "observed_target_pct": 40.9,
+        "path_mean_pct": 76.76645041523481,
+        "path_median_pct": 84.10596019338911,
+        "path_mean_absolute_error_pp": 35.866450415234816,
+        "path_median_absolute_error_pp": 43.20596019338911
+      },
+      {
+        "issue_time": "2026-10-14T12:00:00+00:00",
+        "cycle_id": "cycle-286",
+        "demand_path_count": 8,
+        "observed_target_pct": 55.3,
+        "path_mean_pct": 57.27803373692781,
+        "path_median_pct": 60.572249274867325,
+        "path_mean_absolute_error_pp": 1.978033736927813,
+        "path_median_absolute_error_pp": 5.2722492748673275
+      }
+    ],
+    "cycle_weighted_mae": {
+      "mean_summary_pp": 16.46348782142368,
+      "median_summary_pp": 18.661539519229304,
+      "cycle_count": 9,
+      "cycle_breakdown": [
+        {
+          "cycle_id": "cycle-278",
+          "mean_mae_pp": 3.423365432912746,
+          "median_mae_pp": 0.5922937266848578,
+          "origins": 1
+        },
+        {
+          "cycle_id": "cycle-279",
+          "mean_mae_pp": 44.72754297795217,
+          "median_mae_pp": 46.79813699832319,
+          "origins": 1
+        },
+        {
+          "cycle_id": "cycle-280",
+          "mean_mae_pp": 2.0178948425640257,
+          "median_mae_pp": 3.099046773312679,
+          "origins": 2
+        },
+        {
+          "cycle_id": "cycle-281",
+          "mean_mae_pp": 21.732954537258138,
+          "median_mae_pp": 29.99580761238817,
+          "origins": 1
+        },
+        {
+          "cycle_id": "cycle-282",
+          "mean_mae_pp": 1.7017561580714862,
+          "median_mae_pp": 1.132475068509624,
+          "origins": 2
+        },
+        {
+          "cycle_id": "cycle-283",
+          "mean_mae_pp": 30.570872281364444,
+          "median_mae_pp": 43.266249467878325,
+          "origins": 1
+        },
+        {
+          "cycle_id": "cycle-284",
+          "mean_mae_pp": 2.6976531104615766,
+          "median_mae_pp": 2.902112162507681,
+          "origins": 2
+        },
+        {
+          "cycle_id": "cycle-285",
+          "mean_mae_pp": 27.772074723995196,
+          "median_mae_pp": 23.22729332608349,
+          "origins": 1
+        },
+        {
+          "cycle_id": "cycle-286",
+          "mean_mae_pp": 13.527276328233354,
+          "median_mae_pp": 16.940440537375714,
+          "origins": 3
+        }
+      ]
+    },
+    "selected_point_summary": "mean",
+    "excluded_issue_times": []
+  },
+  "training_demand_library": {
+    "window_start": "2026-07-08T00:00:00+00:00",
+    "window_end_exclusive": "2026-09-09T00:00:00+00:00",
+    "source_hourly_rows": 1512,
+    "usable_draw_bins": 1375,
+    "pump_off_draw_bins": 1358,
+    "plausible_pump_on_draw_bins": 17,
+    "imputed_bins": 137,
+    "training_profile_days": 62,
+    "profiles_per_weekday": {
+      "0": 9,
+      "1": 8,
+      "2": 8,
+      "3": 9,
+      "4": 9,
+      "5": 9,
+      "6": 9
+    },
+    "winsor_limit_lph": 137.00749999999906,
+    "daily_profile_total_l_quantiles": {
+      "0.1": 267.7599999999998,
+      "0.5": 418.13749999999993,
+      "0.9": 640.1732499999989
+    }
+  },
+  "evaluation_scenario": {
+    "seed": 20261228,
+    "start_time": "2026-09-29T00:00:00+00:00",
+    "days": 28,
+    "initial_level_pct": 85.2,
+    "measurement_rows": 40158,
+    "events": 0,
+    "measurements_sha256": "debe03d4f06341a33a148afb26751a8d84bfc887a9c94e4423de29546307060d"
+  },
+  "evaluation": {
+    "scenario_seed": 20261228,
+    "issue_time_folds": [
+      {
+        "fold": 1,
+        "start": "2026-10-06T00:00:00+00:00",
+        "end_exclusive": "2026-10-13T00:00:00+00:00",
+        "forecast_origins": 672,
+        "excluded_target_origins": 0,
+        "path_count_min": 8,
+        "path_count_mean": 8.714285714285714,
+        "path_count_max": 9,
+        "models": {
+          "incumbent": {
+            "n": 672,
+            "mae_pp": 10.64645369596359,
+            "signed_bias_pp": 0.07630070774812803,
+            "low_level_n": 64,
+            "low_level_mae_pp": 3.666197835260342
+          },
+          "relay_demand_challenger": {
+            "n": 672,
+            "mae_pp": 13.146563427379425,
+            "signed_bias_pp": -2.8275727800441066,
+            "low_level_n": 64,
+            "low_level_mae_pp": 7.691437971157523
+          },
+          "persistence": {
+            "n": 672,
+            "mae_pp": 22.959598214285716,
+            "signed_bias_pp": 0.18236607142857203,
+            "low_level_n": 64,
+            "low_level_mae_pp": 27.196093749999996
+          },
+          "seasonal_naive_24h": {
+            "n": 672,
+            "mae_pp": 22.959598214285716,
+            "signed_bias_pp": 0.18236607142857203,
+            "low_level_n": 64,
+            "low_level_mae_pp": 27.196093749999996
+          }
+        },
+        "best_naive_model": "persistence",
+        "acceptance_gates": {
+          "bias_within_3pp": true,
+          "mae_below_best_naive": true,
+          "mae_below_incumbent": false,
+          "all_pass": false
+        }
+      },
+      {
+        "fold": 2,
+        "start": "2026-10-13T00:00:00+00:00",
+        "end_exclusive": "2026-10-20T00:00:00+00:00",
+        "forecast_origins": 672,
+        "excluded_target_origins": 0,
+        "path_count_min": 8,
+        "path_count_mean": 8.714285714285714,
+        "path_count_max": 9,
+        "models": {
+          "incumbent": {
+            "n": 672,
+            "mae_pp": 9.521558744043196,
+            "signed_bias_pp": -0.8792770918275069,
+            "low_level_n": 46,
+            "low_level_mae_pp": 5.080971711896292
+          },
+          "relay_demand_challenger": {
+            "n": 672,
+            "mae_pp": 10.72021122508593,
+            "signed_bias_pp": 1.5863896779789624,
+            "low_level_n": 46,
+            "low_level_mae_pp": 8.267632081913403
+          },
+          "persistence": {
+            "n": 672,
+            "mae_pp": 25.446875000000006,
+            "signed_bias_pp": 0.7703869047619045,
+            "low_level_n": 46,
+            "low_level_mae_pp": 24.23478260869565
+          },
+          "seasonal_naive_24h": {
+            "n": 672,
+            "mae_pp": 25.446875000000006,
+            "signed_bias_pp": 0.7703869047619045,
+            "low_level_n": 46,
+            "low_level_mae_pp": 24.23478260869565
+          }
+        },
+        "best_naive_model": "persistence",
+        "acceptance_gates": {
+          "bias_within_3pp": true,
+          "mae_below_best_naive": true,
+          "mae_below_incumbent": false,
+          "all_pass": false
+        }
+      },
+      {
+        "fold": 3,
+        "start": "2026-10-20T00:00:00+00:00",
+        "end_exclusive": "2026-10-27T00:15:00+00:00",
+        "forecast_origins": 577,
+        "excluded_target_origins": 0,
+        "path_count_min": 8,
+        "path_count_mean": 8.667244367417677,
+        "path_count_max": 9,
+        "models": {
+          "incumbent": {
+            "n": 577,
+            "mae_pp": 14.662702069641597,
+            "signed_bias_pp": 1.8310076718235153,
+            "low_level_n": 101,
+            "low_level_mae_pp": 6.629125263514624
+          },
+          "relay_demand_challenger": {
+            "n": 577,
+            "mae_pp": 11.933957797103949,
+            "signed_bias_pp": 0.01893341180733768,
+            "low_level_n": 101,
+            "low_level_mae_pp": 9.508646907279418
+          },
+          "persistence": {
+            "n": 577,
+            "mae_pp": 24.19575389948007,
+            "signed_bias_pp": -1.379809358752166,
+            "low_level_n": 101,
+            "low_level_mae_pp": 20.626237623762382
+          },
+          "seasonal_naive_24h": {
+            "n": 577,
+            "mae_pp": 24.19575389948007,
+            "signed_bias_pp": -1.379809358752166,
+            "low_level_n": 101,
+            "low_level_mae_pp": 20.626237623762382
+          }
+        },
+        "best_naive_model": "persistence",
+        "acceptance_gates": {
+          "bias_within_3pp": true,
+          "mae_below_best_naive": true,
+          "mae_below_incumbent": true,
+          "all_pass": true
+        }
+      }
+    ],
+    "excluded_origins": [],
+    "common_origin_policy": "Score incumbent, challenger, and naive baselines on the same origins with a valid target, current level/volume, and observable pump state.",
+    "interval_calibration": "None; no prediction interval or coverage claim is made."
+  },
+  "decision": {
+    "all_folds_pass": false,
+    "challenger_advance": false,
+    "production_change": false,
+    "warning_benchmark_changed": false,
+    "recommendation": "The challenger fails one or more predeclared fold-level criteria. Keep the incumbent and warning benchmark unchanged."
+  },
+  "source_hashes": {
+    "protocol_sha256": "d1285cbf5eb24038376c0a7ca640a89dda090046600e9d9f78d94444ea652fab",
+    "historical_data_sha256": "931b173244c5db02f51dfc0670956d0e07285b0aa7e09f7745001bb7100aa688",
+    "incumbent_model_sha256": "d32e40694fda215bc281765ecbfcd5e68f557924834dd68a07e4dccbb2d5c5a0",
+    "forecasting_features_source_sha256": "8bf9591c44ca39edb7273cea345a2eea76016278650b22710edbbb459e8d2486",
+    "grid_source_sha256": "3e210967a09f2fd0f7a07fb84b30884c5dd1236e3e530f2679c011c53b2f6243",
+    "generator_source_sha256": "c699cb45d4eaf0c19b35e31166010a8c466eaa1d1f59a0953333d5655e46b83d",
+    "tank_config_sha256": "73121766e6ec41e299f4f58375dbbc3a7e644dbad4e72b05b76e1a36c64d9055",
+    "challenger_script_sha256": "7b2e9bc05c32c332f5255c4ed2b18a0e4e86e290fa4eb441072de2d4f1cdc96a"
+  }
+}

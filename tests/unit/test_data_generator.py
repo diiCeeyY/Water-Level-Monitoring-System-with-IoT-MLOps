@@ -7,7 +7,7 @@ import pandas as pd
 import yaml
 
 from wlm.data.generate_regime_change import build_regime_change_dataset
-from wlm.data.generator import _consumption, generate_dataset
+from wlm.data.generator import _consumption, generate_dataset, generate_dataset_with_water_balance
 from wlm.data.scenarios import allocate_events
 from wlm.data.validate import save_validation_plots, validate_frames
 from wlm.tank import load_tank_config
@@ -72,6 +72,113 @@ def test_generator_is_seeded_and_emits_schema_v1_rows():
     assert measurements.loc[rising, "level_pct"].le(35.5).all()
     assert measurements.loc[falling, "level_pct"].ge(89.5).all()
     validate_frames(measurements, events)
+
+
+def test_water_balance_trace_matches_default_generation_and_conserves_volume():
+    params = _params()
+    params["days"] = 2
+    params["split"] = {"names": ["train", "validation", "test"], "days": [1, 1, 0]}
+    params["event_catalogue"] = {}
+    params["network_gap_count"] = 0
+    params["message_loss_fraction"] = 0
+    tank = load_tank_config()
+
+    measurements, events = generate_dataset(params, tank)
+    traced_measurements, traced_events, water_balance = generate_dataset_with_water_balance(
+        params,
+        tank,
+    )
+
+    pd.testing.assert_frame_equal(measurements, traced_measurements)
+    pd.testing.assert_frame_equal(events, traced_events)
+    assert len(water_balance) == 2 * 1440
+    unclipped_volume = (
+        water_balance["volume_before_l"]
+        + water_balance["pump_inflow_l"]
+        - water_balance["consumption_l"]
+        - water_balance["leak_l"]
+    )
+    expected_volume = np.clip(
+        unclipped_volume,
+        0,
+        tank.capacity_l,
+    )
+    np.testing.assert_allclose(water_balance["volume_after_l"], expected_volume)
+    np.testing.assert_allclose(
+        water_balance["clipping_adjustment_l"],
+        expected_volume - unclipped_volume,
+    )
+
+
+def test_paired_consumption_override_preserves_prefix_and_fixed_sensor_noise():
+    params = _params()
+    params["days"] = 2
+    params["split"] = {"names": ["train", "validation", "test"], "days": [1, 1, 0]}
+    params["event_catalogue"] = {}
+    params["network_gap_count"] = 0
+    params["message_loss_fraction"] = 0
+    tank = load_tank_config()
+    baseline, _, baseline_trace = generate_dataset_with_water_balance(params, tank)
+
+    issue_step = 12 * 60
+    stop_after_step = issue_step + 24 * 60 + 1
+    alternate_demand = baseline_trace["consumption_l"].to_numpy(dtype=float, copy=True)
+    alternate_demand[issue_step:] = 0
+    paired, _, paired_trace = generate_dataset_with_water_balance(
+        params,
+        tank,
+        consumption_override=alternate_demand,
+        stop_after_step=stop_after_step,
+    )
+
+    pd.testing.assert_frame_equal(
+        baseline.loc[baseline["seq"] < issue_step].reset_index(drop=True),
+        paired.loc[paired["seq"] < issue_step].reset_index(drop=True),
+    )
+    np.testing.assert_array_equal(
+        baseline_trace["sensor_noise_cm"].iloc[:stop_after_step],
+        paired_trace["sensor_noise_cm"],
+    )
+    np.testing.assert_array_equal(
+        paired_trace["consumption_l"],
+        alternate_demand[:stop_after_step],
+    )
+    assert len(paired_trace) == stop_after_step
+    assert paired_trace["volume_after_l"].iloc[-1] != baseline_trace["volume_after_l"].iloc[-1]
+
+
+def test_paired_continuation_keeps_non_demand_randomness_fixed():
+    params = _params()
+    params["days"] = 2
+    params["split"] = {"names": ["train", "validation", "test"], "days": [1, 1, 0]}
+    params["event_catalogue"] = {}
+    params["network_gap_count"] = 0
+    params["message_loss_fraction"] = 0.01
+    tank = load_tank_config()
+    baseline, _, baseline_trace = generate_dataset_with_water_balance(params, tank)
+
+    issue_step = 720
+    stop_after_step = issue_step + 24 * 60 + 1
+    alternate_demand = baseline_trace["consumption_l"].to_numpy(dtype=float, copy=True)
+    alternate_demand[issue_step:] = 0
+    paired, _, paired_trace = generate_dataset_with_water_balance(
+        params,
+        tank,
+        consumption_override=alternate_demand,
+        stop_after_step=stop_after_step,
+    )
+
+    baseline_prefix = baseline.loc[baseline["seq"] < issue_step].reset_index(drop=True)
+    paired_prefix = paired.loc[paired["seq"] < issue_step].reset_index(drop=True)
+    pd.testing.assert_frame_equal(baseline_prefix, paired_prefix)
+    np.testing.assert_array_equal(
+        baseline_trace["sensor_noise_cm"].iloc[:stop_after_step],
+        paired_trace["sensor_noise_cm"],
+    )
+    baseline_messages = set(baseline.loc[baseline["seq"] <= stop_after_step - 1, "seq"])
+    paired_messages = set(paired["seq"])
+    assert baseline_messages == paired_messages
+    assert len(paired_trace) == stop_after_step
 
 
 def test_event_parameters_are_valid_json():

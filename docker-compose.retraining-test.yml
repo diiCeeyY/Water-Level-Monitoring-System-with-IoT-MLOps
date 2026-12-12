@@ -1,0 +1,178 @@
+services:
+  timescaledb:
+    image: timescale/timescaledb:2.17.2-pg17
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: disposable-local-test-password
+      POSTGRES_DB: wlm_test
+      DB_PASS_INGEST: disposable-ingest-password
+      DB_PASS_ML: disposable-worker-password
+      DB_PASS_GRAFANA: disposable-grafana-password
+      MLFLOW_DB_PASSWORD: disposable-mlflow-password
+    volumes:
+      - ./infra/timescaledb/init:/docker-entrypoint-initdb.d:ro
+      - retraining-test-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d wlm_test"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    networks:
+      - retraining-test
+
+  mlflow:
+    build:
+      context: ./infra/mlflow
+      dockerfile: Dockerfile
+    command:
+      - mlflow
+      - server
+      - --host
+      - 0.0.0.0
+      - --port
+      - "5000"
+      - --backend-store-uri
+      - sqlite:////mlflow/mlflow.db
+      - --serve-artifacts
+      - --artifacts-destination
+      - /mlflow/artifacts
+    environment:
+      MLFLOW_SERVER_ALLOWED_HOSTS: mlflow,mlflow:5000,localhost,127.0.0.1
+    volumes:
+      - retraining-test-mlflow:/mlflow
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/health', timeout=3)"
+      interval: 3s
+      timeout: 4s
+      retries: 30
+      start_period: 10s
+    networks:
+      - retraining-test
+
+  api:
+    image: wlm-api:latest
+    environment:
+      POSTGRES_USER: wlm_ml
+      POSTGRES_PASSWORD: disposable-worker-password
+      POSTGRES_DB: wlm_test
+      POSTGRES_HOST: timescaledb
+      POSTGRES_PORT: "5432"
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      MODEL_CACHE_DIR: /models
+      API_ADMIN_TOKEN: disposable-fixture-admin-token
+      DATA_FALLBACK_PATH: /fixture/no-fallback.parquet
+    volumes:
+      - retraining-test-api-cache:/models
+    depends_on:
+      timescaledb:
+        condition: service_healthy
+      mlflow:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready', timeout=3)"
+      interval: 3s
+      timeout: 4s
+      retries: 30
+      start_period: 10s
+    networks:
+      - retraining-test
+
+  worker:
+    build:
+      context: .
+      dockerfile: docker/jobs.Dockerfile
+    command: ["python", "/fixture/worker_monitor_loop.py"]
+    environment:
+      POSTGRES_USER: wlm_ml
+      POSTGRES_PASSWORD: disposable-worker-password
+      POSTGRES_DB: wlm_test
+      POSTGRES_HOST: timescaledb
+      POSTGRES_PORT: "5432"
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      DEVICE_ID: tank-01
+      CLOCK_MODE: data
+      PARAMS_PATH: /fixture/params.yaml
+      RETRAIN_TIMEOUT_SECONDS: "1800"
+      RETRAIN_SNAPSHOT_DIR: /data/snapshots
+      TELEGRAM_ENABLED: "false"
+      FIXTURE_POSTGRES_USER: postgres
+      FIXTURE_POSTGRES_PASSWORD: disposable-local-test-password
+      FIXTURE_POSTGRES_DB: wlm_test
+      FIXTURE_POSTGRES_HOST: timescaledb
+      FIXTURE_POSTGRES_PORT: "5432"
+      COMPOSE_PROJECT_NAME: wlm-retrain-seedrep-20261211
+      WORKER_MONITOR_INTERVAL_SECONDS: "1"
+    volumes:
+      - ./scripts/worker_monitor_loop.py:/fixture/worker_monitor_loop.py:ro
+      - ./scripts/worker_retraining_fixture.py:/fixture/worker_retraining_fixture.py:ro
+      - ./data/raw/historical_90d.parquet:/fixture/historical_90d.parquet:ro
+      - ./models/serving_cache:/fixture/serving_cache:ro
+      - ./params.yaml:/fixture/params.yaml:ro
+      - ./reports/success:/results
+      - retraining-test-snapshots:/data/snapshots
+    depends_on:
+      timescaledb:
+        condition: service_healthy
+      mlflow:
+        condition: service_healthy
+    networks:
+      - retraining-test
+
+  fixture:
+    build:
+      context: .
+      dockerfile: docker/jobs.Dockerfile
+    command: ["python", "/fixture/worker_retraining_fixture.py"]
+    environment:
+      POSTGRES_USER: wlm_ml
+      POSTGRES_PASSWORD: disposable-worker-password
+      POSTGRES_DB: wlm_test
+      POSTGRES_HOST: timescaledb
+      POSTGRES_PORT: "5432"
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      DEVICE_ID: tank-01
+      PARAMS_PATH: /fixture/params.yaml
+      FIXTURE_POSTGRES_USER: postgres
+      FIXTURE_POSTGRES_PASSWORD: disposable-local-test-password
+      FIXTURE_POSTGRES_DB: wlm_test
+      FIXTURE_POSTGRES_HOST: timescaledb
+      FIXTURE_POSTGRES_PORT: "5432"
+      COMPOSE_PROJECT_NAME: wlm-retrain-seedrep-20261211
+      API_BASE_URL: http://api:8000
+      API_ADMIN_TOKEN: disposable-fixture-admin-token
+    volumes:
+      - ./scripts/worker_retraining_fixture.py:/fixture/worker_retraining_fixture.py:ro
+      - ./scripts/worker_drift_fixture.py:/fixture/worker_drift_fixture.py:ro
+      - ./scripts/api_promotion_fixture.py:/fixture/api_promotion_fixture.py:ro
+      - ./data/raw/historical_90d.parquet:/fixture/historical_90d.parquet:ro
+      - ./models/serving_cache:/fixture/serving_cache:ro
+      - ./params.yaml:/fixture/params.yaml:ro
+      - ./reports/success:/results
+      - retraining-test-snapshots:/data/snapshots
+    depends_on:
+      timescaledb:
+        condition: service_healthy
+      mlflow:
+        condition: service_healthy
+      api:
+        condition: service_healthy
+    networks:
+      - retraining-test
+
+networks:
+  retraining-test:
+    internal: true
+
+volumes:
+  retraining-test-pgdata:
+  retraining-test-mlflow:
+  retraining-test-snapshots:
+  retraining-test-api-cache:

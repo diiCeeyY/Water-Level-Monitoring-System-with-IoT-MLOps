@@ -1,0 +1,192 @@
+{
+  "schema_version": 1,
+  "evaluation_type": "development_only_direct_crossing_risk",
+  "date": "2026-12-10",
+  "sealed_data_read": false,
+  "mlflow_logging_enabled": false,
+  "model_registry_modified": false,
+  "telegram_messages_sent": false,
+  "user_policy": {
+    "direct_crossing_risk_alert_qualifies_as_predicted_low_warning": true,
+    "maximum_false_alarm_episodes_per_week": 1.0
+  },
+  "data": {
+    "measurements": "data/raw/historical_90d.parquet",
+    "events": "data/raw/events_90d.parquet",
+    "exclusive_cutoff": "2026-09-23T00:00:00Z",
+    "raw_rows": 120543,
+    "grid_rows": 8065
+  },
+  "partitions": {
+    "training_issue_start": "2026-07-08T00:00:00Z",
+    "training_issue_end_exclusive": "2026-08-26T00:00:00Z",
+    "training_episode_end_exclusive": "2026-08-27T00:00:00Z",
+    "calibration_start": "2026-08-27T00:00:00Z",
+    "calibration_end_exclusive": "2026-09-10T00:00:00Z",
+    "evaluation_start": "2026-09-10T00:00:00Z",
+    "evaluation_end_exclusive": "2026-09-22T00:00:00Z",
+    "purge": "Training 24h target origins stop before calibration; calibration alert decisions are scored only through 24h before its end; evaluation ends 24h before the data cutoff.",
+    "supply_outage_episode_assignment": [
+      {
+        "start": "2026-07-24T05:14:00Z",
+        "end": "2026-07-25T09:20:00Z",
+        "partition": "training"
+      },
+      {
+        "start": "2026-08-20T12:38:00Z",
+        "end": "2026-08-21T21:01:00Z",
+        "partition": "training"
+      },
+      {
+        "start": "2026-08-23T22:14:00Z",
+        "end": "2026-08-26T00:14:00Z",
+        "partition": "training"
+      },
+      {
+        "start": "2026-09-03T11:45:00Z",
+        "end": "2026-09-05T13:45:00Z",
+        "partition": "calibration"
+      },
+      {
+        "start": "2026-09-07T14:52:00Z",
+        "end": "2026-09-08T22:19:00Z",
+        "partition": "calibration"
+      },
+      {
+        "start": "2026-09-19T09:31:00Z",
+        "end": "2026-09-21T11:31:00Z",
+        "partition": "evaluation"
+      }
+    ]
+  },
+  "target_and_model": {
+    "target": "At issue time, level is above 15% and a qualifying physical critical crossing occurs in (issue_time, issue_time + 24h].",
+    "crossing_definition": "Existing find_critical_crossings logic on valid raw readings: level <=15% after at least 6 continuous hours above 15%.",
+    "development_crossings": [
+      "2026-08-21T17:38:00Z",
+      "2026-08-24T20:10:00Z",
+      "2026-09-04T19:32:00Z",
+      "2026-09-19T22:07:00Z"
+    ],
+    "features": [
+      "level",
+      "delta_1h",
+      "delta_3h",
+      "delta_6h",
+      "net_rate_pph_1h",
+      "net_rate_pph_6h",
+      "pump_frac_now",
+      "pump_frac_1h",
+      "pump_frac_6h",
+      "steps_since_pump_on",
+      "rise_during_pump_6h",
+      "pump_noflow_flag",
+      "pump_no_flow_now",
+      "valid_frac_1h"
+    ],
+    "pump_no_flow_source": "Issue-time deterministic diagnosis from current and lagged sensor/level/pump features; no future information.",
+    "classifier": "Median imputation, standard scaling, L2 LogisticRegression with C=1, class_weight=balanced, random_state=42. No hyperparameter search.",
+    "prevalence": {
+      "training": 0.042,
+      "calibration": 0.083,
+      "evaluation": 0.0958
+    },
+    "threshold_is_probability": false,
+    "threshold_note": "The class-weighted logistic output is treated as an uncalibrated risk score, not a calibrated probability."
+  },
+  "threshold_selection": {
+    "calibration_score_quantile_candidates": 101,
+    "selection_rule": "Maximize calibration crossings warned at least 6h ahead subject to the agreed false-alarm budget; ties prefer fewer false-alarm episodes/week, longer lead, then a higher score threshold.",
+    "frozen_score_threshold": 0.913013,
+    "calibration_duration_weeks": 1.857,
+    "calibration_critical_crossings": [
+      {
+        "crossing_time": "2026-09-04T19:32:00Z",
+        "first_alert_time": "2026-09-04T01:30:00Z",
+        "lead_hours": 18.03,
+        "meets_6h": true
+      }
+    ],
+    "calibration_alerts": [
+      {
+        "time": "2026-09-04T01:30:00Z",
+        "risk_score": 0.9138,
+        "classification": "matched to crossing"
+      },
+      {
+        "time": "2026-09-08T17:15:00Z",
+        "risk_score": 0.9897,
+        "classification": "false-alarm episode"
+      }
+    ],
+    "calibration_false_alarm_episodes": 1,
+    "calibration_false_alarms_per_week": 0.538,
+    "calibration_budget_met": true
+  },
+  "evaluation": {
+    "duration_days": 12.0,
+    "crossing_free_weeks_included_in_false_alarm_denominator": true,
+    "alert_matching": "Same production-style 48h pre-crossing matching window, >=6h lead criterion, transition planner, and alert cooldowns. Candidate risk alert uses LEVEL_LOW_PREDICTED type and rearms after two consecutive issue times below the frozen risk threshold.",
+    "paths": {
+      "existing_forecast_eta_rule": {
+        "status": "FAIL",
+        "critical_crossings": [
+          {
+            "crossing_time": "2026-09-19T22:07:00Z",
+            "first_alert_time": null,
+            "first_alert_type": "NONE",
+            "meets_6h": false
+          }
+        ],
+        "alerts_in_evaluation": 7,
+        "false_alarm_episodes": 1,
+        "false_alarms_per_week": 0.583,
+        "note": "The first LEVEL_LOW_PREDICTED creation was 2026-09-19T22:45:00Z, 38 minutes after the crossing."
+      },
+      "existing_pump_no_flow_rule": {
+        "status": "PASS",
+        "critical_crossings": [
+          {
+            "crossing_time": "2026-09-19T22:07:00Z",
+            "first_alert_time": "2026-09-19T13:30:00Z",
+            "first_alert_type": "PUMP_NO_FLOW",
+            "lead_hours": 8.62,
+            "meets_6h": true
+          }
+        ],
+        "alerts_in_evaluation": 1,
+        "false_alarm_episodes": 0,
+        "false_alarms_per_week": 0.0
+      },
+      "direct_crossing_risk_model": {
+        "status": "PASS",
+        "critical_crossings": [
+          {
+            "crossing_time": "2026-09-19T22:07:00Z",
+            "first_alert_time": "2026-09-19T13:15:00Z",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "risk_score": 0.989,
+            "lead_hours": 8.87,
+            "meets_6h": true
+          }
+        ],
+        "alerts_in_evaluation": 1,
+        "false_alarm_episodes": 0,
+        "false_alarms_per_week": 0.0
+      }
+    }
+  },
+  "limitations": [
+    "The untouched evaluation contains only one critical crossing; this is not enough to establish reliable performance.",
+    "The calibration threshold is selected using one calibration crossing and one false-alarm episode; the estimated rate is uncertain.",
+    "The evaluation outage is a simulated supply-outage stress event, not evidence of performance in ordinary real-world operations.",
+    "The forecast ETA comparator uses locally refitted development forecasters selected on earlier validation data, not a newly loaded production champion bundle.",
+    "This offline replay measures alert decisions, not Telegram send or receipt timestamps.",
+    "A passing direct risk result does not resolve the independent sealed evaluation failure or the separate 24h forecast-bias criterion."
+  ],
+  "conclusion": {
+    "production_change": "None.",
+    "interpretation": "The candidate met the agreed calibration false-alarm budget and warned 8.87h before the one later evaluation crossing. The point-forecast ETA path missed that crossing while the existing pump-no-flow comparator warned 8.62h ahead. This is promising development evidence only.",
+    "next_step": "Repeat with additional independent development outage episodes and ordinary-operation weeks; retain the frozen threshold for this result and do not tune against this evaluation period."
+  }
+}

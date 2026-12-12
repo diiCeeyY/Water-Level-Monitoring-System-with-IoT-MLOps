@@ -271,6 +271,7 @@ def _finish_event(
     *,
     event_id: int,
     reason: Mapping[str, Any],
+    champion_version_before: str | None = None,
     challenger_version: str | None,
     champion_mae: float | None,
     challenger_mae: float | None,
@@ -286,6 +287,7 @@ def _finish_event(
                 UPDATE retrain_events
                 SET finished_at = :finished_at,
                     reason = CAST(:reason AS JSONB),
+                    champion_before = :champion_version_before,
                     challenger_version = :challenger_version,
                     mae_champion = :mae_champion,
                     mae_challenger = :mae_challenger,
@@ -297,6 +299,7 @@ def _finish_event(
             {
                 "finished_at": finished_at,
                 "reason": json.dumps(_json_safe(dict(reason)), default=str, allow_nan=False),
+                "champion_version_before": champion_version_before,
                 "challenger_version": challenger_version,
                 "mae_champion": champion_mae,
                 "mae_challenger": challenger_mae,
@@ -898,6 +901,7 @@ def run_retraining(
                 engine,
                 event_id=event_id,
                 reason=item["reason"],
+                champion_version_before=item["champion_version"],
                 challenger_version=item["challenger_version"],
                 champion_mae=_finite_metric(item["champion_metrics"], "mae"),
                 challenger_mae=_finite_metric(item["candidate_metrics"], "mae"),

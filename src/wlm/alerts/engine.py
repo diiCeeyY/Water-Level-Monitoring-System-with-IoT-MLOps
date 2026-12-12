@@ -54,8 +54,16 @@ def persist_alert_transitions(
     rearmed_types: set[str],
     policy: AlertPolicy,
     event_time: datetime,
+    decision_time: datetime | None = None,
+    forecast_issue_time: datetime | None = None,
 ) -> list[int]:
     now = event_time if event_time.tzinfo else event_time.replace(tzinfo=timezone.utc)
+    decided_at = decision_time or datetime.now(timezone.utc)
+    decided_at = (
+        decided_at.replace(tzinfo=timezone.utc)
+        if decided_at.tzinfo is None
+        else decided_at.astimezone(timezone.utc)
+    )
     with engine.begin() as connection:
         active_rows = connection.execute(
             text(
@@ -102,6 +110,7 @@ def persist_alert_transitions(
             )
 
         inserted_ids: list[int] = []
+        inserted_alert_types: list[str] = []
         for candidate in plan.create:
             result = connection.execute(
                 text(
@@ -123,7 +132,32 @@ def persist_alert_transitions(
                     "payload": json.dumps(candidate.payload),
                 },
             )
-            inserted_ids.append(int(result.scalar_one()))
+            alert_id = int(result.scalar_one())
+            inserted_ids.append(alert_id)
+            inserted_alert_types.append(candidate.alert_type)
+
+    for alert_id, alert_type in zip(inserted_ids, inserted_alert_types, strict=True):
+        if forecast_issue_time is not None:
+            issue_time = (
+                forecast_issue_time.replace(tzinfo=timezone.utc)
+                if forecast_issue_time.tzinfo is None
+                else forecast_issue_time.astimezone(timezone.utc)
+            )
+            logger.info(
+                "alert_decision alert_id=%s alert_type=%s forecast_issue_time_utc=%s "
+                "decision_time_utc=%s",
+                alert_id,
+                alert_type,
+                issue_time.isoformat(),
+                decided_at.isoformat(),
+            )
+        else:
+            logger.info(
+                "alert_created alert_id=%s alert_type=%s decision_time_utc=%s",
+                alert_id,
+                alert_type,
+                decided_at.isoformat(),
+            )
     return inserted_ids
 
 
@@ -148,7 +182,7 @@ def dispatch_pending_alerts(engine: Engine) -> int:
             connection.execute(
                 text(
                     """
-                SELECT id, device_id, alert_type, severity, message
+                SELECT id, time, device_id, alert_type, severity, message
                 FROM alerts WHERE notified = FALSE AND resolved_at IS NULL
                 ORDER BY id LIMIT 20
                 """
@@ -168,6 +202,12 @@ def dispatch_pending_alerts(engine: Engine) -> int:
         except TelegramDeliveryError as exc:
             logger.error("Telegram alert digest delivery failed: %s", exc)
             return 0
+        logger.info(
+            "telegram_api_ack alert_ids=%s telegram_message_id=%s api_ack_time_utc=%s",
+            [int(row["id"]) for row in batch],
+            message_id,
+            datetime.now(timezone.utc).isoformat(),
+        )
         with engine.begin() as connection:
             for row in batch:
                 connection.execute(
@@ -197,6 +237,12 @@ def dispatch_pending_alerts(engine: Engine) -> int:
             except TelegramDeliveryError as exc:
                 logger.error("Telegram delivery failed for alert %s: %s", row["id"], exc)
                 continue
+            logger.info(
+                "telegram_api_ack alert_id=%s telegram_message_id=%s api_ack_time_utc=%s",
+                int(row["id"]),
+                message_id,
+                datetime.now(timezone.utc).isoformat(),
+            )
             with engine.begin() as connection:
                 connection.execute(
                     text(

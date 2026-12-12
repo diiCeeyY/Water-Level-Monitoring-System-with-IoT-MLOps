@@ -1,0 +1,112 @@
+{
+  "model": {
+    "name": "wlm-forecast-6h",
+    "version": "1",
+    "sha256": "6b1935b9dd945c33ec4a51d0a6fbbbd7d6f9bfa4040020d5bc3b4d8c562874bd"
+  },
+  "reference": {
+    "manifest": {
+      "sha256": "ee840f7f4fd75e319c5f1931788cd14c6c496c927539c6e1b40bafa42fff7239",
+      "rows": 6019,
+      "feature_schema": [
+        "level",
+        "outflow_lph_6h",
+        "outflow_lph_24h",
+        "max_hourly_outflow_24h",
+        "net_rate_pph_6h",
+        "pump_frac_6h",
+        "expected_outflow_next24h_L",
+        "valid_frac_1h"
+      ],
+      "feature_schema_sha256": "524b2d7274c4e08698b9415ed60731b4f0ca9ecfa5b43c1cc8efc8482ab806db",
+      "source_baseline_sha256": "931b173244c5db02f51dfc0670956d0e07285b0aa7e09f7745001bb7100aa688",
+      "training_window": {
+        "start_inclusive": "2026-07-08T00:00:00+00:00",
+        "end_exclusive": "2026-09-09T00:00:00+00:00",
+        "target_purge_steps": 0,
+        "source": "historical_90d.parquet, params.yaml train split, and the source bundle profile"
+      }
+    },
+    "rows": 6019,
+    "features": [
+      "level",
+      "outflow_lph_6h",
+      "outflow_lph_24h",
+      "max_hourly_outflow_24h",
+      "net_rate_pph_6h",
+      "pump_frac_6h",
+      "expected_outflow_next24h_L",
+      "valid_frac_1h"
+    ]
+  },
+  "comparison": {
+    "start_exclusive": "2026-09-29T00:00:00+00:00",
+    "end_inclusive": "2026-10-06T00:00:00+00:00",
+    "window_days": 7,
+    "rows": 672
+  },
+  "result": {
+    "drift_share": 0.75,
+    "n_drifted": 6,
+    "n_tested": 8,
+    "feature_results": [
+      {
+        "feature": "level",
+        "test_method": "Wasserstein distance (normed)",
+        "statistic": 0.22540788571925657,
+        "threshold": 0.1,
+        "drift_detected": true
+      },
+      {
+        "feature": "outflow_lph_6h",
+        "test_method": "Wasserstein distance (normed)",
+        "statistic": 1.6075421188988537,
+        "threshold": 0.1,
+        "drift_detected": true
+      },
+      {
+        "feature": "outflow_lph_24h",
+        "test_method": "Wasserstein distance (normed)",
+        "statistic": 3.2690085963767763,
+        "threshold": 0.1,
+        "drift_detected": true
+      },
+      {
+        "feature": "max_hourly_outflow_24h",
+        "test_method": "Wasserstein distance (normed)",
+        "statistic": 0.9288604347036313,
+        "threshold": 0.1,
+        "drift_detected": true
+      },
+      {
+        "feature": "net_rate_pph_6h",
+        "test_method": "Wasserstein distance (normed)",
+        "statistic": 0.4386069709214554,
+        "threshold": 0.1,
+        "drift_detected": true
+      },
+      {
+        "feature": "pump_frac_6h",
+        "test_method": "Wasserstein distance (normed)",
+        "statistic": 0.33303499567013317,
+        "threshold": 0.1,
+        "drift_detected": true
+      },
+      {
+        "feature": "expected_outflow_next24h_L",
+        "test_method": "Wasserstein distance (normed)",
+        "statistic": 0.0006891504166434203,
+        "threshold": 0.1,
+        "drift_detected": false
+      },
+      {
+        "feature": "valid_frac_1h",
+        "test_method": "Wasserstein distance (normed)",
+        "statistic": 0.08438166409742927,
+        "threshold": 0.1,
+        "drift_detected": false
+      }
+    ]
+  },
+  "html_report": "drift_20261006T000000Z.html"
+}

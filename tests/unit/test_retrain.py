@@ -9,6 +9,7 @@ import pytest
 
 from wlm.training import train_forecast
 from wlm.training.retrain import (
+    _finish_event,
     _json_safe,
     _promote_pair,
     _PromotionRollbackError,
@@ -234,6 +235,44 @@ def test_json_safe_converts_non_finite_metrics():
         "mae": None,
         "bias": None,
     }
+
+
+def test_finish_event_persists_champion_version_before_retraining():
+    observed = {}
+
+    class Result:
+        rowcount = 1
+
+    class Connection:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *_args):
+            return None
+
+        def execute(self, statement, params):
+            observed["statement"] = str(statement)
+            observed["params"] = params
+            return Result()
+
+    class Engine:
+        def begin(self):
+            return Connection()
+
+    _finish_event(
+        Engine(),
+        event_id=3,
+        reason={"horizon": "6h"},
+        champion_version_before="7",
+        challenger_version="8",
+        champion_mae=10.0,
+        challenger_mae=9.0,
+        promoted=False,
+        mlflow_run_id="run-id",
+    )
+
+    assert "champion_before = :champion_version_before" in observed["statement"]
+    assert observed["params"]["champion_version_before"] == "7"
 
 
 def test_alias_rollback_restores_previous_values_and_removes_new_aliases():

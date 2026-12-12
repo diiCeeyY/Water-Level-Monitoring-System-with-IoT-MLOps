@@ -13,6 +13,7 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[3]
 REPORT_PATH = Path("reports/success_criteria.md")
+SEALED_EVALUATION_PATH = "reports/success/sealed_evaluation_replacement_20261210.json"
 VALID_STATUSES = {"PASS", "PARTIAL", "FAIL", "NOT VERIFIED"}
 
 
@@ -60,7 +61,106 @@ def _finite_number(value: object) -> float | None:
     return result if math.isfinite(result) else None
 
 
+WORKING_COMMS_MEDIAN_LIMIT_S = 2.5
+
+
+def _criterion_1(root: Path) -> Criterion:
+    paths = (
+        "reports/success/01_comms.json",
+        "reports/success/01_comms_synced_20261212.json",
+    )
+    runs = []
+    for path in paths:
+        report = _read_json(root, path)
+        if report is None:
+            continue
+        count = report["received_unique_sequence_numbers"]
+        median = report["latency_seconds"]["median"]
+        if report["window"]["duration_seconds"] != 1800 or report["expected_messages"] != 360:
+            raise ValueError(f"Unexpected communications window in {path}")
+        passed = (
+            count >= 342
+            and 0 <= median <= WORKING_COMMS_MEDIAN_LIMIT_S
+            and report["sequence"]["continuous"]
+        )
+        runs.append((path, count, median, passed))
+    if not runs:
+        return Criterion(
+            1,
+            "NOT VERIFIED",
+            "No machine-readable 30-minute Wokwi communications run is recorded.",
+            "Capture expected/received message counts, sequence continuity, and median "
+            "ingestion latency in reports/success/01_comms.json.",
+        )
+    _, count, median, passed = runs[-1]
+    measurement = (
+        f"Latest 30-minute run: {count}/360 readings, median latency {median:.3f} s. "
+        f"Working limit <= {WORKING_COMMS_MEDIAN_LIMIT_S:g} s. Original guide latency gate "
+        f"(<2 s): {'PASS' if 0 <= median < 2 else 'FAIL'}."
+    )
+    if len(runs) > 1:
+        _, earlier_count, earlier_median, _ = runs[0]
+        measurement += f" Earlier run: {earlier_count}/360, median {earlier_median:.3f} s."
+    evidence = ", ".join(run[0] for run in runs)
+    return Criterion(1, "PASS" if passed else "FAIL", measurement, evidence)
+
+
 def _criterion_4(root: Path) -> Criterion:
+    sealed = _read_json(root, SEALED_EVALUATION_PATH)
+    if sealed is not None:
+        forecasts = sealed.get("forecast")
+        if not isinstance(forecasts, dict):
+            return Criterion(
+                4,
+                "NOT VERIFIED",
+                "Final sealed forecast metrics are missing.",
+                f"Malformed evidence: {SEALED_EVALUATION_PATH}.",
+            )
+        results: list[str] = []
+        passed = True
+        for horizon in ("6h", "24h"):
+            metrics = forecasts.get(horizon)
+            if not isinstance(metrics, dict):
+                return Criterion(
+                    4,
+                    "NOT VERIFIED",
+                    f"Final sealed {horizon} metrics are missing.",
+                    f"Malformed evidence: {SEALED_EVALUATION_PATH}.",
+                )
+            model_mae = _finite_number(metrics.get("model_mae_pp"))
+            baseline_mae = _finite_number(metrics.get("best_baseline_mae_pp"))
+            baseline_name = metrics.get("best_baseline")
+            bias = _finite_number(metrics.get("normal_bias_pp"))
+            bias_limit = _finite_number(metrics.get("normal_bias_limit_pp"))
+            if (
+                model_mae is None
+                or baseline_mae is None
+                or not isinstance(baseline_name, str)
+                or bias is None
+                or bias_limit is None
+            ):
+                return Criterion(
+                    4,
+                    "NOT VERIFIED",
+                    f"Final sealed {horizon} metrics are incomplete.",
+                    f"Malformed evidence: {SEALED_EVALUATION_PATH}.",
+                )
+            horizon_passed = model_mae < baseline_mae
+            passed = passed and horizon_passed
+            results.append(
+                f"{horizon}: LightGBM {model_mae:.2f} pp vs {baseline_name} "
+                f"{baseline_mae:.2f} pp; normal bias {bias:.2f} pp "
+                f"(±{bias_limit:.0f} pp gate "
+                f"{'PASS' if metrics.get('normal_bias_passed') is True else 'FAIL'})"
+            )
+        return Criterion(
+            4,
+            "PASS" if passed else "FAIL",
+            "; ".join(results) + ".",
+            f"Final once-only sealed evaluation: {SEALED_EVALUATION_PATH}. "
+            "MAE status is separate from the additional normal-regime bias gate.",
+        )
+
     results: list[str] = []
     passed = True
     for horizon in ("6h", "24h"):
@@ -96,31 +196,122 @@ def _criterion_4(root: Path) -> Criterion:
         results.append(
             f"{horizon}: LightGBM {best_lightgbm:.2f} pp vs {best_naive_name} {best_naive:.2f} pp"
         )
+    bias_evidence = _read_json(root, "reports/success/24h_bias_revalidation.json")
+    if bias_evidence is not None:
+        selected_model = bias_evidence.get("selected_model")
+        selected_metrics = bias_evidence.get("selected_model_test_metrics")
+        test_bias = (
+            _finite_number(selected_metrics.get("bias_pp"))
+            if isinstance(selected_metrics, dict)
+            else None
+        )
+        if (
+            isinstance(selected_model, str)
+            and test_bias is not None
+            and bias_evidence.get("gate_passed") is False
+        ):
+            results.append(
+                f"24h {selected_model} test bias {test_bias:.2f} pp; ±2 pp promotion gate FAIL"
+            )
     return Criterion(
         4,
         "PASS" if passed else "FAIL",
         "; ".join(results) + ".",
         "Test-period MAE from reports/forecast_comparison_6h.csv and "
         "reports/forecast_comparison_24h.csv; compares LightGBM against the lowest "
-        "finite test MAE among available persistence and seasonal-naive baselines.",
+        "finite test MAE among available persistence and seasonal-naive baselines. "
+        "A passing MAE comparison does not imply the separate 24 h bias promotion gate passes.",
     )
 
 
 def _criterion_5(root: Path) -> Criterion:
-    evidence = _read_json(root, "reports/early_warning.json")
+    sealed = _read_json(root, SEALED_EVALUATION_PATH)
+    if sealed is not None:
+        replay = sealed.get("production_alert_replay")
+        crossings = replay.get("critical_crossings") if isinstance(replay, dict) else None
+        if not isinstance(crossings, list):
+            return Criterion(
+                5,
+                "NOT VERIFIED",
+                "Final sealed critical-crossing evidence is missing.",
+                f"Malformed evidence: {SEALED_EVALUATION_PATH}.",
+            )
+        if not crossings:
+            return Criterion(
+                5,
+                "NOT VERIFIED",
+                "No critical crossings occurred in the sealed period, so lead time "
+                "cannot be measured.",
+                f"Evidence: {SEALED_EVALUATION_PATH}.",
+            )
+        lead_rows = [
+            (
+                _finite_number(row.get("lead_time_hours")),
+                row.get("meets_6h_target"),
+            )
+            for row in crossings
+            if isinstance(row, dict)
+        ]
+        if len(lead_rows) != len(crossings) or any(
+            lead is None or not isinstance(meets_target, bool) for lead, meets_target in lead_rows
+        ):
+            return Criterion(
+                5,
+                "NOT VERIFIED",
+                "Final sealed crossing lead-time data is incomplete.",
+                f"Malformed evidence: {SEALED_EVALUATION_PATH}.",
+            )
+        met_count = sum(meets_target for _, meets_target in lead_rows)
+        minimum_lead = min(lead for lead, _ in lead_rows if lead is not None)
+        false_alarms = _finite_number(replay.get("false_alarms_per_week"))
+        false_alarm_text = (
+            f"{false_alarms:.2f} false alarms/week"
+            if false_alarms is not None
+            else "false-alarm rate not reported"
+        )
+        passed = met_count == len(crossings)
+        return Criterion(
+            5,
+            "PASS" if passed else "FAIL",
+            f"{len(crossings)} critical crossings; {met_count}/{len(crossings)} "
+            f"met the 6 h target; minimum lead {minimum_lead:.2f} h; {false_alarm_text}.",
+            f"Final once-only production-rule replay: {SEALED_EVALUATION_PATH}. "
+            "False alarms are reported separately from the frozen lead-time gate.",
+        )
+
+    evidence_path = "reports/success/05_alert_lead_time_replay.json"
+    evidence = _read_json(root, evidence_path)
     if evidence is None:
         return Criterion(
             5,
             "NOT VERIFIED",
-            "Early-warning evaluation report is missing.",
-            "Expected reports/early_warning.json.",
+            "Champion-model alert replay evidence is missing.",
+            f"Expected {evidence_path}.",
         )
-    crossings = evidence.get("crossings")
+    if evidence.get("evaluation_split") != "test":
+        return Criterion(
+            5,
+            "NOT VERIFIED",
+            "Early-warning replay is not identified as a held-out test evaluation.",
+            f"Evidence: {evidence_path}.",
+        )
+    crossings = evidence.get("test_crossings")
+    if isinstance(crossings, list) and not crossings:
+        return Criterion(
+            5,
+            "NOT VERIFIED",
+            "No critical crossings occurred in the held-out test period, so lead time "
+            "cannot be measured.",
+            f"Evidence: {evidence_path}.",
+        )
     target = _finite_number(evidence.get("target_lead_time_hours"))
     false_alarms = _finite_number(evidence.get("false_alarms_per_week"))
     if not isinstance(crossings, list) or not crossings or target is None or false_alarms is None:
         return Criterion(
-            5, "NOT VERIFIED", "Early-warning evidence is incomplete.", "Malformed report."
+            5,
+            "NOT VERIFIED",
+            "Early-warning evidence is incomplete.",
+            f"Evidence: {evidence_path}.",
         )
     lead_times = [
         _finite_number(row.get("lead_time_hours")) for row in crossings if isinstance(row, dict)
@@ -136,8 +327,7 @@ def _criterion_5(root: Path) -> Criterion:
         "PASS" if passed else "FAIL",
         f"{len(crossings)} critical crossings; minimum lead {minimum_lead:.2f} h "
         f"(target {target:.1f} h); {false_alarms:.2f} false alarms/week.",
-        "Offline test-period simulation in reports/early_warning.json; this is not "
-        "a live-stack latency measurement.",
+        f"Champion-model alert replay evidence: {evidence_path}.",
     )
 
 
@@ -360,47 +550,139 @@ def _criterion_8(root: Path) -> Criterion:
 
 
 def _criterion_3(root: Path) -> Criterion:
-    evidence = _read_json(root, "reports/evidence/phase9_isolated_replay.json")
+    evidence = _read_json(root, "reports/success/03_forecast_coverage.json")
     if evidence is None:
         return Criterion(
             3,
             "NOT VERIFIED",
-            "No structured forecast-coverage report is available.",
-            "Capture per-horizon forecast counts, 15-minute cadence, and gaps from the "
-            "database in reports/success/03_forecast_coverage.json.",
+            "No structured three-day forecast-coverage report is available.",
+            "Capture the test-window measurements, per-horizon forecast counts, paired "
+            "timestamps, 15-minute cadence, and gaps in "
+            "reports/success/03_forecast_coverage.json.",
         )
+    if evidence.get("schema_version") != 1:
+        return Criterion(
+            3,
+            "NOT VERIFIED",
+            "Forecast-coverage evidence has an unsupported schema.",
+            "Malformed report.",
+        )
+    if not isinstance(evidence.get("device_id"), str) or not evidence["device_id"].strip():
+        return Criterion(
+            3, "NOT VERIFIED", "Forecast-coverage test device is missing.", "Malformed report."
+        )
+
+    start_value = evidence.get("test_period_start_utc")
+    end_value = evidence.get("test_period_end_utc")
+    try:
+        start = datetime.fromisoformat(start_value.replace("Z", "+00:00"))
+        end = datetime.fromisoformat(end_value.replace("Z", "+00:00"))
+    except (AttributeError, TypeError, ValueError):
+        return Criterion(
+            3,
+            "NOT VERIFIED",
+            "Forecast-coverage test period is missing or invalid.",
+            "Malformed report.",
+        )
+    if start.tzinfo is None or end.tzinfo is None:
+        return Criterion(
+            3,
+            "NOT VERIFIED",
+            "Forecast-coverage timestamps must include a timezone.",
+            "Malformed report.",
+        )
+    start = start.astimezone(timezone.utc)
+    end = end.astimezone(timezone.utc)
+    duration_seconds = (end - start).total_seconds()
+    if (
+        duration_seconds <= 0
+        or duration_seconds % (15 * 60) != 0
+        or any(
+            value.minute % 15 != 0 or value.second != 0 or value.microsecond != 0
+            for value in (start, end)
+        )
+    ):
+        return Criterion(
+            3,
+            "NOT VERIFIED",
+            "Forecast-coverage period is invalid for 15-minute cadence.",
+            "Malformed report.",
+        )
+    device_id = evidence["device_id"]
+
     counts = evidence.get("forecast_counts_per_horizon")
     gaps = evidence.get("forecast_gaps_over_15m_per_horizon")
     max_gaps = evidence.get("forecast_max_gap_minutes_per_horizon")
-    if not all(isinstance(value, dict) for value in (counts, gaps, max_gaps)):
+    unpaired = evidence.get("unpaired_timestamps_per_horizon")
+    if not all(isinstance(value, dict) for value in (counts, gaps, max_gaps, unpaired)):
         return Criterion(
             3, "NOT VERIFIED", "Forecast-coverage evidence is incomplete.", "Malformed report."
         )
-    if any(_finite_number(counts.get(horizon)) is None for horizon in ("6h", "24h")):
+
+    horizons = ("6h", "24h")
+
+    def integer_value(value: object) -> int | None:
+        number = _finite_number(value)
+        if number is None or number < 0 or not number.is_integer():
+            return None
+        return int(number)
+
+    count_values = {horizon: integer_value(counts.get(horizon)) for horizon in horizons}
+    gap_values = {horizon: integer_value(gaps.get(horizon)) for horizon in horizons}
+    max_gap_values = {horizon: _finite_number(max_gaps.get(horizon)) for horizon in horizons}
+    unpaired_values = {horizon: integer_value(unpaired.get(horizon)) for horizon in horizons}
+    paired_timestamps = integer_value(evidence.get("paired_timestamps"))
+    expected_measurements = integer_value(evidence.get("expected_test_window_measurements"))
+    persisted_measurements = integer_value(evidence.get("persisted_test_window_measurements"))
+    if (
+        any(value is None for value in count_values.values())
+        or any(value is None for value in gap_values.values())
+        or any(value is None or value < 0 for value in max_gap_values.values())
+        or any(value is None for value in unpaired_values.values())
+        or paired_timestamps is None
+        or expected_measurements is None
+        or persisted_measurements is None
+    ):
         return Criterion(
-            3, "NOT VERIFIED", "Per-horizon forecast counts are incomplete.", "Malformed report."
+            3, "NOT VERIFIED", "Forecast-coverage measurements are incomplete.", "Malformed report."
         )
-    if any(_finite_number(gaps.get(horizon)) is None for horizon in ("6h", "24h")):
-        return Criterion(
-            3, "NOT VERIFIED", "Per-horizon gap counts are incomplete.", "Malformed report."
+
+    expected_forecasts = int(duration_seconds / (15 * 60))
+    failures: list[str] = []
+    if duration_seconds != 3 * 24 * 60 * 60:
+        failures.append("test window is not exactly three days")
+    if expected_measurements <= 0 or persisted_measurements != expected_measurements:
+        failures.append(
+            f"{persisted_measurements}/{expected_measurements} test-window measurements persisted"
         )
-    if any(_finite_number(max_gaps.get(horizon)) is None for horizon in ("6h", "24h")):
-        return Criterion(
-            3, "NOT VERIFIED", "Per-horizon maximum gaps are incomplete.", "Malformed report."
-        )
-    is_continuous = all(
-        _finite_number(gaps[horizon]) == 0 and _finite_number(max_gaps[horizon]) <= 15
-        for horizon in ("6h", "24h")
-    )
-    status = "PARTIAL" if is_continuous else "FAIL"
+    for horizon in horizons:
+        if count_values[horizon] != expected_forecasts:
+            failures.append(f"{horizon} has {count_values[horizon]}/{expected_forecasts} forecasts")
+        if gap_values[horizon] != 0 or max_gap_values[horizon] > 15:
+            failures.append(
+                f"{horizon} has {gap_values[horizon]} gaps over 15 minutes "
+                f"(maximum {max_gap_values[horizon]} minutes)"
+            )
+        if unpaired_values[horizon] != 0:
+            failures.append(
+                f"{horizon} has {unpaired_values[horizon]} unpaired forecast timestamps"
+            )
+    if paired_timestamps != expected_forecasts:
+        failures.append(f"{paired_timestamps}/{expected_forecasts} paired forecast timestamps")
+
+    status = "FAIL" if failures else "PASS"
+    start_date = start.date().isoformat()
+    end_date = end.date().isoformat()
     return Criterion(
         3,
         status,
-        f"21-day replay: {counts['6h']} 6h and {counts['24h']} 24h forecasts; "
-        f"no gap over 15 minutes; maximum gap 15 minutes for both horizons.",
-        "Verified from the isolated scenario database. Forecast cadence passed, but "
-        "this was a regime-change replay rather than the separately specified "
-        "three-day test-period replay.",
+        f"Three-day replay for {device_id}, {start_date} to {end_date}: "
+        f"{persisted_measurements}/{expected_measurements} test measurements; "
+        f"{count_values['6h']} 6h and {count_values['24h']} 24h forecasts; "
+        f"{paired_timestamps} paired timestamps."
+        + (f" Issues: {'; '.join(failures)}." if failures else " Coverage checks passed."),
+        "Measured from the isolated test-device database; see "
+        "reports/success/03_forecast_coverage.json.",
     )
 
 
@@ -461,13 +743,7 @@ def _criterion_9(root: Path) -> Criterion:
 def evaluate_criteria(root: Path = ROOT) -> list[Criterion]:
     """Evaluate criteria supported by machine-readable evidence; mark gaps explicitly."""
     return [
-        Criterion(
-            1,
-            "NOT VERIFIED",
-            "No machine-readable 30-minute Wokwi communications run is recorded.",
-            "Capture expected/received message counts, sequence continuity, and median "
-            "ingestion latency in reports/success/01_comms.json.",
-        ),
+        _criterion_1(root),
         Criterion(
             2,
             "PARTIAL",

@@ -1,0 +1,201 @@
+{
+  "schema_version": 1,
+  "evaluation_type": "development_only_crossing_risk_v2",
+  "candidate_version": "crossing-risk-v2",
+  "frozen_at": "2026-12-10T21:24:30.997897+00:00",
+  "development_data_cutoff_exclusive": "2026-09-10T00:00:00+00:00",
+  "sealed_data_access": false,
+  "production_changes": false,
+  "mlflow_logging_enabled": false,
+  "candidate": {
+    "training": {
+      "training_rows": 4560,
+      "positive_rows": 192,
+      "prevalence": 0.042105263157894736,
+      "training_issue_start": "2026-07-08T00:00:00+00:00",
+      "training_issue_end_exclusive": "2026-08-26T00:00:00+00:00",
+      "training_target_end_exclusive": "2026-08-27T00:00:00+00:00",
+      "features": [
+        "level",
+        "delta_1h",
+        "delta_3h",
+        "delta_6h",
+        "net_rate_pph_1h",
+        "net_rate_pph_6h",
+        "pump_frac_now",
+        "pump_frac_1h",
+        "pump_frac_6h",
+        "steps_since_pump_on",
+        "rise_during_pump_6h",
+        "pump_noflow_flag",
+        "pump_no_flow_now",
+        "valid_frac_1h"
+      ]
+    },
+    "model_artifact": "reports/success/16_crossing_risk_candidate_v2.joblib",
+    "model_sha256": "1920951638c0a99b6ff6618f0172b37999373e9618f452b2325a7c78261cff6b",
+    "preprocessing": [
+      "SimpleImputer(strategy=median)",
+      "StandardScaler()",
+      "LogisticRegression(C=1, penalty=l2, class_weight=balanced, random_state=42, max_iter=1000)"
+    ],
+    "features": [
+      "level",
+      "delta_1h",
+      "delta_3h",
+      "delta_6h",
+      "net_rate_pph_1h",
+      "net_rate_pph_6h",
+      "pump_frac_now",
+      "pump_frac_1h",
+      "pump_frac_6h",
+      "steps_since_pump_on",
+      "rise_during_pump_6h",
+      "pump_noflow_flag",
+      "pump_no_flow_now",
+      "valid_frac_1h"
+    ],
+    "risk_score_threshold": 0.9002503641550772,
+    "score_is_calibrated_probability": false,
+    "reconstructed_candidate_note": "The earlier one-off model/evaluator was absent from Git and local model stores. This is a new candidate; its score 0.913395 at 2026-09-04T01:30Z is recorded only as a mismatch against the earlier 0.9138 and was not used for threshold tuning."
+  },
+  "calibration": {
+    "start": "2026-08-27T00:00:00+00:00",
+    "score_end_exclusive": "2026-09-09T00:00:00+00:00",
+    "target_embargo_hours": 24,
+    "false_alarm_episode_gap_hours": 6,
+    "maximum_false_alarm_episodes_per_week": 1.0,
+    "threshold": 0.9002503641550772,
+    "crossings_warned_at_least_6h": 1,
+    "crossing_count": 1,
+    "false_alarm_episodes": 1,
+    "false_alarms_per_week": 0.5384615384615384,
+    "duration_weeks": 1.8571428571428572,
+    "alerts": [
+      {
+        "time": "2026-09-03T23:30:00+00:00",
+        "risk_score": 0.9012214834128323,
+        "alert_type": "LEVEL_LOW_PREDICTED"
+      },
+      {
+        "time": "2026-09-04T05:30:00+00:00",
+        "risk_score": 0.996808060859467,
+        "alert_type": "LEVEL_LOW_PREDICTED"
+      },
+      {
+        "time": "2026-09-08T17:15:00+00:00",
+        "risk_score": 0.9896162792650448,
+        "alert_type": "LEVEL_LOW_PREDICTED"
+      }
+    ],
+    "crossing_matches": [
+      {
+        "crossing_time": "2026-09-04T19:32:00+00:00",
+        "first_alert_time": "2026-09-03T23:30:00+00:00",
+        "first_alert_type": "LEVEL_LOW_PREDICTED",
+        "risk_score": 0.9012214834128323,
+        "lead_hours": 20.03,
+        "meets_6h": true
+      }
+    ],
+    "threshold_selection": "Evaluate 101 score-quantile thresholds; maximize calibration crossings warned at least 6h ahead subject to <=1 false-alarm episode/week; ties prefer fewer false-alarm episodes/week, longer lead, then a higher score threshold.",
+    "eligible_issue_rows": 1077
+  },
+  "alert_rules": {
+    "direct_risk_alert_type": "LEVEL_LOW_PREDICTED",
+    "direct_risk_alert_qualifies_as_predicted_low_warning": true,
+    "cooldown_hours": 6,
+    "risk_rearm": "Two consecutive eligible issue times below the frozen threshold.",
+    "low_confidence_suppression": "valid_frac_1h >= 0.8 and no sensor_* diagnosis.",
+    "matching_window_hours": 48,
+    "minimum_qualifying_lead_hours": 6,
+    "false_alarm_episode_gap_hours": 6,
+    "ordinary_false_alarm_budget_per_week": 1.0
+  },
+  "comparators": {
+    "forecast_eta": {
+      "6h": {
+        "model_name": "wlm-forecast-6h",
+        "version": "1",
+        "model_sha256": "6b1935b9dd945c33ec4a51d0a6fbbbd7d6f9bfa4040020d5bc3b4d8c562874bd",
+        "feature_list_sha256": "181f8eade3ea30c990831e27d9b6877a367393af528c705b6644e62c9c0d7846",
+        "profile_sha256": "003a5c6adbe8895ba04b96084323d19b733848d4f8f255312e5187c968ab1d07"
+      },
+      "24h": {
+        "model_name": "wlm-forecast-24h",
+        "version": "1",
+        "model_sha256": "d32e40694fda215bc281765ecbfcd5e68f557924834dd68a07e4dccbb2d5c5a0",
+        "feature_list_sha256": "181f8eade3ea30c990831e27d9b6877a367393af528c705b6644e62c9c0d7846",
+        "profile_sha256": "003a5c6adbe8895ba04b96084323d19b733848d4f8f255312e5187c968ab1d07"
+      },
+      "method": "Existing serving-cache 6h/24h bundles; piecewise-linear critical crossing ETA; LEVEL_LOW_PREDICTED transition/cooldown semantics."
+    },
+    "pump_no_flow": {
+      "method": "Current deterministic diagnosis; requires two consecutive pump_no_flow issue steps; 2h cooldown; rearm on measured >=5pp recovery while pump active."
+    }
+  },
+  "evaluation_seeds_and_scenarios": {
+    "ordinary_operation": {
+      "seeds": [
+        20261213,
+        20261214,
+        20261215
+      ],
+      "days_per_seed": 36,
+      "events": "Disabled",
+      "scoring_window": "day 8 through the final 24h purge",
+      "observed_weeks": 12
+    },
+    "long_outage_start_level_stress": [
+      {
+        "seed": 20261216,
+        "days": 90,
+        "target_start_level_pct": "[25,35)",
+        "outage_duration_hours": 50
+      },
+      {
+        "seed": 20261217,
+        "days": 90,
+        "target_start_level_pct": "[40,70)",
+        "outage_duration_hours": 50
+      },
+      {
+        "seed": 20261218,
+        "days": 90,
+        "target_start_level_pct": "[70,90)",
+        "outage_duration_hours": 50
+      }
+    ],
+    "long_outage_schedule": "In each fixed seed, make one event-free baseline and place the outage at the first valid baseline reading in its assigned level band in days 8-10; if absent, record unavailable without substituting.",
+    "short_outage_recovery_stress": {
+      "seeds": [
+        20261219,
+        20261220,
+        20261221
+      ],
+      "days_per_seed": 30,
+      "outage_duration_hours": 14,
+      "schedule": "First valid event-free baseline reading >=70% in days 8-10.",
+      "recovery_definition": ">=5pp level increase within 24h after outage end, with no critical crossing from outage start through that recovery window."
+    },
+    "functioning_pump_heavy_demand_stress": {
+      "seed": 20261222,
+      "days": 40,
+      "initial_level_pct": 100,
+      "daily_consumption_multiplier": 10,
+      "nominal_pump_flow_lpm": 3,
+      "events": "Disabled"
+    }
+  },
+  "scoring": {
+    "same_issue_timestamps": true,
+    "training_to_calibration_to_evaluation": true,
+    "evaluation_status": "not_started",
+    "scored_metrics": "Per-crossing first alert and decision lead; timely crossings; alert count; false-alarm episodes; ordinary-operation rate over 12 weeks; scenario-specific outage/recovery facts.",
+    "telegram_delivery_claim": false
+  },
+  "evaluator": {
+    "path": "scripts/evaluate_crossing_risk_followup.py",
+    "sha256": "c7d45be1e4d2e8ba0ceccb5f93b4d369534fcff6427bde7ac12621490b58b49d"
+  }
+}

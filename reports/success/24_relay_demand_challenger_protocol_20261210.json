@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "protocol_type": "development_only_24h_relay_demand_challenger",
+  "status": "frozen_before_selection_and_evaluation",
+  "created_date": "2026-12-10",
+  "sealed_data_access": false,
+  "mlflow_logging_enabled": false,
+  "production_changes": false,
+  "warning_benchmark_changed": false,
+  "question": "Can an issue-time demand-path ensemble plus known tank relay logic improve 24h point forecasts over the incumbent and naive baseline on fresh cycles?",
+  "incumbent": {
+    "model_name": "wlm-forecast-24h",
+    "model_version": "2",
+    "mlflow_run_id": "d3c227ba8314471b84533739891e0a59",
+    "artifact_path": "models/serving_cache/wlm-forecast-24h",
+    "artifact_sha256": "d32e40694fda215bc281765ecbfcd5e68f557924834dd68a07e4dccbb2d5c5a0",
+    "feature_count": 51,
+    "feature_set_sha256_prefix": "f0a2641472d152b6"
+  },
+  "training": {
+    "data_path": "data/raw/historical_90d.parquet",
+    "data_sha256": "931b173244c5db02f51dfc0670956d0e07285b0aa7e09f7745001bb7100aa688",
+    "window_start": "2026-07-08T00:00:00Z",
+    "window_end_exclusive": "2026-09-09T00:00:00Z",
+    "demand_path_method": "Estimate hourly demand as nominal pump inflow minus observed volume change. Use valid pump-off bins and pump-on bins only when the tank volume rose and the estimate is physically plausible (0-200 L/hour). Clip negative estimates at zero, winsorize at the training-only 99.5th percentile, and fill missing hours with the training median for local weekday and hour.",
+    "path_sampling": "Use every complete adjacent two-day training profile pair matching the issue-time local weekday, without replacement. Align hourly bins to Africa/Casablanca local time; distribute each hourly total uniformly across its minutes. The resulting empirical paths preserve learned daily and weekday/weekend demand shapes.",
+    "no_future_labels_or_simulator_oracle": true
+  },
+  "candidate": {
+    "type": "empirical_training_demand_paths_with_known_relay_simulation",
+    "issue_time_inputs": "Observed issue-time level/volume, latest live pump-on state and observable pump-run age/start level, tank configuration, and training-only demand profiles.",
+    "relay": "Use the configured on/off thresholds, nominal flow, dry-run timeout/rise threshold, and retry lockout. Simulate relay transitions from each path's predicted level; do not use realized future demand, simulator pump activity, or future sensor noise.",
+    "state_availability": "Exclude an origin from every model and baseline comparison if the incumbent target, observed current level, or current pump state is unavailable, or if an active pump run's start state cannot be recovered from telemetry history.",
+    "intervals": "No prediction interval or coverage claim is part of this experiment."
+  },
+  "point_summary_selection": {
+    "selection_scenario_seed": 20261227,
+    "start_time": "2026-09-29T00:00:00Z",
+    "days": 21,
+    "issue_times": [
+      "2026-10-01T12:00:00Z",
+      "2026-10-02T12:00:00Z",
+      "2026-10-03T12:00:00Z",
+      "2026-10-04T12:00:00Z",
+      "2026-10-05T12:00:00Z",
+      "2026-10-06T12:00:00Z",
+      "2026-10-07T12:00:00Z",
+      "2026-10-08T12:00:00Z",
+      "2026-10-09T12:00:00Z",
+      "2026-10-10T12:00:00Z",
+      "2026-10-11T12:00:00Z",
+      "2026-10-12T12:00:00Z",
+      "2026-10-13T12:00:00Z",
+      "2026-10-14T12:00:00Z"
+    ],
+    "criterion": "Compare path-mean and path-median absolute error against the exact observed 24h target. Average origin MAE within each base-scenario pump cycle, then average equally across cycles to avoid overweighting cycles with more selected states.",
+    "tie_break": "Choose the median if cycle-weighted selection MAEs are equal within 1e-9 pp."
+  },
+  "evaluation": {
+    "scenario_seed": 20261228,
+    "start_time": "2026-09-29T00:00:00Z",
+    "days": 28,
+    "event_catalogue": "disabled",
+    "issue_time_folds": [
+      {
+        "fold": 1,
+        "start": "2026-10-06T00:00:00Z",
+        "end_exclusive": "2026-10-13T00:00:00Z"
+      },
+      {
+        "fold": 2,
+        "start": "2026-10-13T00:00:00Z",
+        "end_exclusive": "2026-10-20T00:00:00Z"
+      },
+      {
+        "fold": 3,
+        "start": "2026-10-20T00:00:00Z",
+        "end_exclusive": "2026-10-27T00:15:00Z"
+      }
+    ],
+    "target": "Observed 15-minute grid level exactly 24 hours after issue time; exclude origins without an observed target.",
+    "baselines": [
+      "Frozen incumbent bundle",
+      "Persistence",
+      "Seasonal naive 24h"
+    ],
+    "metrics_per_fold": [
+      "Overall MAE",
+      "Low-level MAE for issue-time level below 40%",
+      "Normal-regime signed bias (prediction minus observation)",
+      "Shared origin count and best naive model"
+    ]
+  },
+  "advance_criteria": {
+    "candidate_bias": "Absolute normal-regime signed bias <= 3 pp in every evaluation fold.",
+    "candidate_mae_vs_naive": "Candidate MAE strictly below the best naive baseline in every evaluation fold.",
+    "candidate_mae_vs_incumbent": "Candidate MAE strictly below incumbent MAE in every evaluation fold.",
+    "decision": "Advance only if all three criteria pass in all three folds. Low-level MAE is reported but is not an additional gate.",
+    "selection_rule_frozen_before_evaluation": true
+  },
+  "interpretation_limits": [
+    "The demand library is an empirical estimate from historical telemetry, not simulator ground-truth demand.",
+    "Training pump-on intervals with implausible demand estimates are excluded; their demand is imputed from training weekday/hour medians.",
+    "The relay simulation is deterministic and does not model future sensor noise.",
+    "The experiment does not evaluate intervals, warning lead time, Telegram delivery, or the sealed September 15 miss."
+  ]
+}

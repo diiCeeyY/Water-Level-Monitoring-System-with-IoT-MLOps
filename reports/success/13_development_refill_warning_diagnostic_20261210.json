@@ -1,0 +1,371 @@
+{
+  "schema_version": 1,
+  "evaluation_type": "development_only_refill_bias_and_warning_trace",
+  "date": "2026-12-10",
+  "sealed_data_read": false,
+  "mlflow_logging_enabled": false,
+  "model_registry_modified": false,
+  "telegram_messages_sent": false,
+  "data": {
+    "measurements": "data/raw/historical_90d.parquet",
+    "events": "data/raw/events_90d.parquet",
+    "exclusive_cutoff": "2026-09-23T00:00:00Z",
+    "raw_rows_before_cutoff": 120543,
+    "grid_rows": 8065,
+    "target_alignment": "For every usable row, target_level_24h exactly matched the observed grid level at issue_time + 24 hours.",
+    "normal_regime_definition": "The 24h target timestamp is outside each supply_outage interval extended by 6 hours, matching the evaluation summary logic."
+  },
+  "fold_protocol": {
+    "folds": 4,
+    "training_start": "2026-07-08T00:00:00Z",
+    "validation_days": 7,
+    "calibration_days": 7,
+    "evaluation_days": 7,
+    "target_embargo": "24h",
+    "selection": "Per-fold models selected on validation MAE; LightGBM L1/L2 and Ridge candidates; two LightGBM trials per objective.",
+    "folds": [
+      {
+        "fold": 1,
+        "validation_start": "2026-08-12T00:00:00Z",
+        "calibration_start": "2026-08-19T00:00:00Z",
+        "evaluation_start": "2026-08-26T00:00:00Z",
+        "evaluation_end_exclusive": "2026-09-02T00:00:00Z",
+        "selected_6h": "lgbm_l1",
+        "selected_24h": "lgbm_l1"
+      },
+      {
+        "fold": 2,
+        "validation_start": "2026-08-19T00:00:00Z",
+        "calibration_start": "2026-08-26T00:00:00Z",
+        "evaluation_start": "2026-09-02T00:00:00Z",
+        "evaluation_end_exclusive": "2026-09-09T00:00:00Z",
+        "selected_6h": "lgbm_l1",
+        "selected_24h": "lgbm_l2"
+      },
+      {
+        "fold": 3,
+        "validation_start": "2026-08-26T00:00:00Z",
+        "calibration_start": "2026-09-02T00:00:00Z",
+        "evaluation_start": "2026-09-09T00:00:00Z",
+        "evaluation_end_exclusive": "2026-09-16T00:00:00Z",
+        "selected_6h": "lgbm_l1",
+        "selected_24h": "lgbm_l1"
+      },
+      {
+        "fold": 4,
+        "validation_start": "2026-09-02T00:00:00Z",
+        "calibration_start": "2026-09-09T00:00:00Z",
+        "evaluation_start": "2026-09-16T00:00:00Z",
+        "evaluation_end_exclusive": "2026-09-23T00:00:00Z",
+        "selected_6h": "ridge",
+        "selected_24h": "lgbm_l2"
+      }
+    ]
+  },
+  "serving_parity": {
+    "samples": 8,
+    "method": "Executed the FastAPI InferenceService locally with development telemetry and stubbed fold models; compared its rounded forecasts with offline predictions at the same issue times.",
+    "result": "All 8 sampled horizon forecasts matched exactly after the serving API's 0.1 pp rounding.",
+    "scope_limit": "Sampled inference outputs only; not a full feature-by-feature audit or a live database/API deployment test."
+  },
+  "refill_diagnostic": {
+    "label_definition": "Diagnostic-only proxy: a pump-active interval followed by at least a 5 pp measured level rise within 6 hours. The event file has no explicit refill label.",
+    "proxy_events_in_development_data": 98,
+    "feature_use": "Future refill labels were used only for analysis/classifier outcomes, never as forecast inputs.",
+    "normal_eval_by_refill_and_start_level": [
+      {
+        "refill_within_24h": false,
+        "start_level_band_pct": "below_15",
+        "n": 3,
+        "mean_signed_error_pp": 2.8
+      },
+      {
+        "refill_within_24h": false,
+        "start_level_band_pct": "15_to_25",
+        "n": 0,
+        "mean_signed_error_pp": null
+      },
+      {
+        "refill_within_24h": false,
+        "start_level_band_pct": "25_to_40",
+        "n": 8,
+        "mean_signed_error_pp": 3.4
+      },
+      {
+        "refill_within_24h": false,
+        "start_level_band_pct": "40_to_70",
+        "n": 54,
+        "mean_signed_error_pp": 4.53
+      },
+      {
+        "refill_within_24h": false,
+        "start_level_band_pct": "70_or_more",
+        "n": 524,
+        "mean_signed_error_pp": 5.54
+      },
+      {
+        "refill_within_24h": false,
+        "start_level_band_pct": "missing_level",
+        "n": 19,
+        "mean_signed_error_pp": 9.39
+      },
+      {
+        "refill_within_24h": true,
+        "start_level_band_pct": "below_15",
+        "n": 135,
+        "mean_signed_error_pp": -19.92
+      },
+      {
+        "refill_within_24h": true,
+        "start_level_band_pct": "15_to_25",
+        "n": 0,
+        "mean_signed_error_pp": null
+      },
+      {
+        "refill_within_24h": true,
+        "start_level_band_pct": "25_to_40",
+        "n": 50,
+        "mean_signed_error_pp": 0.6
+      },
+      {
+        "refill_within_24h": true,
+        "start_level_band_pct": "40_to_70",
+        "n": 609,
+        "mean_signed_error_pp": -8.26
+      },
+      {
+        "refill_within_24h": true,
+        "start_level_band_pct": "70_or_more",
+        "n": 300,
+        "mean_signed_error_pp": -10.34
+      },
+      {
+        "refill_within_24h": true,
+        "start_level_band_pct": "missing_level",
+        "n": 1,
+        "mean_signed_error_pp": -25.59
+      }
+    ],
+    "normal_eval_by_refill_and_issue_period": [
+      {
+        "refill_within_24h": false,
+        "period": "morning_local_06_to_10",
+        "n": 128,
+        "mean_signed_error_pp": 9.78
+      },
+      {
+        "refill_within_24h": false,
+        "period": "evening_local_17_to_21",
+        "n": 119,
+        "mean_signed_error_pp": 0.18
+      },
+      {
+        "refill_within_24h": false,
+        "period": "other",
+        "n": 361,
+        "mean_signed_error_pp": 5.78
+      },
+      {
+        "refill_within_24h": true,
+        "period": "morning_local_06_to_10",
+        "n": 241,
+        "mean_signed_error_pp": -13.39
+      },
+      {
+        "refill_within_24h": true,
+        "period": "evening_local_17_to_21",
+        "n": 222,
+        "mean_signed_error_pp": -4.86
+      },
+      {
+        "refill_within_24h": true,
+        "period": "other",
+        "n": 632,
+        "mean_signed_error_pp": -10.3
+      }
+    ],
+    "per_fold_refill_bias_calibration_plus_evaluation_windows": [
+      {
+        "fold": 1,
+        "no_refill_n": 260,
+        "no_refill_bias_pp": 9.203,
+        "refill_n": 600,
+        "refill_bias_pp": -9.058
+      },
+      {
+        "fold": 2,
+        "no_refill_n": 350,
+        "no_refill_bias_pp": 9.094,
+        "refill_n": 522,
+        "refill_bias_pp": -13.697
+      },
+      {
+        "fold": 3,
+        "no_refill_n": 267,
+        "no_refill_bias_pp": 2.546,
+        "refill_n": 597,
+        "refill_bias_pp": -8.741
+      },
+      {
+        "fold": 4,
+        "no_refill_n": 334,
+        "no_refill_bias_pp": -2.027,
+        "refill_n": 689,
+        "refill_bias_pp": -10.834
+      }
+    ],
+    "current_features_refill_classifier_validation_auc": [
+      {
+        "fold": 1,
+        "auc": 0.921,
+        "average_precision": 0.94,
+        "prevalence_baseline_ap": 0.535
+      },
+      {
+        "fold": 2,
+        "auc": 0.581,
+        "average_precision": 0.623,
+        "prevalence_baseline_ap": 0.505
+      },
+      {
+        "fold": 3,
+        "auc": 0.716,
+        "average_precision": 0.793,
+        "prevalence_baseline_ap": 0.553
+      },
+      {
+        "fold": 4,
+        "auc": 0.584,
+        "average_precision": 0.665,
+        "prevalence_baseline_ap": 0.538
+      }
+    ],
+    "interpretation": "Normal-regime underprediction is strongly associated with the future pump-supported-refill proxy and occurs across time-of-day groups. The proxy is not a ground-truth refill label, fold results are variable, and overlapping 24h forecast windows are correlated."
+  },
+  "additive_calibration_experiment": {
+    "method": "Fit mean signed 24h error on normal calibration rows, excluding the final 24h to prevent targets crossing into evaluation; subtract that offset from evaluation predictions and clip to [0,100].",
+    "results": [
+      {
+        "fold": 1,
+        "calibration_bias_pp": -2.508,
+        "evaluation_mae_uncalibrated_pp": 16.147,
+        "evaluation_mae_corrected_pp": 15.968,
+        "normal_bias_uncalibrated_pp": -2.846,
+        "normal_bias_corrected_pp": -0.337,
+        "low_level_mae_uncalibrated_pp": 11.951,
+        "low_level_mae_corrected_pp": 11.449
+      },
+      {
+        "fold": 2,
+        "calibration_bias_pp": -6.005,
+        "evaluation_mae_uncalibrated_pp": 23.424,
+        "evaluation_mae_corrected_pp": 25.936,
+        "normal_bias_uncalibrated_pp": 1.706,
+        "normal_bias_corrected_pp": 7.712,
+        "low_level_mae_uncalibrated_pp": 32.186,
+        "low_level_mae_corrected_pp": 33.136
+      },
+      {
+        "fold": 3,
+        "calibration_bias_pp": 2.118,
+        "evaluation_mae_uncalibrated_pp": 14.484,
+        "evaluation_mae_corrected_pp": 14.856,
+        "normal_bias_uncalibrated_pp": -5.529,
+        "normal_bias_corrected_pp": -7.647,
+        "low_level_mae_uncalibrated_pp": 7.568,
+        "low_level_mae_corrected_pp": 5.938
+      },
+      {
+        "fold": 4,
+        "calibration_bias_pp": -6.582,
+        "evaluation_mae_uncalibrated_pp": 29.599,
+        "evaluation_mae_corrected_pp": 31.147,
+        "normal_bias_uncalibrated_pp": -8.601,
+        "normal_bias_corrected_pp": -2.019,
+        "low_level_mae_uncalibrated_pp": 42.906,
+        "low_level_mae_corrected_pp": 43.138
+      }
+    ],
+    "recommendation": "Do not promote this global additive correction: evaluation MAE worsened in three folds and its bias/low-level effects were inconsistent."
+  },
+  "development_alert_replay": {
+    "policy_changed": false,
+    "telegram_delivery": "Not measurable in this offline replay; it records alert decisions, not actual send/arrival timestamps.",
+    "crossings": [
+      {
+        "fold": 2,
+        "outage_event": {
+          "start": "2026-09-03T11:45:00Z",
+          "end": "2026-09-05T13:45:00Z",
+          "type": "supply_outage"
+        },
+        "critical_crossing": "2026-09-04T19:32:00Z",
+        "six_hour_deadline": "2026-09-04T13:32:00Z",
+        "first_warning": "2026-09-04T02:15:00Z",
+        "first_warning_type": "PUMP_NO_FLOW",
+        "lead_time_hours": 17.28,
+        "at_first_warning": {
+          "level_pct": 35.1,
+          "forecast_6h_pct": 55.05,
+          "forecast_24h_pct": 61.17,
+          "forecast_eta_h": null,
+          "eligible_candidate": "PUMP_NO_FLOW",
+          "actual_min_next_24h_pct": 4.9,
+          "actual_endpoint_24h_pct": 5.0
+        },
+        "at_six_hour_deadline": {
+          "issue_time": "2026-09-04T13:30:00Z",
+          "forecast_6h_pct": 48.67,
+          "forecast_24h_pct": 61.17,
+          "forecast_eta_h": null,
+          "candidates": [
+            "LEVEL_WARNING",
+            "AUTONOMY_LOW",
+            "PUMP_NO_FLOW"
+          ],
+          "actual_min_next_6h_pct": 15.7
+        },
+        "false_alarm_episodes_per_week": 2.0
+      },
+      {
+        "fold": 4,
+        "outage_event": {
+          "start": "2026-09-19T09:31:00Z",
+          "end": "2026-09-21T11:31:00Z",
+          "type": "supply_outage"
+        },
+        "critical_crossing": "2026-09-19T22:07:00Z",
+        "six_hour_deadline": "2026-09-19T16:07:00Z",
+        "first_warning": "2026-09-19T13:30:00Z",
+        "first_warning_type": "PUMP_NO_FLOW",
+        "lead_time_hours": 8.62,
+        "at_first_warning": {
+          "level_pct": 34.5,
+          "forecast_6h_pct": 44.39,
+          "forecast_24h_pct": 60.14,
+          "forecast_eta_h": null,
+          "eligible_candidate": "PUMP_NO_FLOW",
+          "actual_min_next_24h_pct": 0.0,
+          "actual_endpoint_24h_pct": 0.0
+        },
+        "at_six_hour_deadline": {
+          "issue_time": "2026-09-19T16:00:00Z",
+          "forecast_6h_pct": 20.53,
+          "forecast_24h_pct": 60.14,
+          "forecast_eta_h": null,
+          "candidates": [
+            "PUMP_NO_FLOW"
+          ],
+          "actual_min_next_6h_pct": 15.8
+        },
+        "false_alarm_episodes_per_week": 1.0
+      }
+    ],
+    "interpretation": "In both development crossing cases the first warning came from the pump-no-flow diagnosis, not a forecast-derived crossing ETA. Point forecasts remained above critical and forecast_eta_h was null, despite the actual trajectory reaching critical during the following day. This demonstrates a development failure mode, not the cause of the sealed September 15 miss."
+  },
+  "conclusion": {
+    "production_change": "None.",
+    "best_next_development_candidate": "Test a calibrated crossing-risk or intermediate-horizon forecast, and a refill/no-flow-aware candidate using only issue-time signals. First improve/validate refill labels and evaluate on additional chronological development windows.",
+    "sealed_evaluation": "Seeds 20261210 and 20261212 remain consumed failures; 20261211 remains a pre-prediction preparation error. None was read or rescored in this diagnostic."
+  }
+}

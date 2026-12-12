@@ -100,7 +100,7 @@ The scripts create the `measurements` hypertable, `device_status`,
 least-privilege `wlm_ingest` role using `DB_PASS_INGEST` from the container environment.
 Both scripts are safe to rerun.
 
-## 4. Import and configure the Node-RED ingestion flow
+## 4. Configure the Node-RED ingestion flow
 
 Recreate the services so the new database and credential environment settings are
 available, then open Node-RED:
@@ -110,9 +110,10 @@ docker compose up -d --build
 Start-Process http://localhost:1880
 ```
 
-In the Node-RED editor, use **Menu → Import → select a file** and choose
-`infra/nodered/flows.json`. Before deploying, open either MQTT input, edit the shared
-**Local Mosquitto** broker configuration, and set:
+The Node-RED image seeds a new data volume with the tracked
+`infra/nodered/flows.json`. If an existing volume has no ingestion flow, use
+**Menu → Import → select a file** and choose that file. Before deploying, open
+either MQTT input, edit the shared **Local Mosquitto** broker configuration, and set:
 
 - Server: `mosquitto`, port `1883`
 - Username: `nodered`

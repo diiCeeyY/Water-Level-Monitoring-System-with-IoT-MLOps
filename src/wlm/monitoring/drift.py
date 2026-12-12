@@ -20,10 +20,20 @@ DRIFT_FEATURES = (
 
 
 @dataclass(frozen=True)
+class FeatureDriftResult:
+    feature: str
+    test_method: str
+    statistic: float
+    threshold: float
+    drift_detected: bool
+
+
+@dataclass(frozen=True)
 class DriftResult:
     drift_share: float
     n_drifted: int
     n_tested: int
+    feature_results: tuple[FeatureDriftResult, ...] = ()
 
 
 def parse_result(result: Mapping[str, object]) -> DriftResult:
@@ -33,7 +43,7 @@ def parse_result(result: Mapping[str, object]) -> DriftResult:
         raise ValueError("Evidently result must contain a metrics list.")
 
     drift_summaries = []
-    tested_columns = 0
+    feature_results: list[FeatureDriftResult] = []
     for metric in metrics:
         if not isinstance(metric, Mapping):
             raise ValueError("Each Evidently metric must be a mapping.")
@@ -44,14 +54,44 @@ def parse_result(result: Mapping[str, object]) -> DriftResult:
         if metric_type == "evidently:metric_v2:DriftedColumnsCount":
             drift_summaries.append(metric)
         elif metric_type == "evidently:metric_v2:ValueDrift":
-            tested_columns += 1
+            column = config.get("column")
+            method = config.get("method")
+            try:
+                statistic = float(metric["value"])
+                threshold = float(config["threshold"])
+            except (KeyError, TypeError, ValueError) as exc:
+                raise ValueError(
+                    "Evidently feature drift result must include numeric values."
+                ) from exc
+            if (
+                not isinstance(column, str)
+                or not isinstance(method, str)
+                or not math.isfinite(statistic)
+                or not math.isfinite(threshold)
+            ):
+                raise ValueError("Evidently feature drift result has invalid values.")
+            if "p_value" in method.lower():
+                drift_detected = statistic < threshold
+            elif "distance" in method.lower():
+                drift_detected = statistic > threshold
+            else:
+                raise ValueError(f"Unsupported Evidently drift test method: {method}")
+            feature_results.append(
+                FeatureDriftResult(
+                    feature=column,
+                    test_method=method,
+                    statistic=statistic,
+                    threshold=threshold,
+                    drift_detected=drift_detected,
+                )
+            )
 
     if len(drift_summaries) != 1:
         raise ValueError(
             "Expected exactly one Evidently DriftedColumnsCount metric; "
             f"found {len(drift_summaries)}."
         )
-    if tested_columns == 0:
+    if not feature_results:
         raise ValueError("Evidently result contains no tested feature columns.")
 
     value = drift_summaries[0].get("value")
@@ -71,14 +111,18 @@ def parse_result(result: Mapping[str, object]) -> DriftResult:
         raise ValueError("Evidently drift count/share values are outside valid bounds.")
 
     n_drifted = int(count_value)
-    if n_drifted > tested_columns or not math.isclose(
-        drift_share, n_drifted / tested_columns, rel_tol=1e-9, abs_tol=1e-9
+    tested_columns = len(feature_results)
+    if (
+        n_drifted > tested_columns
+        or sum(result.drift_detected for result in feature_results) != n_drifted
+        or not math.isclose(drift_share, n_drifted / tested_columns, rel_tol=1e-9, abs_tol=1e-9)
     ):
         raise ValueError("Evidently drift summary is inconsistent with tested columns.")
     return DriftResult(
         drift_share=drift_share,
         n_drifted=n_drifted,
         n_tested=tested_columns,
+        feature_results=tuple(feature_results),
     )
 
 

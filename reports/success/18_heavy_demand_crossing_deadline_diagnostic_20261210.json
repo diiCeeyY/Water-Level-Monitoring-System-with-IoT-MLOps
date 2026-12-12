@@ -1,0 +1,3606 @@
+{
+  "schema_version": 1,
+  "diagnostic_type": "frozen_heavy_demand_stress_deadline_trace",
+  "created_at": "2026-12-10T21:42:24.680525+00:00",
+  "candidate_version": "crossing-risk-v2",
+  "candidate_model_sha256": "1920951638c0a99b6ff6618f0172b37999373e9618f452b2325a7c78261cff6b",
+  "threshold": 0.9002503641550772,
+  "threshold_changed": false,
+  "fresh_evaluation_performed": false,
+  "sealed_data_access": false,
+  "production_changes": false,
+  "scenario": {
+    "seed": 20261222,
+    "days": 40,
+    "initial_level_pct": 100,
+    "daily_consumption_multiplier": 10,
+    "nominal_pump_flow_lpm": 3,
+    "events": "disabled",
+    "scoring_start": "2026-07-08T00:00:00+00:00",
+    "scoring_end_exclusive": "2026-08-09T00:00:00+00:00"
+  },
+  "crossing_count_correction": {
+    "previous_reported_crossings": 42,
+    "crossings_before_scoring_start": 7,
+    "scoring_eligible_crossings": 35,
+    "eligible_crossings_with_deadline_after_scoring_end": 1,
+    "deadline_after_scoring_end_note": "The one such crossing had already received a qualifying direct-risk alert inside the scoring window; its six-hour-deadline feature snapshot is diagnostic only.",
+    "reason": "The earlier follow-up report counted all physical crossings even though alert decisions were scored only from the day-8 warm-up boundary.",
+    "eligible_outcomes_by_path": {
+      "forecast_eta": {
+        "scoring_eligible_crossings": 35,
+        "timely": 8,
+        "late": 2,
+        "no_warning": 25
+      },
+      "pump_no_flow": {
+        "scoring_eligible_crossings": 35,
+        "timely": 2,
+        "late": 1,
+        "no_warning": 32
+      },
+      "direct_crossing_risk": {
+        "scoring_eligible_crossings": 35,
+        "timely": 26,
+        "late": 5,
+        "no_warning": 4
+      }
+    }
+  },
+  "direct_risk_groups_at_six_hour_deadline": {
+    "timely": {
+      "count": 26,
+      "threshold": 0.9002503641550772,
+      "level_pct": {
+        "median": 43.9,
+        "q1": 31.65,
+        "q3": 63.15
+      },
+      "delta_1h_pp": {
+        "median": 6.975,
+        "q1": 3.35,
+        "q3": 11.475
+      },
+      "delta_3h_pp": {
+        "median": 20.15,
+        "q1": 10.937,
+        "q3": 30.812
+      },
+      "delta_6h_pp": {
+        "median": 15.5,
+        "q1": -5.738,
+        "q3": 25.013
+      },
+      "delta_24h_pp": {
+        "median": 7.3,
+        "q1": -23.8,
+        "q3": 33.675
+      },
+      "net_rate_6h_pph": {
+        "median": 2.583,
+        "q1": -0.956,
+        "q3": 4.169
+      },
+      "pump_frac_1h": {
+        "median": 1.0,
+        "q1": 1.0,
+        "q3": 1.0
+      },
+      "pump_frac_6h": {
+        "median": 1.0,
+        "q1": 0.76,
+        "q3": 1.0
+      },
+      "risk_score": {
+        "median": 0.003,
+        "q1": 0.0,
+        "q3": 0.011
+      },
+      "pump_on_at_deadline_count": 25,
+      "quality_eligible_count": 26,
+      "above_threshold_at_deadline_count": 0,
+      "positive_delta_counts": {
+        "delta_1h_pp": 24,
+        "delta_3h_pp": 22,
+        "delta_6h_pp": 17,
+        "delta_24h_pp": 14
+      }
+    },
+    "late": {
+      "count": 5,
+      "threshold": 0.9002503641550772,
+      "level_pct": {
+        "median": 73.5,
+        "q1": 58.8,
+        "q3": 82.9
+      },
+      "delta_1h_pp": {
+        "median": 7.4,
+        "q1": 0.5,
+        "q3": 13.1
+      },
+      "delta_3h_pp": {
+        "median": 27.2,
+        "q1": 19.7,
+        "q3": 36.7
+      },
+      "delta_6h_pp": {
+        "median": 21.4,
+        "q1": 16.7,
+        "q3": 34.3
+      },
+      "delta_24h_pp": {
+        "median": 30.6,
+        "q1": 23.8,
+        "q3": 34.4
+      },
+      "net_rate_6h_pph": {
+        "median": 3.567,
+        "q1": 2.783,
+        "q3": 5.717
+      },
+      "pump_frac_1h": {
+        "median": 1.0,
+        "q1": 1.0,
+        "q3": 1.0
+      },
+      "pump_frac_6h": {
+        "median": 1.0,
+        "q1": 0.911,
+        "q3": 1.0
+      },
+      "risk_score": {
+        "median": 0.001,
+        "q1": 0.0,
+        "q3": 0.004
+      },
+      "pump_on_at_deadline_count": 4,
+      "quality_eligible_count": 5,
+      "above_threshold_at_deadline_count": 0,
+      "positive_delta_counts": {
+        "delta_1h_pp": 4,
+        "delta_3h_pp": 5,
+        "delta_6h_pp": 4,
+        "delta_24h_pp": 5
+      }
+    },
+    "no_warning": {
+      "count": 4,
+      "threshold": 0.9002503641550772,
+      "level_pct": {
+        "median": 47.25,
+        "q1": 41.1,
+        "q3": 48.675
+      },
+      "delta_1h_pp": {
+        "median": 12.675,
+        "q1": 11.1,
+        "q3": 12.762
+      },
+      "delta_3h_pp": {
+        "median": 31.05,
+        "q1": 24.375,
+        "q3": 37.85
+      },
+      "delta_6h_pp": {
+        "median": 36.45,
+        "q1": 21.125,
+        "q3": 48.675
+      },
+      "delta_24h_pp": {
+        "median": 4.8,
+        "q1": -3.425,
+        "q3": 18.375
+      },
+      "net_rate_6h_pph": {
+        "median": 6.075,
+        "q1": 3.521,
+        "q3": 8.113
+      },
+      "pump_frac_1h": {
+        "median": 1.0,
+        "q1": 1.0,
+        "q3": 1.0
+      },
+      "pump_frac_6h": {
+        "median": 0.849,
+        "q1": 0.717,
+        "q3": 0.931
+      },
+      "risk_score": {
+        "median": 0.01,
+        "q1": 0.008,
+        "q3": 0.02
+      },
+      "pump_on_at_deadline_count": 4,
+      "quality_eligible_count": 4,
+      "above_threshold_at_deadline_count": 0,
+      "positive_delta_counts": {
+        "delta_1h_pp": 4,
+        "delta_3h_pp": 4,
+        "delta_6h_pp": 4,
+        "delta_24h_pp": 3
+      }
+    }
+  },
+  "traces": [
+    {
+      "crossing_time": "2026-07-01T07:20:00+00:00",
+      "deadline_time": "2026-07-01T01:20:00+00:00",
+      "deadline_issue_time_in_scored_window": false,
+      "scoring_eligible": false,
+      "deadline_issue_features": {
+        "issue_time": "2026-07-01T01:15:00+00:00",
+        "level_pct": 98.19999999999999,
+        "level_12h_before_pct": null,
+        "level_24h_before_pct": null,
+        "delta_1h_pp": -1.4000000000000057,
+        "delta_3h_pp": null,
+        "delta_6h_pp": null,
+        "delta_24h_pp": null,
+        "net_rate_1h_pph": -1.4000000000000057,
+        "net_rate_6h_pph": null,
+        "pump_on_at_issue": false,
+        "pump_frac_1h": 0.0,
+        "pump_frac_6h": 0.0,
+        "pump_no_flow_now": false,
+        "diagnosis": "leak_suspected",
+        "valid_frac_1h": 0.9833333333333333,
+        "quality_eligible": true,
+        "risk_score": 0.00010629532968027212,
+        "risk_score_at_or_above_threshold": false
+      },
+      "paths": {
+        "forecast_eta": {
+          "first_alert_time": null,
+          "lead_hours": null,
+          "outcome": "no_warning",
+          "hours_from_deadline_to_first_alert": null,
+          "first_alert_features": null
+        },
+        "pump_no_flow": {
+          "first_alert_time": null,
+          "lead_hours": null,
+          "outcome": "no_warning",
+          "hours_from_deadline_to_first_alert": null,
+          "first_alert_features": null
+        },
+        "direct_crossing_risk": {
+          "first_alert_time": null,
+          "lead_hours": null,
+          "outcome": "no_warning",
+          "hours_from_deadline_to_first_alert": null,
+          "first_alert_features": null
+        }
+      },
+      "observed_level_at_crossing_pct": 14.2,
+      "pump_on_at_crossing": false,
+      "first_rebound_above_critical_within_24h": {
+        "time": "2026-07-01T15:33:00+00:00",
+        "level_pct": 15.1,
+        "hours_after_crossing": 8.217,
+        "pump_on": true
+      }
+    },
+    {
+      "crossing_time": "2026-07-02T09:53:00+00:00",
+      "deadline_time": "2026-07-02T03:53:00+00:00",
+      "deadline_issue_time_in_scored_window": false,
+      "scoring_eligible": false,
+      "deadline_issue_features": {
+        "issue_time": "2026-07-02T03:45:00+00:00",
+        "level_pct": 68.0,
+        "level_12h_before_pct": 15.9,
+        "level_24h_before_pct": 96.2,
+        "delta_1h_pp": 10.899999999999999,
+        "delta_3h_pp": 30.9,
+        "delta_6h_pp": 64.0,
+        "delta_24h_pp": -28.200000000000003,
+        "net_rate_1h_pph": 10.899999999999999,
+        "net_rate_6h_pph": 10.666666666666666,
+        "pump_on_at_issue": true,
+        "pump_frac_1h": 1.0,
+        "pump_frac_6h": 1.0,
+        "pump_no_flow_now": false,
+        "diagnosis": "normal",
+        "valid_frac_1h": 1.0,
+        "quality_eligible": true,
+        "risk_score": 0.001298409522747445,
+        "risk_score_at_or_above_threshold": false
+      },
+      "paths": {
+        "forecast_eta": {
+          "first_alert_time": null,
+          "lead_hours": null,
+          "outcome": "no_warning",
+          "hours_from_deadline_to_first_alert": null,
+          "first_alert_features": null
+        },
+        "pump_no_flow": {
+          "first_alert_time": null,
+          "lead_hours": null,
+          "outcome": "no_warning",
+          "hours_from_deadline_to_first_alert": null,
+          "first_alert_features": null
+        },
+        "direct_crossing_risk": {
+          "first_alert_time": null,
+          "lead_hours": null,
+          "outcome": "no_warning",
+          "hours_from_deadline_to_first_alert": null,
+          "first_alert_features": null
+        }
+      },
+      "observed_level_at_crossing_pct": 15.0,
+      "pump_on_at_crossing": false,
+      "first_rebound_above_critical_within_24h": {
+        "time": "2026-07-02T15:55:00+00:00",
+        "level_pct": 15.1,
+        "hours_after_crossing": 6.033,
+        "pump_on": true
+      }
+    },
+    {
+      "crossing_time": "2026-07-03T20:04:00+00:00",
+      "deadline_time": "2026-07-03T14:04:00+00:00",
+      "deadline_issue_time_in_scored_window": false,
+      "scoring_eligible": false,
+      "deadline_issue_features": {
+        "issue_time": "2026-07-03T14:00:00+00:00",
+        "level_pct": 73.5,
+        "level_12h_before_pct": 35.1,
+        "level_24h_before_pct": 3.7,
+        "delta_1h_pp": 8.099999999999994,
+        "delta_3h_pp": 24.799999999999997,
+        "delta_6h_pp": 30.25,
+        "delta_24h_pp": 69.8,
+        "net_rate_1h_pph": 8.099999999999994,
+        "net_rate_6h_pph": 5.041666666666667,
+        "pump_on_at_issue": true,
+        "pump_frac_1h": 1.0,
+        "pump_frac_6h": 1.0,
+        "pump_no_flow_now": false,
+        "diagnosis": "normal",
+        "valid_frac_1h": 1.0,
+        "quality_eligible": true,
+        "risk_score": 5.137754432066653e-05,
+        "risk_score_at_or_above_threshold": false
+      },
+      "paths": {
+        "forecast_eta": {
+          "first_alert_time": null,
+          "lead_hours": null,
+          "outcome": "no_warning",
+          "hours_from_deadline_to_first_alert": null,
+          "first_alert_features": null
+        },
+        "pump_no_flow": {
+          "first_alert_time": null,
+          "lead_hours": null,
+          "outcome": "no_warning",
+          "hours_from_deadline_to_first_alert": null,
+          "first_alert_features": null
+        },
+        "direct_crossing_risk": {
+          "first_alert_time": null,
+          "lead_hours": null,
+          "outcome": "no_warning",
+          "hours_from_deadline_to_first_alert": null,
+          "first_alert_features": null
+        }
+      },
+      "observed_level_at_crossing_pct": 15.0,
+      "pump_on_at_crossing": false,
+      "first_rebound_above_critical_within_24h": {
+        "time": "2026-07-03T23:34:00+00:00",
+        "level_pct": 15.3,
+        "hours_after_crossing": 3.5,
+        "pump_on": true
+      }
+    },
+    {
+      "crossing_time": "2026-07-04T07:28:00+00:00",
+      "deadline_time": "2026-07-04T01:28:00+00:00",
+      "deadline_issue_time_in_scored_window": false,
+      "scoring_eligible": false,
+      "deadline_issue_features": {
+        "issue_time": "2026-07-04T01:15:00+00:00",
+        "level_pct": 32.8,
+        "level_12h_before_pct": 67.9,
+        "level_24h_before_pct": 24.1,
+        "delta_1h_pp": 13.399999999999999,
+        "delta_3h_pp": 31.999999999999996,
+        "delta_6h_pp": 1.7999999999999972,
+        "delta_24h_pp": 8.699999999999996,
+        "net_rate_1h_pph": 13.399999999999999,
+        "net_rate_6h_pph": 0.29999999999999954,
+        "pump_on_at_issue": true,
+        "pump_frac_1h": 1.0,
+        "pump_frac_6h": 0.6398809523809524,
+        "pump_no_flow_now": false,
+        "diagnosis": "normal",
+        "valid_frac_1h": 1.0,
+        "quality_eligible": true,
+        "risk_score": 0.005423601510447591,
+        "risk_score_at_or_above_threshold": false
+      },
+      "paths": {
+        "forecast_eta": {
+          "first_alert_time": null,
+          "lead_hours": null,
+          "outcome": "no_warning",
+          "hours_from_deadline_to_first_alert": null,
+          "first_alert_features": null
+        },
+        "pump_no_flow": {
+          "first_alert_time": null,
+          "lead_hours": null,
+          "outcome": "no_warning",
+          "hours_from_deadline_to_first_alert": null,
+          "first_alert_features": null
+        },
+        "direct_crossing_risk": {
+          "first_alert_time": null,
+          "lead_hours": null,
+          "outcome": "no_warning",
+          "hours_from_deadline_to_first_alert": null,
+          "first_alert_features": null
+        }
+      },
+      "observed_level_at_crossing_pct": 12.7,
+      "pump_on_at_crossing": true,
+      "first_rebound_above_critical_within_24h": {
+        "time": "2026-07-05T00:14:00+00:00",
+        "level_pct": 15.1,
+        "hours_after_crossing": 16.767,
+        "pump_on": true
+      }
+    },
+    {
+      "crossing_time": "2026-07-05T06:36:00+00:00",
+      "deadline_time": "2026-07-05T00:36:00+00:00",
+      "deadline_issue_time_in_scored_window": false,
+      "scoring_eligible": false,
+      "deadline_issue_features": {
+        "issue_time": "2026-07-05T00:30:00+00:00",
+        "level_pct": 17.1,
+        "level_12h_before_pct": 0.0,
+        "level_24h_before_pct": 22.3,
+        "delta_1h_pp": 11.000000000000002,
+        "delta_3h_pp": 16.700000000000003,
+        "delta_6h_pp": 17.1,
+        "delta_24h_pp": -5.199999999999999,
+        "net_rate_1h_pph": 11.000000000000002,
+        "net_rate_6h_pph": 2.85,
+        "pump_on_at_issue": true,
+        "pump_frac_1h": 1.0,
+        "pump_frac_6h": 0.4916666666666667,
+        "pump_no_flow_now": false,
+        "diagnosis": "normal",
+        "valid_frac_1h": 0.9833333333333334,
+        "quality_eligible": true,
+        "risk_score": 0.07805782691411868,
+        "risk_score_at_or_above_threshold": false
+      },
+      "paths": {
+        "forecast_eta": {
+          "first_alert_time": null,
+          "lead_hours": null,
+          "outcome": "no_warning",
+          "hours_from_deadline_to_first_alert": null,
+          "first_alert_features": null
+        },
+        "pump_no_flow": {
+          "first_alert_time": null,
+          "lead_hours": null,
+          "outcome": "no_warning",
+          "hours_from_deadline_to_first_alert": null,
+          "first_alert_features": null
+        },
+        "direct_crossing_risk": {
+          "first_alert_time": null,
+          "lead_hours": null,
+          "outcome": "no_warning",
+          "hours_from_deadline_to_first_alert": null,
+          "first_alert_features": null
+        }
+      },
+      "observed_level_at_crossing_pct": 14.8,
+      "pump_on_at_crossing": true,
+      "first_rebound_above_critical_within_24h": {
+        "time": "2026-07-06T00:25:00+00:00",
+        "level_pct": 15.2,
+        "hours_after_crossing": 17.817,
+        "pump_on": true
+      }
+    },
+    {
+      "crossing_time": "2026-07-06T17:29:00+00:00",
+      "deadline_time": "2026-07-06T11:29:00+00:00",
+      "deadline_issue_time_in_scored_window": false,
+      "scoring_eligible": false,
+      "deadline_issue_features": {
+        "issue_time": "2026-07-06T11:15:00+00:00",
+        "level_pct": 87.1,
+        "level_12h_before_pct": 0.0,
+        "level_24h_before_pct": 0.8,
+        "delta_1h_pp": 12.199999999999989,
+        "delta_3h_pp": 26.099999999999994,
+        "delta_6h_pp": 9.199999999999989,
+        "delta_24h_pp": 86.3,
+        "net_rate_1h_pph": 12.199999999999989,
+        "net_rate_6h_pph": 1.5333333333333314,
+        "pump_on_at_issue": true,
+        "pump_frac_1h": 1.0,
+        "pump_frac_6h": 1.0,
+        "pump_no_flow_now": false,
+        "diagnosis": "normal",
+        "valid_frac_1h": 0.9833333333333334,
+        "quality_eligible": true,
+        "risk_score": 1.1524768455227127e-06,
+        "risk_score_at_or_above_threshold": false
+      },
+      "paths": {
+        "forecast_eta": {
+          "first_alert_time": null,
+          "lead_hours": null,
+          "outcome": "no_warning",
+          "hours_from_deadline_to_first_alert": null,
+          "first_alert_features": null
+        },
+        "pump_no_flow": {
+          "first_alert_time": null,
+          "lead_hours": null,
+          "outcome": "no_warning",
+          "hours_from_deadline_to_first_alert": null,
+          "first_alert_features": null
+        },
+        "direct_crossing_risk": {
+          "first_alert_time": null,
+          "lead_hours": null,
+          "outcome": "no_warning",
+          "hours_from_deadline_to_first_alert": null,
+          "first_alert_features": null
+        }
+      },
+      "observed_level_at_crossing_pct": 14.9,
+      "pump_on_at_crossing": false,
+      "first_rebound_above_critical_within_24h": {
+        "time": "2026-07-06T22:43:00+00:00",
+        "level_pct": 15.1,
+        "hours_after_crossing": 5.233,
+        "pump_on": true
+      }
+    },
+    {
+      "crossing_time": "2026-07-07T07:12:00+00:00",
+      "deadline_time": "2026-07-07T01:12:00+00:00",
+      "deadline_issue_time_in_scored_window": false,
+      "scoring_eligible": false,
+      "deadline_issue_features": {
+        "issue_time": "2026-07-07T01:00:00+00:00",
+        "level_pct": 43.5,
+        "level_12h_before_pct": 82.2,
+        "level_24h_before_pct": 20.7,
+        "delta_1h_pp": 12.899999999999999,
+        "delta_3h_pp": 36.9,
+        "delta_6h_pp": 43.5,
+        "delta_24h_pp": 22.8,
+        "net_rate_1h_pph": 12.899999999999999,
+        "net_rate_6h_pph": 7.25,
+        "pump_on_at_issue": true,
+        "pump_frac_1h": 1.0,
+        "pump_frac_6h": 0.7045634920634921,
+        "pump_no_flow_now": false,
+        "diagnosis": "normal",
+        "valid_frac_1h": 1.0,
+        "quality_eligible": true,
+        "risk_score": 0.011543641094720242,
+        "risk_score_at_or_above_threshold": false
+      },
+      "paths": {
+        "forecast_eta": {
+          "first_alert_time": null,
+          "lead_hours": null,
+          "outcome": "no_warning",
+          "hours_from_deadline_to_first_alert": null,
+          "first_alert_features": null
+        },
+        "pump_no_flow": {
+          "first_alert_time": null,
+          "lead_hours": null,
+          "outcome": "no_warning",
+          "hours_from_deadline_to_first_alert": null,
+          "first_alert_features": null
+        },
+        "direct_crossing_risk": {
+          "first_alert_time": null,
+          "lead_hours": null,
+          "outcome": "no_warning",
+          "hours_from_deadline_to_first_alert": null,
+          "first_alert_features": null
+        }
+      },
+      "observed_level_at_crossing_pct": 14.1,
+      "pump_on_at_crossing": false,
+      "first_rebound_above_critical_within_24h": {
+        "time": "2026-07-08T00:06:00+00:00",
+        "level_pct": 15.3,
+        "hours_after_crossing": 16.9,
+        "pump_on": true
+      }
+    },
+    {
+      "crossing_time": "2026-07-08T08:55:00+00:00",
+      "deadline_time": "2026-07-08T02:55:00+00:00",
+      "deadline_issue_time_in_scored_window": true,
+      "scoring_eligible": true,
+      "deadline_issue_features": {
+        "issue_time": "2026-07-08T02:45:00+00:00",
+        "level_pct": 48.0,
+        "level_12h_before_pct": 0.0,
+        "level_24h_before_pct": 63.5,
+        "delta_1h_pp": 12.75,
+        "delta_3h_pp": 37.3,
+        "delta_6h_pp": 48.0,
+        "delta_24h_pp": -15.5,
+        "net_rate_1h_pph": 12.75,
+        "net_rate_6h_pph": 8.0,
+        "pump_on_at_issue": true,
+        "pump_frac_1h": 1.0,
+        "pump_frac_6h": 0.7888888888888889,
+        "pump_no_flow_now": false,
+        "diagnosis": "normal",
+        "valid_frac_1h": 1.0,
+        "quality_eligible": true,
+        "risk_score": 0.009340708770269551,
+        "risk_score_at_or_above_threshold": false
+      },
+      "paths": {
+        "forecast_eta": {
+          "first_alert_time": null,
+          "lead_hours": null,
+          "outcome": "no_warning",
+          "hours_from_deadline_to_first_alert": null,
+          "first_alert_features": null
+        },
+        "pump_no_flow": {
+          "first_alert_time": "2026-07-08T06:00:00+00:00",
+          "lead_hours": 2.92,
+          "outcome": "late",
+          "hours_from_deadline_to_first_alert": 3.08,
+          "first_alert_features": {
+            "issue_time": "2026-07-08T06:00:00+00:00",
+            "level_pct": 68.3,
+            "level_12h_before_pct": 0.0,
+            "level_24h_before_pct": 56.5,
+            "delta_1h_pp": -10.200000000000003,
+            "delta_3h_pp": 17.9,
+            "delta_6h_pp": 55.9,
+            "delta_24h_pp": 11.799999999999997,
+            "net_rate_1h_pph": -10.200000000000003,
+            "net_rate_6h_pph": 9.316666666666666,
+            "pump_on_at_issue": true,
+            "pump_frac_1h": 1.0,
+            "pump_frac_6h": 1.0,
+            "pump_no_flow_now": true,
+            "diagnosis": "pump_no_flow",
+            "valid_frac_1h": 1.0,
+            "quality_eligible": true,
+            "risk_score": 0.06225220292853161,
+            "risk_score_at_or_above_threshold": false
+          }
+        },
+        "direct_crossing_risk": {
+          "first_alert_time": null,
+          "lead_hours": null,
+          "outcome": "no_warning",
+          "hours_from_deadline_to_first_alert": null,
+          "first_alert_features": null
+        }
+      },
+      "observed_level_at_crossing_pct": 14.9,
+      "pump_on_at_crossing": true,
+      "first_rebound_above_critical_within_24h": {
+        "time": "2026-07-08T08:56:00+00:00",
+        "level_pct": 15.2,
+        "hours_after_crossing": 0.017,
+        "pump_on": true
+      }
+    },
+    {
+      "crossing_time": "2026-07-08T19:41:00+00:00",
+      "deadline_time": "2026-07-08T13:41:00+00:00",
+      "deadline_issue_time_in_scored_window": true,
+      "scoring_eligible": true,
+      "deadline_issue_features": {
+        "issue_time": "2026-07-08T13:30:00+00:00",
+        "level_pct": 46.5,
+        "level_12h_before_pct": 32.7,
+        "level_24h_before_pct": 0.0,
+        "delta_1h_pp": 6.600000000000001,
+        "delta_3h_pp": 23.1,
+        "delta_6h_pp": 9.799999999999997,
+        "delta_24h_pp": 46.5,
+        "net_rate_1h_pph": 6.600000000000001,
+        "net_rate_6h_pph": 1.6333333333333329,
+        "pump_on_at_issue": true,
+        "pump_frac_1h": 1.0,
+        "pump_frac_6h": 1.0,
+        "pump_no_flow_now": false,
+        "diagnosis": "normal",
+        "valid_frac_1h": 1.0,
+        "quality_eligible": true,
+        "risk_score": 0.002059176439648819,
+        "risk_score_at_or_above_threshold": false
+      },
+      "paths": {
+        "forecast_eta": {
+          "first_alert_time": null,
+          "lead_hours": null,
+          "outcome": "no_warning",
+          "hours_from_deadline_to_first_alert": null,
+          "first_alert_features": null
+        },
+        "pump_no_flow": {
+          "first_alert_time": "2026-07-08T06:00:00+00:00",
+          "lead_hours": 13.68,
+          "outcome": "timely",
+          "hours_from_deadline_to_first_alert": -7.68,
+          "first_alert_features": {
+            "issue_time": "2026-07-08T06:00:00+00:00",
+            "level_pct": 68.3,
+            "level_12h_before_pct": 0.0,
+            "level_24h_before_pct": 56.5,
+            "delta_1h_pp": -10.200000000000003,
+            "delta_3h_pp": 17.9,
+            "delta_6h_pp": 55.9,
+            "delta_24h_pp": 11.799999999999997,
+            "net_rate_1h_pph": -10.200000000000003,
+            "net_rate_6h_pph": 9.316666666666666,
+            "pump_on_at_issue": true,
+            "pump_frac_1h": 1.0,
+            "pump_frac_6h": 1.0,
+            "pump_no_flow_now": true,
+            "diagnosis": "pump_no_flow",
+            "valid_frac_1h": 1.0,
+            "quality_eligible": true,
+            "risk_score": 0.06225220292853161,
+            "risk_score_at_or_above_threshold": false
+          }
+        },
+        "direct_crossing_risk": {
+          "first_alert_time": null,
+          "lead_hours": null,
+          "outcome": "no_warning",
+          "hours_from_deadline_to_first_alert": null,
+          "first_alert_features": null
+        }
+      },
+      "observed_level_at_crossing_pct": 14.5,
+      "pump_on_at_crossing": true,
+      "first_rebound_above_critical_within_24h": {
+        "time": "2026-07-08T19:42:00+00:00",
+        "level_pct": 15.1,
+        "hours_after_crossing": 0.017,
+        "pump_on": true
+      }
+    },
+    {
+      "crossing_time": "2026-07-09T20:44:00+00:00",
+      "deadline_time": "2026-07-09T14:44:00+00:00",
+      "deadline_issue_time_in_scored_window": true,
+      "scoring_eligible": true,
+      "deadline_issue_features": {
+        "issue_time": "2026-07-09T14:30:00+00:00",
+        "level_pct": 83.9,
+        "level_12h_before_pct": 37.4,
+        "level_24h_before_pct": 53.3,
+        "delta_1h_pp": 0.5,
+        "delta_3h_pp": 19.700000000000003,
+        "delta_6h_pp": 34.300000000000004,
+        "delta_24h_pp": 30.60000000000001,
+        "net_rate_1h_pph": 0.5,
+        "net_rate_6h_pph": 5.716666666666668,
+        "pump_on_at_issue": false,
+        "pump_frac_1h": 0.46666666666666656,
+        "pump_frac_6h": 0.9111111111111111,
+        "pump_no_flow_now": false,
+        "diagnosis": "normal",
+        "valid_frac_1h": 1.0,
+        "quality_eligible": true,
+        "risk_score": 0.00418686065890019,
+        "risk_score_at_or_above_threshold": false
+      },
+      "paths": {
+        "forecast_eta": {
+          "first_alert_time": null,
+          "lead_hours": null,
+          "outcome": "no_warning",
+          "hours_from_deadline_to_first_alert": null,
+          "first_alert_features": null
+        },
+        "pump_no_flow": {
+          "first_alert_time": "2026-07-08T06:00:00+00:00",
+          "lead_hours": 38.73,
+          "outcome": "timely",
+          "hours_from_deadline_to_first_alert": -32.73,
+          "first_alert_features": {
+            "issue_time": "2026-07-08T06:00:00+00:00",
+            "level_pct": 68.3,
+            "level_12h_before_pct": 0.0,
+            "level_24h_before_pct": 56.5,
+            "delta_1h_pp": -10.200000000000003,
+            "delta_3h_pp": 17.9,
+            "delta_6h_pp": 55.9,
+            "delta_24h_pp": 11.799999999999997,
+            "net_rate_1h_pph": -10.200000000000003,
+            "net_rate_6h_pph": 9.316666666666666,
+            "pump_on_at_issue": true,
+            "pump_frac_1h": 1.0,
+            "pump_frac_6h": 1.0,
+            "pump_no_flow_now": true,
+            "diagnosis": "pump_no_flow",
+            "valid_frac_1h": 1.0,
+            "quality_eligible": true,
+            "risk_score": 0.06225220292853161,
+            "risk_score_at_or_above_threshold": false
+          }
+        },
+        "direct_crossing_risk": {
+          "first_alert_time": "2026-07-09T20:15:00+00:00",
+          "lead_hours": 0.48,
+          "outcome": "late",
+          "hours_from_deadline_to_first_alert": 5.52,
+          "first_alert_features": {
+            "issue_time": "2026-07-09T20:15:00+00:00",
+            "level_pct": 23.2,
+            "level_12h_before_pct": 49.1,
+            "level_24h_before_pct": 10.6,
+            "delta_1h_pp": -13.8,
+            "delta_3h_pp": -24.7,
+            "delta_6h_pp": -61.7,
+            "delta_24h_pp": 12.6,
+            "net_rate_1h_pph": -13.8,
+            "net_rate_6h_pph": -10.283333333333333,
+            "pump_on_at_issue": false,
+            "pump_frac_1h": 0.16666666666666657,
+            "pump_frac_6h": 0.17777777777777778,
+            "pump_no_flow_now": true,
+            "diagnosis": "pump_no_flow",
+            "valid_frac_1h": 1.0,
+            "quality_eligible": true,
+            "risk_score": 0.979066290406425,
+            "risk_score_at_or_above_threshold": true
+          }
+        }
+      },
+      "observed_level_at_crossing_pct": 14.9,
+      "pump_on_at_crossing": false,
+      "first_rebound_above_critical_within_24h": {
+        "time": "2026-07-09T20:49:00+00:00",
+        "level_pct": 15.2,
+        "hours_after_crossing": 0.083,
+        "pump_on": false
+      }
+    },
+    {
+      "crossing_time": "2026-07-10T07:34:00+00:00",
+      "deadline_time": "2026-07-10T01:34:00+00:00",
+      "deadline_issue_time_in_scored_window": true,
+      "scoring_eligible": true,
+      "deadline_issue_features": {
+        "issue_time": "2026-07-10T01:30:00+00:00",
+        "level_pct": 56.8,
+        "level_12h_before_pct": 83.4,
+        "level_24h_before_pct": 25.5,
+        "delta_1h_pp": 13.199999999999996,
+        "delta_3h_pp": 31.099999999999998,
+        "delta_6h_pp": 24.299999999999997,
+        "delta_24h_pp": 31.299999999999997,
+        "net_rate_1h_pph": 13.199999999999996,
+        "net_rate_6h_pph": 4.05,
+        "pump_on_at_issue": true,
+        "pump_frac_1h": 1.0,
+        "pump_frac_6h": 0.7916666666666666,
+        "pump_no_flow_now": false,
+        "diagnosis": "normal",
+        "valid_frac_1h": 1.0,
+        "quality_eligible": true,
+        "risk_score": 0.0004586941953401877,
+        "risk_score_at_or_above_threshold": false
+      },
+      "paths": {
+        "forecast_eta": {
+          "first_alert_time": null,
+          "lead_hours": null,
+          "outcome": "no_warning",
+          "hours_from_deadline_to_first_alert": null,
+          "first_alert_features": null
+        },
+        "pump_no_flow": {
+          "first_alert_time": null,
+          "lead_hours": null,
+          "outcome": "no_warning",
+          "hours_from_deadline_to_first_alert": null,
+          "first_alert_features": null
+        },
+        "direct_crossing_risk": {
+          "first_alert_time": "2026-07-09T20:15:00+00:00",
+          "lead_hours": 11.32,
+          "outcome": "timely",
+          "hours_from_deadline_to_first_alert": -5.32,
+          "first_alert_features": {
+            "issue_time": "2026-07-09T20:15:00+00:00",
+            "level_pct": 23.2,
+            "level_12h_before_pct": 49.1,
+            "level_24h_before_pct": 10.6,
+            "delta_1h_pp": -13.8,
+            "delta_3h_pp": -24.7,
+            "delta_6h_pp": -61.7,
+            "delta_24h_pp": 12.6,
+            "net_rate_1h_pph": -13.8,
+            "net_rate_6h_pph": -10.283333333333333,
+            "pump_on_at_issue": false,
+            "pump_frac_1h": 0.16666666666666657,
+            "pump_frac_6h": 0.17777777777777778,
+            "pump_no_flow_now": true,
+            "diagnosis": "pump_no_flow",
+            "valid_frac_1h": 1.0,
+            "quality_eligible": true,
+            "risk_score": 0.979066290406425,
+            "risk_score_at_or_above_threshold": true
+          }
+        }
+      },
+      "observed_level_at_crossing_pct": 14.7,
+      "pump_on_at_crossing": false,
+      "first_rebound_above_critical_within_24h": {
+        "time": "2026-07-10T11:12:00+00:00",
+        "level_pct": 15.1,
+        "hours_after_crossing": 3.633,
+        "pump_on": true
+      }
+    },
+    {
+      "crossing_time": "2026-07-11T07:13:00+00:00",
+      "deadline_time": "2026-07-11T01:13:00+00:00",
+      "deadline_issue_time_in_scored_window": true,
+      "scoring_eligible": true,
+      "deadline_issue_features": {
+        "issue_time": "2026-07-11T01:00:00+00:00",
+        "level_pct": 38.3,
+        "level_12h_before_pct": 21.3,
+        "level_24h_before_pct": 49.6,
+        "delta_1h_pp": 10.199999999999996,
+        "delta_3h_pp": 29.799999999999997,
+        "delta_6h_pp": 30.199999999999996,
+        "delta_24h_pp": -11.300000000000004,
+        "net_rate_1h_pph": 10.199999999999996,
+        "net_rate_6h_pph": 5.033333333333332,
+        "pump_on_at_issue": true,
+        "pump_frac_1h": 1.0,
+        "pump_frac_6h": 0.75,
+        "pump_no_flow_now": false,
+        "diagnosis": "normal",
+        "valid_frac_1h": 1.0,
+        "quality_eligible": true,
+        "risk_score": 0.013793274604362625,
+        "risk_score_at_or_above_threshold": false
+      },
+      "paths": {
+        "forecast_eta": {
+          "first_alert_time": "2026-07-10T14:30:00+00:00",
+          "lead_hours": 16.72,
+          "outcome": "timely",
+          "hours_from_deadline_to_first_alert": -10.72,
+          "first_alert_features": {
+            "issue_time": "2026-07-10T14:30:00+00:00",
+            "level_pct": 34.3,
+            "level_12h_before_pct": 70.6,
+            "level_24h_before_pct": 83.9,
+            "delta_1h_pp": 10.399999999999999,
+            "delta_3h_pp": 16.599999999999998,
+            "delta_6h_pp": 31.999999999999996,
+            "delta_24h_pp": -49.60000000000001,
+            "net_rate_1h_pph": 10.399999999999999,
+            "net_rate_6h_pph": 5.333333333333333,
+            "pump_on_at_issue": true,
+            "pump_frac_1h": 1.0,
+            "pump_frac_6h": 0.9166666666666666,
+            "pump_no_flow_now": false,
+            "diagnosis": "normal",
+            "valid_frac_1h": 1.0,
+            "quality_eligible": true,
+            "risk_score": 0.06220764642354618,
+            "risk_score_at_or_above_threshold": false
+          }
+        },
+        "pump_no_flow": {
+          "first_alert_time": null,
+          "lead_hours": null,
+          "outcome": "no_warning",
+          "hours_from_deadline_to_first_alert": null,
+          "first_alert_features": null
+        },
+        "direct_crossing_risk": {
+          "first_alert_time": "2026-07-09T20:15:00+00:00",
+          "lead_hours": 34.97,
+          "outcome": "timely",
+          "hours_from_deadline_to_first_alert": -28.97,
+          "first_alert_features": {
+            "issue_time": "2026-07-09T20:15:00+00:00",
+            "level_pct": 23.2,
+            "level_12h_before_pct": 49.1,
+            "level_24h_before_pct": 10.6,
+            "delta_1h_pp": -13.8,
+            "delta_3h_pp": -24.7,
+            "delta_6h_pp": -61.7,
+            "delta_24h_pp": 12.6,
+            "net_rate_1h_pph": -13.8,
+            "net_rate_6h_pph": -10.283333333333333,
+            "pump_on_at_issue": false,
+            "pump_frac_1h": 0.16666666666666657,
+            "pump_frac_6h": 0.17777777777777778,
+            "pump_no_flow_now": true,
+            "diagnosis": "pump_no_flow",
+            "valid_frac_1h": 1.0,
+            "quality_eligible": true,
+            "risk_score": 0.979066290406425,
+            "risk_score_at_or_above_threshold": true
+          }
+        }
+      },
+      "observed_level_at_crossing_pct": 13.8,
+      "pump_on_at_crossing": false,
+      "first_rebound_above_critical_within_24h": {
+        "time": "2026-07-11T12:21:00+00:00",
+        "level_pct": 15.2,
+        "hours_after_crossing": 5.133,
+        "pump_on": true
+      }
+    },
+    {
+      "crossing_time": "2026-07-12T06:54:00+00:00",
+      "deadline_time": "2026-07-12T00:54:00+00:00",
+      "deadline_issue_time_in_scored_window": true,
+      "scoring_eligible": true,
+      "deadline_issue_features": {
+        "issue_time": "2026-07-12T00:45:00+00:00",
+        "level_pct": 46.9,
+        "level_12h_before_pct": 11.7,
+        "level_24h_before_pct": 35.1,
+        "delta_1h_pp": 7.899999999999999,
+        "delta_3h_pp": 26.4,
+        "delta_6h_pp": 8.199999999999996,
+        "delta_24h_pp": 11.799999999999997,
+        "net_rate_1h_pph": 7.899999999999999,
+        "net_rate_6h_pph": 1.366666666666666,
+        "pump_on_at_issue": true,
+        "pump_frac_1h": 1.0,
+        "pump_frac_6h": 1.0,
+        "pump_no_flow_now": false,
+        "diagnosis": "normal",
+        "valid_frac_1h": 1.0,
+        "quality_eligible": true,
+        "risk_score": 0.0018983829703184886,
+        "risk_score_at_or_above_threshold": false
+      },
+      "paths": {
+        "forecast_eta": {
+          "first_alert_time": "2026-07-10T14:30:00+00:00",
+          "lead_hours": 40.4,
+          "outcome": "timely",
+          "hours_from_deadline_to_first_alert": -34.4,
+          "first_alert_features": {
+            "issue_time": "2026-07-10T14:30:00+00:00",
+            "level_pct": 34.3,
+            "level_12h_before_pct": 70.6,
+            "level_24h_before_pct": 83.9,
+            "delta_1h_pp": 10.399999999999999,
+            "delta_3h_pp": 16.599999999999998,
+            "delta_6h_pp": 31.999999999999996,
+            "delta_24h_pp": -49.60000000000001,
+            "net_rate_1h_pph": 10.399999999999999,
+            "net_rate_6h_pph": 5.333333333333333,
+            "pump_on_at_issue": true,
+            "pump_frac_1h": 1.0,
+            "pump_frac_6h": 0.9166666666666666,
+            "pump_no_flow_now": false,
+            "diagnosis": "normal",
+            "valid_frac_1h": 1.0,
+            "quality_eligible": true,
+            "risk_score": 0.06220764642354618,
+            "risk_score_at_or_above_threshold": false
+          }
+        },
+        "pump_no_flow": {
+          "first_alert_time": null,
+          "lead_hours": null,
+          "outcome": "no_warning",
+          "hours_from_deadline_to_first_alert": null,
+          "first_alert_features": null
+        },
+        "direct_crossing_risk": {
+          "first_alert_time": "2026-07-10T07:15:00+00:00",
+          "lead_hours": 47.65,
+          "outcome": "timely",
+          "hours_from_deadline_to_first_alert": -41.65,
+          "first_alert_features": {
+            "issue_time": "2026-07-10T07:15:00+00:00",
+            "level_pct": 31.6,
+            "level_12h_before_pct": 37.0,
+            "level_24h_before_pct": 62.4,
+            "delta_1h_pp": -26.5,
+            "delta_3h_pp": -57.99999999999999,
+            "delta_6h_pp": -21.699999999999996,
+            "delta_24h_pp": -30.799999999999997,
+            "net_rate_1h_pph": -26.5,
+            "net_rate_6h_pph": -3.616666666666666,
+            "pump_on_at_issue": false,
+            "pump_frac_1h": 0.16666666666666655,
+            "pump_frac_6h": 0.4388888888888889,
+            "pump_no_flow_now": true,
+            "diagnosis": "pump_no_flow",
+            "valid_frac_1h": 1.0,
+            "quality_eligible": true,
+            "risk_score": 0.9883607602653058,
+            "risk_score_at_or_above_threshold": true
+          }
+        }
+      },
+      "observed_level_at_crossing_pct": 14.3,
+      "pump_on_at_crossing": false,
+      "first_rebound_above_critical_within_24h": {
+        "time": "2026-07-13T00:23:00+00:00",
+        "level_pct": 15.2,
+        "hours_after_crossing": 17.483,
+        "pump_on": true
+      }
+    },
+    {
+      "crossing_time": "2026-07-13T18:56:00+00:00",
+      "deadline_time": "2026-07-13T12:56:00+00:00",
+      "deadline_issue_time_in_scored_window": true,
+      "scoring_eligible": true,
+      "deadline_issue_features": {
+        "issue_time": "2026-07-13T12:45:00+00:00",
+        "level_pct": 52.5,
+        "level_12h_before_pct": 18.3,
+        "level_24h_before_pct": 0.1,
+        "delta_1h_pp": 3.299999999999997,
+        "delta_3h_pp": 13.299999999999997,
+        "delta_6h_pp": -1.7999999999999972,
+        "delta_24h_pp": 52.4,
+        "net_rate_1h_pph": 3.299999999999997,
+        "net_rate_6h_pph": -0.29999999999999954,
+        "pump_on_at_issue": true,
+        "pump_frac_1h": 1.0,
+        "pump_frac_6h": 1.0,
+        "pump_no_flow_now": false,
+        "diagnosis": "normal",
+        "valid_frac_1h": 1.0,
+        "quality_eligible": true,
+        "risk_score": 0.00026927068113692665,
+        "risk_score_at_or_above_threshold": false
+      },
+      "paths": {
+        "forecast_eta": {
+          "first_alert_time": null,
+          "lead_hours": null,
+          "outcome": "no_warning",
+          "hours_from_deadline_to_first_alert": null,
+          "first_alert_features": null
+        },
+        "pump_no_flow": {
+          "first_alert_time": null,
+          "lead_hours": null,
+          "outcome": "no_warning",
+          "hours_from_deadline_to_first_alert": null,
+          "first_alert_features": null
+        },
+        "direct_crossing_risk": {
+          "first_alert_time": "2026-07-11T20:15:00+00:00",
+          "lead_hours": 46.68,
+          "outcome": "timely",
+          "hours_from_deadline_to_first_alert": -40.68,
+          "first_alert_features": {
+            "issue_time": "2026-07-11T20:15:00+00:00",
+            "level_pct": 22.7,
+            "level_12h_before_pct": 0.6,
+            "level_24h_before_pct": 0.1,
+            "delta_1h_pp": -5.0,
+            "delta_3h_pp": -18.099999999999998,
+            "delta_6h_pp": -3.8000000000000007,
+            "delta_24h_pp": 22.599999999999998,
+            "net_rate_1h_pph": -5.0,
+            "net_rate_6h_pph": -0.6333333333333334,
+            "pump_on_at_issue": true,
+            "pump_frac_1h": 1.0,
+            "pump_frac_6h": 1.0,
+            "pump_no_flow_now": true,
+            "diagnosis": "pump_no_flow",
+            "valid_frac_1h": 1.0,
+            "quality_eligible": true,
+            "risk_score": 0.9212385587785994,
+            "risk_score_at_or_above_threshold": true
+          }
+        }
+      },
+      "observed_level_at_crossing_pct": 13.0,
+      "pump_on_at_crossing": true,
+      "first_rebound_above_critical_within_24h": {
+        "time": "2026-07-13T23:07:00+00:00",
+        "level_pct": 15.1,
+        "hours_after_crossing": 4.183,
+        "pump_on": true
+      }
+    },
+    {
+      "crossing_time": "2026-07-14T07:47:00+00:00",
+      "deadline_time": "2026-07-14T01:47:00+00:00",
+      "deadline_issue_time_in_scored_window": true,
+      "scoring_eligible": true,
+      "deadline_issue_features": {
+        "issue_time": "2026-07-14T01:45:00+00:00",
+        "level_pct": 49.5,
+        "level_12h_before_pct": 60.0,
+        "level_24h_before_pct": 30.9,
+        "delta_1h_pp": 14.399999999999999,
+        "delta_3h_pp": 39.9,
+        "delta_6h_pp": 40.6,
+        "delta_24h_pp": 18.6,
+        "net_rate_1h_pph": 14.399999999999999,
+        "net_rate_6h_pph": 6.766666666666667,
+        "pump_on_at_issue": true,
+        "pump_frac_1h": 1.0,
+        "pump_frac_6h": 0.8333333333333334,
+        "pump_no_flow_now": false,
+        "diagnosis": "normal",
+        "valid_frac_1h": 1.0,
+        "quality_eligible": true,
+        "risk_score": 0.0061501083823896725,
+        "risk_score_at_or_above_threshold": false
+      },
+      "paths": {
+        "forecast_eta": {
+          "first_alert_time": null,
+          "lead_hours": null,
+          "outcome": "no_warning",
+          "hours_from_deadline_to_first_alert": null,
+          "first_alert_features": null
+        },
+        "pump_no_flow": {
+          "first_alert_time": null,
+          "lead_hours": null,
+          "outcome": "no_warning",
+          "hours_from_deadline_to_first_alert": null,
+          "first_alert_features": null
+        },
+        "direct_crossing_risk": {
+          "first_alert_time": "2026-07-14T07:00:00+00:00",
+          "lead_hours": 0.78,
+          "outcome": "late",
+          "hours_from_deadline_to_first_alert": 5.22,
+          "first_alert_features": {
+            "issue_time": "2026-07-14T07:00:00+00:00",
+            "level_pct": 31.7,
+            "level_12h_before_pct": 17.9,
+            "level_24h_before_pct": 53.5,
+            "delta_1h_pp": -32.89999999999999,
+            "delta_3h_pp": -48.3,
+            "delta_6h_pp": -6.800000000000001,
+            "delta_24h_pp": -21.8,
+            "net_rate_1h_pph": -32.89999999999999,
+            "net_rate_6h_pph": -1.1333333333333335,
+            "pump_on_at_issue": false,
+            "pump_frac_1h": 0.16666666666666655,
+            "pump_frac_6h": 0.6222222222222222,
+            "pump_no_flow_now": true,
+            "diagnosis": "pump_no_flow",
+            "valid_frac_1h": 1.0,
+            "quality_eligible": true,
+            "risk_score": 0.99668915229625,
+            "risk_score_at_or_above_threshold": true
+          }
+        }
+      },
+      "observed_level_at_crossing_pct": 14.3,
+      "pump_on_at_crossing": false,
+      "first_rebound_above_critical_within_24h": {
+        "time": "2026-07-14T11:08:00+00:00",
+        "level_pct": 15.2,
+        "hours_after_crossing": 3.35,
+        "pump_on": true
+      }
+    },
+    {
+      "crossing_time": "2026-07-14T19:19:00+00:00",
+      "deadline_time": "2026-07-14T13:19:00+00:00",
+      "deadline_issue_time_in_scored_window": true,
+      "scoring_eligible": true,
+      "deadline_issue_features": {
+        "issue_time": "2026-07-14T13:15:00+00:00",
+        "level_pct": 31.3,
+        "level_12h_before_pct": 42.5,
+        "level_24h_before_pct": 57.8,
+        "delta_1h_pp": 4.199999999999999,
+        "delta_3h_pp": 20.8,
+        "delta_6h_pp": 3.5,
+        "delta_24h_pp": -26.499999999999996,
+        "net_rate_1h_pph": 4.199999999999999,
+        "net_rate_6h_pph": 0.5833333333333334,
+        "pump_on_at_issue": true,
+        "pump_frac_1h": 1.0,
+        "pump_frac_6h": 0.8000000000000002,
+        "pump_no_flow_now": false,
+        "diagnosis": "normal",
+        "valid_frac_1h": 1.0,
+        "quality_eligible": true,
+        "risk_score": 0.008562428142572437,
+        "risk_score_at_or_above_threshold": false
+      },
+      "paths": {
+        "forecast_eta": {
+          "first_alert_time": null,
+          "lead_hours": null,
+          "outcome": "no_warning",
+          "hours_from_deadline_to_first_alert": null,
+          "first_alert_features": null
+        },
+        "pump_no_flow": {
+          "first_alert_time": null,
+          "lead_hours": null,
+          "outcome": "no_warning",
+          "hours_from_deadline_to_first_alert": null,
+          "first_alert_features": null
+        },
+        "direct_crossing_risk": {
+          "first_alert_time": "2026-07-14T07:00:00+00:00",
+          "lead_hours": 12.32,
+          "outcome": "timely",
+          "hours_from_deadline_to_first_alert": -6.32,
+          "first_alert_features": {
+            "issue_time": "2026-07-14T07:00:00+00:00",
+            "level_pct": 31.7,
+            "level_12h_before_pct": 17.9,
+            "level_24h_before_pct": 53.5,
+            "delta_1h_pp": -32.89999999999999,
+            "delta_3h_pp": -48.3,
+            "delta_6h_pp": -6.800000000000001,
+            "delta_24h_pp": -21.8,
+            "net_rate_1h_pph": -32.89999999999999,
+            "net_rate_6h_pph": -1.1333333333333335,
+            "pump_on_at_issue": false,
+            "pump_frac_1h": 0.16666666666666655,
+            "pump_frac_6h": 0.6222222222222222,
+            "pump_no_flow_now": true,
+            "diagnosis": "pump_no_flow",
+            "valid_frac_1h": 1.0,
+            "quality_eligible": true,
+            "risk_score": 0.99668915229625,
+            "risk_score_at_or_above_threshold": true
+          }
+        }
+      },
+      "observed_level_at_crossing_pct": 14.9,
+      "pump_on_at_crossing": true,
+      "first_rebound_above_critical_within_24h": {
+        "time": "2026-07-14T19:20:00+00:00",
+        "level_pct": 15.9,
+        "hours_after_crossing": 0.017,
+        "pump_on": true
+      }
+    },
+    {
+      "crossing_time": "2026-07-16T07:54:00+00:00",
+      "deadline_time": "2026-07-16T01:54:00+00:00",
+      "deadline_issue_time_in_scored_window": true,
+      "scoring_eligible": true,
+      "deadline_issue_features": {
+        "issue_time": "2026-07-16T01:45:00+00:00",
+        "level_pct": 61.5,
+        "level_12h_before_pct": 66.3,
+        "level_24h_before_pct": 33.1,
+        "delta_1h_pp": 12.799999999999997,
+        "delta_3h_pp": 37.8,
+        "delta_6h_pp": 21.799999999999997,
+        "delta_24h_pp": 28.4,
+        "net_rate_1h_pph": 12.799999999999997,
+        "net_rate_6h_pph": 3.633333333333333,
+        "pump_on_at_issue": true,
+        "pump_frac_1h": 1.0,
+        "pump_frac_6h": 1.0,
+        "pump_no_flow_now": false,
+        "diagnosis": "normal",
+        "valid_frac_1h": 1.0,
+        "quality_eligible": true,
+        "risk_score": 0.00039717265478702776,
+        "risk_score_at_or_above_threshold": false
+      },
+      "paths": {
+        "forecast_eta": {
+          "first_alert_time": null,
+          "lead_hours": null,
+          "outcome": "no_warning",
+          "hours_from_deadline_to_first_alert": null,
+          "first_alert_features": null
+        },
+        "pump_no_flow": {
+          "first_alert_time": null,
+          "lead_hours": null,
+          "outcome": "no_warning",
+          "hours_from_deadline_to_first_alert": null,
+          "first_alert_features": null
+        },
+        "direct_crossing_risk": {
+          "first_alert_time": "2026-07-14T19:30:00+00:00",
+          "lead_hours": 36.4,
+          "outcome": "timely",
+          "hours_from_deadline_to_first_alert": -30.4,
+          "first_alert_features": {
+            "issue_time": "2026-07-14T19:30:00+00:00",
+            "level_pct": 15.4,
+            "level_12h_before_pct": 21.5,
+            "level_24h_before_pct": 12.3,
+            "delta_1h_pp": -13.999999999999998,
+            "delta_3h_pp": -36.1,
+            "delta_6h_pp": -17.300000000000004,
+            "delta_24h_pp": 3.0999999999999996,
+            "net_rate_1h_pph": -13.999999999999998,
+            "net_rate_6h_pph": -2.883333333333334,
+            "pump_on_at_issue": true,
+            "pump_frac_1h": 1.0,
+            "pump_frac_6h": 1.0,
+            "pump_no_flow_now": true,
+            "diagnosis": "pump_no_flow",
+            "valid_frac_1h": 1.0,
+            "quality_eligible": true,
+            "risk_score": 0.9169695013936233,
+            "risk_score_at_or_above_threshold": true
+          }
+        }
+      },
+      "observed_level_at_crossing_pct": 14.1,
+      "pump_on_at_crossing": false,
+      "first_rebound_above_critical_within_24h": {
+        "time": "2026-07-16T11:58:00+00:00",
+        "level_pct": 15.1,
+        "hours_after_crossing": 4.067,
+        "pump_on": true
+      }
+    },
+    {
+      "crossing_time": "2026-07-16T19:48:00+00:00",
+      "deadline_time": "2026-07-16T13:48:00+00:00",
+      "deadline_issue_time_in_scored_window": true,
+      "scoring_eligible": true,
+      "deadline_issue_features": {
+        "issue_time": "2026-07-16T13:45:00+00:00",
+        "level_pct": 29.450000000000003,
+        "level_12h_before_pct": 61.5,
+        "level_24h_before_pct": 66.3,
+        "delta_1h_pp": 6.850000000000001,
+        "delta_3h_pp": 21.550000000000004,
+        "delta_6h_pp": 7.300000000000004,
+        "delta_24h_pp": -36.849999999999994,
+        "net_rate_1h_pph": 6.850000000000001,
+        "net_rate_6h_pph": 1.2166666666666675,
+        "pump_on_at_issue": true,
+        "pump_frac_1h": 1.0,
+        "pump_frac_6h": 0.75,
+        "pump_no_flow_now": false,
+        "diagnosis": "normal",
+        "valid_frac_1h": 0.9833333333333333,
+        "quality_eligible": true,
+        "risk_score": 0.010989205030336706,
+        "risk_score_at_or_above_threshold": false
+      },
+      "paths": {
+        "forecast_eta": {
+          "first_alert_time": null,
+          "lead_hours": null,
+          "outcome": "no_warning",
+          "hours_from_deadline_to_first_alert": null,
+          "first_alert_features": null
+        },
+        "pump_no_flow": {
+          "first_alert_time": null,
+          "lead_hours": null,
+          "outcome": "no_warning",
+          "hours_from_deadline_to_first_alert": null,
+          "first_alert_features": null
+        },
+        "direct_crossing_risk": {
+          "first_alert_time": "2026-07-16T07:15:00+00:00",
+          "lead_hours": 12.55,
+          "outcome": "timely",
+          "hours_from_deadline_to_first_alert": -6.55,
+          "first_alert_features": {
+            "issue_time": "2026-07-16T07:15:00+00:00",
+            "level_pct": 30.9,
+            "level_12h_before_pct": 47.9,
+            "level_24h_before_pct": 58.8,
+            "delta_1h_pp": -35.800000000000004,
+            "delta_3h_pp": -58.699999999999996,
+            "delta_6h_pp": -24.1,
+            "delta_24h_pp": -27.9,
+            "net_rate_1h_pph": -35.800000000000004,
+            "net_rate_6h_pph": -4.016666666666667,
+            "pump_on_at_issue": false,
+            "pump_frac_1h": 0.16666666666666657,
+            "pump_frac_6h": 0.4138888888888889,
+            "pump_no_flow_now": true,
+            "diagnosis": "pump_no_flow",
+            "valid_frac_1h": 1.0,
+            "quality_eligible": true,
+            "risk_score": 0.983841582630401,
+            "risk_score_at_or_above_threshold": true
+          }
+        }
+      },
+      "observed_level_at_crossing_pct": 14.7,
+      "pump_on_at_crossing": true,
+      "first_rebound_above_critical_within_24h": {
+        "time": "2026-07-16T19:49:00+00:00",
+        "level_pct": 15.3,
+        "hours_after_crossing": 0.017,
+        "pump_on": true
+      }
+    },
+    {
+      "crossing_time": "2026-07-17T20:13:00+00:00",
+      "deadline_time": "2026-07-17T14:13:00+00:00",
+      "deadline_issue_time_in_scored_window": true,
+      "scoring_eligible": true,
+      "deadline_issue_features": {
+        "issue_time": "2026-07-17T14:00:00+00:00",
+        "level_pct": 69.6,
+        "level_12h_before_pct": 43.9,
+        "level_24h_before_pct": 31.9,
+        "delta_1h_pp": 7.099999999999994,
+        "delta_3h_pp": 9.199999999999996,
+        "delta_6h_pp": 18.999999999999993,
+        "delta_24h_pp": 37.699999999999996,
+        "net_rate_1h_pph": 7.099999999999994,
+        "net_rate_6h_pph": 3.1666666666666656,
+        "pump_on_at_issue": true,
+        "pump_frac_1h": 1.0,
+        "pump_frac_6h": 1.0,
+        "pump_no_flow_now": false,
+        "diagnosis": "normal",
+        "valid_frac_1h": 1.0,
+        "quality_eligible": true,
+        "risk_score": 4.9442528081091536e-05,
+        "risk_score_at_or_above_threshold": false
+      },
+      "paths": {
+        "forecast_eta": {
+          "first_alert_time": null,
+          "lead_hours": null,
+          "outcome": "no_warning",
+          "hours_from_deadline_to_first_alert": null,
+          "first_alert_features": null
+        },
+        "pump_no_flow": {
+          "first_alert_time": null,
+          "lead_hours": null,
+          "outcome": "no_warning",
+          "hours_from_deadline_to_first_alert": null,
+          "first_alert_features": null
+        },
+        "direct_crossing_risk": {
+          "first_alert_time": "2026-07-16T07:15:00+00:00",
+          "lead_hours": 36.97,
+          "outcome": "timely",
+          "hours_from_deadline_to_first_alert": -30.97,
+          "first_alert_features": {
+            "issue_time": "2026-07-16T07:15:00+00:00",
+            "level_pct": 30.9,
+            "level_12h_before_pct": 47.9,
+            "level_24h_before_pct": 58.8,
+            "delta_1h_pp": -35.800000000000004,
+            "delta_3h_pp": -58.699999999999996,
+            "delta_6h_pp": -24.1,
+            "delta_24h_pp": -27.9,
+            "net_rate_1h_pph": -35.800000000000004,
+            "net_rate_6h_pph": -4.016666666666667,
+            "pump_on_at_issue": false,
+            "pump_frac_1h": 0.16666666666666657,
+            "pump_frac_6h": 0.4138888888888889,
+            "pump_no_flow_now": true,
+            "diagnosis": "pump_no_flow",
+            "valid_frac_1h": 1.0,
+            "quality_eligible": true,
+            "risk_score": 0.983841582630401,
+            "risk_score_at_or_above_threshold": true
+          }
+        }
+      },
+      "observed_level_at_crossing_pct": 13.8,
+      "pump_on_at_crossing": true,
+      "first_rebound_above_critical_within_24h": {
+        "time": "2026-07-18T00:13:00+00:00",
+        "level_pct": 15.3,
+        "hours_after_crossing": 4.0,
+        "pump_on": true
+      }
+    },
+    {
+      "crossing_time": "2026-07-18T07:29:00+00:00",
+      "deadline_time": "2026-07-18T01:29:00+00:00",
+      "deadline_issue_time_in_scored_window": true,
+      "scoring_eligible": true,
+      "deadline_issue_features": {
+        "issue_time": "2026-07-18T01:15:00+00:00",
+        "level_pct": 25.7,
+        "level_12h_before_pct": 64.9,
+        "level_24h_before_pct": 35.0,
+        "delta_1h_pp": 11.799999999999999,
+        "delta_3h_pp": 25.599999999999998,
+        "delta_6h_pp": -13.400000000000002,
+        "delta_24h_pp": -9.3,
+        "net_rate_1h_pph": 11.799999999999999,
+        "net_rate_6h_pph": -2.233333333333334,
+        "pump_on_at_issue": true,
+        "pump_frac_1h": 1.0,
+        "pump_frac_6h": 0.75,
+        "pump_no_flow_now": false,
+        "diagnosis": "normal",
+        "valid_frac_1h": 1.0,
+        "quality_eligible": true,
+        "risk_score": 0.011622729947879272,
+        "risk_score_at_or_above_threshold": false
+      },
+      "paths": {
+        "forecast_eta": {
+          "first_alert_time": null,
+          "lead_hours": null,
+          "outcome": "no_warning",
+          "hours_from_deadline_to_first_alert": null,
+          "first_alert_features": null
+        },
+        "pump_no_flow": {
+          "first_alert_time": null,
+          "lead_hours": null,
+          "outcome": "no_warning",
+          "hours_from_deadline_to_first_alert": null,
+          "first_alert_features": null
+        },
+        "direct_crossing_risk": {
+          "first_alert_time": "2026-07-16T19:45:00+00:00",
+          "lead_hours": 35.73,
+          "outcome": "timely",
+          "hours_from_deadline_to_first_alert": -29.73,
+          "first_alert_features": {
+            "issue_time": "2026-07-16T19:45:00+00:00",
+            "level_pct": 17.0,
+            "level_12h_before_pct": 22.15,
+            "level_24h_before_pct": 39.7,
+            "delta_1h_pp": -10.899999999999999,
+            "delta_3h_pp": -29.9,
+            "delta_6h_pp": -12.450000000000003,
+            "delta_24h_pp": -22.700000000000003,
+            "net_rate_1h_pph": -10.899999999999999,
+            "net_rate_6h_pph": -2.0750000000000006,
+            "pump_on_at_issue": true,
+            "pump_frac_1h": 1.0,
+            "pump_frac_6h": 1.0,
+            "pump_no_flow_now": true,
+            "diagnosis": "pump_no_flow",
+            "valid_frac_1h": 0.9833333333333334,
+            "quality_eligible": true,
+            "risk_score": 0.9111625424276016,
+            "risk_score_at_or_above_threshold": true
+          }
+        }
+      },
+      "observed_level_at_crossing_pct": 14.8,
+      "pump_on_at_crossing": true,
+      "first_rebound_above_critical_within_24h": {
+        "time": "2026-07-18T07:31:00+00:00",
+        "level_pct": 15.3,
+        "hours_after_crossing": 0.033,
+        "pump_on": true
+      }
+    },
+    {
+      "crossing_time": "2026-07-19T08:53:00+00:00",
+      "deadline_time": "2026-07-19T02:53:00+00:00",
+      "deadline_issue_time_in_scored_window": true,
+      "scoring_eligible": true,
+      "deadline_issue_features": {
+        "issue_time": "2026-07-19T02:45:00+00:00",
+        "level_pct": 50.7,
+        "level_12h_before_pct": 8.9,
+        "level_24h_before_pct": 41.7,
+        "delta_1h_pp": 12.600000000000001,
+        "delta_3h_pp": 39.5,
+        "delta_6h_pp": 50.7,
+        "delta_24h_pp": 9.0,
+        "net_rate_1h_pph": 12.600000000000001,
+        "net_rate_6h_pph": 8.450000000000001,
+        "pump_on_at_issue": true,
+        "pump_frac_1h": 1.0,
+        "pump_frac_6h": 0.9083333333333333,
+        "pump_no_flow_now": false,
+        "diagnosis": "normal",
+        "valid_frac_1h": 1.0,
+        "quality_eligible": true,
+        "risk_score": 0.011010906608640982,
+        "risk_score_at_or_above_threshold": false
+      },
+      "paths": {
+        "forecast_eta": {
+          "first_alert_time": null,
+          "lead_hours": null,
+          "outcome": "no_warning",
+          "hours_from_deadline_to_first_alert": null,
+          "first_alert_features": null
+        },
+        "pump_no_flow": {
+          "first_alert_time": null,
+          "lead_hours": null,
+          "outcome": "no_warning",
+          "hours_from_deadline_to_first_alert": null,
+          "first_alert_features": null
+        },
+        "direct_crossing_risk": {
+          "first_alert_time": null,
+          "lead_hours": null,
+          "outcome": "no_warning",
+          "hours_from_deadline_to_first_alert": null,
+          "first_alert_features": null
+        }
+      },
+      "observed_level_at_crossing_pct": 14.7,
+      "pump_on_at_crossing": true,
+      "first_rebound_above_critical_within_24h": {
+        "time": "2026-07-20T00:30:00+00:00",
+        "level_pct": 15.1,
+        "hours_after_crossing": 15.617,
+        "pump_on": true
+      }
+    },
+    {
+      "crossing_time": "2026-07-20T20:00:00+00:00",
+      "deadline_time": "2026-07-20T14:00:00+00:00",
+      "deadline_issue_time_in_scored_window": true,
+      "scoring_eligible": true,
+      "deadline_issue_features": {
+        "issue_time": "2026-07-20T14:00:00+00:00",
+        "level_pct": 82.9,
+        "level_12h_before_pct": 33.1,
+        "level_24h_before_pct": 5.0,
+        "delta_1h_pp": 0.0,
+        "delta_3h_pp": 15.0,
+        "delta_6h_pp": 21.400000000000006,
+        "delta_24h_pp": 77.9,
+        "net_rate_1h_pph": 0.0,
+        "net_rate_6h_pph": 3.5666666666666678,
+        "pump_on_at_issue": true,
+        "pump_frac_1h": 1.0,
+        "pump_frac_6h": 1.0,
+        "pump_no_flow_now": true,
+        "diagnosis": "pump_no_flow",
+        "valid_frac_1h": 0.9833333333333334,
+        "quality_eligible": true,
+        "risk_score": 0.0008106581289383251,
+        "risk_score_at_or_above_threshold": false
+      },
+      "paths": {
+        "forecast_eta": {
+          "first_alert_time": null,
+          "lead_hours": null,
+          "outcome": "no_warning",
+          "hours_from_deadline_to_first_alert": null,
+          "first_alert_features": null
+        },
+        "pump_no_flow": {
+          "first_alert_time": null,
+          "lead_hours": null,
+          "outcome": "no_warning",
+          "hours_from_deadline_to_first_alert": null,
+          "first_alert_features": null
+        },
+        "direct_crossing_risk": {
+          "first_alert_time": "2026-07-20T18:30:00+00:00",
+          "lead_hours": 1.5,
+          "outcome": "late",
+          "hours_from_deadline_to_first_alert": 4.5,
+          "first_alert_features": {
+            "issue_time": "2026-07-20T18:30:00+00:00",
+            "level_pct": 33.9,
+            "level_12h_before_pct": 61.6,
+            "level_24h_before_pct": 0.0,
+            "delta_1h_pp": -19.200000000000003,
+            "delta_3h_pp": -49.300000000000004,
+            "delta_6h_pp": -45.4,
+            "delta_24h_pp": 33.9,
+            "net_rate_1h_pph": -19.200000000000003,
+            "net_rate_6h_pph": -7.566666666666666,
+            "pump_on_at_issue": false,
+            "pump_frac_1h": 0.16666666666666655,
+            "pump_frac_6h": 0.43611111111111106,
+            "pump_no_flow_now": true,
+            "diagnosis": "pump_no_flow",
+            "valid_frac_1h": 0.9833333333333334,
+            "quality_eligible": true,
+            "risk_score": 0.968653568339808,
+            "risk_score_at_or_above_threshold": true
+          }
+        }
+      },
+      "observed_level_at_crossing_pct": 14.6,
+      "pump_on_at_crossing": false,
+      "first_rebound_above_critical_within_24h": {
+        "time": "2026-07-20T23:35:00+00:00",
+        "level_pct": 15.1,
+        "hours_after_crossing": 3.583,
+        "pump_on": true
+      }
+    },
+    {
+      "crossing_time": "2026-07-21T19:49:00+00:00",
+      "deadline_time": "2026-07-21T13:49:00+00:00",
+      "deadline_issue_time_in_scored_window": true,
+      "scoring_eligible": true,
+      "deadline_issue_features": {
+        "issue_time": "2026-07-21T13:45:00+00:00",
+        "level_pct": 63.7,
+        "level_12h_before_pct": 43.0,
+        "level_24h_before_pct": 83.6,
+        "delta_1h_pp": 4.400000000000006,
+        "delta_3h_pp": 14.100000000000001,
+        "delta_6h_pp": 14.700000000000003,
+        "delta_24h_pp": -19.89999999999999,
+        "net_rate_1h_pph": 4.400000000000006,
+        "net_rate_6h_pph": 2.4500000000000006,
+        "pump_on_at_issue": true,
+        "pump_frac_1h": 1.0,
+        "pump_frac_6h": 1.0,
+        "pump_no_flow_now": false,
+        "diagnosis": "normal",
+        "valid_frac_1h": 1.0,
+        "quality_eligible": true,
+        "risk_score": 0.00021234390525465185,
+        "risk_score_at_or_above_threshold": false
+      },
+      "paths": {
+        "forecast_eta": {
+          "first_alert_time": null,
+          "lead_hours": null,
+          "outcome": "no_warning",
+          "hours_from_deadline_to_first_alert": null,
+          "first_alert_features": null
+        },
+        "pump_no_flow": {
+          "first_alert_time": null,
+          "lead_hours": null,
+          "outcome": "no_warning",
+          "hours_from_deadline_to_first_alert": null,
+          "first_alert_features": null
+        },
+        "direct_crossing_risk": {
+          "first_alert_time": "2026-07-20T18:30:00+00:00",
+          "lead_hours": 25.32,
+          "outcome": "timely",
+          "hours_from_deadline_to_first_alert": -19.32,
+          "first_alert_features": {
+            "issue_time": "2026-07-20T18:30:00+00:00",
+            "level_pct": 33.9,
+            "level_12h_before_pct": 61.6,
+            "level_24h_before_pct": 0.0,
+            "delta_1h_pp": -19.200000000000003,
+            "delta_3h_pp": -49.300000000000004,
+            "delta_6h_pp": -45.4,
+            "delta_24h_pp": 33.9,
+            "net_rate_1h_pph": -19.200000000000003,
+            "net_rate_6h_pph": -7.566666666666666,
+            "pump_on_at_issue": false,
+            "pump_frac_1h": 0.16666666666666655,
+            "pump_frac_6h": 0.43611111111111106,
+            "pump_no_flow_now": true,
+            "diagnosis": "pump_no_flow",
+            "valid_frac_1h": 0.9833333333333334,
+            "quality_eligible": true,
+            "risk_score": 0.968653568339808,
+            "risk_score_at_or_above_threshold": true
+          }
+        }
+      },
+      "observed_level_at_crossing_pct": 13.5,
+      "pump_on_at_crossing": true,
+      "first_rebound_above_critical_within_24h": {
+        "time": "2026-07-22T00:12:00+00:00",
+        "level_pct": 15.1,
+        "hours_after_crossing": 4.383,
+        "pump_on": true
+      }
+    },
+    {
+      "crossing_time": "2026-07-22T08:07:00+00:00",
+      "deadline_time": "2026-07-22T02:07:00+00:00",
+      "deadline_issue_time_in_scored_window": true,
+      "scoring_eligible": true,
+      "deadline_issue_features": {
+        "issue_time": "2026-07-22T02:00:00+00:00",
+        "level_pct": 39.0,
+        "level_12h_before_pct": 65.3,
+        "level_24h_before_pct": 46.7,
+        "delta_1h_pp": 14.600000000000001,
+        "delta_3h_pp": 39.0,
+        "delta_6h_pp": 26.1,
+        "delta_24h_pp": -7.700000000000003,
+        "net_rate_1h_pph": 14.600000000000001,
+        "net_rate_6h_pph": 4.3500000000000005,
+        "pump_on_at_issue": true,
+        "pump_frac_1h": 1.0,
+        "pump_frac_6h": 0.668452380952381,
+        "pump_no_flow_now": false,
+        "diagnosis": "leak_suspected",
+        "valid_frac_1h": 1.0,
+        "quality_eligible": true,
+        "risk_score": 0.009030259285658745,
+        "risk_score_at_or_above_threshold": false
+      },
+      "paths": {
+        "forecast_eta": {
+          "first_alert_time": null,
+          "lead_hours": null,
+          "outcome": "no_warning",
+          "hours_from_deadline_to_first_alert": null,
+          "first_alert_features": null
+        },
+        "pump_no_flow": {
+          "first_alert_time": null,
+          "lead_hours": null,
+          "outcome": "no_warning",
+          "hours_from_deadline_to_first_alert": null,
+          "first_alert_features": null
+        },
+        "direct_crossing_risk": {
+          "first_alert_time": "2026-07-20T18:30:00+00:00",
+          "lead_hours": 37.62,
+          "outcome": "timely",
+          "hours_from_deadline_to_first_alert": -31.62,
+          "first_alert_features": {
+            "issue_time": "2026-07-20T18:30:00+00:00",
+            "level_pct": 33.9,
+            "level_12h_before_pct": 61.6,
+            "level_24h_before_pct": 0.0,
+            "delta_1h_pp": -19.200000000000003,
+            "delta_3h_pp": -49.300000000000004,
+            "delta_6h_pp": -45.4,
+            "delta_24h_pp": 33.9,
+            "net_rate_1h_pph": -19.200000000000003,
+            "net_rate_6h_pph": -7.566666666666666,
+            "pump_on_at_issue": false,
+            "pump_frac_1h": 0.16666666666666655,
+            "pump_frac_6h": 0.43611111111111106,
+            "pump_no_flow_now": true,
+            "diagnosis": "pump_no_flow",
+            "valid_frac_1h": 0.9833333333333334,
+            "quality_eligible": true,
+            "risk_score": 0.968653568339808,
+            "risk_score_at_or_above_threshold": true
+          }
+        }
+      },
+      "observed_level_at_crossing_pct": 14.7,
+      "pump_on_at_crossing": true,
+      "first_rebound_above_critical_within_24h": {
+        "time": "2026-07-22T08:25:00+00:00",
+        "level_pct": 15.5,
+        "hours_after_crossing": 0.3,
+        "pump_on": true
+      }
+    },
+    {
+      "crossing_time": "2026-07-22T16:58:00+00:00",
+      "deadline_time": "2026-07-22T10:58:00+00:00",
+      "deadline_issue_time_in_scored_window": true,
+      "scoring_eligible": true,
+      "deadline_issue_features": {
+        "issue_time": "2026-07-22T10:45:00+00:00",
+        "level_pct": 20.8,
+        "level_12h_before_pct": 0.6,
+        "level_24h_before_pct": 49.6,
+        "delta_1h_pp": -2.8999999999999986,
+        "delta_3h_pp": -7.849999999999998,
+        "delta_6h_pp": -56.2,
+        "delta_24h_pp": -28.8,
+        "net_rate_1h_pph": -2.8999999999999986,
+        "net_rate_6h_pph": -9.366666666666667,
+        "pump_on_at_issue": true,
+        "pump_frac_1h": 1.0,
+        "pump_frac_6h": 1.0,
+        "pump_no_flow_now": true,
+        "diagnosis": "pump_no_flow",
+        "valid_frac_1h": 0.9833333333333334,
+        "quality_eligible": true,
+        "risk_score": 0.3897304983236748,
+        "risk_score_at_or_above_threshold": false
+      },
+      "paths": {
+        "forecast_eta": {
+          "first_alert_time": "2026-07-22T13:30:00+00:00",
+          "lead_hours": 3.47,
+          "outcome": "late",
+          "hours_from_deadline_to_first_alert": 2.53,
+          "first_alert_features": {
+            "issue_time": "2026-07-22T13:30:00+00:00",
+            "level_pct": 25.0,
+            "level_12h_before_pct": 32.1,
+            "level_24h_before_pct": 63.9,
+            "delta_1h_pp": -2.3000000000000007,
+            "delta_3h_pp": 0.6000000000000014,
+            "delta_6h_pp": -13.899999999999999,
+            "delta_24h_pp": -38.9,
+            "net_rate_1h_pph": -2.3000000000000007,
+            "net_rate_6h_pph": -2.3166666666666664,
+            "pump_on_at_issue": true,
+            "pump_frac_1h": 1.0,
+            "pump_frac_6h": 1.0,
+            "pump_no_flow_now": true,
+            "diagnosis": "pump_no_flow",
+            "valid_frac_1h": 1.0,
+            "quality_eligible": true,
+            "risk_score": 0.6999835208292734,
+            "risk_score_at_or_above_threshold": false
+          }
+        },
+        "pump_no_flow": {
+          "first_alert_time": null,
+          "lead_hours": null,
+          "outcome": "no_warning",
+          "hours_from_deadline_to_first_alert": null,
+          "first_alert_features": null
+        },
+        "direct_crossing_risk": {
+          "first_alert_time": "2026-07-20T18:30:00+00:00",
+          "lead_hours": 46.47,
+          "outcome": "timely",
+          "hours_from_deadline_to_first_alert": -40.47,
+          "first_alert_features": {
+            "issue_time": "2026-07-20T18:30:00+00:00",
+            "level_pct": 33.9,
+            "level_12h_before_pct": 61.6,
+            "level_24h_before_pct": 0.0,
+            "delta_1h_pp": -19.200000000000003,
+            "delta_3h_pp": -49.300000000000004,
+            "delta_6h_pp": -45.4,
+            "delta_24h_pp": 33.9,
+            "net_rate_1h_pph": -19.200000000000003,
+            "net_rate_6h_pph": -7.566666666666666,
+            "pump_on_at_issue": false,
+            "pump_frac_1h": 0.16666666666666655,
+            "pump_frac_6h": 0.43611111111111106,
+            "pump_no_flow_now": true,
+            "diagnosis": "pump_no_flow",
+            "valid_frac_1h": 0.9833333333333334,
+            "quality_eligible": true,
+            "risk_score": 0.968653568339808,
+            "risk_score_at_or_above_threshold": true
+          }
+        }
+      },
+      "observed_level_at_crossing_pct": 14.9,
+      "pump_on_at_crossing": true,
+      "first_rebound_above_critical_within_24h": {
+        "time": "2026-07-22T16:59:00+00:00",
+        "level_pct": 15.1,
+        "hours_after_crossing": 0.017,
+        "pump_on": true
+      }
+    },
+    {
+      "crossing_time": "2026-07-24T07:41:00+00:00",
+      "deadline_time": "2026-07-24T01:41:00+00:00",
+      "deadline_issue_time_in_scored_window": true,
+      "scoring_eligible": true,
+      "deadline_issue_features": {
+        "issue_time": "2026-07-24T01:30:00+00:00",
+        "level_pct": 66.8,
+        "level_12h_before_pct": 63.8,
+        "level_24h_before_pct": 35.3,
+        "delta_1h_pp": 13.199999999999996,
+        "delta_3h_pp": 36.199999999999996,
+        "delta_6h_pp": 36.9,
+        "delta_24h_pp": 31.5,
+        "net_rate_1h_pph": 13.199999999999996,
+        "net_rate_6h_pph": 6.1499999999999995,
+        "pump_on_at_issue": true,
+        "pump_frac_1h": 1.0,
+        "pump_frac_6h": 1.0,
+        "pump_no_flow_now": false,
+        "diagnosis": "normal",
+        "valid_frac_1h": 1.0,
+        "quality_eligible": true,
+        "risk_score": 0.00037487930200787525,
+        "risk_score_at_or_above_threshold": false
+      },
+      "paths": {
+        "forecast_eta": {
+          "first_alert_time": "2026-07-22T13:30:00+00:00",
+          "lead_hours": 42.18,
+          "outcome": "timely",
+          "hours_from_deadline_to_first_alert": -36.18,
+          "first_alert_features": {
+            "issue_time": "2026-07-22T13:30:00+00:00",
+            "level_pct": 25.0,
+            "level_12h_before_pct": 32.1,
+            "level_24h_before_pct": 63.9,
+            "delta_1h_pp": -2.3000000000000007,
+            "delta_3h_pp": 0.6000000000000014,
+            "delta_6h_pp": -13.899999999999999,
+            "delta_24h_pp": -38.9,
+            "net_rate_1h_pph": -2.3000000000000007,
+            "net_rate_6h_pph": -2.3166666666666664,
+            "pump_on_at_issue": true,
+            "pump_frac_1h": 1.0,
+            "pump_frac_6h": 1.0,
+            "pump_no_flow_now": true,
+            "diagnosis": "pump_no_flow",
+            "valid_frac_1h": 1.0,
+            "quality_eligible": true,
+            "risk_score": 0.6999835208292734,
+            "risk_score_at_or_above_threshold": false
+          }
+        },
+        "pump_no_flow": {
+          "first_alert_time": null,
+          "lead_hours": null,
+          "outcome": "no_warning",
+          "hours_from_deadline_to_first_alert": null,
+          "first_alert_features": null
+        },
+        "direct_crossing_risk": {
+          "first_alert_time": "2026-07-22T16:45:00+00:00",
+          "lead_hours": 38.93,
+          "outcome": "timely",
+          "hours_from_deadline_to_first_alert": -32.93,
+          "first_alert_features": {
+            "issue_time": "2026-07-22T16:45:00+00:00",
+            "level_pct": 17.9,
+            "level_12h_before_pct": 77.0,
+            "level_24h_before_pct": 67.1,
+            "delta_1h_pp": -16.800000000000004,
+            "delta_3h_pp": -9.400000000000002,
+            "delta_6h_pp": -2.900000000000002,
+            "delta_24h_pp": -49.199999999999996,
+            "net_rate_1h_pph": -16.800000000000004,
+            "net_rate_6h_pph": -0.48333333333333367,
+            "pump_on_at_issue": true,
+            "pump_frac_1h": 1.0,
+            "pump_frac_6h": 1.0,
+            "pump_no_flow_now": true,
+            "diagnosis": "pump_no_flow",
+            "valid_frac_1h": 1.0,
+            "quality_eligible": true,
+            "risk_score": 0.934856931247848,
+            "risk_score_at_or_above_threshold": true
+          }
+        }
+      },
+      "observed_level_at_crossing_pct": 14.1,
+      "pump_on_at_crossing": false,
+      "first_rebound_above_critical_within_24h": {
+        "time": "2026-07-24T12:21:00+00:00",
+        "level_pct": 15.1,
+        "hours_after_crossing": 4.667,
+        "pump_on": true
+      }
+    },
+    {
+      "crossing_time": "2026-07-24T18:38:00+00:00",
+      "deadline_time": "2026-07-24T12:38:00+00:00",
+      "deadline_issue_time_in_scored_window": true,
+      "scoring_eligible": true,
+      "deadline_issue_features": {
+        "issue_time": "2026-07-24T12:30:00+00:00",
+        "level_pct": 15.6,
+        "level_12h_before_pct": 53.6,
+        "level_24h_before_pct": 54.8,
+        "delta_1h_pp": 6.5,
+        "delta_3h_pp": 12.1,
+        "delta_6h_pp": -31.5,
+        "delta_24h_pp": -39.199999999999996,
+        "net_rate_1h_pph": 6.5,
+        "net_rate_6h_pph": -5.25,
+        "pump_on_at_issue": true,
+        "pump_frac_1h": 1.0,
+        "pump_frac_6h": 0.726984126984127,
+        "pump_no_flow_now": false,
+        "diagnosis": "normal",
+        "valid_frac_1h": 1.0,
+        "quality_eligible": true,
+        "risk_score": 0.01613943041605328,
+        "risk_score_at_or_above_threshold": false
+      },
+      "paths": {
+        "forecast_eta": {
+          "first_alert_time": null,
+          "lead_hours": null,
+          "outcome": "no_warning",
+          "hours_from_deadline_to_first_alert": null,
+          "first_alert_features": null
+        },
+        "pump_no_flow": {
+          "first_alert_time": null,
+          "lead_hours": null,
+          "outcome": "no_warning",
+          "hours_from_deadline_to_first_alert": null,
+          "first_alert_features": null
+        },
+        "direct_crossing_risk": {
+          "first_alert_time": "2026-07-24T07:00:00+00:00",
+          "lead_hours": 11.63,
+          "outcome": "timely",
+          "hours_from_deadline_to_first_alert": -5.63,
+          "first_alert_features": {
+            "issue_time": "2026-07-24T07:00:00+00:00",
+            "level_pct": 29.5,
+            "level_12h_before_pct": 39.3,
+            "level_24h_before_pct": 43.6,
+            "delta_1h_pp": -31.299999999999997,
+            "delta_3h_pp": -56.8,
+            "delta_6h_pp": -30.5,
+            "delta_24h_pp": -14.100000000000001,
+            "net_rate_1h_pph": -31.299999999999997,
+            "net_rate_6h_pph": -5.083333333333333,
+            "pump_on_at_issue": false,
+            "pump_frac_1h": 0.16666666666666657,
+            "pump_frac_6h": 0.3499999999999999,
+            "pump_no_flow_now": true,
+            "diagnosis": "pump_no_flow",
+            "valid_frac_1h": 1.0,
+            "quality_eligible": true,
+            "risk_score": 0.9877243170461549,
+            "risk_score_at_or_above_threshold": true
+          }
+        }
+      },
+      "observed_level_at_crossing_pct": 14.3,
+      "pump_on_at_crossing": true,
+      "first_rebound_above_critical_within_24h": {
+        "time": "2026-07-24T18:45:00+00:00",
+        "level_pct": 15.1,
+        "hours_after_crossing": 0.117,
+        "pump_on": true
+      }
+    },
+    {
+      "crossing_time": "2026-07-25T07:44:00+00:00",
+      "deadline_time": "2026-07-25T01:44:00+00:00",
+      "deadline_issue_time_in_scored_window": true,
+      "scoring_eligible": true,
+      "deadline_issue_features": {
+        "issue_time": "2026-07-25T01:30:00+00:00",
+        "level_pct": 41.7,
+        "level_12h_before_pct": 20.1,
+        "level_24h_before_pct": 66.8,
+        "delta_1h_pp": 13.400000000000002,
+        "delta_3h_pp": 36.25,
+        "delta_6h_pp": 34.95,
+        "delta_24h_pp": -25.099999999999994,
+        "net_rate_1h_pph": 13.400000000000002,
+        "net_rate_6h_pph": 5.825,
+        "pump_on_at_issue": true,
+        "pump_frac_1h": 1.0,
+        "pump_frac_6h": 0.75,
+        "pump_no_flow_now": false,
+        "diagnosis": "normal",
+        "valid_frac_1h": 0.9833333333333334,
+        "quality_eligible": true,
+        "risk_score": 0.009219329915387512,
+        "risk_score_at_or_above_threshold": false
+      },
+      "paths": {
+        "forecast_eta": {
+          "first_alert_time": "2026-07-24T23:30:00+00:00",
+          "lead_hours": 8.23,
+          "outcome": "timely",
+          "hours_from_deadline_to_first_alert": -2.23,
+          "first_alert_features": {
+            "issue_time": "2026-07-24T23:30:00+00:00",
+            "level_pct": 15.5,
+            "level_12h_before_pct": 9.1,
+            "level_24h_before_pct": 39.3,
+            "delta_1h_pp": 10.05,
+            "delta_3h_pp": 15.2,
+            "delta_6h_pp": -16.5,
+            "delta_24h_pp": -23.799999999999997,
+            "net_rate_1h_pph": 10.05,
+            "net_rate_6h_pph": -2.75,
+            "pump_on_at_issue": true,
+            "pump_frac_1h": 1.0,
+            "pump_frac_6h": 0.75,
+            "pump_no_flow_now": false,
+            "diagnosis": "normal",
+            "valid_frac_1h": 0.9833333333333334,
+            "quality_eligible": true,
+            "risk_score": 0.04154898172853626,
+            "risk_score_at_or_above_threshold": false
+          }
+        },
+        "pump_no_flow": {
+          "first_alert_time": null,
+          "lead_hours": null,
+          "outcome": "no_warning",
+          "hours_from_deadline_to_first_alert": null,
+          "first_alert_features": null
+        },
+        "direct_crossing_risk": {
+          "first_alert_time": "2026-07-24T07:00:00+00:00",
+          "lead_hours": 24.73,
+          "outcome": "timely",
+          "hours_from_deadline_to_first_alert": -18.73,
+          "first_alert_features": {
+            "issue_time": "2026-07-24T07:00:00+00:00",
+            "level_pct": 29.5,
+            "level_12h_before_pct": 39.3,
+            "level_24h_before_pct": 43.6,
+            "delta_1h_pp": -31.299999999999997,
+            "delta_3h_pp": -56.8,
+            "delta_6h_pp": -30.5,
+            "delta_24h_pp": -14.100000000000001,
+            "net_rate_1h_pph": -31.299999999999997,
+            "net_rate_6h_pph": -5.083333333333333,
+            "pump_on_at_issue": false,
+            "pump_frac_1h": 0.16666666666666657,
+            "pump_frac_6h": 0.3499999999999999,
+            "pump_no_flow_now": true,
+            "diagnosis": "pump_no_flow",
+            "valid_frac_1h": 1.0,
+            "quality_eligible": true,
+            "risk_score": 0.9877243170461549,
+            "risk_score_at_or_above_threshold": true
+          }
+        }
+      },
+      "observed_level_at_crossing_pct": 14.9,
+      "pump_on_at_crossing": false,
+      "first_rebound_above_critical_within_24h": {
+        "time": "2026-07-25T07:46:00+00:00",
+        "level_pct": 15.3,
+        "hours_after_crossing": 0.033,
+        "pump_on": false
+      }
+    },
+    {
+      "crossing_time": "2026-07-26T20:44:00+00:00",
+      "deadline_time": "2026-07-26T14:44:00+00:00",
+      "deadline_issue_time_in_scored_window": true,
+      "scoring_eligible": true,
+      "deadline_issue_features": {
+        "issue_time": "2026-07-26T14:30:00+00:00",
+        "level_pct": 70.65,
+        "level_12h_before_pct": 46.3,
+        "level_24h_before_pct": 1.1,
+        "delta_1h_pp": 2.5500000000000114,
+        "delta_3h_pp": 13.550000000000004,
+        "delta_6h_pp": 25.250000000000007,
+        "delta_24h_pp": 69.55000000000001,
+        "net_rate_1h_pph": 2.5500000000000114,
+        "net_rate_6h_pph": 4.208333333333335,
+        "pump_on_at_issue": true,
+        "pump_frac_1h": 1.0,
+        "pump_frac_6h": 1.0,
+        "pump_no_flow_now": false,
+        "diagnosis": "normal",
+        "valid_frac_1h": 0.9833333333333334,
+        "quality_eligible": true,
+        "risk_score": 7.398350405377574e-05,
+        "risk_score_at_or_above_threshold": false
+      },
+      "paths": {
+        "forecast_eta": {
+          "first_alert_time": "2026-07-24T23:30:00+00:00",
+          "lead_hours": 45.23,
+          "outcome": "timely",
+          "hours_from_deadline_to_first_alert": -39.23,
+          "first_alert_features": {
+            "issue_time": "2026-07-24T23:30:00+00:00",
+            "level_pct": 15.5,
+            "level_12h_before_pct": 9.1,
+            "level_24h_before_pct": 39.3,
+            "delta_1h_pp": 10.05,
+            "delta_3h_pp": 15.2,
+            "delta_6h_pp": -16.5,
+            "delta_24h_pp": -23.799999999999997,
+            "net_rate_1h_pph": 10.05,
+            "net_rate_6h_pph": -2.75,
+            "pump_on_at_issue": true,
+            "pump_frac_1h": 1.0,
+            "pump_frac_6h": 0.75,
+            "pump_no_flow_now": false,
+            "diagnosis": "normal",
+            "valid_frac_1h": 0.9833333333333334,
+            "quality_eligible": true,
+            "risk_score": 0.04154898172853626,
+            "risk_score_at_or_above_threshold": false
+          }
+        },
+        "pump_no_flow": {
+          "first_alert_time": null,
+          "lead_hours": null,
+          "outcome": "no_warning",
+          "hours_from_deadline_to_first_alert": null,
+          "first_alert_features": null
+        },
+        "direct_crossing_risk": {
+          "first_alert_time": "2026-07-25T07:00:00+00:00",
+          "lead_hours": 37.73,
+          "outcome": "timely",
+          "hours_from_deadline_to_first_alert": -31.73,
+          "first_alert_features": {
+            "issue_time": "2026-07-25T07:00:00+00:00",
+            "level_pct": 33.9,
+            "level_12h_before_pct": 15.5,
+            "level_24h_before_pct": 29.5,
+            "delta_1h_pp": -31.4,
+            "delta_3h_pp": -43.4,
+            "delta_6h_pp": -0.3999999999999986,
+            "delta_24h_pp": 4.399999999999999,
+            "net_rate_1h_pph": -31.4,
+            "net_rate_6h_pph": -0.06666666666666643,
+            "pump_on_at_issue": false,
+            "pump_frac_1h": 0.16666666666666655,
+            "pump_frac_6h": 0.6527777777777778,
+            "pump_no_flow_now": true,
+            "diagnosis": "pump_no_flow",
+            "valid_frac_1h": 1.0,
+            "quality_eligible": true,
+            "risk_score": 0.9985827014948875,
+            "risk_score_at_or_above_threshold": true
+          }
+        }
+      },
+      "observed_level_at_crossing_pct": 13.0,
+      "pump_on_at_crossing": true,
+      "first_rebound_above_critical_within_24h": {
+        "time": "2026-07-26T21:10:00+00:00",
+        "level_pct": 15.6,
+        "hours_after_crossing": 0.433,
+        "pump_on": true
+      }
+    },
+    {
+      "crossing_time": "2026-07-27T07:10:00+00:00",
+      "deadline_time": "2026-07-27T01:10:00+00:00",
+      "deadline_issue_time_in_scored_window": true,
+      "scoring_eligible": true,
+      "deadline_issue_features": {
+        "issue_time": "2026-07-27T01:00:00+00:00",
+        "level_pct": 58.8,
+        "level_12h_before_pct": 65.7,
+        "level_24h_before_pct": 24.4,
+        "delta_1h_pp": 13.099999999999994,
+        "delta_3h_pp": 36.699999999999996,
+        "delta_6h_pp": 16.699999999999996,
+        "delta_24h_pp": 34.4,
+        "net_rate_1h_pph": 13.099999999999994,
+        "net_rate_6h_pph": 2.7833333333333328,
+        "pump_on_at_issue": true,
+        "pump_frac_1h": 1.0,
+        "pump_frac_6h": 1.0,
+        "pump_no_flow_now": false,
+        "diagnosis": "normal",
+        "valid_frac_1h": 1.0,
+        "quality_eligible": true,
+        "risk_score": 0.0004917611918793752,
+        "risk_score_at_or_above_threshold": false
+      },
+      "paths": {
+        "forecast_eta": {
+          "first_alert_time": null,
+          "lead_hours": null,
+          "outcome": "no_warning",
+          "hours_from_deadline_to_first_alert": null,
+          "first_alert_features": null
+        },
+        "pump_no_flow": {
+          "first_alert_time": null,
+          "lead_hours": null,
+          "outcome": "no_warning",
+          "hours_from_deadline_to_first_alert": null,
+          "first_alert_features": null
+        },
+        "direct_crossing_risk": {
+          "first_alert_time": "2026-07-27T07:00:00+00:00",
+          "lead_hours": 0.17,
+          "outcome": "late",
+          "hours_from_deadline_to_first_alert": 5.83,
+          "first_alert_features": {
+            "issue_time": "2026-07-27T07:00:00+00:00",
+            "level_pct": 27.4,
+            "level_12h_before_pct": 42.1,
+            "level_24h_before_pct": 65.9,
+            "delta_1h_pp": -31.5,
+            "delta_3h_pp": -62.800000000000004,
+            "delta_6h_pp": -31.4,
+            "delta_24h_pp": -38.50000000000001,
+            "net_rate_1h_pph": -31.5,
+            "net_rate_6h_pph": -5.233333333333333,
+            "pump_on_at_issue": false,
+            "pump_frac_1h": 0.16666666666666646,
+            "pump_frac_6h": 0.4222222222222223,
+            "pump_no_flow_now": true,
+            "diagnosis": "pump_no_flow",
+            "valid_frac_1h": 1.0,
+            "quality_eligible": true,
+            "risk_score": 0.9903061274239527,
+            "risk_score_at_or_above_threshold": true
+          }
+        }
+      },
+      "observed_level_at_crossing_pct": 14.9,
+      "pump_on_at_crossing": false,
+      "first_rebound_above_critical_within_24h": {
+        "time": "2026-07-27T07:11:00+00:00",
+        "level_pct": 15.1,
+        "hours_after_crossing": 0.017,
+        "pump_on": false
+      }
+    },
+    {
+      "crossing_time": "2026-07-29T07:58:00+00:00",
+      "deadline_time": "2026-07-29T01:58:00+00:00",
+      "deadline_issue_time_in_scored_window": true,
+      "scoring_eligible": true,
+      "deadline_issue_features": {
+        "issue_time": "2026-07-29T01:45:00+00:00",
+        "level_pct": 89.8,
+        "level_12h_before_pct": 66.2,
+        "level_24h_before_pct": 41.2,
+        "delta_1h_pp": 10.5,
+        "delta_3h_pp": 37.699999999999996,
+        "delta_6h_pp": 38.3,
+        "delta_24h_pp": 48.599999999999994,
+        "net_rate_1h_pph": 10.5,
+        "net_rate_6h_pph": 6.383333333333333,
+        "pump_on_at_issue": false,
+        "pump_frac_1h": 0.8499999999999998,
+        "pump_frac_6h": 0.9750000000000001,
+        "pump_no_flow_now": false,
+        "diagnosis": "normal",
+        "valid_frac_1h": 0.9833333333333334,
+        "quality_eligible": true,
+        "risk_score": 4.3081868130041456e-05,
+        "risk_score_at_or_above_threshold": false
+      },
+      "paths": {
+        "forecast_eta": {
+          "first_alert_time": null,
+          "lead_hours": null,
+          "outcome": "no_warning",
+          "hours_from_deadline_to_first_alert": null,
+          "first_alert_features": null
+        },
+        "pump_no_flow": {
+          "first_alert_time": null,
+          "lead_hours": null,
+          "outcome": "no_warning",
+          "hours_from_deadline_to_first_alert": null,
+          "first_alert_features": null
+        },
+        "direct_crossing_risk": {
+          "first_alert_time": "2026-07-27T16:30:00+00:00",
+          "lead_hours": 39.47,
+          "outcome": "timely",
+          "hours_from_deadline_to_first_alert": -33.47,
+          "first_alert_features": {
+            "issue_time": "2026-07-27T16:30:00+00:00",
+            "level_pct": 18.6,
+            "level_12h_before_pct": 86.2,
+            "level_24h_before_pct": 70.7,
+            "delta_1h_pp": -5.899999999999999,
+            "delta_3h_pp": 2.900000000000002,
+            "delta_6h_pp": 11.000000000000002,
+            "delta_24h_pp": -52.1,
+            "net_rate_1h_pph": -5.899999999999999,
+            "net_rate_6h_pph": 1.8333333333333337,
+            "pump_on_at_issue": true,
+            "pump_frac_1h": 1.0,
+            "pump_frac_6h": 1.0,
+            "pump_no_flow_now": true,
+            "diagnosis": "pump_no_flow",
+            "valid_frac_1h": 1.0,
+            "quality_eligible": true,
+            "risk_score": 0.9834309469319509,
+            "risk_score_at_or_above_threshold": true
+          }
+        }
+      },
+      "observed_level_at_crossing_pct": 14.8,
+      "pump_on_at_crossing": false,
+      "first_rebound_above_critical_within_24h": {
+        "time": "2026-07-29T15:00:00+00:00",
+        "level_pct": 15.3,
+        "hours_after_crossing": 7.033,
+        "pump_on": true
+      }
+    },
+    {
+      "crossing_time": "2026-07-30T07:44:00+00:00",
+      "deadline_time": "2026-07-30T01:44:00+00:00",
+      "deadline_issue_time_in_scored_window": true,
+      "scoring_eligible": true,
+      "deadline_issue_features": {
+        "issue_time": "2026-07-30T01:30:00+00:00",
+        "level_pct": 46.1,
+        "level_12h_before_pct": 8.6,
+        "level_24h_before_pct": 86.7,
+        "delta_1h_pp": 12.700000000000003,
+        "delta_3h_pp": 37.8,
+        "delta_6h_pp": 46.1,
+        "delta_24h_pp": -40.6,
+        "net_rate_1h_pph": 12.700000000000003,
+        "net_rate_6h_pph": 7.683333333333334,
+        "pump_on_at_issue": true,
+        "pump_frac_1h": 1.0,
+        "pump_frac_6h": 0.8027777777777777,
+        "pump_no_flow_now": false,
+        "diagnosis": "normal",
+        "valid_frac_1h": 1.0,
+        "quality_eligible": true,
+        "risk_score": 0.012523013529283158,
+        "risk_score_at_or_above_threshold": false
+      },
+      "paths": {
+        "forecast_eta": {
+          "first_alert_time": null,
+          "lead_hours": null,
+          "outcome": "no_warning",
+          "hours_from_deadline_to_first_alert": null,
+          "first_alert_features": null
+        },
+        "pump_no_flow": {
+          "first_alert_time": null,
+          "lead_hours": null,
+          "outcome": "no_warning",
+          "hours_from_deadline_to_first_alert": null,
+          "first_alert_features": null
+        },
+        "direct_crossing_risk": {
+          "first_alert_time": "2026-07-29T07:15:00+00:00",
+          "lead_hours": 24.48,
+          "outcome": "timely",
+          "hours_from_deadline_to_first_alert": -18.48,
+          "first_alert_features": {
+            "issue_time": "2026-07-29T07:15:00+00:00",
+            "level_pct": 32.1,
+            "level_12h_before_pct": 57.1,
+            "level_24h_before_pct": 58.6,
+            "delta_1h_pp": -23.0,
+            "delta_3h_pp": -55.6,
+            "delta_6h_pp": -50.6,
+            "delta_24h_pp": -26.5,
+            "net_rate_1h_pph": -23.0,
+            "net_rate_6h_pph": -8.433333333333334,
+            "pump_on_at_issue": false,
+            "pump_frac_1h": 0.16666666666666652,
+            "pump_frac_6h": 0.08611111111111112,
+            "pump_no_flow_now": true,
+            "diagnosis": "pump_no_flow",
+            "valid_frac_1h": 1.0,
+            "quality_eligible": true,
+            "risk_score": 0.9030547237654197,
+            "risk_score_at_or_above_threshold": true
+          }
+        }
+      },
+      "observed_level_at_crossing_pct": 14.7,
+      "pump_on_at_crossing": false,
+      "first_rebound_above_critical_within_24h": {
+        "time": "2026-07-30T07:52:00+00:00",
+        "level_pct": 15.2,
+        "hours_after_crossing": 0.133,
+        "pump_on": true
+      }
+    },
+    {
+      "crossing_time": "2026-07-31T19:13:00+00:00",
+      "deadline_time": "2026-07-31T13:13:00+00:00",
+      "deadline_issue_time_in_scored_window": true,
+      "scoring_eligible": true,
+      "deadline_issue_features": {
+        "issue_time": "2026-07-31T13:00:00+00:00",
+        "level_pct": 36.849999999999994,
+        "level_12h_before_pct": 20.75,
+        "level_24h_before_pct": 14.7,
+        "delta_1h_pp": 6.449999999999996,
+        "delta_3h_pp": 10.549999999999994,
+        "delta_6h_pp": -6.150000000000006,
+        "delta_24h_pp": 22.149999999999995,
+        "net_rate_1h_pph": 6.449999999999996,
+        "net_rate_6h_pph": -1.025000000000001,
+        "pump_on_at_issue": true,
+        "pump_frac_1h": 1.0,
+        "pump_frac_6h": 1.0,
+        "pump_no_flow_now": false,
+        "diagnosis": "normal",
+        "valid_frac_1h": 0.9833333333333333,
+        "quality_eligible": true,
+        "risk_score": 0.0035012670986124496,
+        "risk_score_at_or_above_threshold": false
+      },
+      "paths": {
+        "forecast_eta": {
+          "first_alert_time": "2026-07-31T00:30:00+00:00",
+          "lead_hours": 18.72,
+          "outcome": "timely",
+          "hours_from_deadline_to_first_alert": -12.72,
+          "first_alert_features": {
+            "issue_time": "2026-07-31T00:30:00+00:00",
+            "level_pct": 16.5,
+            "level_12h_before_pct": 9.3,
+            "level_24h_before_pct": 33.4,
+            "delta_1h_pp": 12.7,
+            "delta_3h_pp": 16.4,
+            "delta_6h_pp": 16.4,
+            "delta_24h_pp": -16.9,
+            "net_rate_1h_pph": 12.7,
+            "net_rate_6h_pph": 2.733333333333333,
+            "pump_on_at_issue": true,
+            "pump_frac_1h": 1.0,
+            "pump_frac_6h": 0.4166666666666667,
+            "pump_no_flow_now": false,
+            "diagnosis": "normal",
+            "valid_frac_1h": 1.0,
+            "quality_eligible": true,
+            "risk_score": 0.08809166500425136,
+            "risk_score_at_or_above_threshold": false
+          }
+        },
+        "pump_no_flow": {
+          "first_alert_time": null,
+          "lead_hours": null,
+          "outcome": "no_warning",
+          "hours_from_deadline_to_first_alert": null,
+          "first_alert_features": null
+        },
+        "direct_crossing_risk": {
+          "first_alert_time": "2026-07-30T07:00:00+00:00",
+          "lead_hours": 36.22,
+          "outcome": "timely",
+          "hours_from_deadline_to_first_alert": -30.22,
+          "first_alert_features": {
+            "issue_time": "2026-07-30T07:00:00+00:00",
+            "level_pct": 38.8,
+            "level_12h_before_pct": 0.0,
+            "level_24h_before_pct": 35.1,
+            "delta_1h_pp": -28.0,
+            "delta_3h_pp": -36.900000000000006,
+            "delta_6h_pp": -0.10000000000000142,
+            "delta_24h_pp": 3.6999999999999957,
+            "net_rate_1h_pph": -28.0,
+            "net_rate_6h_pph": -0.016666666666666902,
+            "pump_on_at_issue": false,
+            "pump_frac_1h": 0.0,
+            "pump_frac_6h": 0.6527777777777778,
+            "pump_no_flow_now": false,
+            "diagnosis": "leak_suspected",
+            "valid_frac_1h": 1.0,
+            "quality_eligible": true,
+            "risk_score": 0.9004918664483474,
+            "risk_score_at_or_above_threshold": true
+          }
+        }
+      },
+      "observed_level_at_crossing_pct": 14.0,
+      "pump_on_at_crossing": true,
+      "first_rebound_above_critical_within_24h": {
+        "time": "2026-07-31T23:56:00+00:00",
+        "level_pct": 15.2,
+        "hours_after_crossing": 4.717,
+        "pump_on": true
+      }
+    },
+    {
+      "crossing_time": "2026-08-01T06:51:00+00:00",
+      "deadline_time": "2026-08-01T00:51:00+00:00",
+      "deadline_issue_time_in_scored_window": true,
+      "scoring_eligible": true,
+      "deadline_issue_features": {
+        "issue_time": "2026-08-01T00:45:00+00:00",
+        "level_pct": 19.6,
+        "level_12h_before_pct": 35.8,
+        "level_24h_before_pct": 20.3,
+        "delta_1h_pp": 7.600000000000001,
+        "delta_3h_pp": 19.5,
+        "delta_6h_pp": -4.5,
+        "delta_24h_pp": -0.6999999999999993,
+        "net_rate_1h_pph": 7.600000000000001,
+        "net_rate_6h_pph": -0.75,
+        "pump_on_at_issue": true,
+        "pump_frac_1h": 1.0,
+        "pump_frac_6h": 0.75,
+        "pump_no_flow_now": false,
+        "diagnosis": "normal",
+        "valid_frac_1h": 0.9833333333333334,
+        "quality_eligible": true,
+        "risk_score": 0.03450212862476345,
+        "risk_score_at_or_above_threshold": false
+      },
+      "paths": {
+        "forecast_eta": {
+          "first_alert_time": "2026-07-31T00:30:00+00:00",
+          "lead_hours": 30.35,
+          "outcome": "timely",
+          "hours_from_deadline_to_first_alert": -24.35,
+          "first_alert_features": {
+            "issue_time": "2026-07-31T00:30:00+00:00",
+            "level_pct": 16.5,
+            "level_12h_before_pct": 9.3,
+            "level_24h_before_pct": 33.4,
+            "delta_1h_pp": 12.7,
+            "delta_3h_pp": 16.4,
+            "delta_6h_pp": 16.4,
+            "delta_24h_pp": -16.9,
+            "net_rate_1h_pph": 12.7,
+            "net_rate_6h_pph": 2.733333333333333,
+            "pump_on_at_issue": true,
+            "pump_frac_1h": 1.0,
+            "pump_frac_6h": 0.4166666666666667,
+            "pump_no_flow_now": false,
+            "diagnosis": "normal",
+            "valid_frac_1h": 1.0,
+            "quality_eligible": true,
+            "risk_score": 0.08809166500425136,
+            "risk_score_at_or_above_threshold": false
+          }
+        },
+        "pump_no_flow": {
+          "first_alert_time": null,
+          "lead_hours": null,
+          "outcome": "no_warning",
+          "hours_from_deadline_to_first_alert": null,
+          "first_alert_features": null
+        },
+        "direct_crossing_risk": {
+          "first_alert_time": "2026-07-30T07:00:00+00:00",
+          "lead_hours": 47.85,
+          "outcome": "timely",
+          "hours_from_deadline_to_first_alert": -41.85,
+          "first_alert_features": {
+            "issue_time": "2026-07-30T07:00:00+00:00",
+            "level_pct": 38.8,
+            "level_12h_before_pct": 0.0,
+            "level_24h_before_pct": 35.1,
+            "delta_1h_pp": -28.0,
+            "delta_3h_pp": -36.900000000000006,
+            "delta_6h_pp": -0.10000000000000142,
+            "delta_24h_pp": 3.6999999999999957,
+            "net_rate_1h_pph": -28.0,
+            "net_rate_6h_pph": -0.016666666666666902,
+            "pump_on_at_issue": false,
+            "pump_frac_1h": 0.0,
+            "pump_frac_6h": 0.6527777777777778,
+            "pump_no_flow_now": false,
+            "diagnosis": "leak_suspected",
+            "valid_frac_1h": 1.0,
+            "quality_eligible": true,
+            "risk_score": 0.9004918664483474,
+            "risk_score_at_or_above_threshold": true
+          }
+        }
+      },
+      "observed_level_at_crossing_pct": 14.8,
+      "pump_on_at_crossing": true,
+      "first_rebound_above_critical_within_24h": {
+        "time": "2026-08-01T06:52:00+00:00",
+        "level_pct": 15.4,
+        "hours_after_crossing": 0.017,
+        "pump_on": true
+      }
+    },
+    {
+      "crossing_time": "2026-08-02T07:28:00+00:00",
+      "deadline_time": "2026-08-02T01:28:00+00:00",
+      "deadline_issue_time_in_scored_window": true,
+      "scoring_eligible": true,
+      "deadline_issue_features": {
+        "issue_time": "2026-08-02T01:15:00+00:00",
+        "level_pct": 24.9,
+        "level_12h_before_pct": 0.1,
+        "level_24h_before_pct": 24.3,
+        "delta_1h_pp": 12.799999999999999,
+        "delta_3h_pp": 24.799999999999997,
+        "delta_6h_pp": 24.9,
+        "delta_24h_pp": 0.5999999999999979,
+        "net_rate_1h_pph": 12.799999999999999,
+        "net_rate_6h_pph": 4.1499999999999995,
+        "pump_on_at_issue": true,
+        "pump_frac_1h": 1.0,
+        "pump_frac_6h": 0.5009920634920635,
+        "pump_no_flow_now": false,
+        "diagnosis": "normal",
+        "valid_frac_1h": 1.0,
+        "quality_eligible": true,
+        "risk_score": 0.04710519806685502,
+        "risk_score_at_or_above_threshold": false
+      },
+      "paths": {
+        "forecast_eta": {
+          "first_alert_time": null,
+          "lead_hours": null,
+          "outcome": "no_warning",
+          "hours_from_deadline_to_first_alert": null,
+          "first_alert_features": null
+        },
+        "pump_no_flow": {
+          "first_alert_time": null,
+          "lead_hours": null,
+          "outcome": "no_warning",
+          "hours_from_deadline_to_first_alert": null,
+          "first_alert_features": null
+        },
+        "direct_crossing_risk": {
+          "first_alert_time": null,
+          "lead_hours": null,
+          "outcome": "no_warning",
+          "hours_from_deadline_to_first_alert": null,
+          "first_alert_features": null
+        }
+      },
+      "observed_level_at_crossing_pct": 14.2,
+      "pump_on_at_crossing": true,
+      "first_rebound_above_critical_within_24h": {
+        "time": "2026-08-02T11:12:00+00:00",
+        "level_pct": 15.3,
+        "hours_after_crossing": 3.733,
+        "pump_on": true
+      }
+    },
+    {
+      "crossing_time": "2026-08-03T19:58:00+00:00",
+      "deadline_time": "2026-08-03T13:58:00+00:00",
+      "deadline_issue_time_in_scored_window": true,
+      "scoring_eligible": true,
+      "deadline_issue_features": {
+        "issue_time": "2026-08-03T13:45:00+00:00",
+        "level_pct": 69.1,
+        "level_12h_before_pct": 31.3,
+        "level_24h_before_pct": 15.7,
+        "delta_1h_pp": -0.5,
+        "delta_3h_pp": 13.799999999999997,
+        "delta_6h_pp": 16.39999999999999,
+        "delta_24h_pp": 53.39999999999999,
+        "net_rate_1h_pph": -0.5,
+        "net_rate_6h_pph": 2.733333333333332,
+        "pump_on_at_issue": true,
+        "pump_frac_1h": 1.0,
+        "pump_frac_6h": 1.0,
+        "pump_no_flow_now": true,
+        "diagnosis": "pump_no_flow",
+        "valid_frac_1h": 1.0,
+        "quality_eligible": true,
+        "risk_score": 0.009844480777809287,
+        "risk_score_at_or_above_threshold": false
+      },
+      "paths": {
+        "forecast_eta": {
+          "first_alert_time": null,
+          "lead_hours": null,
+          "outcome": "no_warning",
+          "hours_from_deadline_to_first_alert": null,
+          "first_alert_features": null
+        },
+        "pump_no_flow": {
+          "first_alert_time": null,
+          "lead_hours": null,
+          "outcome": "no_warning",
+          "hours_from_deadline_to_first_alert": null,
+          "first_alert_features": null
+        },
+        "direct_crossing_risk": {
+          "first_alert_time": "2026-08-02T13:15:00+00:00",
+          "lead_hours": 30.72,
+          "outcome": "timely",
+          "hours_from_deadline_to_first_alert": -24.72,
+          "first_alert_features": {
+            "issue_time": "2026-08-02T13:15:00+00:00",
+            "level_pct": 17.2,
+            "level_12h_before_pct": 24.9,
+            "level_24h_before_pct": 0.1,
+            "delta_1h_pp": -0.5500000000000007,
+            "delta_3h_pp": 9.2,
+            "delta_6h_pp": -11.7,
+            "delta_24h_pp": 17.099999999999998,
+            "net_rate_1h_pph": -0.5500000000000007,
+            "net_rate_6h_pph": -1.95,
+            "pump_on_at_issue": true,
+            "pump_frac_1h": 1.0,
+            "pump_frac_6h": 0.8333333333333334,
+            "pump_no_flow_now": true,
+            "diagnosis": "pump_no_flow",
+            "valid_frac_1h": 1.0,
+            "quality_eligible": true,
+            "risk_score": 0.9323284117787362,
+            "risk_score_at_or_above_threshold": true
+          }
+        }
+      },
+      "observed_level_at_crossing_pct": 14.9,
+      "pump_on_at_crossing": true,
+      "first_rebound_above_critical_within_24h": {
+        "time": "2026-08-03T19:59:00+00:00",
+        "level_pct": 15.5,
+        "hours_after_crossing": 0.017,
+        "pump_on": true
+      }
+    },
+    {
+      "crossing_time": "2026-08-04T07:57:00+00:00",
+      "deadline_time": "2026-08-04T01:57:00+00:00",
+      "deadline_issue_time_in_scored_window": true,
+      "scoring_eligible": true,
+      "deadline_issue_features": {
+        "issue_time": "2026-08-04T01:45:00+00:00",
+        "level_pct": 40.5,
+        "level_12h_before_pct": 69.1,
+        "level_24h_before_pct": 31.3,
+        "delta_1h_pp": 9.8,
+        "delta_3h_pp": 29.95,
+        "delta_6h_pp": 16.299999999999997,
+        "delta_24h_pp": 9.2,
+        "net_rate_1h_pph": 9.8,
+        "net_rate_6h_pph": 2.7166666666666663,
+        "pump_on_at_issue": true,
+        "pump_frac_1h": 1.0,
+        "pump_frac_6h": 1.0,
+        "pump_no_flow_now": false,
+        "diagnosis": "normal",
+        "valid_frac_1h": 1.0,
+        "quality_eligible": true,
+        "risk_score": 0.011388141923306517,
+        "risk_score_at_or_above_threshold": false
+      },
+      "paths": {
+        "forecast_eta": {
+          "first_alert_time": null,
+          "lead_hours": null,
+          "outcome": "no_warning",
+          "hours_from_deadline_to_first_alert": null,
+          "first_alert_features": null
+        },
+        "pump_no_flow": {
+          "first_alert_time": null,
+          "lead_hours": null,
+          "outcome": "no_warning",
+          "hours_from_deadline_to_first_alert": null,
+          "first_alert_features": null
+        },
+        "direct_crossing_risk": {
+          "first_alert_time": "2026-08-02T13:15:00+00:00",
+          "lead_hours": 42.7,
+          "outcome": "timely",
+          "hours_from_deadline_to_first_alert": -36.7,
+          "first_alert_features": {
+            "issue_time": "2026-08-02T13:15:00+00:00",
+            "level_pct": 17.2,
+            "level_12h_before_pct": 24.9,
+            "level_24h_before_pct": 0.1,
+            "delta_1h_pp": -0.5500000000000007,
+            "delta_3h_pp": 9.2,
+            "delta_6h_pp": -11.7,
+            "delta_24h_pp": 17.099999999999998,
+            "net_rate_1h_pph": -0.5500000000000007,
+            "net_rate_6h_pph": -1.95,
+            "pump_on_at_issue": true,
+            "pump_frac_1h": 1.0,
+            "pump_frac_6h": 0.8333333333333334,
+            "pump_no_flow_now": true,
+            "diagnosis": "pump_no_flow",
+            "valid_frac_1h": 1.0,
+            "quality_eligible": true,
+            "risk_score": 0.9323284117787362,
+            "risk_score_at_or_above_threshold": true
+          }
+        }
+      },
+      "observed_level_at_crossing_pct": 14.9,
+      "pump_on_at_crossing": true,
+      "first_rebound_above_critical_within_24h": {
+        "time": "2026-08-04T11:49:00+00:00",
+        "level_pct": 15.1,
+        "hours_after_crossing": 3.867,
+        "pump_on": true
+      }
+    },
+    {
+      "crossing_time": "2026-08-05T18:39:00+00:00",
+      "deadline_time": "2026-08-05T12:39:00+00:00",
+      "deadline_issue_time_in_scored_window": true,
+      "scoring_eligible": true,
+      "deadline_issue_features": {
+        "issue_time": "2026-08-05T12:30:00+00:00",
+        "level_pct": 51.7,
+        "level_12h_before_pct": 22.0,
+        "level_24h_before_pct": 17.3,
+        "delta_1h_pp": 2.8000000000000043,
+        "delta_3h_pp": 8.850000000000009,
+        "delta_6h_pp": -11.199999999999996,
+        "delta_24h_pp": 34.400000000000006,
+        "net_rate_1h_pph": 2.8000000000000043,
+        "net_rate_6h_pph": -1.866666666666666,
+        "pump_on_at_issue": true,
+        "pump_frac_1h": 1.0,
+        "pump_frac_6h": 1.0,
+        "pump_no_flow_now": false,
+        "diagnosis": "normal",
+        "valid_frac_1h": 0.9833333333333334,
+        "quality_eligible": true,
+        "risk_score": 0.0001299292088447187,
+        "risk_score_at_or_above_threshold": false
+      },
+      "paths": {
+        "forecast_eta": {
+          "first_alert_time": null,
+          "lead_hours": null,
+          "outcome": "no_warning",
+          "hours_from_deadline_to_first_alert": null,
+          "first_alert_features": null
+        },
+        "pump_no_flow": {
+          "first_alert_time": null,
+          "lead_hours": null,
+          "outcome": "no_warning",
+          "hours_from_deadline_to_first_alert": null,
+          "first_alert_features": null
+        },
+        "direct_crossing_risk": {
+          "first_alert_time": "2026-08-04T16:00:00+00:00",
+          "lead_hours": 26.65,
+          "outcome": "timely",
+          "hours_from_deadline_to_first_alert": -20.65,
+          "first_alert_features": {
+            "issue_time": "2026-08-04T16:00:00+00:00",
+            "level_pct": 28.6,
+            "level_12h_before_pct": 62.5,
+            "level_24h_before_pct": 83.3,
+            "delta_1h_pp": 0.5500000000000043,
+            "delta_3h_pp": 11.0,
+            "delta_6h_pp": 16.900000000000002,
+            "delta_24h_pp": -54.699999999999996,
+            "net_rate_1h_pph": 0.5500000000000043,
+            "net_rate_6h_pph": 2.816666666666667,
+            "pump_on_at_issue": true,
+            "pump_frac_1h": 1.0,
+            "pump_frac_6h": 1.0,
+            "pump_no_flow_now": true,
+            "diagnosis": "pump_no_flow",
+            "valid_frac_1h": 1.0,
+            "quality_eligible": true,
+            "risk_score": 0.9528031201936066,
+            "risk_score_at_or_above_threshold": true
+          }
+        }
+      },
+      "observed_level_at_crossing_pct": 14.5,
+      "pump_on_at_crossing": true,
+      "first_rebound_above_critical_within_24h": {
+        "time": "2026-08-05T18:40:00+00:00",
+        "level_pct": 15.5,
+        "hours_after_crossing": 0.017,
+        "pump_on": true
+      }
+    },
+    {
+      "crossing_time": "2026-08-06T18:25:00+00:00",
+      "deadline_time": "2026-08-06T12:25:00+00:00",
+      "deadline_issue_time_in_scored_window": true,
+      "scoring_eligible": true,
+      "deadline_issue_features": {
+        "issue_time": "2026-08-06T12:15:00+00:00",
+        "level_pct": 73.5,
+        "level_12h_before_pct": 17.3,
+        "level_24h_before_pct": 49.7,
+        "delta_1h_pp": 7.400000000000006,
+        "delta_3h_pp": 27.200000000000003,
+        "delta_6h_pp": -0.5999999999999943,
+        "delta_24h_pp": 23.799999999999997,
+        "net_rate_1h_pph": 7.400000000000006,
+        "net_rate_6h_pph": -0.09999999999999905,
+        "pump_on_at_issue": true,
+        "pump_frac_1h": 1.0,
+        "pump_frac_6h": 1.0,
+        "pump_no_flow_now": false,
+        "diagnosis": "normal",
+        "valid_frac_1h": 1.0,
+        "quality_eligible": true,
+        "risk_score": 7.782689331887164e-06,
+        "risk_score_at_or_above_threshold": false
+      },
+      "paths": {
+        "forecast_eta": {
+          "first_alert_time": null,
+          "lead_hours": null,
+          "outcome": "no_warning",
+          "hours_from_deadline_to_first_alert": null,
+          "first_alert_features": null
+        },
+        "pump_no_flow": {
+          "first_alert_time": null,
+          "lead_hours": null,
+          "outcome": "no_warning",
+          "hours_from_deadline_to_first_alert": null,
+          "first_alert_features": null
+        },
+        "direct_crossing_risk": {
+          "first_alert_time": "2026-08-06T18:00:00+00:00",
+          "lead_hours": 0.42,
+          "outcome": "late",
+          "hours_from_deadline_to_first_alert": 5.58,
+          "first_alert_features": {
+            "issue_time": "2026-08-06T18:00:00+00:00",
+            "level_pct": 31.0,
+            "level_12h_before_pct": 75.5,
+            "level_24h_before_pct": 33.9,
+            "delta_1h_pp": -30.1,
+            "delta_3h_pp": -57.0,
+            "delta_6h_pp": -41.5,
+            "delta_24h_pp": -2.8999999999999986,
+            "net_rate_1h_pph": -30.1,
+            "net_rate_6h_pph": -6.916666666666667,
+            "pump_on_at_issue": true,
+            "pump_frac_1h": 0.16666666666666644,
+            "pump_frac_6h": 0.39166666666666666,
+            "pump_no_flow_now": true,
+            "diagnosis": "pump_no_flow",
+            "valid_frac_1h": 1.0,
+            "quality_eligible": true,
+            "risk_score": 0.949634562931629,
+            "risk_score_at_or_above_threshold": true
+          }
+        }
+      },
+      "observed_level_at_crossing_pct": 14.7,
+      "pump_on_at_crossing": false,
+      "first_rebound_above_critical_within_24h": {
+        "time": "2026-08-06T23:37:00+00:00",
+        "level_pct": 15.4,
+        "hours_after_crossing": 5.2,
+        "pump_on": true
+      }
+    },
+    {
+      "crossing_time": "2026-08-07T16:50:00+00:00",
+      "deadline_time": "2026-08-07T10:50:00+00:00",
+      "deadline_issue_time_in_scored_window": true,
+      "scoring_eligible": true,
+      "deadline_issue_features": {
+        "issue_time": "2026-08-07T10:45:00+00:00",
+        "level_pct": 27.3,
+        "level_12h_before_pct": 5.7,
+        "level_24h_before_pct": 61.9,
+        "delta_1h_pp": 2.900000000000002,
+        "delta_3h_pp": -5.400000000000002,
+        "delta_6h_pp": -51.400000000000006,
+        "delta_24h_pp": -34.599999999999994,
+        "net_rate_1h_pph": 2.900000000000002,
+        "net_rate_6h_pph": -8.566666666666668,
+        "pump_on_at_issue": true,
+        "pump_frac_1h": 1.0,
+        "pump_frac_6h": 1.0,
+        "pump_no_flow_now": false,
+        "diagnosis": "normal",
+        "valid_frac_1h": 1.0,
+        "quality_eligible": true,
+        "risk_score": 0.0014094359854678231,
+        "risk_score_at_or_above_threshold": false
+      },
+      "paths": {
+        "forecast_eta": {
+          "first_alert_time": "2026-08-07T13:45:00+00:00",
+          "lead_hours": 3.08,
+          "outcome": "late",
+          "hours_from_deadline_to_first_alert": 2.92,
+          "first_alert_features": {
+            "issue_time": "2026-08-07T13:45:00+00:00",
+            "level_pct": 25.7,
+            "level_12h_before_pct": 43.7,
+            "level_24h_before_pct": 84.3,
+            "delta_1h_pp": -1.1999999999999993,
+            "delta_3h_pp": -1.6000000000000014,
+            "delta_6h_pp": -7.0000000000000036,
+            "delta_24h_pp": -58.599999999999994,
+            "net_rate_1h_pph": -1.1999999999999993,
+            "net_rate_6h_pph": -1.1666666666666672,
+            "pump_on_at_issue": true,
+            "pump_frac_1h": 1.0,
+            "pump_frac_6h": 1.0,
+            "pump_no_flow_now": true,
+            "diagnosis": "pump_no_flow",
+            "valid_frac_1h": 1.0,
+            "quality_eligible": true,
+            "risk_score": 0.8787543828087361,
+            "risk_score_at_or_above_threshold": false
+          }
+        },
+        "pump_no_flow": {
+          "first_alert_time": null,
+          "lead_hours": null,
+          "outcome": "no_warning",
+          "hours_from_deadline_to_first_alert": null,
+          "first_alert_features": null
+        },
+        "direct_crossing_risk": {
+          "first_alert_time": "2026-08-06T18:00:00+00:00",
+          "lead_hours": 22.83,
+          "outcome": "timely",
+          "hours_from_deadline_to_first_alert": -16.83,
+          "first_alert_features": {
+            "issue_time": "2026-08-06T18:00:00+00:00",
+            "level_pct": 31.0,
+            "level_12h_before_pct": 75.5,
+            "level_24h_before_pct": 33.9,
+            "delta_1h_pp": -30.1,
+            "delta_3h_pp": -57.0,
+            "delta_6h_pp": -41.5,
+            "delta_24h_pp": -2.8999999999999986,
+            "net_rate_1h_pph": -30.1,
+            "net_rate_6h_pph": -6.916666666666667,
+            "pump_on_at_issue": true,
+            "pump_frac_1h": 0.16666666666666644,
+            "pump_frac_6h": 0.39166666666666666,
+            "pump_no_flow_now": true,
+            "diagnosis": "pump_no_flow",
+            "valid_frac_1h": 1.0,
+            "quality_eligible": true,
+            "risk_score": 0.949634562931629,
+            "risk_score_at_or_above_threshold": true
+          }
+        }
+      },
+      "observed_level_at_crossing_pct": 13.3,
+      "pump_on_at_crossing": true,
+      "first_rebound_above_critical_within_24h": {
+        "time": "2026-08-07T22:52:00+00:00",
+        "level_pct": 15.2,
+        "hours_after_crossing": 6.033,
+        "pump_on": true
+      }
+    },
+    {
+      "crossing_time": "2026-08-08T16:54:00+00:00",
+      "deadline_time": "2026-08-08T10:54:00+00:00",
+      "deadline_issue_time_in_scored_window": true,
+      "scoring_eligible": true,
+      "deadline_issue_features": {
+        "issue_time": "2026-08-08T10:45:00+00:00",
+        "level_pct": 32.7,
+        "level_12h_before_pct": 13.3,
+        "level_24h_before_pct": 27.3,
+        "delta_1h_pp": 3.5000000000000036,
+        "delta_3h_pp": -6.0,
+        "delta_6h_pp": -50.89999999999999,
+        "delta_24h_pp": 5.400000000000002,
+        "net_rate_1h_pph": 3.5000000000000036,
+        "net_rate_6h_pph": -8.483333333333333,
+        "pump_on_at_issue": true,
+        "pump_frac_1h": 1.0,
+        "pump_frac_6h": 1.0,
+        "pump_no_flow_now": false,
+        "diagnosis": "normal",
+        "valid_frac_1h": 0.9833333333333334,
+        "quality_eligible": true,
+        "risk_score": 0.0009194602438392193,
+        "risk_score_at_or_above_threshold": false
+      },
+      "paths": {
+        "forecast_eta": {
+          "first_alert_time": "2026-08-07T13:45:00+00:00",
+          "lead_hours": 27.15,
+          "outcome": "timely",
+          "hours_from_deadline_to_first_alert": -21.15,
+          "first_alert_features": {
+            "issue_time": "2026-08-07T13:45:00+00:00",
+            "level_pct": 25.7,
+            "level_12h_before_pct": 43.7,
+            "level_24h_before_pct": 84.3,
+            "delta_1h_pp": -1.1999999999999993,
+            "delta_3h_pp": -1.6000000000000014,
+            "delta_6h_pp": -7.0000000000000036,
+            "delta_24h_pp": -58.599999999999994,
+            "net_rate_1h_pph": -1.1999999999999993,
+            "net_rate_6h_pph": -1.1666666666666672,
+            "pump_on_at_issue": true,
+            "pump_frac_1h": 1.0,
+            "pump_frac_6h": 1.0,
+            "pump_no_flow_now": true,
+            "diagnosis": "pump_no_flow",
+            "valid_frac_1h": 1.0,
+            "quality_eligible": true,
+            "risk_score": 0.8787543828087361,
+            "risk_score_at_or_above_threshold": false
+          }
+        },
+        "pump_no_flow": {
+          "first_alert_time": null,
+          "lead_hours": null,
+          "outcome": "no_warning",
+          "hours_from_deadline_to_first_alert": null,
+          "first_alert_features": null
+        },
+        "direct_crossing_risk": {
+          "first_alert_time": "2026-08-06T18:00:00+00:00",
+          "lead_hours": 46.9,
+          "outcome": "timely",
+          "hours_from_deadline_to_first_alert": -40.9,
+          "first_alert_features": {
+            "issue_time": "2026-08-06T18:00:00+00:00",
+            "level_pct": 31.0,
+            "level_12h_before_pct": 75.5,
+            "level_24h_before_pct": 33.9,
+            "delta_1h_pp": -30.1,
+            "delta_3h_pp": -57.0,
+            "delta_6h_pp": -41.5,
+            "delta_24h_pp": -2.8999999999999986,
+            "net_rate_1h_pph": -30.1,
+            "net_rate_6h_pph": -6.916666666666667,
+            "pump_on_at_issue": true,
+            "pump_frac_1h": 0.16666666666666644,
+            "pump_frac_6h": 0.39166666666666666,
+            "pump_no_flow_now": true,
+            "diagnosis": "pump_no_flow",
+            "valid_frac_1h": 1.0,
+            "quality_eligible": true,
+            "risk_score": 0.949634562931629,
+            "risk_score_at_or_above_threshold": true
+          }
+        }
+      },
+      "observed_level_at_crossing_pct": 15.0,
+      "pump_on_at_crossing": true,
+      "first_rebound_above_critical_within_24h": {
+        "time": "2026-08-08T16:56:00+00:00",
+        "level_pct": 15.1,
+        "hours_after_crossing": 0.033,
+        "pump_on": true
+      }
+    },
+    {
+      "crossing_time": "2026-08-09T20:18:00+00:00",
+      "deadline_time": "2026-08-09T14:18:00+00:00",
+      "deadline_issue_time_in_scored_window": false,
+      "scoring_eligible": true,
+      "deadline_issue_features": {
+        "issue_time": "2026-08-09T14:15:00+00:00",
+        "level_pct": 71.3,
+        "level_12h_before_pct": 39.9,
+        "level_24h_before_pct": 24.7,
+        "delta_1h_pp": 2.700000000000003,
+        "delta_3h_pp": -0.75,
+        "delta_6h_pp": 17.599999999999994,
+        "delta_24h_pp": 46.599999999999994,
+        "net_rate_1h_pph": 2.700000000000003,
+        "net_rate_6h_pph": 2.9333333333333322,
+        "pump_on_at_issue": true,
+        "pump_frac_1h": 1.0,
+        "pump_frac_6h": 1.0,
+        "pump_no_flow_now": false,
+        "diagnosis": "normal",
+        "valid_frac_1h": 1.0,
+        "quality_eligible": true,
+        "risk_score": 2.4614569538756514e-05,
+        "risk_score_at_or_above_threshold": false
+      },
+      "paths": {
+        "forecast_eta": {
+          "first_alert_time": null,
+          "lead_hours": null,
+          "outcome": "no_warning",
+          "hours_from_deadline_to_first_alert": null,
+          "first_alert_features": null
+        },
+        "pump_no_flow": {
+          "first_alert_time": null,
+          "lead_hours": null,
+          "outcome": "no_warning",
+          "hours_from_deadline_to_first_alert": null,
+          "first_alert_features": null
+        },
+        "direct_crossing_risk": {
+          "first_alert_time": "2026-08-08T17:00:00+00:00",
+          "lead_hours": 27.3,
+          "outcome": "timely",
+          "hours_from_deadline_to_first_alert": -21.3,
+          "first_alert_features": {
+            "issue_time": "2026-08-08T17:00:00+00:00",
+            "level_pct": 15.4,
+            "level_12h_before_pct": 87.1,
+            "level_24h_before_pct": 9.3,
+            "delta_1h_pp": -13.499999999999998,
+            "delta_3h_pp": -10.4,
+            "delta_6h_pp": -17.700000000000003,
+            "delta_24h_pp": 6.1,
+            "net_rate_1h_pph": -13.499999999999998,
+            "net_rate_6h_pph": -2.9500000000000006,
+            "pump_on_at_issue": true,
+            "pump_frac_1h": 1.0,
+            "pump_frac_6h": 1.0,
+            "pump_no_flow_now": true,
+            "diagnosis": "pump_no_flow",
+            "valid_frac_1h": 1.0,
+            "quality_eligible": true,
+            "risk_score": 0.9207058548787067,
+            "risk_score_at_or_above_threshold": true
+          }
+        }
+      },
+      "observed_level_at_crossing_pct": 14.9,
+      "pump_on_at_crossing": true,
+      "first_rebound_above_critical_within_24h": {
+        "time": "2026-08-09T20:20:00+00:00",
+        "level_pct": 15.1,
+        "hours_after_crossing": 0.033,
+        "pump_on": true
+      }
+    }
+  ],
+  "high_demand_recovery_controls": {
+    "selection": "Within this same scored seed, select low-level (15,35%] issue times with no critical crossing in the next 24h, a >=5pp rise and pump activity in that horizon. Group overlapping times using a >6h gap and retain the lowest-level time per group.",
+    "episodes": [
+      {
+        "time": "2026-07-15T00:30:00+00:00",
+        "level_pct": 16.8,
+        "delta_1h_pp": 11.8,
+        "delta_3h_pp": 16.7,
+        "delta_6h_pp": -12.599999999999998,
+        "delta_24h_pp": -14.7,
+        "pump_frac_1h": 1.0,
+        "risk_score": 0.042541987112281104,
+        "risk_score_at_or_above_threshold": false,
+        "minimum_level_next_24h_pct": 20.7,
+        "maximum_level_next_24h_pct": 76.6,
+        "level_rise_next_24h_pp": 59.8,
+        "pump_active_next_24h": true
+      },
+      {
+        "time": "2026-07-23T00:15:00+00:00",
+        "level_pct": 18.1,
+        "delta_1h_pp": 13.600000000000001,
+        "delta_3h_pp": 17.900000000000002,
+        "delta_6h_pp": 18.1,
+        "delta_24h_pp": 4.100000000000001,
+        "pump_frac_1h": 1.0,
+        "risk_score": 0.12847831764451076,
+        "risk_score_at_or_above_threshold": false,
+        "minimum_level_next_24h_pct": 22.1,
+        "maximum_level_next_24h_pct": 82.5,
+        "level_rise_next_24h_pp": 64.4,
+        "pump_active_next_24h": true
+      },
+      {
+        "time": "2026-07-28T00:00:00+00:00",
+        "level_pct": 16.3,
+        "delta_1h_pp": 13.600000000000001,
+        "delta_3h_pp": 16.2,
+        "delta_6h_pp": 12.4,
+        "delta_24h_pp": -29.400000000000002,
+        "pump_frac_1h": 1.0,
+        "risk_score": 0.08340178347341123,
+        "risk_score_at_or_above_threshold": false,
+        "minimum_level_next_24h_pct": 19.5,
+        "maximum_level_next_24h_pct": 88.4,
+        "level_rise_next_24h_pp": 72.10000000000001,
+        "pump_active_next_24h": true
+      }
+    ]
+  },
+  "interpretation": {
+    "deadline_signal": "For all nine in-window risk misses, the frozen model score was below threshold and data-quality eligibility was true. The 3h level change was positive in all nine; 1h, 6h, and 24h changes were positive in 8/9 each. The pump was active at eight deadlines. The model was not being suppressed by sensor quality.",
+    "late_warnings": "Five misses received their first direct-risk alert only 4.5-5.83h after the six-hour deadline. At those first-alert times, 1h changes were -13.8 to -32.9 pp and 6h changes were -6.8 to -61.7 pp.",
+    "no_warning": "Four eligible crossings had no direct-risk alert before crossing; all four deadline scores were below threshold (0.0021-0.0471) with valid data quality.",
+    "feature_scope": "The frozen candidate already uses 1h, 3h, and 6h net level changes and 1h/6h rates. A 24h net change is absent, but its values overlap between warning and miss cases and are not consistently negative at missed deadlines. No new candidate or threshold change is justified by this diagnostic alone.",
+    "ambiguity": "Three same-seed non-crossing recovery controls reached 16.3-18.1% and rose by at least 5 pp within 24h, with pump activity; their risk scores were 0.043-0.128. The small set and mixed level-change signals do not establish a robust distinguishing feature. This supports an ambiguity in available early signals, not a causal claim."
+  },
+  "source_hashes": {
+    "frozen_protocol_sha256": "e980554f08b389181646bdb49f8dfa59b0f79a8b2261e60ebc8c6fbba2c7ec98",
+    "frozen_results_sha256": "2cba4312291b6199e592932a433912562187f251784365e923d0019c4dcb177e",
+    "diagnostic_evaluator_sha256": "7357120ce3ac705945b209f33d359c80b26d3fcea0f7bda306fc820661f72664"
+  }
+}

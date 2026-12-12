@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import json
 import logging
 import math
@@ -7,6 +8,7 @@ import os
 import subprocess
 import sys
 from collections.abc import Mapping
+from dataclasses import asdict
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
@@ -33,6 +35,14 @@ logger = logging.getLogger(__name__)
 _DAILY_CHECK_METRIC = "mae_6h_daily_check"
 
 
+def _sha256_file(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
 def _as_utc_datetime(value: datetime | pd.Timestamp) -> datetime:
     timestamp = pd.Timestamp(value)
     if pd.isna(timestamp):
@@ -52,7 +62,7 @@ def _load_params(path: str | Path) -> Mapping[str, Any]:
     return params
 
 
-def _load_served_model(version: str) -> tuple[ForecastBundle, float]:
+def _load_served_model(version: str) -> tuple[ForecastBundle, float, str]:
     import mlflow
     from mlflow import MlflowClient
 
@@ -66,7 +76,36 @@ def _load_served_model(version: str) -> tuple[ForecastBundle, float]:
     bundle_path = mlflow.artifacts.download_artifacts(
         artifact_uri=f"models:/wlm-forecast-6h/{version}"
     )
-    return ForecastBundle.load(bundle_path), float(reference_mae)
+    bundle_dir = Path(bundle_path)
+    bundle = ForecastBundle.load(bundle_dir)
+    bundle.version = str(version)
+    reference_manifest = (bundle.metadata or {}).get("reference_manifest")
+    if reference_manifest is not None:
+        if not isinstance(reference_manifest, Mapping):
+            raise ValueError("Bundle reference_manifest must be a mapping.")
+        reference_path = bundle_dir / "reference_features.parquet"
+        expected_hash = reference_manifest.get("sha256")
+        if (
+            bundle.reference_features is None
+            or not isinstance(expected_hash, str)
+            or _sha256_file(reference_path) != expected_hash
+        ):
+            raise ValueError("Bundle reference features do not match their manifest hash.")
+        expected_rows = reference_manifest.get("rows")
+        if expected_rows != len(bundle.reference_features):
+            raise ValueError("Bundle reference feature row count does not match its manifest.")
+        expected_schema = reference_manifest.get("feature_schema")
+        if expected_schema != list(bundle.reference_features.columns):
+            raise ValueError("Bundle reference feature schema does not match its manifest.")
+        expected_schema_hash = reference_manifest.get("feature_schema_sha256")
+        actual_schema_hash = hashlib.sha256(
+            json.dumps(list(bundle.reference_features.columns), separators=(",", ":")).encode(
+                "utf-8"
+            )
+        ).hexdigest()
+        if expected_schema_hash != actual_schema_hash:
+            raise ValueError("Bundle reference feature schema hash does not match its manifest.")
+    return bundle, float(reference_mae), _sha256_file(bundle_dir / "model.joblib")
 
 
 def _current_drift_features(
@@ -116,6 +155,7 @@ def _analyze_drift(
     device_id: str,
     as_of: datetime,
     bundle: ForecastBundle,
+    model_sha256: str | None = None,
     window_days: int,
     min_rows: int,
 ) -> DriftResult | None:
@@ -152,11 +192,45 @@ def _analyze_drift(
     report_dir = Path(os.environ.get("EVIDENTLY_REPORT_DIR", "/data/snapshots/evidently"))
     report_path = report_dir / f"drift_{pd.Timestamp(as_of):%Y%m%dT%H%M%SZ}.html"
     try:
-        return run_data_drift(
+        drift = run_data_drift(
             current.loc[:, list(DRIFT_FEATURES)],
             reference.loc[:, list(DRIFT_FEATURES)],
             report_path=report_path,
         )
+        reference_manifest = (bundle.metadata or {}).get("reference_manifest")
+        if reference_manifest is not None and not isinstance(reference_manifest, Mapping):
+            raise ValueError("Bundle reference_manifest must be a mapping.")
+        comparison_end = pd.Timestamp(_as_utc_datetime(as_of))
+        report_data = {
+            "model": {
+                "name": bundle.model_name,
+                "version": bundle.version,
+                "sha256": model_sha256,
+            },
+            "reference": {
+                "manifest": dict(reference_manifest) if reference_manifest is not None else None,
+                "rows": len(reference),
+                "features": list(DRIFT_FEATURES),
+            },
+            "comparison": {
+                "start_exclusive": (comparison_end - pd.Timedelta(days=window_days)).isoformat(),
+                "end_inclusive": comparison_end.isoformat(),
+                "window_days": window_days,
+                "rows": len(current),
+            },
+            "result": {
+                "drift_share": drift.drift_share,
+                "n_drifted": drift.n_drifted,
+                "n_tested": drift.n_tested,
+                "feature_results": [asdict(item) for item in drift.feature_results],
+            },
+            "html_report": report_path.name,
+        }
+        report_path.with_suffix(".json").write_text(
+            json.dumps(report_data, indent=2, allow_nan=False) + "\n",
+            encoding="utf-8",
+        )
+        return drift
     except (OSError, ValueError) as exc:
         logger.warning("Evidently drift analysis failed for %s: %s", device_id, exc)
         return None
@@ -421,7 +495,7 @@ def _evaluate_daily_policy(
     ):
         return
 
-    bundle, reference_mae = _load_served_model(current.model_version)
+    bundle, reference_mae, model_sha256 = _load_served_model(current.model_version)
     if not math.isfinite(reference_mae) or reference_mae <= 0:
         raise ValueError(f"Serving model v{current.model_version} has invalid val_mae.")
     monitoring = params.get("monitoring", {})
@@ -436,6 +510,7 @@ def _evaluate_daily_policy(
         device_id=device_id,
         as_of=as_of,
         bundle=bundle,
+        model_sha256=model_sha256,
         window_days=drift_window_days,
         min_rows=drift_min_rows,
     )

@@ -1,0 +1,62 @@
+{
+  "development_only": true,
+  "grouping": "UTC forecast issue day; no pump-cycle grouping",
+  "signed_error_convention": "prediction minus actual; positive means overprediction",
+  "original_worker_run_id": "773b923f9cdb48f8b93ca3d6606615bb",
+  "replay_worker_run_id": "7f671445fb5a4be6a0158f03c50b2b33",
+  "matched_origins": 192,
+  "overall": {
+    "incumbent_mae_pp": 14.751007158662125,
+    "candidate_mae_pp": 17.076741912669032,
+    "candidate_minus_incumbent_mae_pp": 2.3257347540069073,
+    "incumbent_signed_bias_pp": 2.84792672558998,
+    "candidate_signed_bias_pp": -2.34301672169493,
+    "contribution_sum_matches_overall_loss": true
+  },
+  "reproduction_check": {
+    "snapshot_sha256_matches_original": true,
+    "candidate_bundle_sha256_matches_original": true,
+    "incumbent_bundle_sha256_matches_original": true,
+    "holdout_metrics_match_original": true,
+    "per_origin_reproduction_verified": true,
+    "original_candidate_bundle_sha256": "794efecf56c4058cc121d7cefb448b149da5dad578ee138ba357358aabef7e8d",
+    "replay_candidate_bundle_sha256": "794efecf56c4058cc121d7cefb448b149da5dad578ee138ba357358aabef7e8d",
+    "original_snapshot_sha256": "1ebc2110aef09d252733b237de51adff31ef4a623898b9c450e7ab1f67dec665",
+    "replay_snapshot_sha256": "1ebc2110aef09d252733b237de51adff31ef4a623898b9c450e7ab1f67dec665"
+  },
+  "by_utc_issue_day": [
+    {
+      "utc_issue_day": "2026-09-30",
+      "forecast_origins": 23,
+      "incumbent_mae_pp": 12.869085999675987,
+      "candidate_mae_pp": 15.831488841319578,
+      "candidate_minus_incumbent_mae_pp": 2.9624028416435912,
+      "contribution_to_overall_mae_loss_pp": 0.3548711737385552,
+      "share_of_overall_mae_loss_pct": 15.258454263847717,
+      "incumbent_signed_bias_pp": 12.869085999675987,
+      "candidate_signed_bias_pp": 15.831488841319578
+    },
+    {
+      "utc_issue_day": "2026-10-01",
+      "forecast_origins": 96,
+      "incumbent_mae_pp": 12.656793231163595,
+      "candidate_mae_pp": 16.39521992438131,
+      "candidate_minus_incumbent_mae_pp": 3.738426693217713,
+      "contribution_to_overall_mae_loss_pp": 1.8692133466088565,
+      "share_of_overall_mae_loss_pct": 80.37087390935145,
+      "incumbent_signed_bias_pp": 1.072666073108414,
+      "candidate_signed_bias_pp": -8.60438852053566
+    },
+    {
+      "utc_issue_day": "2026-10-02",
+      "forecast_origins": 73,
+      "incumbent_mae_pp": 18.097975976422944,
+      "candidate_mae_pp": 18.36533001563695,
+      "candidate_minus_incumbent_mae_pp": 0.26735403921400547,
+      "contribution_to_overall_mae_loss_pp": 0.10165023365949166,
+      "share_of_overall_mae_loss_pct": 4.370671826800665,
+      "incumbent_signed_bias_pp": 2.0251645246893255,
+      "candidate_signed_bias_pp": 0.1649019733650203
+    }
+  ]
+}

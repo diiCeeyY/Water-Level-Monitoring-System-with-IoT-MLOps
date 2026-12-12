@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "commit": "8c5d9b98bb06e7b55e6165da3bb22341c887a905",
+  "fresh_git_clone": true,
+  "image_build_succeeded": true,
+  "started_at_utc": "2026-12-09T22:32:34.7349954Z",
+  "completed_at_utc": "2026-12-09T22:35:52.1933550Z",
+  "elapsed_seconds": 197.5,
+  "time_limit_seconds": 600,
+  "compose_exit_code": 0,
+  "liveness_http_status": 200,
+  "ready_http_status": 200,
+  "ready_status": "ready",
+  "forecast_http_status": 200,
+  "forecast_valid": true,
+  "forecast_horizons_h": [
+    6,
+    24
+  ],
+  "registered_model_count": 3,
+  "measurement_count": 129159,
+  "bootstrap_status": "complete",
+  "test_setup": "Fresh clone with test-only .env and generated, ignored Mosquitto password file."
+}
