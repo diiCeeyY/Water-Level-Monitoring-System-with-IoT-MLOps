@@ -627,6 +627,16 @@ décision possible sur des mesures différentes du témoin. Dans les sept
 autres cas, aucun avertissement en réaction au changement ne respectait
 le préavis pour le premier franchissement. [Variante rejetée](../reports/success/shift_deadlines/README.md).
 
+### Prévision à 24 h avec calendrier local
+
+Sur 16 simulations indépendantes en régime normal, la MAE globale passe de
+12,37 à 10,57 points. Pour les 2 467 observations dont le niveau initial est
+inférieur à 40 %, la règle conserve exactement la prévision existante.
+Le biais hebdomadaire respecte la limite de ±3 points pendant 36 semaines
+sur 48, contre 35 pour le modèle actuel. Lors de la réplication, ce taux
+recule de 19/24 à 17/24. Le candidat reste hors production.
+Voir [les résultats détaillés](../reports/success/level_ablation/calendar/README.md).
+
 ### Hausse brutale de consommation
 
 Sur deux séries indépendantes de simulations, la règle expérimentale fondée

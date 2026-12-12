@@ -1,0 +1,130 @@
+{
+  "stages": {
+    "fit": [
+      "2035-01-01",
+      881000,
+      24
+    ],
+    "calibration": [
+      "2035-04-01",
+      882000,
+      6
+    ],
+    "evaluation": [
+      "2035-07-01",
+      883000,
+      8
+    ],
+    "replication": [
+      "2035-10-01",
+      884000,
+      8
+    ]
+  },
+  "features": [
+    "level",
+    "pump_frac_now",
+    "pump_frac_1h",
+    "outflow_lph_1h",
+    "outflow_lph_6h",
+    "local_sin",
+    "local_cos",
+    "weekend",
+    "next_weekend"
+  ],
+  "hashes": {
+    "scripts/study_calendar_level.py": "c8ef501595186c53330f13235ddda0cd9ec14b52ce41256de1d3dec2fbb4bacd",
+    "scripts/prepare_level_study.py": "7e673da9d0ea254bd8f023534843975e15b3f474deaae76cc2885e3627c83f6c",
+    "scripts/study_level_ablation.py": "5984a7c4a255cb616f679356c54f5891104b1f848a05aeb676ff1ec4970e9723",
+    "scripts/evaluate_crossing_risk_followup.py": "0276a3ea2b30b54c54a73242cce3dcacd37b092649033a8863b66d4e430e9cfe",
+    "src/wlm/features/forecasting.py": "8bf9591c44ca39edb7273cea345a2eea76016278650b22710edbbb459e8d2486",
+    "src/wlm/features/grid.py": "3e210967a09f2fd0f7a07fb84b30884c5dd1236e3e530f2679c011c53b2f6243",
+    "src/wlm/data/generator.py": "0024180b9a8f7a2b58e9bdafb8bb555cde4c22db38d0b4edea92f2bab4f086f3",
+    "params.yaml": "e41e924074d26eac788bbe3ad9c6b2f79931a2fb14a4d3f06a7cb56f6a969931",
+    "config/tank.yaml": "a3e7e466bb80a8f2fd259f9d17bd6ceffe3545d18a27722881aa88c25112caee",
+    "reports/success/level_ablation/calendar/models.json.gz": "1caab97ef8ae1a904faef19d4ff3f87cc6f2c940884e83157e64590f0f2412a0",
+    "models/serving_cache/wlm-forecast-24h/model.joblib": "d32e40694fda215bc281765ecbfcd5e68f557924834dd68a07e4dccbb2d5c5a0",
+    "models/serving_cache/wlm-forecast-24h/profile.json": "003a5c6adbe8895ba04b96084323d19b733848d4f8f255312e5187c968ab1d07",
+    "models/serving_cache/wlm-forecast-24h/feature_list.json": "b0f53798648b56989a59c0be7fd3ab2cf4813b011c325160538004b91508f335"
+  },
+  "trials": [
+    {
+      "weight": 0.0,
+      "n": 12096,
+      "mae": 11.199129923255434,
+      "bias": 0.10691960474521067,
+      "low_count": 863,
+      "low_mae": 10.943522291941948,
+      "weeks": 18,
+      "bias_pass": 15,
+      "worst_bias": 3.766516563193875,
+      "beats_naive": 17,
+      "beats_incumbent": 18,
+      "low_pass": 18,
+      "passes": 15
+    },
+    {
+      "weight": 0.25,
+      "n": 12096,
+      "mae": 11.286683119719441,
+      "bias": 0.2065278509139751,
+      "low_count": 863,
+      "low_mae": 10.943522291941948,
+      "weeks": 18,
+      "bias_pass": 14,
+      "worst_bias": 3.7685774130663794,
+      "beats_naive": 17,
+      "beats_incumbent": 17,
+      "low_pass": 18,
+      "passes": 13
+    },
+    {
+      "weight": 0.5,
+      "n": 12096,
+      "mae": 11.425766542923558,
+      "bias": 0.3061360970827392,
+      "low_count": 863,
+      "low_mae": 10.943522291941948,
+      "weeks": 18,
+      "bias_pass": 14,
+      "worst_bias": 3.7706382629388835,
+      "beats_naive": 17,
+      "beats_incumbent": 17,
+      "low_pass": 18,
+      "passes": 13
+    },
+    {
+      "weight": 0.75,
+      "n": 12096,
+      "mae": 11.597278006003865,
+      "bias": 0.4057443432515034,
+      "low_count": 863,
+      "low_mae": 10.943522291941948,
+      "weeks": 18,
+      "bias_pass": 13,
+      "worst_bias": 3.793427936303565,
+      "beats_naive": 17,
+      "beats_incumbent": 16,
+      "low_pass": 18,
+      "passes": 11
+    },
+    {
+      "weight": 1.0,
+      "n": 12096,
+      "mae": 11.793327716397938,
+      "bias": 0.5053525894202677,
+      "low_count": 863,
+      "low_mae": 10.943522291941948,
+      "weeks": 18,
+      "bias_pass": 13,
+      "worst_bias": 3.980186225883421,
+      "beats_naive": 17,
+      "beats_incumbent": 14,
+      "low_pass": 18,
+      "passes": 10
+    }
+  ],
+  "weight": 0.0,
+  "selection": "Most weeks within bias limit, then all gates, then lowest MAE and lowest L2 weight. Incumbent through 40%, linear ramp to 50%.",
+  "advance": "Every week in both later windows must meet absolute bias <=3 pp, beat naive and incumbent MAE, and preserve MAE when issue level <40%."
+}
