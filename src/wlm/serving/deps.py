@@ -107,7 +107,7 @@ def fetch_recent_telemetry(
                     "target_time": target_time,
                 },
             )
-        if len(df) >= 100:
+        if not df.empty:
             df["ts"] = pd.to_datetime(df["ts"], utc=True)
             return df
     except Exception as exc:
@@ -121,17 +121,9 @@ def fetch_recent_telemetry(
         dev_mask = raw["device_id"] == device_id
         time_mask = raw["ts"].le(target_time) & raw["ts"].ge(start_time)
         sub = raw[dev_mask & time_mask].sort_values("ts").reset_index(drop=True)
-        if not sub.empty:
-            return sub
-
-        # If window before target_time is empty, take the latest 8 days in the file
-        latest_t = raw["ts"].max()
-        alt_sub = (
-            raw[dev_mask & raw["ts"].ge(latest_t - pd.Timedelta(days=days))]
-            .sort_values("ts")
-            .reset_index(drop=True)
-        )
-        return alt_sub
+        # An empty window must stay empty. Substituting the file's latest
+        # readings could inject future observations into a historical request.
+        return sub
 
     return pd.DataFrame(
         columns=[

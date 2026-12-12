@@ -232,3 +232,92 @@ def test_blockage_uses_recent_raw_readings_in_api(api):
     assert response.status_code == 200
     assert response.json()["diagnosis"] == "sensor_blocked"
     assert response.json()["features"]["dist_std_1h"] > 0.1
+
+
+@pytest.mark.parametrize("fault", ["sensor_blocked", "sensor_frozen", "sensor_spike"])
+def test_forecast_confidence_uses_same_sensor_diagnosis_as_anomaly(api, fault):
+    client, telemetry = api
+    raw = telemetry["raw"]
+    recent = raw.index[-30:]
+    if fault == "sensor_blocked":
+        raw.loc[recent, "distance_cm"] = [4.0, 4.1] * 15
+        raw.loc[recent, "level_pct"] = 100.0
+        raw.loc[recent, "volume_l"] = 1178.0
+    elif fault == "sensor_frozen":
+        raw.loc[recent, "distance_cm"] = 30.0
+    else:
+        raw.loc[recent[-3], "distance_cm"] = 120.0
+    payload = {"device_id": "tank-01"}
+    anomaly = client.post("/v1/anomaly", json=payload)
+    forecast = client.post("/v1/forecast", json=payload)
+    assert anomaly.status_code == forecast.status_code == 200
+    assert anomaly.json()["diagnosis"] == fault
+    quality = forecast.json()["data_quality"]
+    assert quality["sensor_fault"] == fault
+    assert quality["low_confidence"] is True
+
+
+def test_explicit_as_of_excludes_future_rows_on_both_paths(api):
+    client, telemetry = api
+    raw = telemetry["raw"]
+    cutoff = raw.ts.iloc[-61].floor("15min")
+    payload = {"device_id": "tank-01", "as_of": cutoff.isoformat()}
+    for endpoint in ["/v1/forecast", "/v1/anomaly"]:
+        telemetry["raw"] = raw[raw.ts <= cutoff].copy()
+        expected = client.post(endpoint, json=payload)
+        telemetry["raw"] = raw.copy()
+        telemetry["raw"].loc[raw.ts > cutoff, "distance_cm"] = 4.0
+        actual = client.post(endpoint, json=payload)
+        assert expected.status_code == actual.status_code == 200
+        assert expected.json() == actual.json()
+
+
+def test_valid_fraction_reports_a_full_hour_and_latest_bucket_still_gates(api):
+    client, telemetry = api
+    raw = telemetry["raw"].iloc[1:].copy()
+    raw["ts"] += pd.Timedelta(minutes=1)
+    raw.loc[raw.index[-6:], "sensor_ok"] = False
+    telemetry["raw"] = raw
+    result = client.post("/v1/forecast", json={"device_id": "tank-01"})
+    assert result.status_code == 200
+    quality = result.json()["data_quality"]
+    assert quality["valid_frac_1h"] == pytest.approx(0.9)
+    assert quality["low_confidence"] is True
+
+
+def test_forecast_sensor_confidence_controls_predicted_warning(api, monkeypatch):
+    from wlm.alerts.rules import AlertPolicy, AlertSignal, evaluate_alerts
+
+    client, telemetry = api
+    raw = telemetry["raw"]
+    monkeypatch.setattr(_ConstantModel, "predict", lambda self, x: np.full(len(x), 10.0))
+    payload = {"device_id": "tank-01", "as_of": raw.ts.iloc[-1].isoformat()}
+    cutoff = raw.ts.iloc[-1].floor("15min")
+    policy = AlertPolicy.load()
+
+    def check_warning():
+        response = client.post("/v1/forecast", json=payload)
+        assert response.status_code == 200
+        data = response.json()
+        assert pd.Timestamp(data["as_of"]) == cutoff
+        levels = {f["horizon_h"]: f["pred_level_pct"] for f in data["forecasts"]}
+        eta = data["autonomy"]["forecast_eta_h"]
+        assert eta is not None
+        signal = AlertSignal(
+            device_id=data["device_id"],
+            level_pct=data["level_now_pct"],
+            volume_l=float(raw.loc[raw.ts == cutoff, "volume_l"].iloc[0]),
+            autonomy_profile_h=data["autonomy"]["profile_h"],
+            forecast_eta_h=eta,
+            forecast_6h_pct=levels[6],
+            forecast_24h_pct=levels[24],
+            low_confidence=data["data_quality"]["low_confidence"],
+            diagnoses=("normal",) * 3,
+        )
+        alerts = {item.alert_type for item in evaluate_alerts(signal, policy)}
+        return levels, eta, "LEVEL_LOW_PREDICTED" in alerts
+
+    levels, eta, warned = check_warning()
+    assert warned
+    raw.loc[raw.ts.between(cutoff - pd.Timedelta(minutes=29), cutoff), "distance_cm"] = 30.0
+    assert check_warning() == (levels, eta, False)

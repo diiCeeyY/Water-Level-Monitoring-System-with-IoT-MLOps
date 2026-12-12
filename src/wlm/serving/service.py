@@ -7,7 +7,7 @@ from datetime import datetime
 
 import pandas as pd
 
-from wlm.features.anomaly import build_anomaly_features
+from wlm.features.anomaly import build_anomaly_features, compute_raw_window_stats
 from wlm.features.forecasting import build_forecasting_features
 from wlm.features.grid import resample_to_grid
 from wlm.models.autonomy import compute_all_autonomy
@@ -36,6 +36,27 @@ class InferenceService:
         self.registry = registry_service or get_registry_service()
         self.settings = settings or get_settings()
 
+    def _telemetry_grid(
+        self, device_id: str, as_of: datetime | None, raw_telemetry: pd.DataFrame | None
+    ) -> tuple[pd.DataFrame, pd.DataFrame]:
+        """Apply the same device and time boundaries to both inference endpoints."""
+        raw = raw_telemetry
+        if raw is None:
+            raw = fetch_recent_telemetry(device_id, as_of=as_of, settings=self.settings)
+        if not raw.empty:
+            mask = raw["device_id"].eq(device_id)
+            if as_of is not None:
+                # Right-edge bins ending after the request are incomplete.
+                cutoff = pd.to_datetime(as_of, utc=True).floor("15min")
+                mask &= pd.to_datetime(raw["ts"], utc=True).le(cutoff)
+            raw = raw.loc[mask]
+        if len(raw) < 50:
+            raise ValueError(
+                f"Insufficient telemetry for device {device_id} "
+                f"(found {len(raw)} rows, minimum 50 required)"
+            )
+        return raw, resample_to_grid(raw)
+
     def generate_forecast(
         self,
         device_id: str,
@@ -47,22 +68,7 @@ class InferenceService:
         models = self.registry.get_container()
 
         # 1. Fetch raw telemetry
-        if raw_telemetry is None:
-            raw = fetch_recent_telemetry(device_id, as_of=as_of, settings=self.settings)
-        else:
-            raw = raw_telemetry
-
-        if raw.empty or len(raw) < 50:
-            raise ValueError(
-                f"Insufficient telemetry for device {device_id} "
-                f"(found {len(raw)} rows, minimum 50 required)"
-            )
-
-        # 2. Resample to 15-minute grid
-        grid = resample_to_grid(raw)
-        if grid.empty:
-            raise ValueError(f"Grid resampling yielded 0 steps for device {device_id}")
-
+        raw, grid = self._telemetry_grid(device_id, as_of, raw_telemetry)
         latest_grid_row = grid.iloc[-1]
         t_as_of = pd.to_datetime(latest_grid_row["time"], utc=True)
         level_now = float(latest_grid_row["level"])
@@ -120,12 +126,18 @@ class InferenceService:
         )
 
         # 6. Assess data quality & faults
-        diag = diagnose_row(latest_feat_row.iloc[0])
+        # Sensor rules rely on raw distance and validity statistics absent from
+        # the forecasting model. Only the issue-time window is needed here.
+        sensor_inputs = compute_raw_window_stats(raw, [t_as_of]).iloc[0].to_dict()
+        sensor_inputs.update(
+            level=level_now, pump_frac_1h=float(latest_feat_row["pump_frac_1h"].iloc[0])
+        )
+        diag = diagnose_row(sensor_inputs)
         sensor_fault = diag if diag.startswith("sensor_") else None
         low_confidence = valid_frac < 0.8 or sensor_fault is not None
 
         dq_info = DataQualityInfo(
-            valid_frac_1h=round(valid_frac, 2),
+            valid_frac_1h=round(float(latest_feat_row["valid_frac_1h"].iloc[0]), 2),
             sensor_fault=sensor_fault,
             low_confidence=low_confidence,
         )
@@ -149,18 +161,7 @@ class InferenceService:
         """Produce anomaly score, decision, and rule-based failure diagnosis."""
         models = self.registry.get_container()
 
-        if raw_telemetry is None:
-            raw = fetch_recent_telemetry(device_id, as_of=as_of, settings=self.settings)
-        else:
-            raw = raw_telemetry
-
-        if raw.empty or len(raw) < 50:
-            raise ValueError(
-                f"Insufficient telemetry for device {device_id} "
-                f"(found {len(raw)} rows, minimum 50 required)"
-            )
-
-        grid = resample_to_grid(raw)
+        raw, grid = self._telemetry_grid(device_id, as_of, raw_telemetry)
         latest_grid_row = grid.iloc[-1]
         t_as_of = pd.to_datetime(latest_grid_row["time"], utc=True)
 

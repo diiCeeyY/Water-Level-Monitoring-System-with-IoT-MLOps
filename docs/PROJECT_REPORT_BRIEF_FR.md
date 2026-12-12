@@ -627,6 +627,18 @@ décision possible sur des mesures différentes du témoin. Dans les sept
 autres cas, aucun avertissement en réaction au changement ne respectait
 le préavis pour le premier franchissement. [Variante rejetée](../reports/success/shift_deadlines/README.md).
 
+### Contrôle des données utilisées pour les alertes
+
+Sur un instant simulé, les modèles v1 en cache ont donné des diagnostics
+cohérents entre prévision et détection dans quatre cas (signal normal, figé,
+obstrué et pic). Le retrait de 707 mesures postérieures à la demande n’a
+modifié aucune réponse. Le calcul de confiance utilise désormais les
+statistiques brutes du capteur. À prévisions et délai estimé identiques,
+un test a confirmé que la règle existante bloque l’alerte de niveau bas
+prévu si le signal est figé. Le seuil reste inchangé. Le résultat de 26/35
+reste la référence. Ce contrôle ne mesure ni le préavis ni la réception
+Telegram. Voir [les résultats](../reports/success/serving_quality.json)..
+
 ### Isolation Forest
 
 Le rapport d'évaluation d'anomalies documente, sur son split test, 4 événements

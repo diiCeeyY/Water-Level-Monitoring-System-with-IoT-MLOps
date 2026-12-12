@@ -1,0 +1,51 @@
+{
+  "scope": "Synthetic controls only. No live worker, delivery, or crossing evaluation.",
+  "seed": 861000,
+  "issue_time": "2033-01-09T12:00:00+00:00",
+  "future_rows_excluded": 707,
+  "both_endpoints_match_truncated_inputs": true,
+  "versions": {
+    "forecast_6h": "1",
+    "forecast_24h": "1",
+    "anomaly": "1"
+  },
+  "sha256": {
+    "wlm-anomaly-iforest/detector.joblib": "394be8d11125c07d0050987c8f8328e5adf2ea4cd5647f23c6ea5f7f262d9b6b",
+    "wlm-forecast-24h/model.joblib": "d32e40694fda215bc281765ecbfcd5e68f557924834dd68a07e4dccbb2d5c5a0",
+    "wlm-forecast-6h/model.joblib": "6b1935b9dd945c33ec4a51d0a6fbbbd7d6f9bfa4040020d5bc3b4d8c562874bd"
+  },
+  "checks": [
+    {
+      "diagnosis": "normal",
+      "quality": {
+        "valid_frac_1h": 1.0,
+        "sensor_fault": null,
+        "low_confidence": false
+      }
+    },
+    {
+      "diagnosis": "sensor_frozen",
+      "quality": {
+        "valid_frac_1h": 1.0,
+        "sensor_fault": "sensor_frozen",
+        "low_confidence": true
+      }
+    },
+    {
+      "diagnosis": "sensor_blocked",
+      "quality": {
+        "valid_frac_1h": 1.0,
+        "sensor_fault": "sensor_blocked",
+        "low_confidence": true
+      }
+    },
+    {
+      "diagnosis": "sensor_spike",
+      "quality": {
+        "valid_frac_1h": 1.0,
+        "sensor_fault": "sensor_spike",
+        "low_confidence": true
+      }
+    }
+  ]
+}
