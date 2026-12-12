@@ -107,6 +107,7 @@ services:
     image: grafana/grafana:11.4.0
     restart: unless-stopped
     environment:
+      GF_DASHBOARDS_MIN_REFRESH_INTERVAL: 2s
       GF_SECURITY_ADMIN_USER: admin
       GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?Set GRAFANA_ADMIN_PASSWORD in .env}
       POSTGRES_DB: ${POSTGRES_DB:?Set POSTGRES_DB in .env}

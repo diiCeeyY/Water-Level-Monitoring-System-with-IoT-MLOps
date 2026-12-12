@@ -740,19 +740,94 @@ def _criterion_9(root: Path) -> Criterion:
     )
 
 
+def _criterion_2(root: Path) -> Criterion:
+    folder = "reports/success/dashboard"
+    proof = _read_json(root, folder + "/latency.json")
+    partial = Criterion(
+        2,
+        "PARTIAL",
+        "Complete publish-to-browser evidence unavailable.",
+        "Run scripts/check_dashboard_latency.py in an isolated stack.",
+    )
+    if not proof or not proof.get("samples") or proof.get("query_errors") != []:
+        return partial
+    samples = proof["samples"]
+    required = {
+        "Level %",
+        "Volume (L)",
+        "history",
+        "state",
+        "pump_now",
+        "alert",
+        "Actual level",
+        "Forecast +6 h",
+        "Forecast +24 h",
+        "Rate-based (h)",
+        "Profile-based (h)",
+        "Anomaly score",
+        "Threshold",
+        "Last message age (s)",
+        "Messages/min",
+    }
+    elapsed = []
+    seen = set()
+    try:
+        for index, sample in enumerate(samples, 1):
+            image = root / folder / f"publish-{index:02}.png"
+            if not image.is_file() or not image.stat().st_size:
+                return partial
+            row, payload, fields = sample["sql"], sample["payload"], sample["grafana"]
+            if not required.issubset(fields) or row["seq"] in seen:
+                return partial
+            if any(
+                not isinstance(fields[k], list) or len(fields[k]) != 2 or fields[k][1] is None
+                for k in required
+            ):
+                return partial
+            seen.add(row["seq"])
+            keys = ("device_id", "seq", "level_pct", "volume_l", "pump_on")
+            if any(row[k] != payload[k] for k in keys):
+                return partial
+            ts = datetime.fromisoformat(payload["ts"])
+            if datetime.fromisoformat(row["time"]) != ts:
+                return partial
+            stamp = int(ts.timestamp() * 1000)
+            expected = {
+                "Level %": row["level_pct"],
+                "Actual level": row["level_pct"],
+                "Volume (L)": row["volume_l"],
+                "pump_now": int(row["pump_on"]),
+            }
+            if any(fields[k] != [stamp, v] for k, v in expected.items()):
+                return partial
+            if fields["state"] != [stamp // 60000 * 60000, "ON" if row["pump_on"] else "OFF"]:
+                return partial
+            if fields["history"][0] != stamp // 900000 * 900000 or not math.isclose(
+                fields["history"][1], sample["history_average"], abs_tol=1e-6
+            ):
+                return partial
+            db = float(sample["sql_observed_s"])
+            view = float(sample["dashboard_observed_s"])
+            if not (math.isfinite(view) and 0 <= db <= view):
+                return partial
+            elapsed.append(view)
+    except (KeyError, TypeError, ValueError, IndexError):
+        return partial
+    return Criterion(
+        2,
+        "PASS" if max(elapsed) <= 5 and proof.get("passed") is True else "FAIL",
+        f"Local synthetic MQTT to Grafana, {len(samples)} publishes, "
+        f"maximum {max(elapsed):.3f} s. All FR-10 panels populated.",
+        "See [SQL and browser evidence](success/dashboard/README.md). "
+        "Cached-model history and a test alert were preloaded. Public transport excluded.",
+    )
+
+
 def evaluate_criteria(root: Path = ROOT) -> list[Criterion]:
     """Evaluate criteria supported by machine-readable evidence; mark gaps explicitly."""
     return [
         _criterion_1(root),
-        Criterion(
-            2,
-            "PARTIAL",
-            "Prior live check measured 0.84 s from device timestamp to database; the "
-            "full all-panels <=5 s evidence artifact is absent.",
-            "Dashboard refresh was visually confirmed during an earlier live test. "
-            "Capture a timestamped publish-to-row/dashboard measurement and screenshot "
-            "under reports/success/.",
-        ),
+        _criterion_2(root),
         _criterion_3(root),
         _criterion_4(root),
         _criterion_5(root),

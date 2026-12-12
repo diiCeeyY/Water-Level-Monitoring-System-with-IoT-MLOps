@@ -1,15 +1,15 @@
 # Project success-criteria evidence
 
-Generated: `2026-12-11T19:25:55+00:00`
+Updated 12 December 2026
 
 Statuses are evidence-based: **PASS** meets the stated threshold, **PARTIAL** has some evidence but does not meet the full criterion, **FAIL** has measured evidence below threshold, and **NOT VERIFIED** means required evidence is absent.
 
-**Summary:** 5 PASS | 4 PARTIAL | 1 FAIL | 0 NOT VERIFIED.
+**Summary:** 6 PASS | 3 PARTIAL | 1 FAIL | 0 NOT VERIFIED.
 
 | # | Status | Measurement | Evidence / next step |
 |---:|---|---|---|
 | 1 | **PASS** | Latest 30-minute run: 360/360 readings, median latency 2.385 s. Working limit <= 2.5 s. Original guide latency gate (<2 s): FAIL. Earlier run: 63/360, median 31.244 s. Working limit revised after the run. | reports/success/01_comms.json, reports/success/01_comms_synced_20261212.json |
-| 2 | **PARTIAL** | Prior live check measured 0.84 s from device timestamp to database; the full all-panels <=5 s evidence artifact is absent. | Dashboard refresh was visually confirmed during an earlier live test. Capture a timestamped publish-to-row/dashboard measurement and screenshot under reports/success/. |
+| 2 | **PASS** | Local synthetic MQTT to Grafana, 12/12 under 5 s. Maximum 2.203 s including screenshot, maximum SQL observation 0.055 s. All FR-10 panels populated. | [SQL, screenshots and scope](success/dashboard/README.md). Cached-model history and a test alert were preloaded. The public bridge and inference latency were outside this check. |
 | 3 | **PASS** | Three-day replay for tank-criterion3, 2026-09-23 to 2026-09-26: 4308/4308 test measurements; 288 6h and 288 24h forecasts; 288 paired timestamps. Coverage checks passed. | Measured from the isolated test-device database; see reports/success/03_forecast_coverage.json. |
 | 4 | **PASS** | 6h: LightGBM 10.30 pp vs persistence 14.38 pp; normal bias -4.23 pp (±2 pp gate FAIL); 24h: LightGBM 19.71 pp vs persistence 27.81 pp; normal bias -5.90 pp (±3 pp gate FAIL). | Final once-only sealed evaluation: reports/success/sealed_evaluation_replacement_20261210.json. MAE status is separate from the additional normal-regime bias gate.  [Two new 24h development studies](success/level_ablation/README.md) passed the weekly bias limit in 13/18 and 16/18 weeks. Neither met every gate. No promotion. |
 | 5 | **FAIL** | 2 critical crossings; 1/2 met the 6 h target; minimum lead 0.00 h; 0.47 false alarms/week. | Final once-only production-rule replay: reports/success/sealed_evaluation_replacement_20261210.json. False alarms are reported separately from the frozen lead-time gate.  [New offline study](success/warning_history/README.md) reached 161/161 under recurring heavy demand and 105/108 after abrupt shifts. Three late decisions remain.  [Deadline study](success/shift_deadlines/README.md) rejected the new candidate (41/51 timely vs 43/51 for the previous combined rule). |
