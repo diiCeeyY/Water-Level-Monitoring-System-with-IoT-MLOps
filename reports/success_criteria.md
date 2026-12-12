@@ -31,6 +31,11 @@ found 11 overprediction weeks and one underprediction week. In the former,
 forecasts issued at 60% to below 70% contributed +2.20 pp to the +3.82 pp
 mean bias. Subsequent pump inflow is a diagnostic label only.
 
+The [60-70% adjustment](success/level_ablation/calendar/band/README.md)
+raised weekly bias passes from 45 to 48 of 72 versus the original calendar
+model. MAE rose from 11.31 to 11.37 pp. Only 39 weeks passed all gates.
+The adjustment stays offline.
+
 ### Criterion 5 — abrupt demand changes
 
 The [draw-frequency experiment](success/draw_frequency/README.md) recorded

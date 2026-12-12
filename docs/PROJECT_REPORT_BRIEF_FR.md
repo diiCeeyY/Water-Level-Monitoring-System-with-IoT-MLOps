@@ -643,6 +643,14 @@ moyen de +3,82 points. Le fonctionnement futur de la pompe est connu
 uniquement après coup. Ce constat reste une piste à tester.
 Voir [le diagnostic des 12 semaines](../reports/success/level_ablation/calendar/bias_audit.md).
 
+Sur 72 nouvelles semaines simulées, une correction limitée aux niveaux
+de 60 % inclus à 70 % exclu a porté le nombre de semaines respectant le
+seuil de biais de 45 à 48 par rapport au modèle expérimental précédent.
+La MAE globale est passée de 11,31 à 11,37 points. Les 3 886 prévisions
+émises sous 40 % restent identiques à celles du modèle en service.
+Seules 39 semaines satisfont tous les critères. La correction reste hors
+production. Voir [la comparaison](../reports/success/level_ablation/calendar/band/README.md).
+
 ### Hausse brutale de consommation
 
 Sur deux séries indépendantes de simulations, la règle expérimentale fondée
