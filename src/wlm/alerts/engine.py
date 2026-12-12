@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import logging
+from contextlib import nullcontext
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from typing import Mapping
@@ -47,7 +48,7 @@ def plan_transitions(
 
 
 def persist_alert_transitions(
-    engine: Engine,
+    engine: Engine | Connection,
     *,
     device_id: str,
     candidates: list[AlertCandidate],
@@ -64,7 +65,9 @@ def persist_alert_transitions(
         if decided_at.tzinfo is None
         else decided_at.astimezone(timezone.utc)
     )
-    with engine.begin() as connection:
+    # The forecast worker owns the transaction. Standalone callers supply an Engine.
+    context = nullcontext(engine) if isinstance(engine, Connection) else engine.begin()
+    with context as connection:
         active_rows = connection.execute(
             text(
                 """

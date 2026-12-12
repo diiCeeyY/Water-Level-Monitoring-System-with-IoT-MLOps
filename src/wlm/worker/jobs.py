@@ -229,12 +229,14 @@ def predict_job() -> int:
                         },
                     )
 
-            process_forecast_alerts(
-                engine,
-                device_id=device_id,
-                as_of=as_of.to_pydatetime(),
-                forecast=forecast,
-            )
+                # The forecast and autonomy rows serve as the worker checkpoint.
+                # Commit them only if the alert decision also succeeds.
+                process_forecast_alerts(
+                    connection,
+                    device_id=device_id,
+                    as_of=as_of.to_pydatetime(),
+                    forecast=forecast,
+                )
             processed += 1
 
     logger.info("Stored %d forecast/anomaly sets for %s", processed, device_id)

@@ -1,10 +1,11 @@
 from __future__ import annotations
 
 import logging
+from contextlib import nullcontext
 from datetime import datetime, timedelta, timezone
 from functools import lru_cache
 
-from sqlalchemy import Engine, text
+from sqlalchemy import Connection, Engine, text
 
 from wlm.alerts.engine import persist_alert_transitions
 from wlm.alerts.rules import (
@@ -24,7 +25,7 @@ def _policy() -> AlertPolicy:
 
 
 def process_forecast_alerts(
-    engine: Engine,
+    engine: Engine | Connection,
     *,
     device_id: str,
     as_of: datetime,
@@ -82,13 +83,15 @@ def process_device_offline_alert(
 
 
 def _load_signal(
-    engine: Engine,
+    engine: Engine | Connection,
     device_id: str,
     as_of: datetime,
     forecast: dict,
     policy: AlertPolicy,
 ) -> AlertSignal:
-    with engine.connect() as connection:
+    # Read the predictions just written by the worker in its open transaction.
+    context = nullcontext(engine) if isinstance(engine, Connection) else engine.connect()
+    with context as connection:
         measurement = (
             connection.execute(
                 text(

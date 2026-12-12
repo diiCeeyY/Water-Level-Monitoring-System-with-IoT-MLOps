@@ -237,3 +237,56 @@ def test_retry_after_rejection_and_overlapping_dispatch(db, monkeypatch, size):
             )
             == size
         )
+
+
+def test_alert_insert_failure_does_not_skip_forecast_on_retry(db, monkeypatch):
+    """A transient database error must leave the prediction tick retryable."""
+    from sqlalchemy import event
+    from sqlalchemy.exc import DBAPIError
+
+    monkeypatch.setenv("DEVICE_ID", "tank-01")
+    monkeypatch.setenv("API_BASE_URL", "https://fixture.invalid")
+    monkeypatch.setattr(jobs, "_engine", lambda: db)
+    monkeypatch.setattr(
+        jobs,
+        "httpx",
+        SimpleNamespace(
+            Client=lambda **kw: httpx.Client(transport=httpx.MockTransport(inference), **kw)
+        ),
+    )
+    monkeypatch.setattr(
+        alerts.TelegramConfig, "from_environment", lambda: alerts.TelegramConfig("", "", False)
+    )
+
+    def fail_insert(conn, cursor, statement, parameters, context, executemany):
+        if "INSERT INTO alerts" in statement:
+            cursor.execute("SELECT 1/0")
+
+    def counts():
+        with db.connect() as conn:
+            return conn.execute(
+                text("""
+                SELECT (SELECT count(*) FROM forecasts),
+                       (SELECT count(*) FROM anomaly_scores),
+                       (SELECT count(*) FROM monitoring_metrics),
+                       (SELECT count(*) FROM alerts)
+            """)
+            ).one()
+
+    event.listen(db, "before_cursor_execute", fail_insert)
+    try:
+        with pytest.raises(DBAPIError, match="division by zero"):
+            jobs.predict_job()
+    finally:
+        event.remove(db, "before_cursor_execute", fail_insert)
+
+    failed_state = tuple(counts())
+    retried = jobs.predict_job()
+    assert (failed_state, retried) == ((0, 0, 0, 0), 1)
+    assert jobs.predict_job() == 0
+    assert tuple(counts()) == (2, 1, 3, 1)
+    with db.connect() as conn:
+        assert conn.execute(text("SELECT alert_type, notified FROM alerts")).one() == (
+            "LEVEL_LOW_PREDICTED",
+            False,
+        )
