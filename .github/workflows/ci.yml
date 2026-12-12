@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, fix/validation-leakage]
   pull_request:
 
 concurrency:
@@ -11,6 +11,10 @@ concurrency:
 
 permissions:
   contents: read
+
+env:
+  OMP_NUM_THREADS: "2"
+  OPENBLAS_NUM_THREADS: "2"
 
 jobs:
   lint-test:
@@ -38,6 +42,9 @@ jobs:
 
       - name: Check formatting
         run: ruff format --check src tests
+
+      - name: Check archived 24-hour forecast results
+        run: python -I -S scripts/verify_forecast_archive.py
 
       - name: Run unit tests
         run: python -m pytest -m "not integration and not slow" --cov=src/wlm --cov-report=term-missing
@@ -84,7 +91,9 @@ jobs:
             mosquitto_passwd -b /work/passwd replay ci-dummy
           docker run --rm -v "$PWD/infra/mosquitto:/work" eclipse-mosquitto:2.0.22 \
             mosquitto_passwd -b /work/passwd healthcheck ci-dummy
-          chmod 644 infra/mosquitto/passwd
+          # The container created this file as root. Set its mode in the same image.
+          docker run --rm -v "$PWD/infra/mosquitto:/work" eclipse-mosquitto:2.0.22 \
+            chmod 644 /work/passwd
 
       - name: Start MQTT broker
         run: docker compose up -d --wait mosquitto
@@ -170,5 +179,5 @@ jobs:
           file: ${{ matrix.image.file }}
           push: ${{ github.ref == 'refs/heads/main' }}
           tags: ${{ steps.meta.outputs.tags }}
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+          cache-from: type=gha,scope=${{ matrix.image.name }}
+          cache-to: type=gha,mode=max,scope=${{ matrix.image.name }}
