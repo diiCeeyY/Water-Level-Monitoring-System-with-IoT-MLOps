@@ -38,6 +38,11 @@ The [simulated second meter](success/outlet_meter/README.md) confirmed
 the meter. No surge confirmations occurred in 36 trials. No leak beyond
 the meter was confirmed. The original single-sensor result remains partial.
 
+In the [paired meter cadence comparison](success/outlet_meter/cadence/README.md),
+five-minute checks confirmed 58/60 leaks on time versus 56/60 at 15 minutes.
+They also confirmed 1/36 demand surges, failing the zero-surge criterion.
+Both schedules remain experimental.
+
 ### Criterion 10 — isolated worker dispatch
 
 A prediction job with a fixed 12-hour ETA and an overlapping watchdog sent

@@ -705,6 +705,12 @@ expérimental de 90 % reste hors de portée pour les fuites brusques avec
 ce réglage. Le débitmètre est simulé et le système déployé reste inchangé.
 Voir [la comparaison des emplacements](../reports/success/outlet_meter/README.md).
 
+Sur les mêmes nouvelles simulations, un contrôle toutes les cinq minutes
+a confirmé 58/60 fuites dans les délais, contre 56/60 toutes les quinze
+minutes. Il a aussi classé un pic de consommation sur 36 comme une fuite,
+contre zéro avec le contrôle à quinze minutes. Les deux variantes restent
+hors production. Voir [la comparaison](../reports/success/outlet_meter/cadence/README.md).
+
 ### Isolation Forest
 
 Le rapport d'évaluation d'anomalies documente, sur son split test, 4 événements
