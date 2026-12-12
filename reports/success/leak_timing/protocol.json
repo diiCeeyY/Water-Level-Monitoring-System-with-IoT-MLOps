@@ -1,0 +1,751 @@
+{
+  "thresholds": {
+    "burst": 0.98,
+    "slow": 0.95
+  },
+  "search": [
+    {
+      "kind": "burst",
+      "value": 0.25,
+      "metrics": {
+        "control_weeks": 16,
+        "episodes": 21,
+        "confirmed": 2,
+        "additional": 20,
+        "positive_grids": 33,
+        "burst": {
+          "n": 18,
+          "flagged": 18,
+          "confirmed": 18,
+          "delay_timely": 18,
+          "confirmed_delay_timely": 17
+        },
+        "sensor_blocked": {
+          "n": 24,
+          "flagged": 0,
+          "confirmed": 0
+        },
+        "sensor_frozen": {
+          "n": 30,
+          "flagged": 0,
+          "confirmed": 0
+        },
+        "slow": {
+          "n": 18,
+          "flagged": 17,
+          "confirmed": 17,
+          "delay_timely": 6,
+          "confirmed_delay_timely": 5
+        }
+      }
+    },
+    {
+      "kind": "burst",
+      "value": 0.5,
+      "metrics": {
+        "control_weeks": 16,
+        "episodes": 17,
+        "confirmed": 1,
+        "additional": 16,
+        "positive_grids": 28,
+        "burst": {
+          "n": 18,
+          "flagged": 18,
+          "confirmed": 18,
+          "delay_timely": 18,
+          "confirmed_delay_timely": 17
+        },
+        "sensor_blocked": {
+          "n": 24,
+          "flagged": 0,
+          "confirmed": 0
+        },
+        "sensor_frozen": {
+          "n": 30,
+          "flagged": 0,
+          "confirmed": 0
+        },
+        "slow": {
+          "n": 18,
+          "flagged": 17,
+          "confirmed": 17,
+          "delay_timely": 6,
+          "confirmed_delay_timely": 5
+        }
+      }
+    },
+    {
+      "kind": "burst",
+      "value": 0.75,
+      "metrics": {
+        "control_weeks": 16,
+        "episodes": 8,
+        "confirmed": 1,
+        "additional": 7,
+        "positive_grids": 19,
+        "burst": {
+          "n": 18,
+          "flagged": 18,
+          "confirmed": 18,
+          "delay_timely": 18,
+          "confirmed_delay_timely": 17
+        },
+        "sensor_blocked": {
+          "n": 24,
+          "flagged": 0,
+          "confirmed": 0
+        },
+        "sensor_frozen": {
+          "n": 30,
+          "flagged": 0,
+          "confirmed": 0
+        },
+        "slow": {
+          "n": 18,
+          "flagged": 17,
+          "confirmed": 17,
+          "delay_timely": 6,
+          "confirmed_delay_timely": 5
+        }
+      }
+    },
+    {
+      "kind": "burst",
+      "value": 0.9,
+      "metrics": {
+        "control_weeks": 16,
+        "episodes": 8,
+        "confirmed": 1,
+        "additional": 7,
+        "positive_grids": 19,
+        "burst": {
+          "n": 18,
+          "flagged": 18,
+          "confirmed": 18,
+          "delay_timely": 18,
+          "confirmed_delay_timely": 16
+        },
+        "sensor_blocked": {
+          "n": 24,
+          "flagged": 0,
+          "confirmed": 0
+        },
+        "sensor_frozen": {
+          "n": 30,
+          "flagged": 0,
+          "confirmed": 0
+        },
+        "slow": {
+          "n": 18,
+          "flagged": 17,
+          "confirmed": 17,
+          "delay_timely": 6,
+          "confirmed_delay_timely": 5
+        }
+      }
+    },
+    {
+      "kind": "burst",
+      "value": 0.95,
+      "metrics": {
+        "control_weeks": 16,
+        "episodes": 7,
+        "confirmed": 1,
+        "additional": 6,
+        "positive_grids": 18,
+        "burst": {
+          "n": 18,
+          "flagged": 18,
+          "confirmed": 18,
+          "delay_timely": 18,
+          "confirmed_delay_timely": 16
+        },
+        "sensor_blocked": {
+          "n": 24,
+          "flagged": 0,
+          "confirmed": 0
+        },
+        "sensor_frozen": {
+          "n": 30,
+          "flagged": 0,
+          "confirmed": 0
+        },
+        "slow": {
+          "n": 18,
+          "flagged": 17,
+          "confirmed": 17,
+          "delay_timely": 6,
+          "confirmed_delay_timely": 5
+        }
+      }
+    },
+    {
+      "kind": "burst",
+      "value": 0.98,
+      "metrics": {
+        "control_weeks": 16,
+        "episodes": 4,
+        "confirmed": 1,
+        "additional": 3,
+        "positive_grids": 15,
+        "burst": {
+          "n": 18,
+          "flagged": 18,
+          "confirmed": 18,
+          "delay_timely": 18,
+          "confirmed_delay_timely": 15
+        },
+        "sensor_blocked": {
+          "n": 24,
+          "flagged": 0,
+          "confirmed": 0
+        },
+        "sensor_frozen": {
+          "n": 30,
+          "flagged": 0,
+          "confirmed": 0
+        },
+        "slow": {
+          "n": 18,
+          "flagged": 17,
+          "confirmed": 16,
+          "delay_timely": 6,
+          "confirmed_delay_timely": 5
+        }
+      }
+    },
+    {
+      "kind": "burst",
+      "value": 0.99,
+      "metrics": {
+        "control_weeks": 16,
+        "episodes": 4,
+        "confirmed": 1,
+        "additional": 3,
+        "positive_grids": 15,
+        "burst": {
+          "n": 18,
+          "flagged": 18,
+          "confirmed": 18,
+          "delay_timely": 17,
+          "confirmed_delay_timely": 14
+        },
+        "sensor_blocked": {
+          "n": 24,
+          "flagged": 0,
+          "confirmed": 0
+        },
+        "sensor_frozen": {
+          "n": 30,
+          "flagged": 0,
+          "confirmed": 0
+        },
+        "slow": {
+          "n": 18,
+          "flagged": 17,
+          "confirmed": 16,
+          "delay_timely": 6,
+          "confirmed_delay_timely": 5
+        }
+      }
+    },
+    {
+      "kind": "burst",
+      "value": 0.995,
+      "metrics": {
+        "control_weeks": 16,
+        "episodes": 3,
+        "confirmed": 1,
+        "additional": 2,
+        "positive_grids": 14,
+        "burst": {
+          "n": 18,
+          "flagged": 18,
+          "confirmed": 18,
+          "delay_timely": 17,
+          "confirmed_delay_timely": 13
+        },
+        "sensor_blocked": {
+          "n": 24,
+          "flagged": 0,
+          "confirmed": 0
+        },
+        "sensor_frozen": {
+          "n": 30,
+          "flagged": 0,
+          "confirmed": 0
+        },
+        "slow": {
+          "n": 18,
+          "flagged": 17,
+          "confirmed": 16,
+          "delay_timely": 6,
+          "confirmed_delay_timely": 5
+        }
+      }
+    },
+    {
+      "kind": "burst",
+      "value": 0.999,
+      "metrics": {
+        "control_weeks": 16,
+        "episodes": 1,
+        "confirmed": 1,
+        "additional": 0,
+        "positive_grids": 12,
+        "burst": {
+          "n": 18,
+          "flagged": 11,
+          "confirmed": 10,
+          "delay_timely": 7,
+          "confirmed_delay_timely": 2
+        },
+        "sensor_blocked": {
+          "n": 24,
+          "flagged": 0,
+          "confirmed": 0
+        },
+        "sensor_frozen": {
+          "n": 30,
+          "flagged": 0,
+          "confirmed": 0
+        },
+        "slow": {
+          "n": 18,
+          "flagged": 16,
+          "confirmed": 16,
+          "delay_timely": 6,
+          "confirmed_delay_timely": 5
+        }
+      }
+    },
+    {
+      "kind": "burst",
+      "value": 1.01,
+      "metrics": {
+        "control_weeks": 16,
+        "episodes": 1,
+        "confirmed": 1,
+        "additional": 0,
+        "positive_grids": 12,
+        "burst": {
+          "n": 18,
+          "flagged": 4,
+          "confirmed": 3,
+          "delay_timely": 0,
+          "confirmed_delay_timely": 0
+        },
+        "sensor_blocked": {
+          "n": 24,
+          "flagged": 0,
+          "confirmed": 0
+        },
+        "sensor_frozen": {
+          "n": 30,
+          "flagged": 0,
+          "confirmed": 0
+        },
+        "slow": {
+          "n": 18,
+          "flagged": 16,
+          "confirmed": 16,
+          "delay_timely": 6,
+          "confirmed_delay_timely": 5
+        }
+      }
+    },
+    {
+      "kind": "slow",
+      "value": 0.25,
+      "metrics": {
+        "control_weeks": 16,
+        "episodes": 83,
+        "confirmed": 49,
+        "additional": 82,
+        "positive_grids": 241,
+        "burst": {
+          "n": 18,
+          "flagged": 6,
+          "confirmed": 5,
+          "delay_timely": 0,
+          "confirmed_delay_timely": 0
+        },
+        "sensor_blocked": {
+          "n": 24,
+          "flagged": 0,
+          "confirmed": 0
+        },
+        "sensor_frozen": {
+          "n": 30,
+          "flagged": 2,
+          "confirmed": 0
+        },
+        "slow": {
+          "n": 18,
+          "flagged": 18,
+          "confirmed": 18,
+          "delay_timely": 17,
+          "confirmed_delay_timely": 16
+        }
+      }
+    },
+    {
+      "kind": "slow",
+      "value": 0.5,
+      "metrics": {
+        "control_weeks": 16,
+        "episodes": 48,
+        "confirmed": 27,
+        "additional": 47,
+        "positive_grids": 143,
+        "burst": {
+          "n": 18,
+          "flagged": 4,
+          "confirmed": 3,
+          "delay_timely": 0,
+          "confirmed_delay_timely": 0
+        },
+        "sensor_blocked": {
+          "n": 24,
+          "flagged": 0,
+          "confirmed": 0
+        },
+        "sensor_frozen": {
+          "n": 30,
+          "flagged": 1,
+          "confirmed": 0
+        },
+        "slow": {
+          "n": 18,
+          "flagged": 18,
+          "confirmed": 18,
+          "delay_timely": 18,
+          "confirmed_delay_timely": 17
+        }
+      }
+    },
+    {
+      "kind": "slow",
+      "value": 0.75,
+      "metrics": {
+        "control_weeks": 16,
+        "episodes": 28,
+        "confirmed": 16,
+        "additional": 27,
+        "positive_grids": 77,
+        "burst": {
+          "n": 18,
+          "flagged": 4,
+          "confirmed": 3,
+          "delay_timely": 0,
+          "confirmed_delay_timely": 0
+        },
+        "sensor_blocked": {
+          "n": 24,
+          "flagged": 0,
+          "confirmed": 0
+        },
+        "sensor_frozen": {
+          "n": 30,
+          "flagged": 0,
+          "confirmed": 0
+        },
+        "slow": {
+          "n": 18,
+          "flagged": 18,
+          "confirmed": 18,
+          "delay_timely": 18,
+          "confirmed_delay_timely": 16
+        }
+      }
+    },
+    {
+      "kind": "slow",
+      "value": 0.9,
+      "metrics": {
+        "control_weeks": 16,
+        "episodes": 15,
+        "confirmed": 7,
+        "additional": 14,
+        "positive_grids": 38,
+        "burst": {
+          "n": 18,
+          "flagged": 4,
+          "confirmed": 3,
+          "delay_timely": 0,
+          "confirmed_delay_timely": 0
+        },
+        "sensor_blocked": {
+          "n": 24,
+          "flagged": 0,
+          "confirmed": 0
+        },
+        "sensor_frozen": {
+          "n": 30,
+          "flagged": 0,
+          "confirmed": 0
+        },
+        "slow": {
+          "n": 18,
+          "flagged": 18,
+          "confirmed": 18,
+          "delay_timely": 16,
+          "confirmed_delay_timely": 16
+        }
+      }
+    },
+    {
+      "kind": "slow",
+      "value": 0.95,
+      "metrics": {
+        "control_weeks": 16,
+        "episodes": 3,
+        "confirmed": 2,
+        "additional": 2,
+        "positive_grids": 15,
+        "burst": {
+          "n": 18,
+          "flagged": 4,
+          "confirmed": 3,
+          "delay_timely": 0,
+          "confirmed_delay_timely": 0
+        },
+        "sensor_blocked": {
+          "n": 24,
+          "flagged": 0,
+          "confirmed": 0
+        },
+        "sensor_frozen": {
+          "n": 30,
+          "flagged": 0,
+          "confirmed": 0
+        },
+        "slow": {
+          "n": 18,
+          "flagged": 18,
+          "confirmed": 18,
+          "delay_timely": 16,
+          "confirmed_delay_timely": 16
+        }
+      }
+    },
+    {
+      "kind": "slow",
+      "value": 0.98,
+      "metrics": {
+        "control_weeks": 16,
+        "episodes": 1,
+        "confirmed": 1,
+        "additional": 0,
+        "positive_grids": 12,
+        "burst": {
+          "n": 18,
+          "flagged": 4,
+          "confirmed": 3,
+          "delay_timely": 0,
+          "confirmed_delay_timely": 0
+        },
+        "sensor_blocked": {
+          "n": 24,
+          "flagged": 0,
+          "confirmed": 0
+        },
+        "sensor_frozen": {
+          "n": 30,
+          "flagged": 0,
+          "confirmed": 0
+        },
+        "slow": {
+          "n": 18,
+          "flagged": 18,
+          "confirmed": 18,
+          "delay_timely": 16,
+          "confirmed_delay_timely": 15
+        }
+      }
+    },
+    {
+      "kind": "slow",
+      "value": 0.99,
+      "metrics": {
+        "control_weeks": 16,
+        "episodes": 1,
+        "confirmed": 1,
+        "additional": 0,
+        "positive_grids": 12,
+        "burst": {
+          "n": 18,
+          "flagged": 4,
+          "confirmed": 3,
+          "delay_timely": 0,
+          "confirmed_delay_timely": 0
+        },
+        "sensor_blocked": {
+          "n": 24,
+          "flagged": 0,
+          "confirmed": 0
+        },
+        "sensor_frozen": {
+          "n": 30,
+          "flagged": 0,
+          "confirmed": 0
+        },
+        "slow": {
+          "n": 18,
+          "flagged": 18,
+          "confirmed": 18,
+          "delay_timely": 15,
+          "confirmed_delay_timely": 14
+        }
+      }
+    },
+    {
+      "kind": "slow",
+      "value": 0.995,
+      "metrics": {
+        "control_weeks": 16,
+        "episodes": 1,
+        "confirmed": 1,
+        "additional": 0,
+        "positive_grids": 12,
+        "burst": {
+          "n": 18,
+          "flagged": 4,
+          "confirmed": 3,
+          "delay_timely": 0,
+          "confirmed_delay_timely": 0
+        },
+        "sensor_blocked": {
+          "n": 24,
+          "flagged": 0,
+          "confirmed": 0
+        },
+        "sensor_frozen": {
+          "n": 30,
+          "flagged": 0,
+          "confirmed": 0
+        },
+        "slow": {
+          "n": 18,
+          "flagged": 17,
+          "confirmed": 17,
+          "delay_timely": 10,
+          "confirmed_delay_timely": 8
+        }
+      }
+    },
+    {
+      "kind": "slow",
+      "value": 0.999,
+      "metrics": {
+        "control_weeks": 16,
+        "episodes": 1,
+        "confirmed": 1,
+        "additional": 0,
+        "positive_grids": 12,
+        "burst": {
+          "n": 18,
+          "flagged": 4,
+          "confirmed": 3,
+          "delay_timely": 0,
+          "confirmed_delay_timely": 0
+        },
+        "sensor_blocked": {
+          "n": 24,
+          "flagged": 0,
+          "confirmed": 0
+        },
+        "sensor_frozen": {
+          "n": 30,
+          "flagged": 0,
+          "confirmed": 0
+        },
+        "slow": {
+          "n": 18,
+          "flagged": 17,
+          "confirmed": 17,
+          "delay_timely": 6,
+          "confirmed_delay_timely": 5
+        }
+      }
+    },
+    {
+      "kind": "slow",
+      "value": 1.01,
+      "metrics": {
+        "control_weeks": 16,
+        "episodes": 1,
+        "confirmed": 1,
+        "additional": 0,
+        "positive_grids": 12,
+        "burst": {
+          "n": 18,
+          "flagged": 4,
+          "confirmed": 3,
+          "delay_timely": 0,
+          "confirmed_delay_timely": 0
+        },
+        "sensor_blocked": {
+          "n": 24,
+          "flagged": 0,
+          "confirmed": 0
+        },
+        "sensor_frozen": {
+          "n": 30,
+          "flagged": 0,
+          "confirmed": 0
+        },
+        "slow": {
+          "n": 18,
+          "flagged": 16,
+          "confirmed": 16,
+          "delay_timely": 6,
+          "confirmed_delay_timely": 5
+        }
+      }
+    }
+  ],
+  "stages": {
+    "fit": [
+      "2028-01-01",
+      811000,
+      10,
+      2
+    ],
+    "calibrate": [
+      "2028-03-01",
+      812000,
+      6,
+      4
+    ],
+    "evaluate": [
+      "2028-05-01",
+      813000,
+      8,
+      6
+    ],
+    "stress": [
+      "2028-07-01",
+      814000,
+      4,
+      4
+    ]
+  },
+  "hashes": {
+    "scripts/study_leak_timing.py": "dadee3d22ecd78b3cbc5127f3636d6d1159d4507621206d18de9972b8b6677d0",
+    "params.yaml": "e41e924074d26eac788bbe3ad9c6b2f79931a2fb14a4d3f06a7cb56f6a969931",
+    "config/tank.yaml": "a3e7e466bb80a8f2fd259f9d17bd6ceffe3545d18a27722881aa88c25112caee",
+    "scripts/evaluate_anomaly_timing.py": "2847d4897be82d33c21c537253a7b28d2e9a3606b508539217ce3af68e399ebd",
+    "src/wlm/models/rules.py": "e3a2776714432b43f5b31f65d9eb46be149932b6db673e1e36aaa656fa6a13f2",
+    "src/wlm/data/generator.py": "0024180b9a8f7a2b58e9bdafb8bb555cde4c22db38d0b4edea92f2bab4f086f3",
+    "src/wlm/features/anomaly.py": "3a7074e2ed0f8958e66f3d6f1c0206a04f4722006a52274afc064edd3271c1ef",
+    "reports/success/leak_timing/burst.txt": "1d58f70897f7c62396003858e628f21c0b8bb5c2a74a2f7bdf8f1c47dd030528",
+    "reports/success/leak_timing/slow.txt": "62f724ff0acea59206feac1d9693d1f0777115dd8fee0900c419056e39b84981"
+  },
+  "limits_minutes": {
+    "burst": 60,
+    "slow": 360
+  },
+  "confirmation": "2 of last 3 grid decisions",
+  "research_target": "Improve timely counts on both leak types vs current, at most 0.5 added raw episodes/week and 0.25 extra confirmed episodes/week on ordinary controls. Stress reported separately."
+}

@@ -1,0 +1,794 @@
+{
+  "summary": {
+    "current": {
+      "control_weeks": 16,
+      "episodes": 86,
+      "confirmed": 76,
+      "additional": 0,
+      "positive_grids": 595,
+      "surge": {
+        "n": 24,
+        "flagged": 2,
+        "confirmed": 0
+      }
+    },
+    "previous": {
+      "control_weeks": 16,
+      "episodes": 334,
+      "confirmed": 236,
+      "additional": 413,
+      "positive_grids": 5717,
+      "surge": {
+        "n": 24,
+        "flagged": 19,
+        "confirmed": 19
+      }
+    },
+    "revised": {
+      "control_weeks": 16,
+      "episodes": 194,
+      "confirmed": 97,
+      "additional": 110,
+      "positive_grids": 734,
+      "surge": {
+        "n": 24,
+        "flagged": 24,
+        "confirmed": 23
+      }
+    }
+  },
+  "events": [
+    {
+      "seed": 814000,
+      "kind": "surge",
+      "start": "2028-07-08T07:01:00Z",
+      "end": "2028-07-08T08:56:00Z",
+      "variant": "current",
+      "delay": null,
+      "confirmed_delay": null
+    },
+    {
+      "seed": 814000,
+      "kind": "surge",
+      "start": "2028-07-12T23:36:00Z",
+      "end": "2028-07-13T02:57:00Z",
+      "variant": "current",
+      "delay": null,
+      "confirmed_delay": null
+    },
+    {
+      "seed": 814000,
+      "kind": "surge",
+      "start": "2028-07-17T17:37:00Z",
+      "end": "2028-07-17T19:02:00Z",
+      "variant": "current",
+      "delay": null,
+      "confirmed_delay": null
+    },
+    {
+      "seed": 814000,
+      "kind": "surge",
+      "start": "2028-07-22T09:37:00Z",
+      "end": "2028-07-22T12:59:00Z",
+      "variant": "current",
+      "delay": null,
+      "confirmed_delay": null
+    },
+    {
+      "seed": 814000,
+      "kind": "surge",
+      "start": "2028-07-27T04:10:00Z",
+      "end": "2028-07-27T06:44:00Z",
+      "variant": "current",
+      "delay": null,
+      "confirmed_delay": null
+    },
+    {
+      "seed": 814000,
+      "kind": "surge",
+      "start": "2028-07-31T21:47:00Z",
+      "end": "2028-08-01T00:00:00Z",
+      "variant": "current",
+      "delay": null,
+      "confirmed_delay": null
+    },
+    {
+      "seed": 814000,
+      "kind": "surge",
+      "start": "2028-07-08T07:01:00Z",
+      "end": "2028-07-08T08:56:00Z",
+      "variant": "previous",
+      "delay": 44,
+      "confirmed_delay": 59
+    },
+    {
+      "seed": 814000,
+      "kind": "surge",
+      "start": "2028-07-12T23:36:00Z",
+      "end": "2028-07-13T02:57:00Z",
+      "variant": "previous",
+      "delay": null,
+      "confirmed_delay": null
+    },
+    {
+      "seed": 814000,
+      "kind": "surge",
+      "start": "2028-07-17T17:37:00Z",
+      "end": "2028-07-17T19:02:00Z",
+      "variant": "previous",
+      "delay": 38,
+      "confirmed_delay": 53
+    },
+    {
+      "seed": 814000,
+      "kind": "surge",
+      "start": "2028-07-22T09:37:00Z",
+      "end": "2028-07-22T12:59:00Z",
+      "variant": "previous",
+      "delay": 38,
+      "confirmed_delay": 53
+    },
+    {
+      "seed": 814000,
+      "kind": "surge",
+      "start": "2028-07-27T04:10:00Z",
+      "end": "2028-07-27T06:44:00Z",
+      "variant": "previous",
+      "delay": 35,
+      "confirmed_delay": 50
+    },
+    {
+      "seed": 814000,
+      "kind": "surge",
+      "start": "2028-07-31T21:47:00Z",
+      "end": "2028-08-01T00:00:00Z",
+      "variant": "previous",
+      "delay": 13,
+      "confirmed_delay": 28
+    },
+    {
+      "seed": 814000,
+      "kind": "surge",
+      "start": "2028-07-08T07:01:00Z",
+      "end": "2028-07-08T08:56:00Z",
+      "variant": "revised",
+      "delay": 29,
+      "confirmed_delay": 44
+    },
+    {
+      "seed": 814000,
+      "kind": "surge",
+      "start": "2028-07-12T23:36:00Z",
+      "end": "2028-07-13T02:57:00Z",
+      "variant": "revised",
+      "delay": 24,
+      "confirmed_delay": 39
+    },
+    {
+      "seed": 814000,
+      "kind": "surge",
+      "start": "2028-07-17T17:37:00Z",
+      "end": "2028-07-17T19:02:00Z",
+      "variant": "revised",
+      "delay": 23,
+      "confirmed_delay": 83
+    },
+    {
+      "seed": 814000,
+      "kind": "surge",
+      "start": "2028-07-22T09:37:00Z",
+      "end": "2028-07-22T12:59:00Z",
+      "variant": "revised",
+      "delay": 38,
+      "confirmed_delay": 53
+    },
+    {
+      "seed": 814000,
+      "kind": "surge",
+      "start": "2028-07-27T04:10:00Z",
+      "end": "2028-07-27T06:44:00Z",
+      "variant": "revised",
+      "delay": 35,
+      "confirmed_delay": 50
+    },
+    {
+      "seed": 814000,
+      "kind": "surge",
+      "start": "2028-07-31T21:47:00Z",
+      "end": "2028-08-01T00:00:00Z",
+      "variant": "revised",
+      "delay": 28,
+      "confirmed_delay": 43
+    },
+    {
+      "seed": 814001,
+      "kind": "surge",
+      "start": "2028-07-08T03:12:00Z",
+      "end": "2028-07-08T06:54:00Z",
+      "variant": "current",
+      "delay": null,
+      "confirmed_delay": null
+    },
+    {
+      "seed": 814001,
+      "kind": "surge",
+      "start": "2028-07-12T20:23:00Z",
+      "end": "2028-07-12T22:47:00Z",
+      "variant": "current",
+      "delay": null,
+      "confirmed_delay": null
+    },
+    {
+      "seed": 814001,
+      "kind": "surge",
+      "start": "2028-07-17T14:27:00Z",
+      "end": "2028-07-17T18:11:00Z",
+      "variant": "current",
+      "delay": null,
+      "confirmed_delay": null
+    },
+    {
+      "seed": 814001,
+      "kind": "surge",
+      "start": "2028-07-22T07:49:00Z",
+      "end": "2028-07-22T11:46:00Z",
+      "variant": "current",
+      "delay": null,
+      "confirmed_delay": null
+    },
+    {
+      "seed": 814001,
+      "kind": "surge",
+      "start": "2028-07-27T04:16:00Z",
+      "end": "2028-07-27T07:45:00Z",
+      "variant": "current",
+      "delay": null,
+      "confirmed_delay": null
+    },
+    {
+      "seed": 814001,
+      "kind": "surge",
+      "start": "2028-07-31T22:35:00Z",
+      "end": "2028-08-01T00:00:00Z",
+      "variant": "current",
+      "delay": null,
+      "confirmed_delay": null
+    },
+    {
+      "seed": 814001,
+      "kind": "surge",
+      "start": "2028-07-08T03:12:00Z",
+      "end": "2028-07-08T06:54:00Z",
+      "variant": "previous",
+      "delay": 33,
+      "confirmed_delay": 123
+    },
+    {
+      "seed": 814001,
+      "kind": "surge",
+      "start": "2028-07-12T20:23:00Z",
+      "end": "2028-07-12T22:47:00Z",
+      "variant": "previous",
+      "delay": 37,
+      "confirmed_delay": 52
+    },
+    {
+      "seed": 814001,
+      "kind": "surge",
+      "start": "2028-07-17T14:27:00Z",
+      "end": "2028-07-17T18:11:00Z",
+      "variant": "previous",
+      "delay": 33,
+      "confirmed_delay": 48
+    },
+    {
+      "seed": 814001,
+      "kind": "surge",
+      "start": "2028-07-22T07:49:00Z",
+      "end": "2028-07-22T11:46:00Z",
+      "variant": "previous",
+      "delay": 26,
+      "confirmed_delay": 41
+    },
+    {
+      "seed": 814001,
+      "kind": "surge",
+      "start": "2028-07-27T04:16:00Z",
+      "end": "2028-07-27T07:45:00Z",
+      "variant": "previous",
+      "delay": 44,
+      "confirmed_delay": 59
+    },
+    {
+      "seed": 814001,
+      "kind": "surge",
+      "start": "2028-07-31T22:35:00Z",
+      "end": "2028-08-01T00:00:00Z",
+      "variant": "previous",
+      "delay": 40,
+      "confirmed_delay": 55
+    },
+    {
+      "seed": 814001,
+      "kind": "surge",
+      "start": "2028-07-08T03:12:00Z",
+      "end": "2028-07-08T06:54:00Z",
+      "variant": "revised",
+      "delay": 33,
+      "confirmed_delay": 48
+    },
+    {
+      "seed": 814001,
+      "kind": "surge",
+      "start": "2028-07-12T20:23:00Z",
+      "end": "2028-07-12T22:47:00Z",
+      "variant": "revised",
+      "delay": 37,
+      "confirmed_delay": 52
+    },
+    {
+      "seed": 814001,
+      "kind": "surge",
+      "start": "2028-07-17T14:27:00Z",
+      "end": "2028-07-17T18:11:00Z",
+      "variant": "revised",
+      "delay": 33,
+      "confirmed_delay": 48
+    },
+    {
+      "seed": 814001,
+      "kind": "surge",
+      "start": "2028-07-22T07:49:00Z",
+      "end": "2028-07-22T11:46:00Z",
+      "variant": "revised",
+      "delay": 26,
+      "confirmed_delay": 41
+    },
+    {
+      "seed": 814001,
+      "kind": "surge",
+      "start": "2028-07-27T04:16:00Z",
+      "end": "2028-07-27T07:45:00Z",
+      "variant": "revised",
+      "delay": 44,
+      "confirmed_delay": 59
+    },
+    {
+      "seed": 814001,
+      "kind": "surge",
+      "start": "2028-07-31T22:35:00Z",
+      "end": "2028-08-01T00:00:00Z",
+      "variant": "revised",
+      "delay": 25,
+      "confirmed_delay": 40
+    },
+    {
+      "seed": 814002,
+      "kind": "surge",
+      "start": "2028-07-08T04:12:00Z",
+      "end": "2028-07-08T05:50:00Z",
+      "variant": "current",
+      "delay": null,
+      "confirmed_delay": null
+    },
+    {
+      "seed": 814002,
+      "kind": "surge",
+      "start": "2028-07-12T21:24:00Z",
+      "end": "2028-07-12T22:26:00Z",
+      "variant": "current",
+      "delay": null,
+      "confirmed_delay": null
+    },
+    {
+      "seed": 814002,
+      "kind": "surge",
+      "start": "2028-07-17T14:39:00Z",
+      "end": "2028-07-17T15:40:00Z",
+      "variant": "current",
+      "delay": null,
+      "confirmed_delay": null
+    },
+    {
+      "seed": 814002,
+      "kind": "surge",
+      "start": "2028-07-22T06:30:00Z",
+      "end": "2028-07-22T10:02:00Z",
+      "variant": "current",
+      "delay": 105,
+      "confirmed_delay": null
+    },
+    {
+      "seed": 814002,
+      "kind": "surge",
+      "start": "2028-07-27T03:46:00Z",
+      "end": "2028-07-27T04:46:00Z",
+      "variant": "current",
+      "delay": null,
+      "confirmed_delay": null
+    },
+    {
+      "seed": 814002,
+      "kind": "surge",
+      "start": "2028-07-31T22:09:00Z",
+      "end": "2028-08-01T00:00:00Z",
+      "variant": "current",
+      "delay": null,
+      "confirmed_delay": null
+    },
+    {
+      "seed": 814002,
+      "kind": "surge",
+      "start": "2028-07-08T04:12:00Z",
+      "end": "2028-07-08T05:50:00Z",
+      "variant": "previous",
+      "delay": 33,
+      "confirmed_delay": 48
+    },
+    {
+      "seed": 814002,
+      "kind": "surge",
+      "start": "2028-07-12T21:24:00Z",
+      "end": "2028-07-12T22:26:00Z",
+      "variant": "previous",
+      "delay": null,
+      "confirmed_delay": null
+    },
+    {
+      "seed": 814002,
+      "kind": "surge",
+      "start": "2028-07-17T14:39:00Z",
+      "end": "2028-07-17T15:40:00Z",
+      "variant": "previous",
+      "delay": null,
+      "confirmed_delay": null
+    },
+    {
+      "seed": 814002,
+      "kind": "surge",
+      "start": "2028-07-22T06:30:00Z",
+      "end": "2028-07-22T10:02:00Z",
+      "variant": "previous",
+      "delay": 45,
+      "confirmed_delay": 120
+    },
+    {
+      "seed": 814002,
+      "kind": "surge",
+      "start": "2028-07-27T03:46:00Z",
+      "end": "2028-07-27T04:46:00Z",
+      "variant": "previous",
+      "delay": 44,
+      "confirmed_delay": 59
+    },
+    {
+      "seed": 814002,
+      "kind": "surge",
+      "start": "2028-07-31T22:09:00Z",
+      "end": "2028-08-01T00:00:00Z",
+      "variant": "previous",
+      "delay": null,
+      "confirmed_delay": null
+    },
+    {
+      "seed": 814002,
+      "kind": "surge",
+      "start": "2028-07-08T04:12:00Z",
+      "end": "2028-07-08T05:50:00Z",
+      "variant": "revised",
+      "delay": 33,
+      "confirmed_delay": 48
+    },
+    {
+      "seed": 814002,
+      "kind": "surge",
+      "start": "2028-07-12T21:24:00Z",
+      "end": "2028-07-12T22:26:00Z",
+      "variant": "revised",
+      "delay": 36,
+      "confirmed_delay": 51
+    },
+    {
+      "seed": 814002,
+      "kind": "surge",
+      "start": "2028-07-17T14:39:00Z",
+      "end": "2028-07-17T15:40:00Z",
+      "variant": "revised",
+      "delay": 51,
+      "confirmed_delay": null
+    },
+    {
+      "seed": 814002,
+      "kind": "surge",
+      "start": "2028-07-22T06:30:00Z",
+      "end": "2028-07-22T10:02:00Z",
+      "variant": "revised",
+      "delay": 30,
+      "confirmed_delay": 45
+    },
+    {
+      "seed": 814002,
+      "kind": "surge",
+      "start": "2028-07-27T03:46:00Z",
+      "end": "2028-07-27T04:46:00Z",
+      "variant": "revised",
+      "delay": 29,
+      "confirmed_delay": 44
+    },
+    {
+      "seed": 814002,
+      "kind": "surge",
+      "start": "2028-07-31T22:09:00Z",
+      "end": "2028-08-01T00:00:00Z",
+      "variant": "revised",
+      "delay": 21,
+      "confirmed_delay": 36
+    },
+    {
+      "seed": 814003,
+      "kind": "surge",
+      "start": "2028-07-08T06:30:00Z",
+      "end": "2028-07-08T09:09:00Z",
+      "variant": "current",
+      "delay": null,
+      "confirmed_delay": null
+    },
+    {
+      "seed": 814003,
+      "kind": "surge",
+      "start": "2028-07-13T01:09:00Z",
+      "end": "2028-07-13T02:20:00Z",
+      "variant": "current",
+      "delay": null,
+      "confirmed_delay": null
+    },
+    {
+      "seed": 814003,
+      "kind": "surge",
+      "start": "2028-07-17T17:03:00Z",
+      "end": "2028-07-17T18:04:00Z",
+      "variant": "current",
+      "delay": null,
+      "confirmed_delay": null
+    },
+    {
+      "seed": 814003,
+      "kind": "surge",
+      "start": "2028-07-22T10:39:00Z",
+      "end": "2028-07-22T13:21:00Z",
+      "variant": "current",
+      "delay": null,
+      "confirmed_delay": null
+    },
+    {
+      "seed": 814003,
+      "kind": "surge",
+      "start": "2028-07-27T02:21:00Z",
+      "end": "2028-07-27T05:05:00Z",
+      "variant": "current",
+      "delay": 159,
+      "confirmed_delay": null
+    },
+    {
+      "seed": 814003,
+      "kind": "surge",
+      "start": "2028-07-31T21:08:00Z",
+      "end": "2028-08-01T00:00:00Z",
+      "variant": "current",
+      "delay": null,
+      "confirmed_delay": null
+    },
+    {
+      "seed": 814003,
+      "kind": "surge",
+      "start": "2028-07-08T06:30:00Z",
+      "end": "2028-07-08T09:09:00Z",
+      "variant": "previous",
+      "delay": 30,
+      "confirmed_delay": 45
+    },
+    {
+      "seed": 814003,
+      "kind": "surge",
+      "start": "2028-07-13T01:09:00Z",
+      "end": "2028-07-13T02:20:00Z",
+      "variant": "previous",
+      "delay": 36,
+      "confirmed_delay": 51
+    },
+    {
+      "seed": 814003,
+      "kind": "surge",
+      "start": "2028-07-17T17:03:00Z",
+      "end": "2028-07-17T18:04:00Z",
+      "variant": "previous",
+      "delay": 42,
+      "confirmed_delay": 57
+    },
+    {
+      "seed": 814003,
+      "kind": "surge",
+      "start": "2028-07-22T10:39:00Z",
+      "end": "2028-07-22T13:21:00Z",
+      "variant": "previous",
+      "delay": null,
+      "confirmed_delay": null
+    },
+    {
+      "seed": 814003,
+      "kind": "surge",
+      "start": "2028-07-27T02:21:00Z",
+      "end": "2028-07-27T05:05:00Z",
+      "variant": "previous",
+      "delay": 39,
+      "confirmed_delay": 54
+    },
+    {
+      "seed": 814003,
+      "kind": "surge",
+      "start": "2028-07-31T21:08:00Z",
+      "end": "2028-08-01T00:00:00Z",
+      "variant": "previous",
+      "delay": 37,
+      "confirmed_delay": 52
+    },
+    {
+      "seed": 814003,
+      "kind": "surge",
+      "start": "2028-07-08T06:30:00Z",
+      "end": "2028-07-08T09:09:00Z",
+      "variant": "revised",
+      "delay": 30,
+      "confirmed_delay": 45
+    },
+    {
+      "seed": 814003,
+      "kind": "surge",
+      "start": "2028-07-13T01:09:00Z",
+      "end": "2028-07-13T02:20:00Z",
+      "variant": "revised",
+      "delay": 36,
+      "confirmed_delay": 51
+    },
+    {
+      "seed": 814003,
+      "kind": "surge",
+      "start": "2028-07-17T17:03:00Z",
+      "end": "2028-07-17T18:04:00Z",
+      "variant": "revised",
+      "delay": 27,
+      "confirmed_delay": 42
+    },
+    {
+      "seed": 814003,
+      "kind": "surge",
+      "start": "2028-07-22T10:39:00Z",
+      "end": "2028-07-22T13:21:00Z",
+      "variant": "revised",
+      "delay": 36,
+      "confirmed_delay": 51
+    },
+    {
+      "seed": 814003,
+      "kind": "surge",
+      "start": "2028-07-27T02:21:00Z",
+      "end": "2028-07-27T05:05:00Z",
+      "variant": "revised",
+      "delay": 24,
+      "confirmed_delay": 39
+    },
+    {
+      "seed": 814003,
+      "kind": "surge",
+      "start": "2028-07-31T21:08:00Z",
+      "end": "2028-08-01T00:00:00Z",
+      "variant": "revised",
+      "delay": 22,
+      "confirmed_delay": 37
+    }
+  ],
+  "controls": [
+    {
+      "seed": 814004,
+      "variant": "current",
+      "episodes": 22,
+      "confirmed": 20,
+      "positive_grids": 132,
+      "additional": 0
+    },
+    {
+      "seed": 814004,
+      "variant": "previous",
+      "episodes": 91,
+      "confirmed": 63,
+      "positive_grids": 1414,
+      "additional": 113
+    },
+    {
+      "seed": 814004,
+      "variant": "revised",
+      "episodes": 46,
+      "confirmed": 24,
+      "positive_grids": 162,
+      "additional": 25
+    },
+    {
+      "seed": 814005,
+      "variant": "current",
+      "episodes": 21,
+      "confirmed": 18,
+      "positive_grids": 174,
+      "additional": 0
+    },
+    {
+      "seed": 814005,
+      "variant": "previous",
+      "episodes": 83,
+      "confirmed": 58,
+      "positive_grids": 1367,
+      "additional": 102
+    },
+    {
+      "seed": 814005,
+      "variant": "revised",
+      "episodes": 48,
+      "confirmed": 26,
+      "positive_grids": 215,
+      "additional": 27
+    },
+    {
+      "seed": 814006,
+      "variant": "current",
+      "episodes": 20,
+      "confirmed": 16,
+      "positive_grids": 143,
+      "additional": 0
+    },
+    {
+      "seed": 814006,
+      "variant": "previous",
+      "episodes": 74,
+      "confirmed": 52,
+      "positive_grids": 1441,
+      "additional": 92
+    },
+    {
+      "seed": 814006,
+      "variant": "revised",
+      "episodes": 42,
+      "confirmed": 18,
+      "positive_grids": 169,
+      "additional": 22
+    },
+    {
+      "seed": 814007,
+      "variant": "current",
+      "episodes": 23,
+      "confirmed": 22,
+      "positive_grids": 146,
+      "additional": 0
+    },
+    {
+      "seed": 814007,
+      "variant": "previous",
+      "episodes": 86,
+      "confirmed": 63,
+      "positive_grids": 1495,
+      "additional": 106
+    },
+    {
+      "seed": 814007,
+      "variant": "revised",
+      "episodes": 58,
+      "confirmed": 29,
+      "positive_grids": 188,
+      "additional": 36
+    }
+  ],
+  "stage": "stress",
+  "protocol_sha256": "0041e0dd340be07199daf5ba572a2934b6cb58fd9d5db36a03250a3937d0db7d",
+  "thresholds": {
+    "burst": 0.98,
+    "slow": 0.95
+  }
+}

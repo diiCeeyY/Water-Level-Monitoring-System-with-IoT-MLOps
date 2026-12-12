@@ -621,6 +621,18 @@ Reproduction avec `python scripts/evaluate_anomaly_timing.py`, puis avec
 `--fresh`. Voir `reports/success/anomaly_timing_selection.json` et
 `reports/success/anomaly_timing_fresh.json`, variante `frozen_only`.
 
+#### Fuites et fortes consommations
+
+Sur une nouvelle simulation de développement, le candidat hors ligne signale
+dans les délais 23/24 fuites brutales et 23/24 fuites lentes. Les confirmations
+dans les délais atteignent respectivement 21/24 et 22/24. Sur 24 semaines
+sans incident, les fausses confirmations passent de 216 pour la variante
+expérimentale précédente à 10, contre 6 pour les règles actuelles.
+Le candidat confirme à tort 23/24 pics de demande prolongés. Trois paires
+de simulations donnent exactement les mêmes mesures pour une fuite et une
+consommation de même débit. Le candidat reste hors service. Voir le
+[rapport](../reports/success/leak_timing/README.md).
+
 ### Identifiants MLflow du holdout
 
 - Champion prévision 6 h v2, run
