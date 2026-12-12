@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from typing import Mapping
 
-from sqlalchemy import Engine, text
+from sqlalchemy import Connection, Engine, text
 
 from wlm.alerts.rules import AlertCandidate, AlertPolicy
 from wlm.alerts.telegram import TelegramConfig, TelegramDeliveryError, TelegramSender
@@ -178,19 +178,50 @@ def dispatch_pending_alerts(engine: Engine) -> int:
         return 0
 
     with engine.connect() as connection:
-        pending = (
-            connection.execute(
-                text(
-                    """
+        if connection.dialect.name != "postgresql":
+            return _dispatch_queue(connection, config)
+
+        # Prediction, watchdog and monitoring jobs may overlap across processes.
+        # Keep a session lock across per-message commits without holding row locks
+        # or an open transaction while waiting for Telegram.
+        key = {"key": 0x574C4D44495350}  # WLM dispatch queue
+        try:
+            acquired = connection.scalar(text("SELECT pg_try_advisory_lock(:key)"), key)
+        except BaseException:
+            # The server may have granted the lock before the client was interrupted.
+            connection.invalidate()
+            raise
+        if not acquired:
+            return 0
+        try:
+            connection.commit()
+            return _dispatch_queue(connection, config)
+        finally:
+            try:
+                connection.rollback()
+                if not connection.invalidated:
+                    connection.execute(text("SELECT pg_advisory_unlock(:key)"), key)
+            except BaseException:
+                # Never put a potentially locked session back into the pool.
+                connection.invalidate()
+                raise
+
+
+def _dispatch_queue(connection: Connection, config: TelegramConfig) -> int:
+    pending = (
+        connection.execute(
+            text(
+                """
                 SELECT id, time, device_id, alert_type, severity, message
                 FROM alerts WHERE notified = FALSE AND resolved_at IS NULL
                 ORDER BY id LIMIT 20
                 """
-                )
             )
-            .mappings()
-            .all()
         )
+        .mappings()
+        .all()
+    )
+    connection.commit()
     if not pending:
         return 0
 
@@ -208,7 +239,7 @@ def dispatch_pending_alerts(engine: Engine) -> int:
             message_id,
             datetime.now(timezone.utc).isoformat(),
         )
-        with engine.begin() as connection:
+        with connection.begin():
             for row in batch:
                 connection.execute(
                     text(
@@ -243,7 +274,7 @@ def dispatch_pending_alerts(engine: Engine) -> int:
                 message_id,
                 datetime.now(timezone.utc).isoformat(),
             )
-            with engine.begin() as connection:
+            with connection.begin():
                 connection.execute(
                     text(
                         """

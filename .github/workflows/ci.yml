@@ -101,7 +101,7 @@ jobs:
       - name: Install integration dependencies
         run: python -m pip install --upgrade pip && python -m pip install -e ".[dev,jobs]"
 
-      - name: Run MQTT authentication and ACL integration tests
+      - name: Run MQTT and isolated worker dispatch integration tests
         run: python -m pytest -m integration tests/integration
 
       - name: Show service logs on failure
