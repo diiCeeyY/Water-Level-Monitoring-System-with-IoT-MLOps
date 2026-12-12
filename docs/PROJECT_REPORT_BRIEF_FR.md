@@ -637,6 +637,12 @@ sur 48, contre 35 pour le modèle actuel. Lors de la réplication, ce taux
 recule de 19/24 à 17/24. Le candidat reste hors production.
 Voir [les résultats détaillés](../reports/success/level_ablation/calendar/README.md).
 
+Sur les 12 semaines hors limite, 11 présentent une surestimation et la dernière une sous-estimation. Dans les 11 premières, les prévisions émises entre
+60 % inclus et 70 % exclu contribuent à hauteur de +2,20 points au biais
+moyen de +3,82 points. Le fonctionnement futur de la pompe est connu
+uniquement après coup. Ce constat reste une piste à tester.
+Voir [le diagnostic des 12 semaines](../reports/success/level_ablation/calendar/bias_audit.md).
+
 ### Hausse brutale de consommation
 
 Sur deux séries indépendantes de simulations, la règle expérimentale fondée

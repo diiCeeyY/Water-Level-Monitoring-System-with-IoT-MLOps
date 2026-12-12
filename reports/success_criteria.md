@@ -26,6 +26,11 @@ MAE from 12.37 to 10.57 pp and preserved 2,467 low-level forecasts exactly.
 Only 36/48 weeks met all gates. Weekly bias compliance dropped from 19/24
 to 17/24 on replication. The incumbent remains active.
 
+The [retrospective audit](success/level_ablation/calendar/bias_audit.md)
+found 11 overprediction weeks and one underprediction week. In the former,
+forecasts issued at 60% to below 70% contributed +2.20 pp to the +3.82 pp
+mean bias. Subsequent pump inflow is a diagnostic label only.
+
 ### Criterion 5 — abrupt demand changes
 
 The [draw-frequency experiment](success/draw_frequency/README.md) recorded
