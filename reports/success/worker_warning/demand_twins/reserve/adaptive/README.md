@@ -28,9 +28,8 @@ arms sharing a seed are not asserted identical to one another.
 The seven adaptive heavy crossings occur in seven distinct scenarios.
 These are all crossings within the scoring window, including healthy arms.
 Changing pump timing changes reserve at outage onset. Larger start thresholds
-did not monotonically reduce crossings across these trajectories. The
-specific cycle mechanism needs further evidence; no causal attribution to
-a particular phase is established by this table.
+did not monotonically reduce crossings across these trajectories. The [paired water balance diagnosis](DIAGNOSIS.md) explains the three
+additional crossings relative to 35%.
 
 The simulator now accepts an optional per-minute start-threshold schedule.
 The default path remains unchanged. Tests verify constant-schedule

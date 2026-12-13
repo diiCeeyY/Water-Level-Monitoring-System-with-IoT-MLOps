@@ -1,0 +1,301 @@
+{
+  "source_sha256": "992d578f1939cf77466aae868c9202f6f40ff3c755149a11d92b912911eb4919",
+  "runs": [
+    {
+      "seed": 1011008,
+      "policies": {
+        "35": {
+          "initial_l": 576.4777960769379,
+          "start_threshold_pct": 35,
+          "reserve_l": 399.763209312512,
+          "last_inflow_minutes_before_onset": 556.0,
+          "first_physical_low": "2048-04-13T19:35:00+00:00",
+          "measured_crossings": [
+            "2048-04-13T19:34:00+00:00"
+          ]
+        },
+        "50": {
+          "initial_l": 1056.477796076938,
+          "start_threshold_pct": 50,
+          "reserve_l": 879.763209312512,
+          "last_inflow_minutes_before_onset": 9.0,
+          "first_physical_low": null,
+          "measured_crossings": []
+        },
+        "adaptive": {
+          "initial_l": 856.4777960769379,
+          "start_threshold_pct": 56.593576288371246,
+          "reserve_l": 679.763209312512,
+          "last_inflow_minutes_before_onset": 181.0,
+          "first_physical_low": "2048-04-13T23:51:00+00:00",
+          "measured_crossings": [
+            "2048-04-13T23:26:00+00:00"
+          ]
+        }
+      },
+      "onset": "2048-04-13T16:14:00+00:00",
+      "end": "2048-04-14T00:00:00+00:00",
+      "demand_first_six_l": 594.0,
+      "demand_total_l": 684.0
+    },
+    {
+      "seed": 1011009,
+      "policies": {
+        "35": {
+          "initial_l": 876.4777960769379,
+          "start_threshold_pct": 35,
+          "reserve_l": 699.763209312512,
+          "last_inflow_minutes_before_onset": 150.0,
+          "first_physical_low": "2048-04-12T23:43:00+00:00",
+          "measured_crossings": [
+            "2048-04-12T23:27:00+00:00"
+          ]
+        },
+        "50": {
+          "initial_l": 636.4777960769379,
+          "start_threshold_pct": 50,
+          "reserve_l": 459.763209312512,
+          "last_inflow_minutes_before_onset": 295.0,
+          "first_physical_low": "2048-04-12T18:46:00+00:00",
+          "measured_crossings": [
+            "2048-04-12T18:32:00+00:00"
+          ]
+        },
+        "adaptive": {
+          "initial_l": 516.4777960769379,
+          "start_threshold_pct": 35.0,
+          "reserve_l": 339.763209312512,
+          "last_inflow_minutes_before_onset": 601.0,
+          "first_physical_low": "2048-04-12T17:53:00+00:00",
+          "measured_crossings": [
+            "2048-04-12T17:53:00+00:00"
+          ]
+        }
+      },
+      "onset": "2048-04-12T11:23:00+00:00",
+      "end": "2048-04-14T00:00:00+00:00",
+      "demand_first_six_l": 286.0,
+      "demand_total_l": 1816.0
+    },
+    {
+      "seed": 1011010,
+      "policies": {
+        "35": {
+          "initial_l": 1086.477796076938,
+          "start_threshold_pct": 35,
+          "reserve_l": 909.763209312512,
+          "last_inflow_minutes_before_onset": 87.0,
+          "first_physical_low": null,
+          "measured_crossings": []
+        },
+        "50": {
+          "initial_l": 686.4777960769379,
+          "start_threshold_pct": 50,
+          "reserve_l": 509.763209312512,
+          "last_inflow_minutes_before_onset": 486.0,
+          "first_physical_low": "2048-04-13T20:40:00+00:00",
+          "measured_crossings": [
+            "2048-04-13T20:39:00+00:00"
+          ]
+        },
+        "adaptive": {
+          "initial_l": 446.4777960769379,
+          "start_threshold_pct": 36.516294729743024,
+          "reserve_l": 269.763209312512,
+          "last_inflow_minutes_before_onset": 773.0,
+          "first_physical_low": "2048-04-13T12:26:00+00:00",
+          "measured_crossings": [
+            "2048-04-13T12:00:00+00:00"
+          ]
+        }
+      },
+      "onset": "2048-04-13T02:53:00+00:00",
+      "end": "2048-04-14T00:00:00+00:00",
+      "demand_first_six_l": 156.0,
+      "demand_total_l": 632.0
+    },
+    {
+      "seed": 1011011,
+      "policies": {
+        "35": {
+          "initial_l": 600.4777960769379,
+          "start_threshold_pct": 35,
+          "reserve_l": 423.763209312512,
+          "last_inflow_minutes_before_onset": 671.0,
+          "first_physical_low": "2048-04-13T17:03:00+00:00",
+          "measured_crossings": [
+            "2048-04-13T17:03:00+00:00"
+          ]
+        },
+        "50": {
+          "initial_l": 760.4777960769379,
+          "start_threshold_pct": 50,
+          "reserve_l": 583.763209312512,
+          "last_inflow_minutes_before_onset": 545.0,
+          "first_physical_low": "2048-04-13T18:56:00+00:00",
+          "measured_crossings": [
+            "2048-04-13T18:58:00+00:00"
+          ]
+        },
+        "adaptive": {
+          "initial_l": 800.4777960769379,
+          "start_threshold_pct": 42.22731926731676,
+          "reserve_l": 623.763209312512,
+          "last_inflow_minutes_before_onset": 516.0,
+          "first_physical_low": "2048-04-13T19:38:00+00:00",
+          "measured_crossings": [
+            "2048-04-13T19:38:00+00:00"
+          ]
+        }
+      },
+      "onset": "2048-04-13T05:55:00+00:00",
+      "end": "2048-04-14T00:00:00+00:00",
+      "demand_first_six_l": 272.0,
+      "demand_total_l": 896.0
+    },
+    {
+      "seed": 1011012,
+      "policies": {
+        "35": {
+          "initial_l": 1000.4777960769379,
+          "start_threshold_pct": 35,
+          "reserve_l": 823.763209312512,
+          "last_inflow_minutes_before_onset": 216.0,
+          "first_physical_low": null,
+          "measured_crossings": []
+        },
+        "50": {
+          "initial_l": 1040.477796076938,
+          "start_threshold_pct": 50,
+          "reserve_l": 863.763209312512,
+          "last_inflow_minutes_before_onset": 174.0,
+          "first_physical_low": null,
+          "measured_crossings": []
+        },
+        "adaptive": {
+          "initial_l": 720.4777960769379,
+          "start_threshold_pct": 46.931526348974955,
+          "reserve_l": 543.763209312512,
+          "last_inflow_minutes_before_onset": 516.0,
+          "first_physical_low": null,
+          "measured_crossings": []
+        }
+      },
+      "onset": "2048-04-13T14:21:00+00:00",
+      "end": "2048-04-14T00:00:00+00:00",
+      "demand_first_six_l": 268.0,
+      "demand_total_l": 416.0
+    },
+    {
+      "seed": 1011013,
+      "policies": {
+        "35": {
+          "initial_l": 1036.477796076938,
+          "start_threshold_pct": 35,
+          "reserve_l": 859.763209312512,
+          "last_inflow_minutes_before_onset": 108.0,
+          "first_physical_low": null,
+          "measured_crossings": []
+        },
+        "50": {
+          "initial_l": 836.4777960769379,
+          "start_threshold_pct": 50,
+          "reserve_l": 659.763209312512,
+          "last_inflow_minutes_before_onset": 410.0,
+          "first_physical_low": "2048-04-13T23:52:00+00:00",
+          "measured_crossings": [
+            "2048-04-13T23:52:00+00:00"
+          ]
+        },
+        "adaptive": {
+          "initial_l": 636.4777960769379,
+          "start_threshold_pct": 52.23255969734931,
+          "reserve_l": 459.763209312512,
+          "last_inflow_minutes_before_onset": 882.0,
+          "first_physical_low": "2048-04-13T20:02:00+00:00",
+          "measured_crossings": [
+            "2048-04-13T20:02:00+00:00"
+          ]
+        }
+      },
+      "onset": "2048-04-13T14:40:00+00:00",
+      "end": "2048-04-14T00:00:00+00:00",
+      "demand_first_six_l": 472.0,
+      "demand_total_l": 708.0
+    },
+    {
+      "seed": 1011014,
+      "policies": {
+        "35": {
+          "initial_l": 1002.4777960769379,
+          "start_threshold_pct": 35,
+          "reserve_l": 825.763209312512,
+          "last_inflow_minutes_before_onset": 289.0,
+          "first_physical_low": "2048-04-13T22:37:00+00:00",
+          "measured_crossings": [
+            "2048-04-13T22:37:00+00:00"
+          ]
+        },
+        "50": {
+          "initial_l": 642.4777960769379,
+          "start_threshold_pct": 50,
+          "reserve_l": 465.763209312512,
+          "last_inflow_minutes_before_onset": 565.0,
+          "first_physical_low": "2048-04-13T17:13:00+00:00",
+          "measured_crossings": [
+            "2048-04-13T17:06:00+00:00"
+          ]
+        },
+        "adaptive": {
+          "initial_l": 1082.477796076938,
+          "start_threshold_pct": 35.0,
+          "reserve_l": 905.763209312512,
+          "last_inflow_minutes_before_onset": 119.0,
+          "first_physical_low": "2048-04-13T23:06:00+00:00",
+          "measured_crossings": [
+            "2048-04-13T23:07:00+00:00"
+          ]
+        }
+      },
+      "onset": "2048-04-13T02:37:00+00:00",
+      "end": "2048-04-14T00:00:00+00:00",
+      "demand_first_six_l": 306.0,
+      "demand_total_l": 930.0
+    },
+    {
+      "seed": 1011015,
+      "policies": {
+        "35": {
+          "initial_l": 916.4777960769379,
+          "start_threshold_pct": 35,
+          "reserve_l": 739.763209312512,
+          "last_inflow_minutes_before_onset": 97.0,
+          "first_physical_low": null,
+          "measured_crossings": []
+        },
+        "50": {
+          "initial_l": 996.4777960769379,
+          "start_threshold_pct": 50,
+          "reserve_l": 819.763209312512,
+          "last_inflow_minutes_before_onset": 1.0,
+          "first_physical_low": null,
+          "measured_crossings": []
+        },
+        "adaptive": {
+          "initial_l": 556.4777960769379,
+          "start_threshold_pct": 35.0,
+          "reserve_l": 379.763209312512,
+          "last_inflow_minutes_before_onset": 671.0,
+          "first_physical_low": "2048-04-13T17:45:00+00:00",
+          "measured_crossings": [
+            "2048-04-13T17:45:00+00:00"
+          ]
+        }
+      },
+      "onset": "2048-04-13T09:42:00+00:00",
+      "end": "2048-04-14T00:00:00+00:00",
+      "demand_first_six_l": 236.0,
+      "demand_total_l": 732.0
+    }
+  ]
+}
