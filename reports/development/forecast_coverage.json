@@ -1,0 +1,15 @@
+{
+  "scope": "New fault-free synthetic 3-day scenario, seeded in isolated TimescaleDB. Real worker and FastAPI",
+  "seed": 20270234,
+  "device": "coverage-9ea85ceb",
+  "from_utc": "2026-07-09T00:00:00+00:00",
+  "until_utc": "2026-07-12T00:00:00+00:00",
+  "expected_pairs": 288,
+  "forecast_6h": 288,
+  "forecast_24h": 288,
+  "outcomes": {
+    "normal": 288
+  },
+  "missing": [],
+  "passed": true
+}

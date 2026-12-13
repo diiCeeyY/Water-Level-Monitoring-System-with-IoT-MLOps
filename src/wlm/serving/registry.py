@@ -2,8 +2,12 @@
 
 from __future__ import annotations
 
+import json
 import logging
+import shutil
+import tempfile
 import threading
+import uuid
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
@@ -31,6 +35,7 @@ class ModelRegistryService:
     def __init__(self, settings: Settings | None = None) -> None:
         self.settings = settings or get_settings()
         self._lock = threading.Lock()
+        self._reload = threading.Lock()
         self._container: LoadedModelContainer | None = None
 
     @property
@@ -45,6 +50,10 @@ class ModelRegistryService:
 
     def load_champion_models(self) -> LoadedModelContainer:
         """Resolve and load champion models from MLflow or local cache."""
+        with self._reload:
+            return self._load_generation()
+
+    def _load_generation(self) -> LoadedModelContainer:
         cache_dir = Path(self.settings.model_cache_dir)
         cache_dir.mkdir(parents=True, exist_ok=True)
 
@@ -80,28 +89,57 @@ class ModelRegistryService:
 
                 def _load_mlflow_model(name: str):
                     mv = client.get_model_version_by_alias(name, "champion")
+                    destination = Path(staging) / name
+                    destination.mkdir()
                     local_path = mlflow.artifacts.download_artifacts(
                         artifact_uri=f"models:/{name}/{mv.version}",
-                        dst_path=str(cache_dir / name),
+                        dst_path=str(destination),
                     )
                     return mv.version, Path(local_path)
 
                 try:
-                    v6, p6 = _load_mlflow_model("wlm-forecast-6h")
-                    loaded_6h = ForecastBundle.load(p6)
-                    loaded_6h.version = str(v6)
+                    with tempfile.TemporaryDirectory(dir=cache_dir) as staging:
+                        v6, p6 = _load_mlflow_model("wlm-forecast-6h")
+                        loaded_6h = ForecastBundle.load(p6)
+                        loaded_6h.version = str(v6)
 
-                    v24, p24 = _load_mlflow_model("wlm-forecast-24h")
-                    loaded_24h = ForecastBundle.load(p24)
-                    loaded_24h.version = str(v24)
+                        v24, p24 = _load_mlflow_model("wlm-forecast-24h")
+                        loaded_24h = ForecastBundle.load(p24)
+                        loaded_24h.version = str(v24)
 
-                    va, pa = _load_mlflow_model("wlm-anomaly-iforest")
-                    loaded_anom = AnomalyBundle.load(pa)
-                    loaded_anom.version = str(va)
+                        va, pa = _load_mlflow_model("wlm-anomaly-iforest")
+                        loaded_anom = AnomalyBundle.load(pa)
+                        loaded_anom.version = str(va)
 
+                        generation = uuid.uuid4().hex
+                        ready = Path(staging) / generation
+                        ready.mkdir()
+                        for bundle, artifact, expected in (
+                            (loaded_6h, p6, "wlm-forecast-6h"),
+                            (loaded_24h, p24, "wlm-forecast-24h"),
+                            (loaded_anom, pa, "wlm-anomaly-iforest"),
+                        ):
+                            if (
+                                bundle.model_name != expected
+                                or client.get_model_version_by_alias(expected, "champion").version
+                                != bundle.version
+                            ):
+                                raise RuntimeError("Bundle identity or alias changed during reload")
+                            destination = ready / expected
+                            shutil.copytree(artifact, destination)
+                            metadata = destination / "metadata.json"
+                            info = json.loads(metadata.read_text())
+                            info["version"] = bundle.version
+                            metadata.write_text(json.dumps(info))
+                        ready.rename(cache_dir / generation)
+                        pointer = Path(staging) / "current"
+                        pointer.write_text(generation)
+                        pointer.replace(cache_dir / "current")
                     source = "mlflow"
                     logger.info("Successfully loaded champion models from MLflow")
                 except Exception as mlf_err:
+                    # Never combine a partially downloaded generation with the fallback.
+                    loaded_6h = loaded_24h = loaded_anom = None
                     logger.info(
                         "Could not resolve champion models in MLflow (%s); using local cache",
                         mlf_err,
@@ -110,6 +148,15 @@ class ModelRegistryService:
                 logger.info("MLflow client failure: %s", exc)
         else:
             logger.info("MLflow server not reachable; using local cache")
+
+        if source != "mlflow" and self.is_loaded and self.get_container().source == "mlflow":
+            raise RuntimeError("Registry refresh failed. Keeping the active MLflow models.")
+
+        if source != "mlflow" and (cache_dir / "current").is_file():
+            generation = (cache_dir / "current").read_text().strip()
+            if uuid.UUID(hex=generation).hex != generation:
+                raise ValueError("Invalid model cache generation.")
+            cache_dir = cache_dir / generation
 
         # 2. If not loaded from MLflow, try local cache directory
         if loaded_6h is None:
@@ -153,7 +200,13 @@ class ModelRegistryService:
         with self._lock:
             self._container = new_container
 
-        logger.info("Models loaded successfully (source: %s)", source)
+        logger.info(
+            "Models loaded from %s: 6h=%s 24h=%s anomaly=%s",
+            source,
+            loaded_6h.version,
+            loaded_24h.version,
+            loaded_anom.version,
+        )
         return new_container
 
 

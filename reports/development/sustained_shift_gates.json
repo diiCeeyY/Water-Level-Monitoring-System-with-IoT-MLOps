@@ -1,0 +1,388 @@
+{
+  "scope": "Additional generated 28-day regime change, 5x demand, isolated database, real paired training and gates",
+  "seed": 20270240,
+  "reference_mae_6h_pp": 11.867967873950006,
+  "checks": [
+    {
+      "time": "2026-09-30T00:00:00+00:00",
+      "rolling_6h": {
+        "sample_count": 73,
+        "mae_pp": null
+      },
+      "reason": "insufficient_mae_samples"
+    },
+    {
+      "time": "2026-10-01T00:00:00+00:00",
+      "rolling_6h": {
+        "sample_count": 169,
+        "mae_pp": 16.612605121335925
+      },
+      "reason": "performance_healthy"
+    },
+    {
+      "time": "2026-10-02T00:00:00+00:00",
+      "rolling_6h": {
+        "sample_count": 192,
+        "mae_pp": 13.980041190884947
+      },
+      "reason": "performance_healthy"
+    },
+    {
+      "time": "2026-10-03T00:00:00+00:00",
+      "rolling_6h": {
+        "sample_count": 192,
+        "mae_pp": 12.520218239566129
+      },
+      "reason": "performance_healthy"
+    },
+    {
+      "time": "2026-10-04T00:00:00+00:00",
+      "rolling_6h": {
+        "sample_count": 192,
+        "mae_pp": 15.207360755156548
+      },
+      "reason": "performance_healthy"
+    },
+    {
+      "time": "2026-10-05T00:00:00+00:00",
+      "rolling_6h": {
+        "sample_count": 192,
+        "mae_pp": 19.268174040958588
+      },
+      "reason": "awaiting_consecutive_checks"
+    },
+    {
+      "time": "2026-10-06T00:00:00+00:00",
+      "rolling_6h": {
+        "sample_count": 192,
+        "mae_pp": 18.451757808108404
+      },
+      "reason": "performance_degradation_triggered",
+      "decisions": [
+        {
+          "horizon": "6h",
+          "event_id": 9,
+          "challenger_version": "6",
+          "gate_passed": false,
+          "promoted": false,
+          "champion_mae": 18.451757808108404,
+          "challenger_mae": 18.09023406026432,
+          "snapshot_sha256": "dc26283e810b74877f26aee472026802b35c7aa6980d83fbc7d7dde855ecc01c",
+          "mlflow_run_id": "fd61f87dae5f41798a7524177c256955",
+          "gate_reasons": [
+            "Condition B failed: challenger MAE (18.09) > 0.95 * champion MAE (18.45) = 17.53"
+          ]
+        },
+        {
+          "horizon": "24h",
+          "event_id": 10,
+          "challenger_version": "6",
+          "gate_passed": false,
+          "promoted": false,
+          "champion_mae": 18.283229772197604,
+          "challenger_mae": 18.1666935538867,
+          "snapshot_sha256": "dc26283e810b74877f26aee472026802b35c7aa6980d83fbc7d7dde855ecc01c",
+          "mlflow_run_id": "75ce4ba18e424a6a983a1a61fdcca114",
+          "gate_reasons": [
+            "Condition B failed: challenger MAE (18.17) > 0.95 * champion MAE (18.28) = 17.37"
+          ]
+        }
+      ]
+    },
+    {
+      "time": "2026-10-07T00:00:00+00:00",
+      "rolling_6h": {
+        "sample_count": 192,
+        "mae_pp": 18.084855634025697
+      },
+      "reason": "performance_degradation_triggered",
+      "decisions": [
+        {
+          "horizon": "6h",
+          "event_id": 11,
+          "challenger_version": "7",
+          "gate_passed": false,
+          "promoted": false,
+          "champion_mae": 18.084855634025697,
+          "challenger_mae": 15.968382932710002,
+          "snapshot_sha256": "5c98fbc77e0657059e9fe8e9bea5615ebe9925fea1e22fc9c842a37747c7d35c",
+          "mlflow_run_id": "a56afe8bdac8424491d2ca34c30a0c5b",
+          "gate_reasons": [
+            "Condition C failed: |bias| (2.91) > 2.00 pp"
+          ]
+        },
+        {
+          "horizon": "24h",
+          "event_id": 12,
+          "challenger_version": "7",
+          "gate_passed": false,
+          "promoted": false,
+          "champion_mae": 15.267762071462897,
+          "challenger_mae": 14.606676495345084,
+          "snapshot_sha256": "5c98fbc77e0657059e9fe8e9bea5615ebe9925fea1e22fc9c842a37747c7d35c",
+          "mlflow_run_id": "09524024cb9b46b1b781c6b2d549cbb3",
+          "gate_reasons": [
+            "Condition B failed: challenger MAE (14.61) > 0.95 * champion MAE (15.27) = 14.50"
+          ]
+        }
+      ]
+    },
+    {
+      "time": "2026-10-08T00:00:00+00:00",
+      "rolling_6h": {
+        "sample_count": 192,
+        "mae_pp": 22.39014877256655
+      },
+      "reason": "performance_degradation_triggered",
+      "decisions": [
+        {
+          "horizon": "6h",
+          "event_id": 13,
+          "challenger_version": "8",
+          "gate_passed": true,
+          "promoted": false,
+          "champion_mae": 22.39014877256655,
+          "challenger_mae": 20.750357985976372,
+          "snapshot_sha256": "e66b0091f6a59e0a690c2f6a43d4e49f39017200e80c49e2660f7b878493356a",
+          "mlflow_run_id": "e0f64cc3711c401385debd775f02edd4",
+          "gate_reasons": [
+            "All forecast gate conditions passed."
+          ]
+        },
+        {
+          "horizon": "24h",
+          "event_id": 14,
+          "challenger_version": "8",
+          "gate_passed": false,
+          "promoted": false,
+          "champion_mae": 16.851482127808094,
+          "challenger_mae": 15.349337029466463,
+          "snapshot_sha256": "e66b0091f6a59e0a690c2f6a43d4e49f39017200e80c49e2660f7b878493356a",
+          "mlflow_run_id": "99ef5f41a117420b91de0c9251544296",
+          "gate_reasons": [
+            "Condition C failed: |bias| (5.58) > 2.00 pp"
+          ]
+        }
+      ]
+    },
+    {
+      "time": "2026-10-09T00:00:00+00:00",
+      "rolling_6h": {
+        "sample_count": 192,
+        "mae_pp": 21.748518336395943
+      },
+      "reason": "performance_degradation_triggered",
+      "decisions": [
+        {
+          "horizon": "6h",
+          "event_id": 15,
+          "challenger_version": "9",
+          "gate_passed": true,
+          "promoted": false,
+          "champion_mae": 21.748518336395943,
+          "challenger_mae": 20.427104362102323,
+          "snapshot_sha256": "126d538c17f421f46367fdd6ae90ddb78d10c1a3f44552ab1274d45f2717f558",
+          "mlflow_run_id": "d0ca14f10bee447b960dc2d263b17a4f",
+          "gate_reasons": [
+            "All forecast gate conditions passed."
+          ]
+        },
+        {
+          "horizon": "24h",
+          "event_id": 16,
+          "challenger_version": "9",
+          "gate_passed": false,
+          "promoted": false,
+          "champion_mae": 18.055814112952433,
+          "challenger_mae": 17.42757903320208,
+          "snapshot_sha256": "126d538c17f421f46367fdd6ae90ddb78d10c1a3f44552ab1274d45f2717f558",
+          "mlflow_run_id": "d30db41836984ef0af6d7c7099e581ec",
+          "gate_reasons": [
+            "Condition B failed: challenger MAE (17.43) > 0.95 * champion MAE (18.06) = 17.15",
+            "Condition C failed: |bias| (5.16) > 2.00 pp"
+          ]
+        }
+      ]
+    },
+    {
+      "time": "2026-10-10T00:00:00+00:00",
+      "rolling_6h": {
+        "sample_count": 192,
+        "mae_pp": 19.45901365589837
+      },
+      "reason": "performance_degradation_triggered",
+      "decisions": [
+        {
+          "horizon": "6h",
+          "event_id": 17,
+          "challenger_version": "10",
+          "gate_passed": false,
+          "promoted": false,
+          "champion_mae": 19.45901365589837,
+          "challenger_mae": 15.663497327267272,
+          "snapshot_sha256": "a90de45d4c6095e3aeda5faf04759103c8e2362336239e128eb08b6ed1492557",
+          "mlflow_run_id": "6895fb2a5dfb4feaa7a4007cd43e3984",
+          "gate_reasons": [
+            "Condition C failed: |bias| (5.66) > 2.00 pp"
+          ]
+        },
+        {
+          "horizon": "24h",
+          "event_id": 18,
+          "challenger_version": "10",
+          "gate_passed": false,
+          "promoted": false,
+          "champion_mae": 14.699384906353705,
+          "challenger_mae": 14.24734750276091,
+          "snapshot_sha256": "a90de45d4c6095e3aeda5faf04759103c8e2362336239e128eb08b6ed1492557",
+          "mlflow_run_id": "663bf4ace93d4a4687cde60662db6176",
+          "gate_reasons": [
+            "Condition B failed: challenger MAE (14.25) > 0.95 * champion MAE (14.70) = 13.96",
+            "Condition C failed: |bias| (3.50) > 2.00 pp"
+          ]
+        }
+      ]
+    },
+    {
+      "time": "2026-10-11T00:00:00+00:00",
+      "rolling_6h": {
+        "sample_count": 192,
+        "mae_pp": 18.58368485287541
+      },
+      "reason": "performance_degradation_triggered",
+      "decisions": [
+        {
+          "horizon": "6h",
+          "event_id": 19,
+          "challenger_version": "11",
+          "gate_passed": false,
+          "promoted": false,
+          "champion_mae": 18.58368485287541,
+          "challenger_mae": 17.82954244804269,
+          "snapshot_sha256": "ca23cb18ebb2fe64165d70dc10ee0c59e4a7a0ee2d3fb4c4b2b00859ebb3080f",
+          "mlflow_run_id": "0462f8b54e4846eba70de959a7a51d73",
+          "gate_reasons": [
+            "Condition B failed: challenger MAE (17.83) > 0.95 * champion MAE (18.58) = 17.65",
+            "Condition C failed: |bias| (2.75) > 2.00 pp"
+          ]
+        },
+        {
+          "horizon": "24h",
+          "event_id": 20,
+          "challenger_version": "11",
+          "gate_passed": false,
+          "promoted": false,
+          "champion_mae": 17.405585563119846,
+          "challenger_mae": 18.111082947741767,
+          "snapshot_sha256": "ca23cb18ebb2fe64165d70dc10ee0c59e4a7a0ee2d3fb4c4b2b00859ebb3080f",
+          "mlflow_run_id": "5c3724fa306545dea875790247402fe5",
+          "gate_reasons": [
+            "Condition B failed: challenger MAE (18.11) > 0.95 * champion MAE (17.41) = 16.54",
+            "Condition C failed: |bias| (2.47) > 2.00 pp"
+          ]
+        }
+      ]
+    },
+    {
+      "time": "2026-10-12T00:00:00+00:00",
+      "rolling_6h": {
+        "sample_count": 192,
+        "mae_pp": 15.665568736846021
+      },
+      "reason": "performance_healthy"
+    },
+    {
+      "time": "2026-10-13T00:00:00+00:00",
+      "rolling_6h": {
+        "sample_count": 192,
+        "mae_pp": 14.740361572876822
+      },
+      "reason": "performance_healthy"
+    },
+    {
+      "time": "2026-10-14T00:00:00+00:00",
+      "rolling_6h": {
+        "sample_count": 192,
+        "mae_pp": 15.884931202766252
+      },
+      "reason": "performance_healthy"
+    },
+    {
+      "time": "2026-10-15T00:00:00+00:00",
+      "rolling_6h": {
+        "sample_count": 192,
+        "mae_pp": 14.836995187220232
+      },
+      "reason": "performance_healthy"
+    },
+    {
+      "time": "2026-10-16T00:00:00+00:00",
+      "rolling_6h": {
+        "sample_count": 192,
+        "mae_pp": 18.06153256799331
+      },
+      "reason": "awaiting_consecutive_checks"
+    },
+    {
+      "time": "2026-10-17T00:00:00+00:00",
+      "rolling_6h": {
+        "sample_count": 192,
+        "mae_pp": 19.83784560868591
+      },
+      "reason": "performance_degradation_triggered",
+      "decisions": [
+        {
+          "horizon": "6h",
+          "event_id": 21,
+          "challenger_version": "12",
+          "gate_passed": true,
+          "promoted": true,
+          "champion_mae": 19.83784560868591,
+          "challenger_mae": 13.543304336279277,
+          "snapshot_sha256": "d386dc02d4591db80c32dbce6418fbeefe080c0da1c8690abed875f81c3281f9",
+          "mlflow_run_id": "2345c962967443a99a24e229a3409f43",
+          "gate_reasons": [
+            "All forecast gate conditions passed."
+          ]
+        },
+        {
+          "horizon": "24h",
+          "event_id": 22,
+          "challenger_version": "12",
+          "gate_passed": true,
+          "promoted": true,
+          "champion_mae": 14.723948409223135,
+          "challenger_mae": 13.872310507196488,
+          "snapshot_sha256": "d386dc02d4591db80c32dbce6418fbeefe080c0da1c8690abed875f81c3281f9",
+          "mlflow_run_id": "2b477525510a45a592de3a587dd3cd2a",
+          "gate_reasons": [
+            "All forecast gate conditions passed."
+          ]
+        }
+      ]
+    }
+  ],
+  "served_versions_after": [
+    {
+      "model": "wlm-forecast-6h",
+      "version": "12",
+      "horizon_h": 6,
+      "feature_set_hash": "59a5d93c01756716",
+      "loaded_at": "2026-12-13T13:35:03.087016Z"
+    },
+    {
+      "model": "wlm-forecast-24h",
+      "version": "12",
+      "horizon_h": 24,
+      "feature_set_hash": "59a5d93c01756716",
+      "loaded_at": "2026-12-13T13:35:03.087016Z"
+    },
+    {
+      "model": "wlm-anomaly-iforest",
+      "version": "1",
+      "horizon_h": null,
+      "feature_set_hash": "iforest_16f",
+      "loaded_at": "2026-12-13T13:35:03.087016Z"
+    }
+  ]
+}

@@ -1,0 +1,192 @@
+{
+  "experiment": "worker_path_evidently_drift_after_consumption_shift",
+  "phase": "verified",
+  "source_serving_bundle": {
+    "path": "/fixture/serving_cache/wlm-forecast-6h",
+    "model_name": "wlm-forecast-6h",
+    "version": "1",
+    "model_sha256": "6b1935b9dd945c33ec4a51d0a6fbbbd7d6f9bfa4040020d5bc3b4d8c562874bd",
+    "reference_features_present": false,
+    "manifest_fields": [
+      "extra",
+      "feature_set_hash",
+      "horizon",
+      "model_name",
+      "version"
+    ],
+    "feature_set_hash": "f0a2641472d152b6"
+  },
+  "test_bundle": {
+    "model_sha256": "6b1935b9dd945c33ec4a51d0a6fbbbd7d6f9bfa4040020d5bc3b4d8c562874bd",
+    "reference_sha256": "ee840f7f4fd75e319c5f1931788cd14c6c496c927539c6e1b40bafa42fff7239",
+    "reference_manifest": {
+      "sha256": "ee840f7f4fd75e319c5f1931788cd14c6c496c927539c6e1b40bafa42fff7239",
+      "rows": 6019,
+      "feature_schema": [
+        "level",
+        "outflow_lph_6h",
+        "outflow_lph_24h",
+        "max_hourly_outflow_24h",
+        "net_rate_pph_6h",
+        "pump_frac_6h",
+        "expected_outflow_next24h_L",
+        "valid_frac_1h"
+      ],
+      "feature_schema_sha256": "524b2d7274c4e08698b9415ed60731b4f0ca9ecfa5b43c1cc8efc8482ab806db",
+      "source_baseline_sha256": "931b173244c5db02f51dfc0670956d0e07285b0aa7e09f7745001bb7100aa688",
+      "training_window": {
+        "start_inclusive": "2026-07-08T00:00:00+00:00",
+        "end_exclusive": "2026-09-09T00:00:00+00:00",
+        "target_purge_steps": 0,
+        "source": "historical_90d.parquet, params.yaml train split, and the source bundle profile"
+      }
+    },
+    "mlflow": {
+      "model_name": "wlm-forecast-6h",
+      "version": "1",
+      "run_id": "0d60eaf44d4247c3a91f4b2de86fab35"
+    }
+  },
+  "scenario": {
+    "shift_at": "2026-09-29T00:00:00+00:00",
+    "comparison_start_exclusive": "2026-09-29T00:00:00+00:00",
+    "comparison_end_inclusive": "2026-10-06T00:00:00+00:00",
+    "scenario_end_exclusive": "2026-10-20T00:00:00+00:00",
+    "consumption_multiplier": 2.5,
+    "morning_shift_hours": 1.5,
+    "evening_peak_multiplier": 1.3,
+    "night_usage_share": 0.04,
+    "comparison_rows": 672,
+    "first_feature_time": "2026-09-29T00:15:00+00:00",
+    "last_feature_time": "2026-10-06T00:00:00+00:00"
+  },
+  "database": {
+    "device_id": "tank-01",
+    "measurement_rows_inserted": 139209,
+    "forecast_rows_inserted": 18626
+  },
+  "worker": {
+    "normal_monitor_job_completed": true,
+    "loaded_model": {
+      "name": "wlm-forecast-6h",
+      "version": "1",
+      "sha256": "6b1935b9dd945c33ec4a51d0a6fbbbd7d6f9bfa4040020d5bc3b4d8c562874bd"
+    },
+    "reference": {
+      "manifest": {
+        "sha256": "ee840f7f4fd75e319c5f1931788cd14c6c496c927539c6e1b40bafa42fff7239",
+        "rows": 6019,
+        "feature_schema": [
+          "level",
+          "outflow_lph_6h",
+          "outflow_lph_24h",
+          "max_hourly_outflow_24h",
+          "net_rate_pph_6h",
+          "pump_frac_6h",
+          "expected_outflow_next24h_L",
+          "valid_frac_1h"
+        ],
+        "feature_schema_sha256": "524b2d7274c4e08698b9415ed60731b4f0ca9ecfa5b43c1cc8efc8482ab806db",
+        "source_baseline_sha256": "931b173244c5db02f51dfc0670956d0e07285b0aa7e09f7745001bb7100aa688",
+        "training_window": {
+          "start_inclusive": "2026-07-08T00:00:00+00:00",
+          "end_exclusive": "2026-09-09T00:00:00+00:00",
+          "target_purge_steps": 0,
+          "source": "historical_90d.parquet, params.yaml train split, and the source bundle profile"
+        }
+      },
+      "rows": 6019,
+      "features": [
+        "level",
+        "outflow_lph_6h",
+        "outflow_lph_24h",
+        "max_hourly_outflow_24h",
+        "net_rate_pph_6h",
+        "pump_frac_6h",
+        "expected_outflow_next24h_L",
+        "valid_frac_1h"
+      ]
+    },
+    "comparison": {
+      "start_exclusive": "2026-09-29T00:00:00+00:00",
+      "end_inclusive": "2026-10-06T00:00:00+00:00",
+      "window_days": 7,
+      "rows": 672
+    },
+    "result": {
+      "drift_share": 0.75,
+      "n_drifted": 6,
+      "n_tested": 8,
+      "feature_results": [
+        {
+          "feature": "level",
+          "test_method": "Wasserstein distance (normed)",
+          "statistic": 0.22540788571925657,
+          "threshold": 0.1,
+          "drift_detected": true
+        },
+        {
+          "feature": "outflow_lph_6h",
+          "test_method": "Wasserstein distance (normed)",
+          "statistic": 1.6075421188988537,
+          "threshold": 0.1,
+          "drift_detected": true
+        },
+        {
+          "feature": "outflow_lph_24h",
+          "test_method": "Wasserstein distance (normed)",
+          "statistic": 3.2690085963767763,
+          "threshold": 0.1,
+          "drift_detected": true
+        },
+        {
+          "feature": "max_hourly_outflow_24h",
+          "test_method": "Wasserstein distance (normed)",
+          "statistic": 0.9288604347036313,
+          "threshold": 0.1,
+          "drift_detected": true
+        },
+        {
+          "feature": "net_rate_pph_6h",
+          "test_method": "Wasserstein distance (normed)",
+          "statistic": 0.4386069709214554,
+          "threshold": 0.1,
+          "drift_detected": true
+        },
+        {
+          "feature": "pump_frac_6h",
+          "test_method": "Wasserstein distance (normed)",
+          "statistic": 0.33303499567013317,
+          "threshold": 0.1,
+          "drift_detected": true
+        },
+        {
+          "feature": "expected_outflow_next24h_L",
+          "test_method": "Wasserstein distance (normed)",
+          "statistic": 0.0006891504166434203,
+          "threshold": 0.1,
+          "drift_detected": false
+        },
+        {
+          "feature": "valid_frac_1h",
+          "test_method": "Wasserstein distance (normed)",
+          "statistic": 0.08438166409742927,
+          "threshold": 0.1,
+          "drift_detected": false
+        }
+      ]
+    },
+    "monitoring_metric": {
+      "value": 0.75,
+      "model_version": "1",
+      "details": {
+        "n_tested": 8,
+        "n_drifted": 6,
+        "window_days": 7
+      }
+    },
+    "retrain_events_created": 0,
+    "html_report": "29_worker_path_drift_20261211.html",
+    "json_report": "29_worker_path_drift_20261211_worker_report.json"
+  }
+}

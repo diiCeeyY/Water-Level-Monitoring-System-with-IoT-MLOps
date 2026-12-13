@@ -1,0 +1,115 @@
+{
+  "stages": {
+    "calibration": [
+      "2036-01-01",
+      891000,
+      8
+    ],
+    "evaluation": [
+      "2036-04-01",
+      892000,
+      12
+    ],
+    "replication": [
+      "2036-07-01",
+      893000,
+      12
+    ]
+  },
+  "hashes": {
+    "script": "83aaf0f6b1f819e38716db33a71ef40024581d82a7e9c4c0897410d8d0b7164f",
+    "parent": "d644325b914a0ce0e6e438b6cf028f402f842f2eeabbf1a0fb8285dca239abfc"
+  },
+  "trials": [
+    {
+      "weight": 0,
+      "n": 16128,
+      "mae": 10.84549910507492,
+      "bias": 1.211309751175618,
+      "low_count": 1394,
+      "low_mae": 9.832361611728885,
+      "weeks": 24,
+      "high": 6,
+      "low": 0,
+      "worst": 5.680763401493668,
+      "bias_pass": 18,
+      "beats_naive": 24,
+      "beats_incumbent": 20,
+      "low_pass": 24,
+      "passes": 15
+    },
+    {
+      "weight": 0.25,
+      "n": 16128,
+      "mae": 10.852266584242374,
+      "bias": 0.9765922972989346,
+      "low_count": 1394,
+      "low_mae": 9.832361611728885,
+      "weeks": 24,
+      "high": 5,
+      "low": 1,
+      "worst": 5.372184763683552,
+      "bias_pass": 18,
+      "beats_naive": 24,
+      "beats_incumbent": 20,
+      "low_pass": 24,
+      "passes": 15
+    },
+    {
+      "weight": 0.5,
+      "n": 16128,
+      "mae": 10.884295785095828,
+      "bias": 0.741874843422251,
+      "low_count": 1394,
+      "low_mae": 9.832361611728885,
+      "weeks": 24,
+      "high": 5,
+      "low": 1,
+      "worst": 5.0636061258734335,
+      "bias_pass": 18,
+      "beats_naive": 24,
+      "beats_incumbent": 20,
+      "low_pass": 24,
+      "passes": 15
+    },
+    {
+      "weight": 0.75,
+      "n": 16128,
+      "mae": 10.933215079066933,
+      "bias": 0.5071573895455675,
+      "low_count": 1394,
+      "low_mae": 9.832361611728885,
+      "weeks": 24,
+      "high": 4,
+      "low": 1,
+      "worst": 4.755027488063317,
+      "bias_pass": 19,
+      "beats_naive": 24,
+      "beats_incumbent": 20,
+      "low_pass": 24,
+      "passes": 15
+    },
+    {
+      "weight": 1,
+      "n": 16128,
+      "mae": 10.994236949486293,
+      "bias": 0.27243993566888436,
+      "low_count": 1394,
+      "low_mae": 9.832361611728885,
+      "weeks": 24,
+      "high": 4,
+      "low": 1,
+      "worst": 4.4464488502532005,
+      "bias_pass": 19,
+      "beats_naive": 24,
+      "beats_incumbent": 20,
+      "low_pass": 24,
+      "passes": 15
+    }
+  ],
+  "weight": 0.75,
+  "band": "60 <= issue level < 70",
+  "selection": "Maximize bias passes, then all passes, then minimize MAE and weight.",
+  "comparison": "Report full mean in both periods regardless of selection.",
+  "gate": "Every week of both windows must have absolute bias <=3 pp, MAE below naive and incumbent, and no worse issue-level <40% MAE than incumbent. Require nonzero weight and more bias passes than original in both periods."
+}

@@ -1,0 +1,62 @@
+{
+  "test": "30-minute live Wokwi-to-TimescaleDB communications",
+  "status": "FAIL",
+  "source": "wokwi",
+  "device_id": "tank-01",
+  "public_broker": "broker.hivemq.com:1883",
+  "route": [
+    "Wokwi",
+    "public MQTT broker",
+    "wlm Mosquitto inbound bridge",
+    "Node-RED",
+    "TimescaleDB"
+  ],
+  "window": {
+    "start_utc_inclusive": "2026-12-12T02:01:54.441804+00:00",
+    "end_utc_exclusive": "2026-12-12T02:31:54.441804+00:00",
+    "clock": "measurements.ingested_at",
+    "duration_seconds": 1800,
+    "anchor": "first verified Wokwi database receipt after the Windows clock sync and fresh Wokwi start"
+  },
+  "publish_period_seconds": 5,
+  "expected_messages": 360,
+  "received_rows": 360,
+  "received_unique_sequence_numbers": 360,
+  "received_percent": 100.0,
+  "receipt_gate": {
+    "minimum_percent": 95,
+    "pass": true
+  },
+  "sequence": {
+    "first": 0,
+    "last": 359,
+    "missing_ranges_in_observed_span": [],
+    "duplicate_sequence_count": 0,
+    "decreasing_transitions": [],
+    "continuous": true
+  },
+  "latency_seconds": {
+    "definition": "database ingested_at minus device payload ts (measurements.time)",
+    "min": 0.441804,
+    "median": 2.3845345,
+    "max": 3.106399,
+    "negative_count": 0,
+    "strict_upper_limit_for_median": 2,
+    "pass": false
+  },
+  "first_observation": {
+    "seq": "0",
+    "device_ts": "2026-12-12 02:01:54+00",
+    "ingested_at": "2026-12-12 02:01:54.441804+00",
+    "latency_s": "0.441804"
+  },
+  "last_observation": {
+    "seq": "359",
+    "device_ts": "2026-12-12 02:31:50+00",
+    "ingested_at": "2026-12-12 02:31:52.69315+00",
+    "latency_s": "2.693150"
+  },
+  "interpretation": "Timestamp difference includes device clock offset. This run does not isolate network transit or measure Grafana panel latency.",
+  "read_only_evidence_query": "SELECT seq, time AS device_ts, ingested_at,\n        extract(epoch FROM (ingested_at - time)) AS latency_s\n        FROM measurements WHERE \n    source = 'wokwi' AND device_id = 'tank-01'\n    AND ingested_at >= '2026-12-12T02:01:54.441804+00:00'::timestamptz\n    AND ingested_at < '2026-12-12T02:31:54.441804+00:00'::timestamptz\n ORDER BY ingested_at, time, seq",
+  "raw_csv_sha256": "325dfe3e8b03806cf198a983ed03645864c318169cdb967259836c8796933ae9"
+}

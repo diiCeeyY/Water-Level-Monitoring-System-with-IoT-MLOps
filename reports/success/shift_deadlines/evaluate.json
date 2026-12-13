@@ -1,0 +1,1866 @@
+{
+  "stage": "evaluate",
+  "hashes": {
+    "scripts/study_warning_history.py": "da3885d23889958e721914a864e6acfc2e6cde5e7997b2f95994da90c7b68bee",
+    "scripts/evaluate_crossing_risk_followup.py": "0276a3ea2b30b54c54a73242cce3dcacd37b092649033a8863b66d4e430e9cfe",
+    "params.yaml": "e41e924074d26eac788bbe3ad9c6b2f79931a2fb14a4d3f06a7cb56f6a969931",
+    "config/tank.yaml": "a3e7e466bb80a8f2fd259f9d17bd6ceffe3545d18a27722881aa88c25112caee",
+    "reports/success/16_development_crossing_risk_v2_protocol_20261210.json": "7060b6479222b05d8b115aafe8a3fde4b2ea50f4ef451219d026be4073374fd9",
+    "src/wlm/models/rules.py": "e3a2776714432b43f5b31f65d9eb46be149932b6db673e1e36aaa656fa6a13f2",
+    "src/wlm/features/anomaly.py": "3a7074e2ed0f8958e66f3d6f1c0206a04f4722006a52274afc064edd3271c1ef",
+    "src/wlm/data/generator.py": "0024180b9a8f7a2b58e9bdafb8bb555cde4c22db38d0b4edea92f2bab4f086f3",
+    "src/wlm/features/forecasting.py": "8bf9591c44ca39edb7273cea345a2eea76016278650b22710edbbb459e8d2486",
+    "src/wlm/training/evaluate_early_warning.py": "c5b4a474f7ca6b8c5cf253c59b0a5efa6aac1b8eab5964a10bd8b7eb92d812af",
+    "v2": "1920951638c0a99b6ff6618f0172b37999373e9618f452b2325a7c78261cff6b",
+    "study_shift_deadlines.py": "0aad30b8ed3772b8783db7f87df3088d92e46705a7fe2fd9add74d4da27264ee",
+    "prepare_shift_windows.py": "39d720754ceccc992d0601b0a3c00452a4d740d33b3bc8b108c4cbbb9ae71f09"
+  },
+  "choice": {
+    "steps": 8,
+    "multiple": 5,
+    "confirm": 3
+  },
+  "baseline": {
+    "ordinary_days": 72,
+    "ordinary_false": 19,
+    "ordinary_crossings": 0,
+    "ordinary_rate": 1.8472222222222223,
+    "crossings": 51,
+    "timely": 43,
+    "post_change_timely": 37,
+    "first_crossings": 12,
+    "first_opportunities": 7,
+    "first_timely": 0,
+    "decisions": 59,
+    "runs": [
+      {
+        "seed": 832000,
+        "scenario": "ordinary",
+        "divergence": "2030-04-10T00:14:00+00:00",
+        "shift": "2030-04-10T00:00:00+00:00",
+        "crossings": [],
+        "alerts": [
+          "2030-04-12T06:45:00+00:00"
+        ],
+        "false_episodes": 1,
+        "matches": []
+      },
+      {
+        "seed": 832000,
+        "scenario": "shift",
+        "divergence": "2030-04-10T00:14:00+00:00",
+        "shift": "2030-04-10T00:00:00+00:00",
+        "crossings": [
+          "2030-04-10T07:21:00+00:00",
+          "2030-04-11T16:37:00+00:00",
+          "2030-04-12T20:35:00+00:00",
+          "2030-04-13T08:18:00+00:00",
+          "2030-04-15T08:32:00+00:00"
+        ],
+        "alerts": [
+          "2030-04-11T15:00:00+00:00",
+          "2030-04-13T07:30:00+00:00",
+          "2030-04-13T15:30:00+00:00"
+        ],
+        "false_episodes": 0,
+        "matches": [
+          {
+            "crossing_time": "2030-04-10T07:21:00+00:00",
+            "first_alert_time": null,
+            "first_alert_type": "NONE",
+            "lead_hours": null,
+            "meets_6h": false,
+            "timely_after_divergence": false,
+            "opportunity": true
+          },
+          {
+            "crossing_time": "2030-04-11T16:37:00+00:00",
+            "first_alert_time": "2030-04-11T15:00:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 1.62,
+            "meets_6h": false,
+            "timely_after_divergence": false,
+            "opportunity": true
+          },
+          {
+            "crossing_time": "2030-04-12T20:35:00+00:00",
+            "first_alert_time": "2030-04-11T15:00:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 29.58,
+            "meets_6h": true,
+            "timely_after_divergence": true,
+            "opportunity": true
+          },
+          {
+            "crossing_time": "2030-04-13T08:18:00+00:00",
+            "first_alert_time": "2030-04-11T15:00:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 41.3,
+            "meets_6h": true,
+            "timely_after_divergence": true,
+            "opportunity": true
+          }
+        ]
+      },
+      {
+        "seed": 832001,
+        "scenario": "ordinary",
+        "divergence": "2030-04-10T00:19:00+00:00",
+        "shift": "2030-04-10T00:00:00+00:00",
+        "crossings": [],
+        "alerts": [
+          "2030-04-08T15:45:00+00:00",
+          "2030-04-10T08:30:00+00:00",
+          "2030-04-13T13:15:00+00:00"
+        ],
+        "false_episodes": 3,
+        "matches": []
+      },
+      {
+        "seed": 832001,
+        "scenario": "shift",
+        "divergence": "2030-04-10T00:19:00+00:00",
+        "shift": "2030-04-10T00:00:00+00:00",
+        "crossings": [
+          "2030-04-10T06:48:00+00:00",
+          "2030-04-11T09:19:00+00:00",
+          "2030-04-11T21:20:00+00:00",
+          "2030-04-12T13:42:00+00:00",
+          "2030-04-13T08:55:00+00:00"
+        ],
+        "alerts": [
+          "2030-04-08T15:45:00+00:00",
+          "2030-04-10T06:30:00+00:00",
+          "2030-04-11T08:00:00+00:00",
+          "2030-04-11T21:00:00+00:00",
+          "2030-04-12T17:00:00+00:00"
+        ],
+        "false_episodes": 0,
+        "matches": [
+          {
+            "crossing_time": "2030-04-10T06:48:00+00:00",
+            "first_alert_time": "2030-04-08T15:45:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 39.05,
+            "meets_6h": true,
+            "timely_after_divergence": false,
+            "opportunity": true
+          },
+          {
+            "crossing_time": "2030-04-11T09:19:00+00:00",
+            "first_alert_time": "2030-04-10T06:30:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 26.82,
+            "meets_6h": true,
+            "timely_after_divergence": true,
+            "opportunity": true
+          },
+          {
+            "crossing_time": "2030-04-11T21:20:00+00:00",
+            "first_alert_time": "2030-04-10T06:30:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 38.83,
+            "meets_6h": true,
+            "timely_after_divergence": true,
+            "opportunity": true
+          },
+          {
+            "crossing_time": "2030-04-12T13:42:00+00:00",
+            "first_alert_time": "2030-04-11T08:00:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 29.7,
+            "meets_6h": true,
+            "timely_after_divergence": true,
+            "opportunity": true
+          },
+          {
+            "crossing_time": "2030-04-13T08:55:00+00:00",
+            "first_alert_time": "2030-04-11T21:00:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 35.92,
+            "meets_6h": true,
+            "timely_after_divergence": true,
+            "opportunity": true
+          }
+        ]
+      },
+      {
+        "seed": 832002,
+        "scenario": "ordinary",
+        "divergence": "2030-04-10T04:11:00+00:00",
+        "shift": "2030-04-10T04:00:00+00:00",
+        "crossings": [],
+        "alerts": [],
+        "false_episodes": 0,
+        "matches": []
+      },
+      {
+        "seed": 832002,
+        "scenario": "shift",
+        "divergence": "2030-04-10T04:11:00+00:00",
+        "shift": "2030-04-10T04:00:00+00:00",
+        "crossings": [
+          "2030-04-10T07:20:00+00:00",
+          "2030-04-11T08:26:00+00:00",
+          "2030-04-11T18:17:00+00:00",
+          "2030-04-12T07:45:00+00:00",
+          "2030-04-13T08:50:00+00:00",
+          "2030-04-14T20:02:00+00:00",
+          "2030-04-15T09:49:00+00:00",
+          "2030-04-15T18:07:00+00:00"
+        ],
+        "alerts": [
+          "2030-04-10T06:45:00+00:00",
+          "2030-04-11T15:30:00+00:00",
+          "2030-04-13T01:45:00+00:00",
+          "2030-04-13T13:45:00+00:00"
+        ],
+        "false_episodes": 0,
+        "matches": [
+          {
+            "crossing_time": "2030-04-10T07:20:00+00:00",
+            "first_alert_time": "2030-04-10T06:45:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 0.58,
+            "meets_6h": false,
+            "timely_after_divergence": false,
+            "opportunity": false
+          },
+          {
+            "crossing_time": "2030-04-11T08:26:00+00:00",
+            "first_alert_time": "2030-04-10T06:45:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 25.68,
+            "meets_6h": true,
+            "timely_after_divergence": true,
+            "opportunity": true
+          },
+          {
+            "crossing_time": "2030-04-11T18:17:00+00:00",
+            "first_alert_time": "2030-04-10T06:45:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 35.53,
+            "meets_6h": true,
+            "timely_after_divergence": true,
+            "opportunity": true
+          },
+          {
+            "crossing_time": "2030-04-12T07:45:00+00:00",
+            "first_alert_time": "2030-04-11T15:30:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 16.25,
+            "meets_6h": true,
+            "timely_after_divergence": true,
+            "opportunity": true
+          },
+          {
+            "crossing_time": "2030-04-13T08:50:00+00:00",
+            "first_alert_time": "2030-04-11T15:30:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 41.33,
+            "meets_6h": true,
+            "timely_after_divergence": true,
+            "opportunity": true
+          }
+        ]
+      },
+      {
+        "seed": 832003,
+        "scenario": "ordinary",
+        "divergence": "2030-04-10T12:02:00+00:00",
+        "shift": "2030-04-10T12:00:00+00:00",
+        "crossings": [],
+        "alerts": [
+          "2030-04-11T08:30:00+00:00"
+        ],
+        "false_episodes": 1,
+        "matches": []
+      },
+      {
+        "seed": 832003,
+        "scenario": "shift",
+        "divergence": "2030-04-10T12:02:00+00:00",
+        "shift": "2030-04-10T12:00:00+00:00",
+        "crossings": [
+          "2030-04-10T16:07:00+00:00",
+          "2030-04-11T21:23:00+00:00",
+          "2030-04-12T08:44:00+00:00",
+          "2030-04-13T22:06:00+00:00",
+          "2030-04-14T08:06:00+00:00"
+        ],
+        "alerts": [
+          "2030-04-10T14:45:00+00:00",
+          "2030-04-11T19:45:00+00:00",
+          "2030-04-12T08:00:00+00:00",
+          "2030-04-12T18:00:00+00:00",
+          "2030-04-13T09:30:00+00:00"
+        ],
+        "false_episodes": 0,
+        "matches": [
+          {
+            "crossing_time": "2030-04-10T16:07:00+00:00",
+            "first_alert_time": "2030-04-10T14:45:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 1.37,
+            "meets_6h": false,
+            "timely_after_divergence": false,
+            "opportunity": false
+          },
+          {
+            "crossing_time": "2030-04-11T21:23:00+00:00",
+            "first_alert_time": "2030-04-10T14:45:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 30.63,
+            "meets_6h": true,
+            "timely_after_divergence": true,
+            "opportunity": true
+          },
+          {
+            "crossing_time": "2030-04-12T08:44:00+00:00",
+            "first_alert_time": "2030-04-10T14:45:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 41.98,
+            "meets_6h": true,
+            "timely_after_divergence": true,
+            "opportunity": true
+          },
+          {
+            "crossing_time": "2030-04-13T22:06:00+00:00",
+            "first_alert_time": "2030-04-12T08:00:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 38.1,
+            "meets_6h": true,
+            "timely_after_divergence": true,
+            "opportunity": true
+          }
+        ]
+      },
+      {
+        "seed": 832004,
+        "scenario": "ordinary",
+        "divergence": "2030-04-10T00:02:00+00:00",
+        "shift": "2030-04-10T00:00:00+00:00",
+        "crossings": [],
+        "alerts": [],
+        "false_episodes": 0,
+        "matches": []
+      },
+      {
+        "seed": 832004,
+        "scenario": "shift",
+        "divergence": "2030-04-10T00:02:00+00:00",
+        "shift": "2030-04-10T00:00:00+00:00",
+        "crossings": [
+          "2030-04-10T08:34:00+00:00",
+          "2030-04-10T18:56:00+00:00",
+          "2030-04-12T08:03:00+00:00",
+          "2030-04-13T08:37:00+00:00",
+          "2030-04-14T21:42:00+00:00",
+          "2030-04-15T09:24:00+00:00",
+          "2030-04-15T19:50:00+00:00"
+        ],
+        "alerts": [
+          "2030-04-10T08:15:00+00:00",
+          "2030-04-10T18:30:00+00:00",
+          "2030-04-12T07:45:00+00:00",
+          "2030-04-12T17:15:00+00:00"
+        ],
+        "false_episodes": 0,
+        "matches": [
+          {
+            "crossing_time": "2030-04-10T08:34:00+00:00",
+            "first_alert_time": "2030-04-10T08:15:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 0.32,
+            "meets_6h": false,
+            "timely_after_divergence": false,
+            "opportunity": true
+          },
+          {
+            "crossing_time": "2030-04-10T18:56:00+00:00",
+            "first_alert_time": "2030-04-10T08:15:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 10.68,
+            "meets_6h": true,
+            "timely_after_divergence": true,
+            "opportunity": true
+          },
+          {
+            "crossing_time": "2030-04-12T08:03:00+00:00",
+            "first_alert_time": "2030-04-10T08:15:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 47.8,
+            "meets_6h": true,
+            "timely_after_divergence": true,
+            "opportunity": true
+          },
+          {
+            "crossing_time": "2030-04-13T08:37:00+00:00",
+            "first_alert_time": "2030-04-12T07:45:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 24.87,
+            "meets_6h": true,
+            "timely_after_divergence": true,
+            "opportunity": true
+          }
+        ]
+      },
+      {
+        "seed": 832005,
+        "scenario": "ordinary",
+        "divergence": "2030-04-10T00:03:00+00:00",
+        "shift": "2030-04-10T00:00:00+00:00",
+        "crossings": [],
+        "alerts": [
+          "2030-04-09T09:30:00+00:00",
+          "2030-04-10T19:00:00+00:00",
+          "2030-04-12T12:00:00+00:00"
+        ],
+        "false_episodes": 3,
+        "matches": []
+      },
+      {
+        "seed": 832005,
+        "scenario": "shift",
+        "divergence": "2030-04-10T00:03:00+00:00",
+        "shift": "2030-04-10T00:00:00+00:00",
+        "crossings": [
+          "2030-04-10T07:31:00+00:00",
+          "2030-04-11T10:05:00+00:00",
+          "2030-04-12T08:11:00+00:00",
+          "2030-04-13T09:30:00+00:00",
+          "2030-04-13T18:50:00+00:00",
+          "2030-04-14T09:33:00+00:00",
+          "2030-04-15T08:51:00+00:00"
+        ],
+        "alerts": [
+          "2030-04-09T09:30:00+00:00",
+          "2030-04-10T07:00:00+00:00",
+          "2030-04-11T14:45:00+00:00",
+          "2030-04-13T01:45:00+00:00",
+          "2030-04-13T17:30:00+00:00"
+        ],
+        "false_episodes": 0,
+        "matches": [
+          {
+            "crossing_time": "2030-04-10T07:31:00+00:00",
+            "first_alert_time": "2030-04-09T09:30:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 22.02,
+            "meets_6h": true,
+            "timely_after_divergence": false,
+            "opportunity": true
+          },
+          {
+            "crossing_time": "2030-04-11T10:05:00+00:00",
+            "first_alert_time": "2030-04-10T07:00:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 27.08,
+            "meets_6h": true,
+            "timely_after_divergence": true,
+            "opportunity": true
+          },
+          {
+            "crossing_time": "2030-04-12T08:11:00+00:00",
+            "first_alert_time": "2030-04-11T14:45:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 17.43,
+            "meets_6h": true,
+            "timely_after_divergence": true,
+            "opportunity": true
+          },
+          {
+            "crossing_time": "2030-04-13T09:30:00+00:00",
+            "first_alert_time": "2030-04-11T14:45:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 42.75,
+            "meets_6h": true,
+            "timely_after_divergence": true,
+            "opportunity": true
+          },
+          {
+            "crossing_time": "2030-04-13T18:50:00+00:00",
+            "first_alert_time": "2030-04-13T01:45:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 17.08,
+            "meets_6h": true,
+            "timely_after_divergence": true,
+            "opportunity": true
+          }
+        ]
+      },
+      {
+        "seed": 832006,
+        "scenario": "ordinary",
+        "divergence": "2030-04-10T04:02:00+00:00",
+        "shift": "2030-04-10T04:00:00+00:00",
+        "crossings": [],
+        "alerts": [
+          "2030-04-09T07:45:00+00:00",
+          "2030-04-12T22:45:00+00:00"
+        ],
+        "false_episodes": 2,
+        "matches": []
+      },
+      {
+        "seed": 832006,
+        "scenario": "shift",
+        "divergence": "2030-04-10T04:02:00+00:00",
+        "shift": "2030-04-10T04:00:00+00:00",
+        "crossings": [
+          "2030-04-10T07:29:00+00:00",
+          "2030-04-10T18:49:00+00:00",
+          "2030-04-12T08:43:00+00:00",
+          "2030-04-13T07:38:00+00:00",
+          "2030-04-15T08:26:00+00:00",
+          "2030-04-15T19:20:00+00:00"
+        ],
+        "alerts": [
+          "2030-04-09T07:45:00+00:00",
+          "2030-04-10T17:30:00+00:00",
+          "2030-04-12T08:00:00+00:00",
+          "2030-04-13T07:15:00+00:00"
+        ],
+        "false_episodes": 0,
+        "matches": [
+          {
+            "crossing_time": "2030-04-10T07:29:00+00:00",
+            "first_alert_time": "2030-04-09T07:45:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 23.73,
+            "meets_6h": true,
+            "timely_after_divergence": false,
+            "opportunity": false
+          },
+          {
+            "crossing_time": "2030-04-10T18:49:00+00:00",
+            "first_alert_time": "2030-04-09T07:45:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 35.07,
+            "meets_6h": true,
+            "timely_after_divergence": false,
+            "opportunity": true
+          },
+          {
+            "crossing_time": "2030-04-12T08:43:00+00:00",
+            "first_alert_time": "2030-04-10T17:30:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 39.22,
+            "meets_6h": true,
+            "timely_after_divergence": true,
+            "opportunity": true
+          },
+          {
+            "crossing_time": "2030-04-13T07:38:00+00:00",
+            "first_alert_time": "2030-04-12T08:00:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 23.63,
+            "meets_6h": true,
+            "timely_after_divergence": true,
+            "opportunity": true
+          }
+        ]
+      },
+      {
+        "seed": 832007,
+        "scenario": "ordinary",
+        "divergence": "2030-04-10T12:03:00+00:00",
+        "shift": "2030-04-10T12:00:00+00:00",
+        "crossings": [],
+        "alerts": [
+          "2030-04-08T00:30:00+00:00",
+          "2030-04-11T18:45:00+00:00",
+          "2030-04-13T13:00:00+00:00"
+        ],
+        "false_episodes": 3,
+        "matches": []
+      },
+      {
+        "seed": 832007,
+        "scenario": "shift",
+        "divergence": "2030-04-10T12:03:00+00:00",
+        "shift": "2030-04-10T12:00:00+00:00",
+        "crossings": [
+          "2030-04-10T17:27:00+00:00",
+          "2030-04-11T18:56:00+00:00",
+          "2030-04-13T07:20:00+00:00",
+          "2030-04-14T20:08:00+00:00",
+          "2030-04-15T08:15:00+00:00"
+        ],
+        "alerts": [
+          "2030-04-08T00:30:00+00:00",
+          "2030-04-10T17:15:00+00:00",
+          "2030-04-11T18:15:00+00:00",
+          "2030-04-12T07:00:00+00:00",
+          "2030-04-13T07:00:00+00:00"
+        ],
+        "false_episodes": 1,
+        "matches": [
+          {
+            "crossing_time": "2030-04-10T17:27:00+00:00",
+            "first_alert_time": "2030-04-10T17:15:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 0.2,
+            "meets_6h": false,
+            "timely_after_divergence": false,
+            "opportunity": false
+          },
+          {
+            "crossing_time": "2030-04-11T18:56:00+00:00",
+            "first_alert_time": "2030-04-10T17:15:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 25.68,
+            "meets_6h": true,
+            "timely_after_divergence": true,
+            "opportunity": true
+          },
+          {
+            "crossing_time": "2030-04-13T07:20:00+00:00",
+            "first_alert_time": "2030-04-11T18:15:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 37.08,
+            "meets_6h": true,
+            "timely_after_divergence": true,
+            "opportunity": true
+          }
+        ]
+      },
+      {
+        "seed": 832008,
+        "scenario": "ordinary",
+        "divergence": "2030-04-10T00:22:00+00:00",
+        "shift": "2030-04-10T00:00:00+00:00",
+        "crossings": [],
+        "alerts": [
+          "2030-04-08T18:30:00+00:00",
+          "2030-04-13T20:00:00+00:00"
+        ],
+        "false_episodes": 2,
+        "matches": []
+      },
+      {
+        "seed": 832008,
+        "scenario": "shift",
+        "divergence": "2030-04-10T00:22:00+00:00",
+        "shift": "2030-04-10T00:00:00+00:00",
+        "crossings": [
+          "2030-04-10T07:22:00+00:00",
+          "2030-04-10T18:04:00+00:00",
+          "2030-04-11T08:04:00+00:00",
+          "2030-04-12T18:07:00+00:00",
+          "2030-04-13T08:38:00+00:00",
+          "2030-04-13T19:03:00+00:00",
+          "2030-04-14T08:14:00+00:00",
+          "2030-04-15T08:11:00+00:00"
+        ],
+        "alerts": [
+          "2030-04-08T18:30:00+00:00",
+          "2030-04-10T06:15:00+00:00",
+          "2030-04-10T14:30:00+00:00",
+          "2030-04-11T08:00:00+00:00",
+          "2030-04-12T17:15:00+00:00",
+          "2030-04-12T23:45:00+00:00",
+          "2030-04-13T06:15:00+00:00",
+          "2030-04-13T14:45:00+00:00"
+        ],
+        "false_episodes": 0,
+        "matches": [
+          {
+            "crossing_time": "2030-04-10T07:22:00+00:00",
+            "first_alert_time": "2030-04-08T18:30:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 36.87,
+            "meets_6h": true,
+            "timely_after_divergence": false,
+            "opportunity": true
+          },
+          {
+            "crossing_time": "2030-04-10T18:04:00+00:00",
+            "first_alert_time": "2030-04-08T18:30:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 47.57,
+            "meets_6h": true,
+            "timely_after_divergence": true,
+            "opportunity": true
+          },
+          {
+            "crossing_time": "2030-04-11T08:04:00+00:00",
+            "first_alert_time": "2030-04-10T06:15:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 25.82,
+            "meets_6h": true,
+            "timely_after_divergence": true,
+            "opportunity": true
+          },
+          {
+            "crossing_time": "2030-04-12T18:07:00+00:00",
+            "first_alert_time": "2030-04-11T08:00:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 34.12,
+            "meets_6h": true,
+            "timely_after_divergence": true,
+            "opportunity": true
+          },
+          {
+            "crossing_time": "2030-04-13T08:38:00+00:00",
+            "first_alert_time": "2030-04-12T17:15:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 15.38,
+            "meets_6h": true,
+            "timely_after_divergence": true,
+            "opportunity": true
+          },
+          {
+            "crossing_time": "2030-04-13T19:03:00+00:00",
+            "first_alert_time": "2030-04-12T17:15:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 25.8,
+            "meets_6h": true,
+            "timely_after_divergence": true,
+            "opportunity": true
+          }
+        ]
+      },
+      {
+        "seed": 832009,
+        "scenario": "ordinary",
+        "divergence": "2030-04-10T00:27:00+00:00",
+        "shift": "2030-04-10T00:00:00+00:00",
+        "crossings": [],
+        "alerts": [
+          "2030-04-10T17:30:00+00:00"
+        ],
+        "false_episodes": 1,
+        "matches": []
+      },
+      {
+        "seed": 832009,
+        "scenario": "shift",
+        "divergence": "2030-04-10T00:27:00+00:00",
+        "shift": "2030-04-10T00:00:00+00:00",
+        "crossings": [
+          "2030-04-10T06:47:00+00:00",
+          "2030-04-10T21:21:00+00:00",
+          "2030-04-11T09:26:00+00:00",
+          "2030-04-13T07:45:00+00:00",
+          "2030-04-14T08:54:00+00:00",
+          "2030-04-15T08:22:00+00:00"
+        ],
+        "alerts": [
+          "2030-04-10T06:15:00+00:00",
+          "2030-04-10T21:30:00+00:00",
+          "2030-04-11T08:30:00+00:00",
+          "2030-04-11T18:00:00+00:00",
+          "2030-04-12T21:30:00+00:00",
+          "2030-04-13T07:30:00+00:00"
+        ],
+        "false_episodes": 0,
+        "matches": [
+          {
+            "crossing_time": "2030-04-10T06:47:00+00:00",
+            "first_alert_time": "2030-04-10T06:15:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 0.53,
+            "meets_6h": false,
+            "timely_after_divergence": false,
+            "opportunity": true
+          },
+          {
+            "crossing_time": "2030-04-10T21:21:00+00:00",
+            "first_alert_time": "2030-04-10T06:15:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 15.1,
+            "meets_6h": true,
+            "timely_after_divergence": true,
+            "opportunity": true
+          },
+          {
+            "crossing_time": "2030-04-11T09:26:00+00:00",
+            "first_alert_time": "2030-04-10T06:15:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 27.18,
+            "meets_6h": true,
+            "timely_after_divergence": true,
+            "opportunity": true
+          },
+          {
+            "crossing_time": "2030-04-13T07:45:00+00:00",
+            "first_alert_time": "2030-04-11T08:30:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 47.25,
+            "meets_6h": true,
+            "timely_after_divergence": true,
+            "opportunity": true
+          }
+        ]
+      },
+      {
+        "seed": 832010,
+        "scenario": "ordinary",
+        "divergence": "2030-04-10T04:10:00+00:00",
+        "shift": "2030-04-10T04:00:00+00:00",
+        "crossings": [],
+        "alerts": [
+          "2030-04-09T17:30:00+00:00",
+          "2030-04-13T17:45:00+00:00"
+        ],
+        "false_episodes": 2,
+        "matches": []
+      },
+      {
+        "seed": 832010,
+        "scenario": "shift",
+        "divergence": "2030-04-10T04:10:00+00:00",
+        "shift": "2030-04-10T04:00:00+00:00",
+        "crossings": [
+          "2030-04-10T09:04:00+00:00",
+          "2030-04-12T08:14:00+00:00",
+          "2030-04-13T08:51:00+00:00",
+          "2030-04-14T07:51:00+00:00",
+          "2030-04-15T09:38:00+00:00",
+          "2030-04-15T18:02:00+00:00"
+        ],
+        "alerts": [
+          "2030-04-09T17:30:00+00:00",
+          "2030-04-10T08:45:00+00:00",
+          "2030-04-10T14:45:00+00:00",
+          "2030-04-12T08:00:00+00:00",
+          "2030-04-12T14:45:00+00:00",
+          "2030-04-13T01:15:00+00:00",
+          "2030-04-13T15:45:00+00:00"
+        ],
+        "false_episodes": 0,
+        "matches": [
+          {
+            "crossing_time": "2030-04-10T09:04:00+00:00",
+            "first_alert_time": "2030-04-09T17:30:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 15.57,
+            "meets_6h": true,
+            "timely_after_divergence": false,
+            "opportunity": false
+          },
+          {
+            "crossing_time": "2030-04-12T08:14:00+00:00",
+            "first_alert_time": "2030-04-10T08:45:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 47.48,
+            "meets_6h": true,
+            "timely_after_divergence": true,
+            "opportunity": true
+          },
+          {
+            "crossing_time": "2030-04-13T08:51:00+00:00",
+            "first_alert_time": "2030-04-12T08:00:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 24.85,
+            "meets_6h": true,
+            "timely_after_divergence": true,
+            "opportunity": true
+          }
+        ]
+      },
+      {
+        "seed": 832011,
+        "scenario": "ordinary",
+        "divergence": "2030-04-10T12:07:00+00:00",
+        "shift": "2030-04-10T12:00:00+00:00",
+        "crossings": [],
+        "alerts": [
+          "2030-04-12T08:45:00+00:00"
+        ],
+        "false_episodes": 1,
+        "matches": []
+      },
+      {
+        "seed": 832011,
+        "scenario": "shift",
+        "divergence": "2030-04-10T12:07:00+00:00",
+        "shift": "2030-04-10T12:00:00+00:00",
+        "crossings": [
+          "2030-04-10T18:40:00+00:00",
+          "2030-04-11T21:23:00+00:00",
+          "2030-04-12T08:31:00+00:00",
+          "2030-04-13T20:53:00+00:00",
+          "2030-04-15T18:59:00+00:00"
+        ],
+        "alerts": [
+          "2030-04-10T13:30:00+00:00",
+          "2030-04-12T08:15:00+00:00",
+          "2030-04-13T09:30:00+00:00"
+        ],
+        "false_episodes": 0,
+        "matches": [
+          {
+            "crossing_time": "2030-04-10T18:40:00+00:00",
+            "first_alert_time": "2030-04-10T13:30:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 5.17,
+            "meets_6h": false,
+            "timely_after_divergence": false,
+            "opportunity": true
+          },
+          {
+            "crossing_time": "2030-04-11T21:23:00+00:00",
+            "first_alert_time": "2030-04-10T13:30:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 31.88,
+            "meets_6h": true,
+            "timely_after_divergence": true,
+            "opportunity": true
+          },
+          {
+            "crossing_time": "2030-04-12T08:31:00+00:00",
+            "first_alert_time": "2030-04-10T13:30:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 43.02,
+            "meets_6h": true,
+            "timely_after_divergence": true,
+            "opportunity": true
+          },
+          {
+            "crossing_time": "2030-04-13T20:53:00+00:00",
+            "first_alert_time": "2030-04-12T08:15:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 36.63,
+            "meets_6h": true,
+            "timely_after_divergence": true,
+            "opportunity": true
+          }
+        ]
+      }
+    ]
+  },
+  "candidate": {
+    "ordinary_days": 72,
+    "ordinary_false": 6,
+    "ordinary_crossings": 0,
+    "ordinary_rate": 0.5833333333333334,
+    "crossings": 51,
+    "timely": 41,
+    "post_change_timely": 39,
+    "first_crossings": 12,
+    "first_opportunities": 7,
+    "first_timely": 0,
+    "decisions": 98,
+    "runs": [
+      {
+        "seed": 832000,
+        "scenario": "ordinary",
+        "divergence": "2030-04-10T00:14:00+00:00",
+        "shift": "2030-04-10T00:00:00+00:00",
+        "crossings": [],
+        "alerts": [],
+        "false_episodes": 0,
+        "matches": []
+      },
+      {
+        "seed": 832000,
+        "scenario": "shift",
+        "divergence": "2030-04-10T00:14:00+00:00",
+        "shift": "2030-04-10T00:00:00+00:00",
+        "crossings": [
+          "2030-04-10T07:21:00+00:00",
+          "2030-04-11T16:37:00+00:00",
+          "2030-04-12T20:35:00+00:00",
+          "2030-04-13T08:18:00+00:00",
+          "2030-04-15T08:32:00+00:00"
+        ],
+        "alerts": [
+          "2030-04-10T02:15:00+00:00",
+          "2030-04-11T06:45:00+00:00",
+          "2030-04-11T13:00:00+00:00",
+          "2030-04-12T00:30:00+00:00",
+          "2030-04-12T06:30:00+00:00",
+          "2030-04-12T12:30:00+00:00",
+          "2030-04-12T18:30:00+00:00",
+          "2030-04-13T08:00:00+00:00",
+          "2030-04-13T15:30:00+00:00"
+        ],
+        "false_episodes": 0,
+        "matches": [
+          {
+            "crossing_time": "2030-04-10T07:21:00+00:00",
+            "first_alert_time": "2030-04-10T02:15:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 5.1,
+            "meets_6h": false,
+            "timely_after_divergence": false,
+            "opportunity": true
+          },
+          {
+            "crossing_time": "2030-04-11T16:37:00+00:00",
+            "first_alert_time": "2030-04-10T02:15:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 38.37,
+            "meets_6h": true,
+            "timely_after_divergence": true,
+            "opportunity": true
+          },
+          {
+            "crossing_time": "2030-04-12T20:35:00+00:00",
+            "first_alert_time": "2030-04-11T06:45:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 37.83,
+            "meets_6h": true,
+            "timely_after_divergence": true,
+            "opportunity": true
+          },
+          {
+            "crossing_time": "2030-04-13T08:18:00+00:00",
+            "first_alert_time": "2030-04-11T13:00:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 43.3,
+            "meets_6h": true,
+            "timely_after_divergence": true,
+            "opportunity": true
+          }
+        ]
+      },
+      {
+        "seed": 832001,
+        "scenario": "ordinary",
+        "divergence": "2030-04-10T00:19:00+00:00",
+        "shift": "2030-04-10T00:00:00+00:00",
+        "crossings": [],
+        "alerts": [
+          "2030-04-08T16:15:00+00:00",
+          "2030-04-13T13:45:00+00:00"
+        ],
+        "false_episodes": 2,
+        "matches": []
+      },
+      {
+        "seed": 832001,
+        "scenario": "shift",
+        "divergence": "2030-04-10T00:19:00+00:00",
+        "shift": "2030-04-10T00:00:00+00:00",
+        "crossings": [
+          "2030-04-10T06:48:00+00:00",
+          "2030-04-11T09:19:00+00:00",
+          "2030-04-11T21:20:00+00:00",
+          "2030-04-12T13:42:00+00:00",
+          "2030-04-13T08:55:00+00:00"
+        ],
+        "alerts": [
+          "2030-04-08T16:15:00+00:00",
+          "2030-04-10T02:15:00+00:00",
+          "2030-04-11T00:30:00+00:00",
+          "2030-04-11T06:30:00+00:00",
+          "2030-04-11T16:15:00+00:00",
+          "2030-04-12T02:00:00+00:00",
+          "2030-04-12T08:00:00+00:00",
+          "2030-04-12T16:00:00+00:00",
+          "2030-04-13T07:00:00+00:00"
+        ],
+        "false_episodes": 0,
+        "matches": [
+          {
+            "crossing_time": "2030-04-10T06:48:00+00:00",
+            "first_alert_time": "2030-04-08T16:15:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 38.55,
+            "meets_6h": true,
+            "timely_after_divergence": false,
+            "opportunity": true
+          },
+          {
+            "crossing_time": "2030-04-11T09:19:00+00:00",
+            "first_alert_time": "2030-04-10T02:15:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 31.07,
+            "meets_6h": true,
+            "timely_after_divergence": true,
+            "opportunity": true
+          },
+          {
+            "crossing_time": "2030-04-11T21:20:00+00:00",
+            "first_alert_time": "2030-04-10T02:15:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 43.08,
+            "meets_6h": true,
+            "timely_after_divergence": true,
+            "opportunity": true
+          },
+          {
+            "crossing_time": "2030-04-12T13:42:00+00:00",
+            "first_alert_time": "2030-04-11T00:30:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 37.2,
+            "meets_6h": true,
+            "timely_after_divergence": true,
+            "opportunity": true
+          },
+          {
+            "crossing_time": "2030-04-13T08:55:00+00:00",
+            "first_alert_time": "2030-04-11T16:15:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 40.67,
+            "meets_6h": true,
+            "timely_after_divergence": true,
+            "opportunity": true
+          }
+        ]
+      },
+      {
+        "seed": 832002,
+        "scenario": "ordinary",
+        "divergence": "2030-04-10T04:11:00+00:00",
+        "shift": "2030-04-10T04:00:00+00:00",
+        "crossings": [],
+        "alerts": [],
+        "false_episodes": 0,
+        "matches": []
+      },
+      {
+        "seed": 832002,
+        "scenario": "shift",
+        "divergence": "2030-04-10T04:11:00+00:00",
+        "shift": "2030-04-10T04:00:00+00:00",
+        "crossings": [
+          "2030-04-10T07:20:00+00:00",
+          "2030-04-11T08:26:00+00:00",
+          "2030-04-11T18:17:00+00:00",
+          "2030-04-12T07:45:00+00:00",
+          "2030-04-13T08:50:00+00:00",
+          "2030-04-14T20:02:00+00:00",
+          "2030-04-15T09:49:00+00:00",
+          "2030-04-15T18:07:00+00:00"
+        ],
+        "alerts": [
+          "2030-04-10T06:30:00+00:00",
+          "2030-04-11T03:30:00+00:00",
+          "2030-04-11T15:15:00+00:00",
+          "2030-04-12T06:15:00+00:00",
+          "2030-04-13T03:45:00+00:00",
+          "2030-04-13T13:45:00+00:00"
+        ],
+        "false_episodes": 0,
+        "matches": [
+          {
+            "crossing_time": "2030-04-10T07:20:00+00:00",
+            "first_alert_time": "2030-04-10T06:30:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 0.83,
+            "meets_6h": false,
+            "timely_after_divergence": false,
+            "opportunity": false
+          },
+          {
+            "crossing_time": "2030-04-11T08:26:00+00:00",
+            "first_alert_time": "2030-04-10T06:30:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 25.93,
+            "meets_6h": true,
+            "timely_after_divergence": true,
+            "opportunity": true
+          },
+          {
+            "crossing_time": "2030-04-11T18:17:00+00:00",
+            "first_alert_time": "2030-04-10T06:30:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 35.78,
+            "meets_6h": true,
+            "timely_after_divergence": true,
+            "opportunity": true
+          },
+          {
+            "crossing_time": "2030-04-12T07:45:00+00:00",
+            "first_alert_time": "2030-04-11T03:30:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 28.25,
+            "meets_6h": true,
+            "timely_after_divergence": true,
+            "opportunity": true
+          },
+          {
+            "crossing_time": "2030-04-13T08:50:00+00:00",
+            "first_alert_time": "2030-04-11T15:15:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 41.58,
+            "meets_6h": true,
+            "timely_after_divergence": true,
+            "opportunity": true
+          }
+        ]
+      },
+      {
+        "seed": 832003,
+        "scenario": "ordinary",
+        "divergence": "2030-04-10T12:02:00+00:00",
+        "shift": "2030-04-10T12:00:00+00:00",
+        "crossings": [],
+        "alerts": [
+          "2030-04-11T09:00:00+00:00"
+        ],
+        "false_episodes": 1,
+        "matches": []
+      },
+      {
+        "seed": 832003,
+        "scenario": "shift",
+        "divergence": "2030-04-10T12:02:00+00:00",
+        "shift": "2030-04-10T12:00:00+00:00",
+        "crossings": [
+          "2030-04-10T16:07:00+00:00",
+          "2030-04-11T21:23:00+00:00",
+          "2030-04-12T08:44:00+00:00",
+          "2030-04-13T22:06:00+00:00",
+          "2030-04-14T08:06:00+00:00"
+        ],
+        "alerts": [
+          "2030-04-10T13:30:00+00:00",
+          "2030-04-11T02:15:00+00:00",
+          "2030-04-11T08:15:00+00:00",
+          "2030-04-11T14:15:00+00:00",
+          "2030-04-11T20:15:00+00:00",
+          "2030-04-12T06:15:00+00:00",
+          "2030-04-13T05:45:00+00:00",
+          "2030-04-13T11:45:00+00:00",
+          "2030-04-13T18:00:00+00:00"
+        ],
+        "false_episodes": 0,
+        "matches": [
+          {
+            "crossing_time": "2030-04-10T16:07:00+00:00",
+            "first_alert_time": "2030-04-10T13:30:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 2.62,
+            "meets_6h": false,
+            "timely_after_divergence": false,
+            "opportunity": false
+          },
+          {
+            "crossing_time": "2030-04-11T21:23:00+00:00",
+            "first_alert_time": "2030-04-10T13:30:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 31.88,
+            "meets_6h": true,
+            "timely_after_divergence": true,
+            "opportunity": true
+          },
+          {
+            "crossing_time": "2030-04-12T08:44:00+00:00",
+            "first_alert_time": "2030-04-10T13:30:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 43.23,
+            "meets_6h": true,
+            "timely_after_divergence": true,
+            "opportunity": true
+          },
+          {
+            "crossing_time": "2030-04-13T22:06:00+00:00",
+            "first_alert_time": "2030-04-12T06:15:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 39.85,
+            "meets_6h": true,
+            "timely_after_divergence": true,
+            "opportunity": true
+          }
+        ]
+      },
+      {
+        "seed": 832004,
+        "scenario": "ordinary",
+        "divergence": "2030-04-10T00:02:00+00:00",
+        "shift": "2030-04-10T00:00:00+00:00",
+        "crossings": [],
+        "alerts": [],
+        "false_episodes": 0,
+        "matches": []
+      },
+      {
+        "seed": 832004,
+        "scenario": "shift",
+        "divergence": "2030-04-10T00:02:00+00:00",
+        "shift": "2030-04-10T00:00:00+00:00",
+        "crossings": [
+          "2030-04-10T08:34:00+00:00",
+          "2030-04-10T18:56:00+00:00",
+          "2030-04-12T08:03:00+00:00",
+          "2030-04-13T08:37:00+00:00",
+          "2030-04-14T21:42:00+00:00",
+          "2030-04-15T09:24:00+00:00",
+          "2030-04-15T19:50:00+00:00"
+        ],
+        "alerts": [
+          "2030-04-10T03:45:00+00:00",
+          "2030-04-11T02:15:00+00:00",
+          "2030-04-11T08:15:00+00:00",
+          "2030-04-11T17:30:00+00:00",
+          "2030-04-12T06:15:00+00:00",
+          "2030-04-12T17:00:00+00:00",
+          "2030-04-13T05:15:00+00:00"
+        ],
+        "false_episodes": 0,
+        "matches": [
+          {
+            "crossing_time": "2030-04-10T08:34:00+00:00",
+            "first_alert_time": "2030-04-10T03:45:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 4.82,
+            "meets_6h": false,
+            "timely_after_divergence": false,
+            "opportunity": true
+          },
+          {
+            "crossing_time": "2030-04-10T18:56:00+00:00",
+            "first_alert_time": "2030-04-10T03:45:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 15.18,
+            "meets_6h": true,
+            "timely_after_divergence": true,
+            "opportunity": true
+          },
+          {
+            "crossing_time": "2030-04-12T08:03:00+00:00",
+            "first_alert_time": "2030-04-11T02:15:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 29.8,
+            "meets_6h": true,
+            "timely_after_divergence": true,
+            "opportunity": true
+          },
+          {
+            "crossing_time": "2030-04-13T08:37:00+00:00",
+            "first_alert_time": "2030-04-11T17:30:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 39.12,
+            "meets_6h": true,
+            "timely_after_divergence": true,
+            "opportunity": true
+          }
+        ]
+      },
+      {
+        "seed": 832005,
+        "scenario": "ordinary",
+        "divergence": "2030-04-10T00:03:00+00:00",
+        "shift": "2030-04-10T00:00:00+00:00",
+        "crossings": [],
+        "alerts": [],
+        "false_episodes": 0,
+        "matches": []
+      },
+      {
+        "seed": 832005,
+        "scenario": "shift",
+        "divergence": "2030-04-10T00:03:00+00:00",
+        "shift": "2030-04-10T00:00:00+00:00",
+        "crossings": [
+          "2030-04-10T07:31:00+00:00",
+          "2030-04-11T10:05:00+00:00",
+          "2030-04-12T08:11:00+00:00",
+          "2030-04-13T09:30:00+00:00",
+          "2030-04-13T18:50:00+00:00",
+          "2030-04-14T09:33:00+00:00",
+          "2030-04-15T08:51:00+00:00"
+        ],
+        "alerts": [
+          "2030-04-10T03:30:00+00:00",
+          "2030-04-11T06:45:00+00:00",
+          "2030-04-12T03:45:00+00:00",
+          "2030-04-13T01:45:00+00:00",
+          "2030-04-13T07:45:00+00:00",
+          "2030-04-13T13:45:00+00:00"
+        ],
+        "false_episodes": 0,
+        "matches": [
+          {
+            "crossing_time": "2030-04-10T07:31:00+00:00",
+            "first_alert_time": "2030-04-10T03:30:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 4.02,
+            "meets_6h": false,
+            "timely_after_divergence": false,
+            "opportunity": true
+          },
+          {
+            "crossing_time": "2030-04-11T10:05:00+00:00",
+            "first_alert_time": "2030-04-10T03:30:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 30.58,
+            "meets_6h": true,
+            "timely_after_divergence": true,
+            "opportunity": true
+          },
+          {
+            "crossing_time": "2030-04-12T08:11:00+00:00",
+            "first_alert_time": "2030-04-11T06:45:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 25.43,
+            "meets_6h": true,
+            "timely_after_divergence": true,
+            "opportunity": true
+          },
+          {
+            "crossing_time": "2030-04-13T09:30:00+00:00",
+            "first_alert_time": "2030-04-12T03:45:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 29.75,
+            "meets_6h": true,
+            "timely_after_divergence": true,
+            "opportunity": true
+          },
+          {
+            "crossing_time": "2030-04-13T18:50:00+00:00",
+            "first_alert_time": "2030-04-12T03:45:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 39.08,
+            "meets_6h": true,
+            "timely_after_divergence": true,
+            "opportunity": true
+          }
+        ]
+      },
+      {
+        "seed": 832006,
+        "scenario": "ordinary",
+        "divergence": "2030-04-10T04:02:00+00:00",
+        "shift": "2030-04-10T04:00:00+00:00",
+        "crossings": [],
+        "alerts": [],
+        "false_episodes": 0,
+        "matches": []
+      },
+      {
+        "seed": 832006,
+        "scenario": "shift",
+        "divergence": "2030-04-10T04:02:00+00:00",
+        "shift": "2030-04-10T04:00:00+00:00",
+        "crossings": [
+          "2030-04-10T07:29:00+00:00",
+          "2030-04-10T18:49:00+00:00",
+          "2030-04-12T08:43:00+00:00",
+          "2030-04-13T07:38:00+00:00",
+          "2030-04-15T08:26:00+00:00",
+          "2030-04-15T19:20:00+00:00"
+        ],
+        "alerts": [
+          "2030-04-10T06:15:00+00:00",
+          "2030-04-11T07:30:00+00:00",
+          "2030-04-12T00:15:00+00:00",
+          "2030-04-12T06:30:00+00:00",
+          "2030-04-13T01:00:00+00:00",
+          "2030-04-13T07:00:00+00:00"
+        ],
+        "false_episodes": 0,
+        "matches": [
+          {
+            "crossing_time": "2030-04-10T07:29:00+00:00",
+            "first_alert_time": "2030-04-10T06:15:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 1.23,
+            "meets_6h": false,
+            "timely_after_divergence": false,
+            "opportunity": false
+          },
+          {
+            "crossing_time": "2030-04-10T18:49:00+00:00",
+            "first_alert_time": "2030-04-10T06:15:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 12.57,
+            "meets_6h": true,
+            "timely_after_divergence": true,
+            "opportunity": true
+          },
+          {
+            "crossing_time": "2030-04-12T08:43:00+00:00",
+            "first_alert_time": "2030-04-11T07:30:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 25.22,
+            "meets_6h": true,
+            "timely_after_divergence": true,
+            "opportunity": true
+          },
+          {
+            "crossing_time": "2030-04-13T07:38:00+00:00",
+            "first_alert_time": "2030-04-12T00:15:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 31.38,
+            "meets_6h": true,
+            "timely_after_divergence": true,
+            "opportunity": true
+          }
+        ]
+      },
+      {
+        "seed": 832007,
+        "scenario": "ordinary",
+        "divergence": "2030-04-10T12:03:00+00:00",
+        "shift": "2030-04-10T12:00:00+00:00",
+        "crossings": [],
+        "alerts": [
+          "2030-04-08T02:30:00+00:00"
+        ],
+        "false_episodes": 1,
+        "matches": []
+      },
+      {
+        "seed": 832007,
+        "scenario": "shift",
+        "divergence": "2030-04-10T12:03:00+00:00",
+        "shift": "2030-04-10T12:00:00+00:00",
+        "crossings": [
+          "2030-04-10T17:27:00+00:00",
+          "2030-04-11T18:56:00+00:00",
+          "2030-04-13T07:20:00+00:00",
+          "2030-04-14T20:08:00+00:00",
+          "2030-04-15T08:15:00+00:00"
+        ],
+        "alerts": [
+          "2030-04-08T02:30:00+00:00",
+          "2030-04-10T12:45:00+00:00",
+          "2030-04-11T06:30:00+00:00",
+          "2030-04-11T12:45:00+00:00",
+          "2030-04-11T18:45:00+00:00",
+          "2030-04-12T06:30:00+00:00",
+          "2030-04-12T14:30:00+00:00",
+          "2030-04-13T01:30:00+00:00"
+        ],
+        "false_episodes": 1,
+        "matches": [
+          {
+            "crossing_time": "2030-04-10T17:27:00+00:00",
+            "first_alert_time": "2030-04-10T12:45:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 4.7,
+            "meets_6h": false,
+            "timely_after_divergence": false,
+            "opportunity": false
+          },
+          {
+            "crossing_time": "2030-04-11T18:56:00+00:00",
+            "first_alert_time": "2030-04-10T12:45:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 30.18,
+            "meets_6h": true,
+            "timely_after_divergence": true,
+            "opportunity": true
+          },
+          {
+            "crossing_time": "2030-04-13T07:20:00+00:00",
+            "first_alert_time": "2030-04-11T12:45:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 42.58,
+            "meets_6h": true,
+            "timely_after_divergence": true,
+            "opportunity": true
+          }
+        ]
+      },
+      {
+        "seed": 832008,
+        "scenario": "ordinary",
+        "divergence": "2030-04-10T00:22:00+00:00",
+        "shift": "2030-04-10T00:00:00+00:00",
+        "crossings": [],
+        "alerts": [
+          "2030-04-11T17:30:00+00:00"
+        ],
+        "false_episodes": 1,
+        "matches": []
+      },
+      {
+        "seed": 832008,
+        "scenario": "shift",
+        "divergence": "2030-04-10T00:22:00+00:00",
+        "shift": "2030-04-10T00:00:00+00:00",
+        "crossings": [
+          "2030-04-10T07:22:00+00:00",
+          "2030-04-10T18:04:00+00:00",
+          "2030-04-11T08:04:00+00:00",
+          "2030-04-12T18:07:00+00:00",
+          "2030-04-13T08:38:00+00:00",
+          "2030-04-13T19:03:00+00:00",
+          "2030-04-14T08:14:00+00:00",
+          "2030-04-15T08:11:00+00:00"
+        ],
+        "alerts": [
+          "2030-04-10T02:00:00+00:00",
+          "2030-04-10T12:15:00+00:00",
+          "2030-04-11T06:45:00+00:00",
+          "2030-04-12T03:30:00+00:00",
+          "2030-04-12T09:30:00+00:00",
+          "2030-04-12T15:30:00+00:00",
+          "2030-04-13T06:15:00+00:00",
+          "2030-04-13T16:30:00+00:00"
+        ],
+        "false_episodes": 0,
+        "matches": [
+          {
+            "crossing_time": "2030-04-10T07:22:00+00:00",
+            "first_alert_time": "2030-04-10T02:00:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 5.37,
+            "meets_6h": false,
+            "timely_after_divergence": false,
+            "opportunity": true
+          },
+          {
+            "crossing_time": "2030-04-10T18:04:00+00:00",
+            "first_alert_time": "2030-04-10T02:00:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 16.07,
+            "meets_6h": true,
+            "timely_after_divergence": true,
+            "opportunity": true
+          },
+          {
+            "crossing_time": "2030-04-11T08:04:00+00:00",
+            "first_alert_time": "2030-04-10T02:00:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 30.07,
+            "meets_6h": true,
+            "timely_after_divergence": true,
+            "opportunity": true
+          },
+          {
+            "crossing_time": "2030-04-12T18:07:00+00:00",
+            "first_alert_time": "2030-04-11T06:45:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 35.37,
+            "meets_6h": true,
+            "timely_after_divergence": true,
+            "opportunity": true
+          },
+          {
+            "crossing_time": "2030-04-13T08:38:00+00:00",
+            "first_alert_time": "2030-04-12T03:30:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 29.13,
+            "meets_6h": true,
+            "timely_after_divergence": true,
+            "opportunity": true
+          },
+          {
+            "crossing_time": "2030-04-13T19:03:00+00:00",
+            "first_alert_time": "2030-04-12T03:30:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 39.55,
+            "meets_6h": true,
+            "timely_after_divergence": true,
+            "opportunity": true
+          }
+        ]
+      },
+      {
+        "seed": 832009,
+        "scenario": "ordinary",
+        "divergence": "2030-04-10T00:27:00+00:00",
+        "shift": "2030-04-10T00:00:00+00:00",
+        "crossings": [],
+        "alerts": [],
+        "false_episodes": 0,
+        "matches": []
+      },
+      {
+        "seed": 832009,
+        "scenario": "shift",
+        "divergence": "2030-04-10T00:27:00+00:00",
+        "shift": "2030-04-10T00:00:00+00:00",
+        "crossings": [
+          "2030-04-10T06:47:00+00:00",
+          "2030-04-10T21:21:00+00:00",
+          "2030-04-11T09:26:00+00:00",
+          "2030-04-13T07:45:00+00:00",
+          "2030-04-14T08:54:00+00:00",
+          "2030-04-15T08:22:00+00:00"
+        ],
+        "alerts": [
+          "2030-04-10T05:30:00+00:00",
+          "2030-04-10T14:15:00+00:00",
+          "2030-04-10T20:30:00+00:00",
+          "2030-04-11T05:30:00+00:00",
+          "2030-04-11T18:00:00+00:00",
+          "2030-04-12T06:30:00+00:00",
+          "2030-04-12T12:30:00+00:00",
+          "2030-04-12T18:30:00+00:00",
+          "2030-04-13T00:30:00+00:00",
+          "2030-04-13T06:45:00+00:00"
+        ],
+        "false_episodes": 0,
+        "matches": [
+          {
+            "crossing_time": "2030-04-10T06:47:00+00:00",
+            "first_alert_time": "2030-04-10T05:30:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 1.28,
+            "meets_6h": false,
+            "timely_after_divergence": false,
+            "opportunity": true
+          },
+          {
+            "crossing_time": "2030-04-10T21:21:00+00:00",
+            "first_alert_time": "2030-04-10T05:30:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 15.85,
+            "meets_6h": true,
+            "timely_after_divergence": true,
+            "opportunity": true
+          },
+          {
+            "crossing_time": "2030-04-11T09:26:00+00:00",
+            "first_alert_time": "2030-04-10T05:30:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 27.93,
+            "meets_6h": true,
+            "timely_after_divergence": true,
+            "opportunity": true
+          },
+          {
+            "crossing_time": "2030-04-13T07:45:00+00:00",
+            "first_alert_time": "2030-04-11T18:00:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 37.75,
+            "meets_6h": true,
+            "timely_after_divergence": true,
+            "opportunity": true
+          }
+        ]
+      },
+      {
+        "seed": 832010,
+        "scenario": "ordinary",
+        "divergence": "2030-04-10T04:10:00+00:00",
+        "shift": "2030-04-10T04:00:00+00:00",
+        "crossings": [],
+        "alerts": [],
+        "false_episodes": 0,
+        "matches": []
+      },
+      {
+        "seed": 832010,
+        "scenario": "shift",
+        "divergence": "2030-04-10T04:10:00+00:00",
+        "shift": "2030-04-10T04:00:00+00:00",
+        "crossings": [
+          "2030-04-10T09:04:00+00:00",
+          "2030-04-12T08:14:00+00:00",
+          "2030-04-13T08:51:00+00:00",
+          "2030-04-14T07:51:00+00:00",
+          "2030-04-15T09:38:00+00:00",
+          "2030-04-15T18:02:00+00:00"
+        ],
+        "alerts": [
+          "2030-04-10T05:30:00+00:00",
+          "2030-04-11T04:15:00+00:00",
+          "2030-04-11T10:15:00+00:00",
+          "2030-04-11T18:00:00+00:00",
+          "2030-04-12T00:00:00+00:00",
+          "2030-04-12T06:45:00+00:00",
+          "2030-04-13T06:30:00+00:00",
+          "2030-04-13T13:00:00+00:00"
+        ],
+        "false_episodes": 0,
+        "matches": [
+          {
+            "crossing_time": "2030-04-10T09:04:00+00:00",
+            "first_alert_time": "2030-04-10T05:30:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 3.57,
+            "meets_6h": false,
+            "timely_after_divergence": false,
+            "opportunity": false
+          },
+          {
+            "crossing_time": "2030-04-12T08:14:00+00:00",
+            "first_alert_time": "2030-04-11T04:15:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 27.98,
+            "meets_6h": true,
+            "timely_after_divergence": true,
+            "opportunity": true
+          },
+          {
+            "crossing_time": "2030-04-13T08:51:00+00:00",
+            "first_alert_time": "2030-04-11T10:15:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 46.6,
+            "meets_6h": true,
+            "timely_after_divergence": true,
+            "opportunity": true
+          }
+        ]
+      },
+      {
+        "seed": 832011,
+        "scenario": "ordinary",
+        "divergence": "2030-04-10T12:07:00+00:00",
+        "shift": "2030-04-10T12:00:00+00:00",
+        "crossings": [],
+        "alerts": [
+          "2030-04-09T01:15:00+00:00"
+        ],
+        "false_episodes": 1,
+        "matches": []
+      },
+      {
+        "seed": 832011,
+        "scenario": "shift",
+        "divergence": "2030-04-10T12:07:00+00:00",
+        "shift": "2030-04-10T12:00:00+00:00",
+        "crossings": [
+          "2030-04-10T18:40:00+00:00",
+          "2030-04-11T21:23:00+00:00",
+          "2030-04-12T08:31:00+00:00",
+          "2030-04-13T20:53:00+00:00",
+          "2030-04-15T18:59:00+00:00"
+        ],
+        "alerts": [
+          "2030-04-09T01:15:00+00:00",
+          "2030-04-10T13:15:00+00:00",
+          "2030-04-11T01:45:00+00:00",
+          "2030-04-11T07:45:00+00:00",
+          "2030-04-11T13:45:00+00:00",
+          "2030-04-11T19:45:00+00:00",
+          "2030-04-12T01:45:00+00:00",
+          "2030-04-12T07:45:00+00:00",
+          "2030-04-13T02:30:00+00:00",
+          "2030-04-13T08:30:00+00:00",
+          "2030-04-13T14:30:00+00:00",
+          "2030-04-13T20:30:00+00:00"
+        ],
+        "false_episodes": 0,
+        "matches": [
+          {
+            "crossing_time": "2030-04-10T18:40:00+00:00",
+            "first_alert_time": "2030-04-09T01:15:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 41.42,
+            "meets_6h": true,
+            "timely_after_divergence": false,
+            "opportunity": true
+          },
+          {
+            "crossing_time": "2030-04-11T21:23:00+00:00",
+            "first_alert_time": "2030-04-10T13:15:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 32.13,
+            "meets_6h": true,
+            "timely_after_divergence": true,
+            "opportunity": true
+          },
+          {
+            "crossing_time": "2030-04-12T08:31:00+00:00",
+            "first_alert_time": "2030-04-10T13:15:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 43.27,
+            "meets_6h": true,
+            "timely_after_divergence": true,
+            "opportunity": true
+          },
+          {
+            "crossing_time": "2030-04-13T20:53:00+00:00",
+            "first_alert_time": "2030-04-12T01:45:00+00:00",
+            "first_alert_type": "LEVEL_LOW_PREDICTED",
+            "lead_hours": 43.13,
+            "meets_6h": true,
+            "timely_after_divergence": true,
+            "opportunity": true
+          }
+        ]
+      }
+    ]
+  }
+}

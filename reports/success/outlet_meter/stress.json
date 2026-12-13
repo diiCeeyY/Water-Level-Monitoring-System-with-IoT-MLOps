@@ -1,0 +1,1007 @@
+{
+  "protocol_hash": "3178019a2d42867cf4af3a04d1d68cef943892836fa4fa1dcae72e1f08de35b0",
+  "results": {
+    "outlet": {
+      "summary": {
+        "control_weeks": 24,
+        "flag_rate": 0.08333333333333333,
+        "confirmation_rate": 0.0,
+        "surge": {
+          "events": 36,
+          "flag": 0,
+          "confirmation": 0
+        }
+      },
+      "events": [
+        {
+          "seed": 923000,
+          "kind": "surge",
+          "start": "2039-07-08T04:27:00Z",
+          "end": "2039-07-08T06:01:00Z",
+          "flag": null,
+          "confirmation": null
+        },
+        {
+          "seed": 923000,
+          "kind": "surge",
+          "start": "2039-07-12T21:30:00Z",
+          "end": "2039-07-12T22:56:00Z",
+          "flag": null,
+          "confirmation": null
+        },
+        {
+          "seed": 923000,
+          "kind": "surge",
+          "start": "2039-07-17T14:13:00Z",
+          "end": "2039-07-17T15:32:00Z",
+          "flag": null,
+          "confirmation": null
+        },
+        {
+          "seed": 923000,
+          "kind": "surge",
+          "start": "2039-07-22T06:56:00Z",
+          "end": "2039-07-22T08:16:00Z",
+          "flag": null,
+          "confirmation": null
+        },
+        {
+          "seed": 923000,
+          "kind": "surge",
+          "start": "2039-07-27T04:33:00Z",
+          "end": "2039-07-27T05:49:00Z",
+          "flag": null,
+          "confirmation": null
+        },
+        {
+          "seed": 923000,
+          "kind": "surge",
+          "start": "2039-07-31T21:04:00Z",
+          "end": "2039-08-01T00:00:00Z",
+          "flag": null,
+          "confirmation": null
+        },
+        {
+          "seed": 923001,
+          "kind": "surge",
+          "start": "2039-07-08T03:40:00Z",
+          "end": "2039-07-08T05:16:00Z",
+          "flag": null,
+          "confirmation": null
+        },
+        {
+          "seed": 923001,
+          "kind": "surge",
+          "start": "2039-07-12T19:54:00Z",
+          "end": "2039-07-12T23:28:00Z",
+          "flag": null,
+          "confirmation": null
+        },
+        {
+          "seed": 923001,
+          "kind": "surge",
+          "start": "2039-07-17T14:13:00Z",
+          "end": "2039-07-17T17:28:00Z",
+          "flag": null,
+          "confirmation": null
+        },
+        {
+          "seed": 923001,
+          "kind": "surge",
+          "start": "2039-07-22T10:21:00Z",
+          "end": "2039-07-22T13:11:00Z",
+          "flag": null,
+          "confirmation": null
+        },
+        {
+          "seed": 923001,
+          "kind": "surge",
+          "start": "2039-07-27T04:16:00Z",
+          "end": "2039-07-27T05:36:00Z",
+          "flag": null,
+          "confirmation": null
+        },
+        {
+          "seed": 923001,
+          "kind": "surge",
+          "start": "2039-07-31T22:25:00Z",
+          "end": "2039-08-01T00:00:00Z",
+          "flag": null,
+          "confirmation": null
+        },
+        {
+          "seed": 923002,
+          "kind": "surge",
+          "start": "2039-07-08T02:57:00Z",
+          "end": "2039-07-08T06:36:00Z",
+          "flag": null,
+          "confirmation": null
+        },
+        {
+          "seed": 923002,
+          "kind": "surge",
+          "start": "2039-07-12T23:08:00Z",
+          "end": "2039-07-13T00:38:00Z",
+          "flag": null,
+          "confirmation": null
+        },
+        {
+          "seed": 923002,
+          "kind": "surge",
+          "start": "2039-07-17T14:24:00Z",
+          "end": "2039-07-17T16:10:00Z",
+          "flag": null,
+          "confirmation": null
+        },
+        {
+          "seed": 923002,
+          "kind": "surge",
+          "start": "2039-07-22T06:24:00Z",
+          "end": "2039-07-22T09:33:00Z",
+          "flag": null,
+          "confirmation": null
+        },
+        {
+          "seed": 923002,
+          "kind": "surge",
+          "start": "2039-07-26T23:51:00Z",
+          "end": "2039-07-27T03:17:00Z",
+          "flag": null,
+          "confirmation": null
+        },
+        {
+          "seed": 923002,
+          "kind": "surge",
+          "start": "2039-07-31T20:33:00Z",
+          "end": "2039-08-01T00:00:00Z",
+          "flag": null,
+          "confirmation": null
+        },
+        {
+          "seed": 923003,
+          "kind": "surge",
+          "start": "2039-07-08T04:14:00Z",
+          "end": "2039-07-08T06:44:00Z",
+          "flag": null,
+          "confirmation": null
+        },
+        {
+          "seed": 923003,
+          "kind": "surge",
+          "start": "2039-07-12T22:23:00Z",
+          "end": "2039-07-13T01:16:00Z",
+          "flag": null,
+          "confirmation": null
+        },
+        {
+          "seed": 923003,
+          "kind": "surge",
+          "start": "2039-07-17T15:39:00Z",
+          "end": "2039-07-17T17:46:00Z",
+          "flag": null,
+          "confirmation": null
+        },
+        {
+          "seed": 923003,
+          "kind": "surge",
+          "start": "2039-07-22T10:12:00Z",
+          "end": "2039-07-22T12:05:00Z",
+          "flag": null,
+          "confirmation": null
+        },
+        {
+          "seed": 923003,
+          "kind": "surge",
+          "start": "2039-07-27T04:21:00Z",
+          "end": "2039-07-27T05:44:00Z",
+          "flag": null,
+          "confirmation": null
+        },
+        {
+          "seed": 923003,
+          "kind": "surge",
+          "start": "2039-07-31T21:18:00Z",
+          "end": "2039-08-01T00:00:00Z",
+          "flag": null,
+          "confirmation": null
+        },
+        {
+          "seed": 923004,
+          "kind": "surge",
+          "start": "2039-07-08T02:59:00Z",
+          "end": "2039-07-08T06:59:00Z",
+          "flag": null,
+          "confirmation": null
+        },
+        {
+          "seed": 923004,
+          "kind": "surge",
+          "start": "2039-07-12T21:10:00Z",
+          "end": "2039-07-12T22:46:00Z",
+          "flag": null,
+          "confirmation": null
+        },
+        {
+          "seed": 923004,
+          "kind": "surge",
+          "start": "2039-07-17T13:54:00Z",
+          "end": "2039-07-17T17:27:00Z",
+          "flag": null,
+          "confirmation": null
+        },
+        {
+          "seed": 923004,
+          "kind": "surge",
+          "start": "2039-07-22T07:25:00Z",
+          "end": "2039-07-22T09:17:00Z",
+          "flag": null,
+          "confirmation": null
+        },
+        {
+          "seed": 923004,
+          "kind": "surge",
+          "start": "2039-07-27T01:49:00Z",
+          "end": "2039-07-27T02:49:00Z",
+          "flag": null,
+          "confirmation": null
+        },
+        {
+          "seed": 923004,
+          "kind": "surge",
+          "start": "2039-07-31T21:09:00Z",
+          "end": "2039-08-01T00:00:00Z",
+          "flag": null,
+          "confirmation": null
+        },
+        {
+          "seed": 923005,
+          "kind": "surge",
+          "start": "2039-07-08T04:52:00Z",
+          "end": "2039-07-08T08:39:00Z",
+          "flag": null,
+          "confirmation": null
+        },
+        {
+          "seed": 923005,
+          "kind": "surge",
+          "start": "2039-07-12T22:35:00Z",
+          "end": "2039-07-13T01:34:00Z",
+          "flag": null,
+          "confirmation": null
+        },
+        {
+          "seed": 923005,
+          "kind": "surge",
+          "start": "2039-07-17T17:16:00Z",
+          "end": "2039-07-17T18:22:00Z",
+          "flag": null,
+          "confirmation": null
+        },
+        {
+          "seed": 923005,
+          "kind": "surge",
+          "start": "2039-07-22T08:05:00Z",
+          "end": "2039-07-22T10:20:00Z",
+          "flag": null,
+          "confirmation": null
+        },
+        {
+          "seed": 923005,
+          "kind": "surge",
+          "start": "2039-07-27T02:27:00Z",
+          "end": "2039-07-27T03:55:00Z",
+          "flag": null,
+          "confirmation": null
+        },
+        {
+          "seed": 923005,
+          "kind": "surge",
+          "start": "2039-07-31T20:06:00Z",
+          "end": "2039-08-01T00:00:00Z",
+          "flag": null,
+          "confirmation": null
+        }
+      ],
+      "controls": [
+        {
+          "seed": 923006,
+          "flags": 0,
+          "confirmations": 0
+        },
+        {
+          "seed": 923007,
+          "flags": 0,
+          "confirmations": 0
+        },
+        {
+          "seed": 923008,
+          "flags": 2,
+          "confirmations": 0
+        },
+        {
+          "seed": 923009,
+          "flags": 0,
+          "confirmations": 0
+        },
+        {
+          "seed": 923010,
+          "flags": 0,
+          "confirmations": 0
+        },
+        {
+          "seed": 923011,
+          "flags": 0,
+          "confirmations": 0
+        }
+      ]
+    },
+    "upstream": {
+      "summary": {
+        "control_weeks": 24,
+        "flag_rate": 0.08333333333333333,
+        "confirmation_rate": 0.0,
+        "surge": {
+          "events": 36,
+          "flag": 0,
+          "confirmation": 0
+        }
+      },
+      "events": [
+        {
+          "seed": 923000,
+          "kind": "surge",
+          "start": "2039-07-08T04:27:00Z",
+          "end": "2039-07-08T06:01:00Z",
+          "flag": null,
+          "confirmation": null
+        },
+        {
+          "seed": 923000,
+          "kind": "surge",
+          "start": "2039-07-12T21:30:00Z",
+          "end": "2039-07-12T22:56:00Z",
+          "flag": null,
+          "confirmation": null
+        },
+        {
+          "seed": 923000,
+          "kind": "surge",
+          "start": "2039-07-17T14:13:00Z",
+          "end": "2039-07-17T15:32:00Z",
+          "flag": null,
+          "confirmation": null
+        },
+        {
+          "seed": 923000,
+          "kind": "surge",
+          "start": "2039-07-22T06:56:00Z",
+          "end": "2039-07-22T08:16:00Z",
+          "flag": null,
+          "confirmation": null
+        },
+        {
+          "seed": 923000,
+          "kind": "surge",
+          "start": "2039-07-27T04:33:00Z",
+          "end": "2039-07-27T05:49:00Z",
+          "flag": null,
+          "confirmation": null
+        },
+        {
+          "seed": 923000,
+          "kind": "surge",
+          "start": "2039-07-31T21:04:00Z",
+          "end": "2039-08-01T00:00:00Z",
+          "flag": null,
+          "confirmation": null
+        },
+        {
+          "seed": 923001,
+          "kind": "surge",
+          "start": "2039-07-08T03:40:00Z",
+          "end": "2039-07-08T05:16:00Z",
+          "flag": null,
+          "confirmation": null
+        },
+        {
+          "seed": 923001,
+          "kind": "surge",
+          "start": "2039-07-12T19:54:00Z",
+          "end": "2039-07-12T23:28:00Z",
+          "flag": null,
+          "confirmation": null
+        },
+        {
+          "seed": 923001,
+          "kind": "surge",
+          "start": "2039-07-17T14:13:00Z",
+          "end": "2039-07-17T17:28:00Z",
+          "flag": null,
+          "confirmation": null
+        },
+        {
+          "seed": 923001,
+          "kind": "surge",
+          "start": "2039-07-22T10:21:00Z",
+          "end": "2039-07-22T13:11:00Z",
+          "flag": null,
+          "confirmation": null
+        },
+        {
+          "seed": 923001,
+          "kind": "surge",
+          "start": "2039-07-27T04:16:00Z",
+          "end": "2039-07-27T05:36:00Z",
+          "flag": null,
+          "confirmation": null
+        },
+        {
+          "seed": 923001,
+          "kind": "surge",
+          "start": "2039-07-31T22:25:00Z",
+          "end": "2039-08-01T00:00:00Z",
+          "flag": null,
+          "confirmation": null
+        },
+        {
+          "seed": 923002,
+          "kind": "surge",
+          "start": "2039-07-08T02:57:00Z",
+          "end": "2039-07-08T06:36:00Z",
+          "flag": null,
+          "confirmation": null
+        },
+        {
+          "seed": 923002,
+          "kind": "surge",
+          "start": "2039-07-12T23:08:00Z",
+          "end": "2039-07-13T00:38:00Z",
+          "flag": null,
+          "confirmation": null
+        },
+        {
+          "seed": 923002,
+          "kind": "surge",
+          "start": "2039-07-17T14:24:00Z",
+          "end": "2039-07-17T16:10:00Z",
+          "flag": null,
+          "confirmation": null
+        },
+        {
+          "seed": 923002,
+          "kind": "surge",
+          "start": "2039-07-22T06:24:00Z",
+          "end": "2039-07-22T09:33:00Z",
+          "flag": null,
+          "confirmation": null
+        },
+        {
+          "seed": 923002,
+          "kind": "surge",
+          "start": "2039-07-26T23:51:00Z",
+          "end": "2039-07-27T03:17:00Z",
+          "flag": null,
+          "confirmation": null
+        },
+        {
+          "seed": 923002,
+          "kind": "surge",
+          "start": "2039-07-31T20:33:00Z",
+          "end": "2039-08-01T00:00:00Z",
+          "flag": null,
+          "confirmation": null
+        },
+        {
+          "seed": 923003,
+          "kind": "surge",
+          "start": "2039-07-08T04:14:00Z",
+          "end": "2039-07-08T06:44:00Z",
+          "flag": null,
+          "confirmation": null
+        },
+        {
+          "seed": 923003,
+          "kind": "surge",
+          "start": "2039-07-12T22:23:00Z",
+          "end": "2039-07-13T01:16:00Z",
+          "flag": null,
+          "confirmation": null
+        },
+        {
+          "seed": 923003,
+          "kind": "surge",
+          "start": "2039-07-17T15:39:00Z",
+          "end": "2039-07-17T17:46:00Z",
+          "flag": null,
+          "confirmation": null
+        },
+        {
+          "seed": 923003,
+          "kind": "surge",
+          "start": "2039-07-22T10:12:00Z",
+          "end": "2039-07-22T12:05:00Z",
+          "flag": null,
+          "confirmation": null
+        },
+        {
+          "seed": 923003,
+          "kind": "surge",
+          "start": "2039-07-27T04:21:00Z",
+          "end": "2039-07-27T05:44:00Z",
+          "flag": null,
+          "confirmation": null
+        },
+        {
+          "seed": 923003,
+          "kind": "surge",
+          "start": "2039-07-31T21:18:00Z",
+          "end": "2039-08-01T00:00:00Z",
+          "flag": null,
+          "confirmation": null
+        },
+        {
+          "seed": 923004,
+          "kind": "surge",
+          "start": "2039-07-08T02:59:00Z",
+          "end": "2039-07-08T06:59:00Z",
+          "flag": null,
+          "confirmation": null
+        },
+        {
+          "seed": 923004,
+          "kind": "surge",
+          "start": "2039-07-12T21:10:00Z",
+          "end": "2039-07-12T22:46:00Z",
+          "flag": null,
+          "confirmation": null
+        },
+        {
+          "seed": 923004,
+          "kind": "surge",
+          "start": "2039-07-17T13:54:00Z",
+          "end": "2039-07-17T17:27:00Z",
+          "flag": null,
+          "confirmation": null
+        },
+        {
+          "seed": 923004,
+          "kind": "surge",
+          "start": "2039-07-22T07:25:00Z",
+          "end": "2039-07-22T09:17:00Z",
+          "flag": null,
+          "confirmation": null
+        },
+        {
+          "seed": 923004,
+          "kind": "surge",
+          "start": "2039-07-27T01:49:00Z",
+          "end": "2039-07-27T02:49:00Z",
+          "flag": null,
+          "confirmation": null
+        },
+        {
+          "seed": 923004,
+          "kind": "surge",
+          "start": "2039-07-31T21:09:00Z",
+          "end": "2039-08-01T00:00:00Z",
+          "flag": null,
+          "confirmation": null
+        },
+        {
+          "seed": 923005,
+          "kind": "surge",
+          "start": "2039-07-08T04:52:00Z",
+          "end": "2039-07-08T08:39:00Z",
+          "flag": null,
+          "confirmation": null
+        },
+        {
+          "seed": 923005,
+          "kind": "surge",
+          "start": "2039-07-12T22:35:00Z",
+          "end": "2039-07-13T01:34:00Z",
+          "flag": null,
+          "confirmation": null
+        },
+        {
+          "seed": 923005,
+          "kind": "surge",
+          "start": "2039-07-17T17:16:00Z",
+          "end": "2039-07-17T18:22:00Z",
+          "flag": null,
+          "confirmation": null
+        },
+        {
+          "seed": 923005,
+          "kind": "surge",
+          "start": "2039-07-22T08:05:00Z",
+          "end": "2039-07-22T10:20:00Z",
+          "flag": null,
+          "confirmation": null
+        },
+        {
+          "seed": 923005,
+          "kind": "surge",
+          "start": "2039-07-27T02:27:00Z",
+          "end": "2039-07-27T03:55:00Z",
+          "flag": null,
+          "confirmation": null
+        },
+        {
+          "seed": 923005,
+          "kind": "surge",
+          "start": "2039-07-31T20:06:00Z",
+          "end": "2039-08-01T00:00:00Z",
+          "flag": null,
+          "confirmation": null
+        }
+      ],
+      "controls": [
+        {
+          "seed": 923006,
+          "flags": 0,
+          "confirmations": 0
+        },
+        {
+          "seed": 923007,
+          "flags": 0,
+          "confirmations": 0
+        },
+        {
+          "seed": 923008,
+          "flags": 2,
+          "confirmations": 0
+        },
+        {
+          "seed": 923009,
+          "flags": 0,
+          "confirmations": 0
+        },
+        {
+          "seed": 923010,
+          "flags": 0,
+          "confirmations": 0
+        },
+        {
+          "seed": 923011,
+          "flags": 0,
+          "confirmations": 0
+        }
+      ]
+    },
+    "tank_only": {
+      "summary": {
+        "control_weeks": 24,
+        "flag_rate": 3.2083333333333335,
+        "confirmation_rate": 0.4166666666666667,
+        "surge": {
+          "events": 36,
+          "flag": 36,
+          "confirmation": 36
+        }
+      },
+      "controls": [
+        {
+          "seed": 923006,
+          "flags": 15,
+          "confirmations": 3
+        },
+        {
+          "seed": 923007,
+          "flags": 19,
+          "confirmations": 4
+        },
+        {
+          "seed": 923008,
+          "flags": 15,
+          "confirmations": 1
+        },
+        {
+          "seed": 923009,
+          "flags": 8,
+          "confirmations": 0
+        },
+        {
+          "seed": 923010,
+          "flags": 11,
+          "confirmations": 2
+        },
+        {
+          "seed": 923011,
+          "flags": 9,
+          "confirmations": 0
+        }
+      ],
+      "events": [
+        {
+          "seed": 923000,
+          "kind": "surge",
+          "start": "2039-07-08T04:27:00Z",
+          "end": "2039-07-08T06:01:00Z",
+          "flag": 33.0,
+          "confirmation": 48.0
+        },
+        {
+          "seed": 923000,
+          "kind": "surge",
+          "start": "2039-07-12T21:30:00Z",
+          "end": "2039-07-12T22:56:00Z",
+          "flag": 30.0,
+          "confirmation": 45.0
+        },
+        {
+          "seed": 923000,
+          "kind": "surge",
+          "start": "2039-07-17T14:13:00Z",
+          "end": "2039-07-17T15:32:00Z",
+          "flag": 32.0,
+          "confirmation": 62.0
+        },
+        {
+          "seed": 923000,
+          "kind": "surge",
+          "start": "2039-07-22T06:56:00Z",
+          "end": "2039-07-22T08:16:00Z",
+          "flag": 19.0,
+          "confirmation": 34.0
+        },
+        {
+          "seed": 923000,
+          "kind": "surge",
+          "start": "2039-07-27T04:33:00Z",
+          "end": "2039-07-27T05:49:00Z",
+          "flag": 27.0,
+          "confirmation": 42.0
+        },
+        {
+          "seed": 923000,
+          "kind": "surge",
+          "start": "2039-07-31T21:04:00Z",
+          "end": "2039-08-01T00:00:00Z",
+          "flag": 26.0,
+          "confirmation": 41.0
+        },
+        {
+          "seed": 923001,
+          "kind": "surge",
+          "start": "2039-07-08T03:40:00Z",
+          "end": "2039-07-08T05:16:00Z",
+          "flag": 35.0,
+          "confirmation": 50.0
+        },
+        {
+          "seed": 923001,
+          "kind": "surge",
+          "start": "2039-07-12T19:54:00Z",
+          "end": "2039-07-12T23:28:00Z",
+          "flag": 21.0,
+          "confirmation": 36.0
+        },
+        {
+          "seed": 923001,
+          "kind": "surge",
+          "start": "2039-07-17T14:13:00Z",
+          "end": "2039-07-17T17:28:00Z",
+          "flag": 47.0,
+          "confirmation": 107.0
+        },
+        {
+          "seed": 923001,
+          "kind": "surge",
+          "start": "2039-07-22T10:21:00Z",
+          "end": "2039-07-22T13:11:00Z",
+          "flag": 24.0,
+          "confirmation": 39.0
+        },
+        {
+          "seed": 923001,
+          "kind": "surge",
+          "start": "2039-07-27T04:16:00Z",
+          "end": "2039-07-27T05:36:00Z",
+          "flag": 44.0,
+          "confirmation": 59.0
+        },
+        {
+          "seed": 923001,
+          "kind": "surge",
+          "start": "2039-07-31T22:25:00Z",
+          "end": "2039-08-01T00:00:00Z",
+          "flag": 20.0,
+          "confirmation": 35.0
+        },
+        {
+          "seed": 923002,
+          "kind": "surge",
+          "start": "2039-07-08T02:57:00Z",
+          "end": "2039-07-08T06:36:00Z",
+          "flag": 63.0,
+          "confirmation": 78.0
+        },
+        {
+          "seed": 923002,
+          "kind": "surge",
+          "start": "2039-07-12T23:08:00Z",
+          "end": "2039-07-13T00:38:00Z",
+          "flag": 37.0,
+          "confirmation": 67.0
+        },
+        {
+          "seed": 923002,
+          "kind": "surge",
+          "start": "2039-07-17T14:24:00Z",
+          "end": "2039-07-17T16:10:00Z",
+          "flag": 36.0,
+          "confirmation": 51.0
+        },
+        {
+          "seed": 923002,
+          "kind": "surge",
+          "start": "2039-07-22T06:24:00Z",
+          "end": "2039-07-22T09:33:00Z",
+          "flag": 36.0,
+          "confirmation": 51.0
+        },
+        {
+          "seed": 923002,
+          "kind": "surge",
+          "start": "2039-07-26T23:51:00Z",
+          "end": "2039-07-27T03:17:00Z",
+          "flag": 24.0,
+          "confirmation": 39.0
+        },
+        {
+          "seed": 923002,
+          "kind": "surge",
+          "start": "2039-07-31T20:33:00Z",
+          "end": "2039-08-01T00:00:00Z",
+          "flag": 27.0,
+          "confirmation": 42.0
+        },
+        {
+          "seed": 923003,
+          "kind": "surge",
+          "start": "2039-07-08T04:14:00Z",
+          "end": "2039-07-08T06:44:00Z",
+          "flag": 46.0,
+          "confirmation": 61.0
+        },
+        {
+          "seed": 923003,
+          "kind": "surge",
+          "start": "2039-07-12T22:23:00Z",
+          "end": "2039-07-13T01:16:00Z",
+          "flag": 22.0,
+          "confirmation": 37.0
+        },
+        {
+          "seed": 923003,
+          "kind": "surge",
+          "start": "2039-07-17T15:39:00Z",
+          "end": "2039-07-17T17:46:00Z",
+          "flag": 36.0,
+          "confirmation": 51.0
+        },
+        {
+          "seed": 923003,
+          "kind": "surge",
+          "start": "2039-07-22T10:12:00Z",
+          "end": "2039-07-22T12:05:00Z",
+          "flag": 33.0,
+          "confirmation": 48.0
+        },
+        {
+          "seed": 923003,
+          "kind": "surge",
+          "start": "2039-07-27T04:21:00Z",
+          "end": "2039-07-27T05:44:00Z",
+          "flag": 24.0,
+          "confirmation": 39.0
+        },
+        {
+          "seed": 923003,
+          "kind": "surge",
+          "start": "2039-07-31T21:18:00Z",
+          "end": "2039-08-01T00:00:00Z",
+          "flag": 27.0,
+          "confirmation": 42.0
+        },
+        {
+          "seed": 923004,
+          "kind": "surge",
+          "start": "2039-07-08T02:59:00Z",
+          "end": "2039-07-08T06:59:00Z",
+          "flag": 31.0,
+          "confirmation": 46.0
+        },
+        {
+          "seed": 923004,
+          "kind": "surge",
+          "start": "2039-07-12T21:10:00Z",
+          "end": "2039-07-12T22:46:00Z",
+          "flag": 20.0,
+          "confirmation": 35.0
+        },
+        {
+          "seed": 923004,
+          "kind": "surge",
+          "start": "2039-07-17T13:54:00Z",
+          "end": "2039-07-17T17:27:00Z",
+          "flag": 21.0,
+          "confirmation": 36.0
+        },
+        {
+          "seed": 923004,
+          "kind": "surge",
+          "start": "2039-07-22T07:25:00Z",
+          "end": "2039-07-22T09:17:00Z",
+          "flag": 35.0,
+          "confirmation": 50.0
+        },
+        {
+          "seed": 923004,
+          "kind": "surge",
+          "start": "2039-07-27T01:49:00Z",
+          "end": "2039-07-27T02:49:00Z",
+          "flag": 26.0,
+          "confirmation": 41.0
+        },
+        {
+          "seed": 923004,
+          "kind": "surge",
+          "start": "2039-07-31T21:09:00Z",
+          "end": "2039-08-01T00:00:00Z",
+          "flag": 21.0,
+          "confirmation": 81.0
+        },
+        {
+          "seed": 923005,
+          "kind": "surge",
+          "start": "2039-07-08T04:52:00Z",
+          "end": "2039-07-08T08:39:00Z",
+          "flag": 23.0,
+          "confirmation": 38.0
+        },
+        {
+          "seed": 923005,
+          "kind": "surge",
+          "start": "2039-07-12T22:35:00Z",
+          "end": "2039-07-13T01:34:00Z",
+          "flag": 40.0,
+          "confirmation": 55.0
+        },
+        {
+          "seed": 923005,
+          "kind": "surge",
+          "start": "2039-07-17T17:16:00Z",
+          "end": "2039-07-17T18:22:00Z",
+          "flag": 29.0,
+          "confirmation": 44.0
+        },
+        {
+          "seed": 923005,
+          "kind": "surge",
+          "start": "2039-07-22T08:05:00Z",
+          "end": "2039-07-22T10:20:00Z",
+          "flag": 25.0,
+          "confirmation": 40.0
+        },
+        {
+          "seed": 923005,
+          "kind": "surge",
+          "start": "2039-07-27T02:27:00Z",
+          "end": "2039-07-27T03:55:00Z",
+          "flag": 33.0,
+          "confirmation": 48.0
+        },
+        {
+          "seed": 923005,
+          "kind": "surge",
+          "start": "2039-07-31T20:06:00Z",
+          "end": "2039-08-01T00:00:00Z",
+          "flag": 24.0,
+          "confirmation": 39.0
+        }
+      ]
+    }
+  }
+}

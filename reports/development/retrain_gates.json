@@ -1,0 +1,34 @@
+{
+  "scope": "Isolated Compose. Manual invocation using the measured trigger time, real snapshot, gates and MLflow.",
+  "as_of": "2026-10-05T00:00:00+00:00",
+  "decisions": [
+    {
+      "horizon": "6h",
+      "event_id": 1,
+      "challenger_version": "2",
+      "gate_passed": false,
+      "promoted": false,
+      "champion_mae": 18.849380667035344,
+      "challenger_mae": 20.19372828275866,
+      "snapshot_sha256": "a527589defdbcc396d7e4aef705a5d19c21ad2023eb8ef4cc57abaae57f68e5a",
+      "mlflow_run_id": "7c3e13a53a5e4581b5004100cc84096e",
+      "gate_reasons": [
+        "Condition B failed: challenger MAE (20.19) > 0.95 * champion MAE (18.85) = 17.91"
+      ]
+    },
+    {
+      "horizon": "24h",
+      "event_id": 2,
+      "challenger_version": "2",
+      "gate_passed": true,
+      "promoted": false,
+      "champion_mae": 17.545944491739743,
+      "challenger_mae": 15.967040124365122,
+      "snapshot_sha256": "a527589defdbcc396d7e4aef705a5d19c21ad2023eb8ef4cc57abaae57f68e5a",
+      "mlflow_run_id": "5faeae08e4714c238ecdbb20853fc60d",
+      "gate_reasons": [
+        "All forecast gate conditions passed."
+      ]
+    }
+  ]
+}

@@ -75,7 +75,7 @@ def main() -> int:
         help="topic prefix such as wlm/tdia2-ensa-a1b2c3 (or set MQTT_TOPIC_PREFIX)",
     )
     parser.add_argument("--seconds", type=_positive_seconds, default=60)
-    parser.add_argument("--host", default="broker.hivemq.com")
+    parser.add_argument("--host", default="test.mosquitto.org")
     parser.add_argument("--port", type=int, default=1883)
     args = parser.parse_args()
     if not args.prefix:

@@ -1,0 +1,75 @@
+{
+  "scope": "Fixed seven-day half-life for LightGBM fits only, real isolated MLflow retraining gates.",
+  "half_life_days": 7,
+  "attempts": [
+    {
+      "as_of": "2026-10-05T00:00:00+00:00",
+      "results": [
+        {
+          "horizon": "6h",
+          "event_id": 5,
+          "challenger_version": "4",
+          "gate_passed": false,
+          "promoted": false,
+          "champion_mae": 18.849380667035344,
+          "challenger_mae": 19.827534955189098,
+          "snapshot_sha256": "a527589defdbcc396d7e4aef705a5d19c21ad2023eb8ef4cc57abaae57f68e5a",
+          "mlflow_run_id": "bf443d402f9a43ee93489a7eccd08ba7",
+          "gate_reasons": [
+            "Condition B failed: challenger MAE (19.83) > 0.95 * champion MAE (18.85) = 17.91",
+            "Condition C failed: |bias| (2.24) > 2.00 pp"
+          ]
+        },
+        {
+          "horizon": "24h",
+          "event_id": 6,
+          "challenger_version": "4",
+          "gate_passed": true,
+          "promoted": false,
+          "champion_mae": 17.545944491739743,
+          "challenger_mae": 15.909449185698328,
+          "snapshot_sha256": "a527589defdbcc396d7e4aef705a5d19c21ad2023eb8ef4cc57abaae57f68e5a",
+          "mlflow_run_id": "8d04d58cb334461ea17f5f1c82eeb716",
+          "gate_reasons": [
+            "All forecast gate conditions passed."
+          ]
+        }
+      ]
+    },
+    {
+      "as_of": "2026-10-06T00:00:00+00:00",
+      "results": [
+        {
+          "horizon": "6h",
+          "event_id": 7,
+          "challenger_version": "5",
+          "gate_passed": false,
+          "promoted": false,
+          "champion_mae": 19.455233505841917,
+          "challenger_mae": 20.160471174487306,
+          "snapshot_sha256": "66c970db36e077f9d7d04a69de3bcce7a7947cf46733a9851c864c5260a0c6be",
+          "mlflow_run_id": "67063056feb342f8ab593660efc27061",
+          "gate_reasons": [
+            "Condition B failed: challenger MAE (20.16) > 0.95 * champion MAE (19.46) = 18.48",
+            "Condition C failed: |bias| (2.20) > 2.00 pp"
+          ]
+        },
+        {
+          "horizon": "24h",
+          "event_id": 8,
+          "challenger_version": "5",
+          "gate_passed": false,
+          "promoted": false,
+          "champion_mae": 19.612871290831844,
+          "challenger_mae": 19.194552018199595,
+          "snapshot_sha256": "66c970db36e077f9d7d04a69de3bcce7a7947cf46733a9851c864c5260a0c6be",
+          "mlflow_run_id": "587caca1f2d74eb6ac1337be015ef026",
+          "gate_reasons": [
+            "Condition B failed: challenger MAE (19.19) > 0.95 * champion MAE (19.61) = 18.63",
+            "Condition C failed: |bias| (3.92) > 2.00 pp"
+          ]
+        }
+      ]
+    }
+  ]
+}

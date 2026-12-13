@@ -31,6 +31,7 @@ from wlm.models.anomaly import AnomalyDetector
 from wlm.models.bundle import AnomalyBundle, compute_feature_set_hash
 from wlm.models.rules import diagnose_dataframe
 from wlm.training.evaluate_anomaly import evaluate_anomalies
+from wlm.training.sealed import ensure_not_sealed_training_data
 from wlm.training.split import load_split_boundaries
 
 logger = logging.getLogger(__name__)
@@ -40,8 +41,12 @@ def _train_anomaly(
     raw_path: str | Path = "data/raw/historical_90d.parquet",
     events_path: str | Path = "data/raw/events_90d.parquet",
     params_path: str | Path = "params.yaml",
+    *,
+    report_dir: Path = Path("reports"),
 ) -> tuple[dict[str, Any], AnomalyDetector, pd.DataFrame]:
     """Train Isolation Forest and return the evaluation report and fitted state."""
+    ensure_not_sealed_training_data(raw_path)
+    ensure_not_sealed_training_data(events_path)
     logger.info("Loading raw telemetry from %s and events from %s...", raw_path, events_path)
     raw = pd.read_parquet(raw_path)
     events = pd.read_parquet(events_path)
@@ -52,7 +57,9 @@ def _train_anomaly(
 
     # Consumption profile on training only
     logger.info("Fitting consumption profile on training data up to %s...", boundaries.val_start)
-    profile = fit_consumption_profile(grid, train_end=boundaries.val_start)
+    profile = fit_consumption_profile(
+        grid, train_end=boundaries.val_start - pd.Timedelta(minutes=15)
+    )
 
     # Anomaly features
     logger.info("Building anomaly features...")
@@ -88,8 +95,8 @@ def _train_anomaly(
 
     val_normal_mask = np.ones(len(val_feat), dtype=bool)
     for _, ev in val_events.iterrows():
-        s = pd.Timestamp(ev["start_time"], tz="UTC")
-        e = pd.Timestamp(ev["end_time"], tz="UTC")
+        s = pd.to_datetime(ev["start_time"], utc=True)
+        e = pd.to_datetime(ev["end_time"], utc=True)
         val_normal_mask &= ~(val_feat["time"].ge(s) & val_feat["time"].le(e))
 
     calibrated_thr = detector.calibrate_threshold(val_feat, val_normal_mask, max_fp_per_week=1.0)
@@ -110,12 +117,14 @@ def _train_anomaly(
     results = {
         "threshold": calibrated_thr,
         "feature_cols": list(ANOMALY_FEATURE_COLS),
+        "validation_if_only": evaluate_anomalies(val_feat.time, val_anom_if, None, events),
+        "test_if_only": evaluate_anomalies(test_feat.time, test_anom_if, None, events),
         "validation": val_report,
         "test": test_report,
     }
 
     # Save report
-    out_dir = Path("reports")
+    out_dir = report_dir
     out_dir.mkdir(exist_ok=True)
     out_file = out_dir / "anomaly_evaluation.json"
     with out_file.open("w", encoding="utf-8") as f:
@@ -152,6 +161,8 @@ def train_and_evaluate_anomaly(
     """Train, evaluate, optionally track, save, and register the anomaly detector."""
     if register and no_mlflow:
         raise ValueError("--register cannot be used with --no-mlflow")
+    ensure_not_sealed_training_data(raw_path)
+    ensure_not_sealed_training_data(events_path)
 
     mlflow = None
     tracking_uri = mlflow_uri or os.environ.get("MLFLOW_TRACKING_URI", "http://localhost:5000")

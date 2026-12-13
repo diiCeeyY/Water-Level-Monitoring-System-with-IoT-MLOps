@@ -65,6 +65,27 @@ def test_consumption_profile_uses_training_rows_only():
     assert baseline["expected_outflow_lph"].ge(0).all()
 
 
+def test_consumption_profile_excludes_warmup_rows():
+    grid = _grid()
+    train_start = grid.loc[500, "time"]
+    train_end = grid.loc[800, "time"]
+    baseline = fit_consumption_profile(
+        grid,
+        train_start=train_start,
+        train_end=train_end,
+    )
+
+    changed = grid.copy()
+    changed.loc[changed["time"].lt(train_start), "volume_l"] = 1_000_000
+    changed_profile = fit_consumption_profile(
+        changed,
+        train_start=train_start,
+        train_end=train_end,
+    )
+
+    pd.testing.assert_frame_equal(baseline, changed_profile)
+
+
 def test_profiled_future_demand_is_known_from_training_profile_and_calendar():
     grid = _grid()
     profile = fit_consumption_profile(grid, train_end=grid.loc[800, "time"])

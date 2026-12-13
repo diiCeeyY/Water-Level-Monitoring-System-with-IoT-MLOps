@@ -1,0 +1,688 @@
+{
+  "summary": {
+    "point": {
+      "timely": 0,
+      "total": 16,
+      "missed": 15,
+      "false": 0,
+      "weekly": 0.0,
+      "outage_false": 0
+    },
+    "conditional": {
+      "timely": 1,
+      "total": 16,
+      "missed": 0,
+      "false": 0,
+      "weekly": 0.0,
+      "outage_false": 0
+    },
+    "0": {
+      "timely": 2,
+      "total": 16,
+      "missed": 0,
+      "false": 0,
+      "weekly": 0.0,
+      "outage_false": 0
+    }
+  },
+  "runs": [
+    {
+      "seed": 973000,
+      "onset": "2044-07-11T22:00:00+00:00",
+      "first_inflow_difference": "2044-07-12T09:52:00+00:00",
+      "targets": [
+        "2044-07-12T15:11:00+00:00"
+      ],
+      "policies": {
+        "point": {
+          "outage": [],
+          "healthy": [],
+          "leads": [
+            null
+          ],
+          "false": 0,
+          "outage_false": 0
+        },
+        "conditional": {
+          "outage": [
+            "2044-07-12T11:00:00+00:00"
+          ],
+          "healthy": [],
+          "leads": [
+            251.0
+          ],
+          "false": 0,
+          "outage_false": 0
+        },
+        "0": {
+          "outage": [
+            "2044-07-12T10:15:00+00:00"
+          ],
+          "healthy": [],
+          "leads": [
+            296.0
+          ],
+          "false": 0,
+          "outage_false": 0
+        }
+      }
+    },
+    {
+      "seed": 973001,
+      "onset": "2044-07-11T22:00:00+00:00",
+      "first_inflow_difference": "2044-07-12T09:01:00+00:00",
+      "targets": [
+        "2044-07-12T13:04:00+00:00"
+      ],
+      "policies": {
+        "point": {
+          "outage": [],
+          "healthy": [],
+          "leads": [
+            null
+          ],
+          "false": 0,
+          "outage_false": 0
+        },
+        "conditional": {
+          "outage": [
+            "2044-07-12T09:30:00+00:00"
+          ],
+          "healthy": [],
+          "leads": [
+            214.0
+          ],
+          "false": 0,
+          "outage_false": 0
+        },
+        "0": {
+          "outage": [
+            "2044-07-12T09:30:00+00:00"
+          ],
+          "healthy": [],
+          "leads": [
+            214.0
+          ],
+          "false": 0,
+          "outage_false": 0
+        }
+      }
+    },
+    {
+      "seed": 973002,
+      "onset": "2044-07-11T22:00:00+00:00",
+      "first_inflow_difference": "2044-07-12T08:12:00+00:00",
+      "targets": [
+        "2044-07-12T12:53:00+00:00"
+      ],
+      "policies": {
+        "point": {
+          "outage": [],
+          "healthy": [],
+          "leads": [
+            null
+          ],
+          "false": 0,
+          "outage_false": 0
+        },
+        "conditional": {
+          "outage": [
+            "2044-07-12T08:45:00+00:00"
+          ],
+          "healthy": [],
+          "leads": [
+            248.0
+          ],
+          "false": 0,
+          "outage_false": 0
+        },
+        "0": {
+          "outage": [
+            "2044-07-12T08:45:00+00:00"
+          ],
+          "healthy": [],
+          "leads": [
+            248.0
+          ],
+          "false": 0,
+          "outage_false": 0
+        }
+      }
+    },
+    {
+      "seed": 973003,
+      "onset": "2044-07-11T22:00:00+00:00",
+      "first_inflow_difference": "2044-07-11T23:59:00+00:00",
+      "targets": [
+        "2044-07-12T08:19:00+00:00"
+      ],
+      "policies": {
+        "point": {
+          "outage": [],
+          "healthy": [],
+          "leads": [
+            null
+          ],
+          "false": 0,
+          "outage_false": 0
+        },
+        "conditional": {
+          "outage": [
+            "2044-07-12T03:15:00+00:00"
+          ],
+          "healthy": [],
+          "leads": [
+            304.0
+          ],
+          "false": 0,
+          "outage_false": 0
+        },
+        "0": {
+          "outage": [
+            "2044-07-12T00:30:00+00:00"
+          ],
+          "healthy": [],
+          "leads": [
+            469.0
+          ],
+          "false": 0,
+          "outage_false": 0
+        }
+      }
+    },
+    {
+      "seed": 973004,
+      "onset": "2044-07-11T22:00:00+00:00",
+      "first_inflow_difference": "2044-07-12T06:23:00+00:00",
+      "targets": [
+        "2044-07-12T08:17:00+00:00"
+      ],
+      "policies": {
+        "point": {
+          "outage": [],
+          "healthy": [],
+          "leads": [
+            null
+          ],
+          "false": 0,
+          "outage_false": 0
+        },
+        "conditional": {
+          "outage": [
+            "2044-07-12T07:00:00+00:00"
+          ],
+          "healthy": [],
+          "leads": [
+            77.0
+          ],
+          "false": 0,
+          "outage_false": 0
+        },
+        "0": {
+          "outage": [
+            "2044-07-12T07:00:00+00:00"
+          ],
+          "healthy": [],
+          "leads": [
+            77.0
+          ],
+          "false": 0,
+          "outage_false": 0
+        }
+      }
+    },
+    {
+      "seed": 973005,
+      "onset": "2044-07-11T22:00:00+00:00",
+      "first_inflow_difference": "2044-07-12T10:42:00+00:00",
+      "targets": [
+        "2044-07-12T15:07:00+00:00"
+      ],
+      "policies": {
+        "point": {
+          "outage": [],
+          "healthy": [],
+          "leads": [
+            null
+          ],
+          "false": 0,
+          "outage_false": 0
+        },
+        "conditional": {
+          "outage": [
+            "2044-07-12T11:30:00+00:00"
+          ],
+          "healthy": [],
+          "leads": [
+            217.0
+          ],
+          "false": 0,
+          "outage_false": 0
+        },
+        "0": {
+          "outage": [
+            "2044-07-12T11:15:00+00:00"
+          ],
+          "healthy": [],
+          "leads": [
+            232.0
+          ],
+          "false": 0,
+          "outage_false": 0
+        }
+      }
+    },
+    {
+      "seed": 973006,
+      "onset": "2044-07-11T22:00:00+00:00",
+      "first_inflow_difference": "2044-07-12T18:44:00+00:00",
+      "targets": [
+        "2044-07-13T03:45:00+00:00"
+      ],
+      "policies": {
+        "point": {
+          "outage": [
+            "2044-07-13T03:15:00+00:00"
+          ],
+          "healthy": [],
+          "leads": [
+            30.0
+          ],
+          "false": 0,
+          "outage_false": 0
+        },
+        "conditional": {
+          "outage": [
+            "2044-07-12T19:15:00+00:00"
+          ],
+          "healthy": [],
+          "leads": [
+            510.0
+          ],
+          "false": 0,
+          "outage_false": 0
+        },
+        "0": {
+          "outage": [
+            "2044-07-12T19:15:00+00:00"
+          ],
+          "healthy": [],
+          "leads": [
+            510.0
+          ],
+          "false": 0,
+          "outage_false": 0
+        }
+      }
+    },
+    {
+      "seed": 973007,
+      "onset": "2044-07-11T22:00:00+00:00",
+      "first_inflow_difference": "2044-07-12T19:34:00+00:00",
+      "targets": [
+        "2044-07-12T23:35:00+00:00"
+      ],
+      "policies": {
+        "point": {
+          "outage": [],
+          "healthy": [],
+          "leads": [
+            null
+          ],
+          "false": 0,
+          "outage_false": 0
+        },
+        "conditional": {
+          "outage": [
+            "2044-07-12T20:30:00+00:00"
+          ],
+          "healthy": [],
+          "leads": [
+            185.0
+          ],
+          "false": 0,
+          "outage_false": 0
+        },
+        "0": {
+          "outage": [
+            "2044-07-12T20:00:00+00:00"
+          ],
+          "healthy": [],
+          "leads": [
+            215.0
+          ],
+          "false": 0,
+          "outage_false": 0
+        }
+      }
+    },
+    {
+      "seed": 973008,
+      "onset": "2044-07-11T22:00:00+00:00",
+      "first_inflow_difference": "2044-07-12T15:34:00+00:00",
+      "targets": [
+        "2044-07-12T19:06:00+00:00"
+      ],
+      "policies": {
+        "point": {
+          "outage": [],
+          "healthy": [],
+          "leads": [
+            null
+          ],
+          "false": 0,
+          "outage_false": 0
+        },
+        "conditional": {
+          "outage": [
+            "2044-07-12T17:00:00+00:00"
+          ],
+          "healthy": [],
+          "leads": [
+            126.0
+          ],
+          "false": 0,
+          "outage_false": 0
+        },
+        "0": {
+          "outage": [
+            "2044-07-12T16:00:00+00:00"
+          ],
+          "healthy": [],
+          "leads": [
+            186.0
+          ],
+          "false": 0,
+          "outage_false": 0
+        }
+      }
+    },
+    {
+      "seed": 973009,
+      "onset": "2044-07-11T22:00:00+00:00",
+      "first_inflow_difference": "2044-07-12T07:55:00+00:00",
+      "targets": [
+        "2044-07-12T11:35:00+00:00"
+      ],
+      "policies": {
+        "point": {
+          "outage": [],
+          "healthy": [],
+          "leads": [
+            null
+          ],
+          "false": 0,
+          "outage_false": 0
+        },
+        "conditional": {
+          "outage": [
+            "2044-07-12T08:30:00+00:00"
+          ],
+          "healthy": [],
+          "leads": [
+            185.0
+          ],
+          "false": 0,
+          "outage_false": 0
+        },
+        "0": {
+          "outage": [
+            "2044-07-12T08:30:00+00:00"
+          ],
+          "healthy": [],
+          "leads": [
+            185.0
+          ],
+          "false": 0,
+          "outage_false": 0
+        }
+      }
+    },
+    {
+      "seed": 973010,
+      "onset": "2044-07-11T22:00:00+00:00",
+      "first_inflow_difference": "2044-07-12T15:05:00+00:00",
+      "targets": [
+        "2044-07-12T18:46:00+00:00"
+      ],
+      "policies": {
+        "point": {
+          "outage": [],
+          "healthy": [],
+          "leads": [
+            null
+          ],
+          "false": 0,
+          "outage_false": 0
+        },
+        "conditional": {
+          "outage": [
+            "2044-07-12T16:45:00+00:00"
+          ],
+          "healthy": [],
+          "leads": [
+            121.0
+          ],
+          "false": 0,
+          "outage_false": 0
+        },
+        "0": {
+          "outage": [
+            "2044-07-12T15:30:00+00:00"
+          ],
+          "healthy": [],
+          "leads": [
+            196.0
+          ],
+          "false": 0,
+          "outage_false": 0
+        }
+      }
+    },
+    {
+      "seed": 973011,
+      "onset": "2044-07-11T22:00:00+00:00",
+      "first_inflow_difference": "2044-07-12T17:34:00+00:00",
+      "targets": [
+        "2044-07-12T22:42:00+00:00"
+      ],
+      "policies": {
+        "point": {
+          "outage": [],
+          "healthy": [],
+          "leads": [
+            null
+          ],
+          "false": 0,
+          "outage_false": 0
+        },
+        "conditional": {
+          "outage": [
+            "2044-07-12T18:15:00+00:00"
+          ],
+          "healthy": [],
+          "leads": [
+            267.0
+          ],
+          "false": 0,
+          "outage_false": 0
+        },
+        "0": {
+          "outage": [
+            "2044-07-12T18:00:00+00:00"
+          ],
+          "healthy": [],
+          "leads": [
+            282.0
+          ],
+          "false": 0,
+          "outage_false": 0
+        }
+      }
+    },
+    {
+      "seed": 973012,
+      "onset": "2044-07-11T22:00:00+00:00",
+      "first_inflow_difference": "2044-07-12T08:07:00+00:00",
+      "targets": [
+        "2044-07-12T13:10:00+00:00"
+      ],
+      "policies": {
+        "point": {
+          "outage": [],
+          "healthy": [],
+          "leads": [
+            null
+          ],
+          "false": 0,
+          "outage_false": 0
+        },
+        "conditional": {
+          "outage": [
+            "2044-07-12T08:45:00+00:00"
+          ],
+          "healthy": [],
+          "leads": [
+            265.0
+          ],
+          "false": 0,
+          "outage_false": 0
+        },
+        "0": {
+          "outage": [
+            "2044-07-12T08:30:00+00:00"
+          ],
+          "healthy": [],
+          "leads": [
+            280.0
+          ],
+          "false": 0,
+          "outage_false": 0
+        }
+      }
+    },
+    {
+      "seed": 973013,
+      "onset": "2044-07-11T22:00:00+00:00",
+      "first_inflow_difference": "2044-07-12T07:00:00+00:00",
+      "targets": [
+        "2044-07-12T10:00:00+00:00"
+      ],
+      "policies": {
+        "point": {
+          "outage": [],
+          "healthy": [],
+          "leads": [
+            null
+          ],
+          "false": 0,
+          "outage_false": 0
+        },
+        "conditional": {
+          "outage": [
+            "2044-07-12T07:30:00+00:00"
+          ],
+          "healthy": [],
+          "leads": [
+            150.0
+          ],
+          "false": 0,
+          "outage_false": 0
+        },
+        "0": {
+          "outage": [
+            "2044-07-12T07:30:00+00:00"
+          ],
+          "healthy": [],
+          "leads": [
+            150.0
+          ],
+          "false": 0,
+          "outage_false": 0
+        }
+      }
+    },
+    {
+      "seed": 973014,
+      "onset": "2044-07-11T22:00:00+00:00",
+      "first_inflow_difference": "2044-07-12T10:00:00+00:00",
+      "targets": [
+        "2044-07-12T15:10:00+00:00"
+      ],
+      "policies": {
+        "point": {
+          "outage": [],
+          "healthy": [],
+          "leads": [
+            null
+          ],
+          "false": 0,
+          "outage_false": 0
+        },
+        "conditional": {
+          "outage": [
+            "2044-07-12T11:00:00+00:00"
+          ],
+          "healthy": [],
+          "leads": [
+            250.0
+          ],
+          "false": 0,
+          "outage_false": 0
+        },
+        "0": {
+          "outage": [
+            "2044-07-12T10:30:00+00:00"
+          ],
+          "healthy": [],
+          "leads": [
+            280.0
+          ],
+          "false": 0,
+          "outage_false": 0
+        }
+      }
+    },
+    {
+      "seed": 973015,
+      "onset": "2044-07-11T22:00:00+00:00",
+      "first_inflow_difference": "2044-07-12T08:34:00+00:00",
+      "targets": [
+        "2044-07-12T13:40:00+00:00"
+      ],
+      "policies": {
+        "point": {
+          "outage": [],
+          "healthy": [],
+          "leads": [
+            null
+          ],
+          "false": 0,
+          "outage_false": 0
+        },
+        "conditional": {
+          "outage": [
+            "2044-07-12T09:00:00+00:00"
+          ],
+          "healthy": [],
+          "leads": [
+            280.0
+          ],
+          "false": 0,
+          "outage_false": 0
+        },
+        "0": {
+          "outage": [
+            "2044-07-12T09:00:00+00:00"
+          ],
+          "healthy": [],
+          "leads": [
+            280.0
+          ],
+          "false": 0,
+          "outage_false": 0
+        }
+      }
+    }
+  ]
+}

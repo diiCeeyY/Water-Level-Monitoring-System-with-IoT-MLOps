@@ -49,7 +49,7 @@ flowchart LR
   * **Autonomy Estimator**: Lead-time estimation (A1 current rate, A2 expected demand profile, A3 forecast crossing).
 * **MLOps & Deployment**:
   * MLflow experiment tracking with nested hyperparameter search runs.
-  * Automated Promotion Gate verifying candidate accuracy, relative champion improvement (≥ 5%), bias boundaries, and feature-hash compatibility.
+  * Automated development Promotion Gate checking candidate accuracy, relative champion improvement (≥ 5%), bias boundaries, and feature-hash compatibility.
   * High-performance FastAPI serving endpoints (`/v1/forecast`, `/v1/anomaly`, `/v1/models`, `/admin/reload`).
   * DVC pipeline tracking reproducible data generation, validation, and training stages.
 
@@ -58,6 +58,16 @@ as exploratory only. Its blend weight was fixed after examining test results,
 so its test bias is not independent promotion evidence. Do not promote this
 candidate; choose any calibration using validation data only and evaluate it
 on a fresh holdout period.
+
+**Sealed evaluation status:** the earlier model-selection test split is
+**development test (burned)**; replacement seed-`20261210` is the **sealed
+holdout (used once)**.
+Both horizons beat the best naive MAE and pass the low-level MAE comparison, but
+normal-regime bias fails at both horizons and production alerts missed one of
+two critical crossings. Overall acceptance is **FAIL**; false alarms were
+0.47/week. See the [replacement report](reports/success/sealed_evaluation_replacement_20261210.json),
+[original failed-attempt report](reports/success/sealed_evaluation.json), and
+[frozen replacement policy](docs/SEALED_EVALUATION_REPLACEMENT.md).
 
 ---
 
@@ -95,7 +105,21 @@ ruff format --check src tests
 pytest -q
 ```
 
-### 3. Training & Model Registration
+### 3. Success-Criteria Evidence
+
+Generate `reports/success_criteria.md` from the saved model-evaluation reports
+and recorded replay and MLflow/DVC evidence:
+
+```bash
+python -m wlm.validation.report
+```
+
+Missing end-to-end evidence is marked `NOT VERIFIED` rather than inferred from
+implemented features. The MLflow/DVC snapshot in
+`reports/success/07_mlops_versioning.json` is time-stamped; recapture it after
+the MLflow registry or DVC pipeline changes.
+
+### 4. Training & Model Registration
 
 To run the forecasting and anomaly training pipelines with MLflow tracking:
 
@@ -118,7 +142,7 @@ python -m wlm.training.gate --model wlm-forecast-24h --version challenger
 python -m wlm.training.gate --model wlm-anomaly-iforest --version challenger
 ```
 
-### 4. Running the Serving API
+### 5. Running the Serving API
 
 Start the FastAPI inference application after all three champion aliases are
 available. Override the container-only MLflow hostname when running on the host:

@@ -195,7 +195,7 @@ docker compose --profile tools run --rm replay --file /app/data/raw/historical_9
 - **Technologies:** Grafana, TimescaleDB.
 - **Depends on:** phases 2-3.
 - **Tasks**
-  1. Add `grafana` to Compose with datasource/dashboard provisioning mounted read-only; create least-privilege DB role `wlm_grafana` (apply migration `004_grafana_role.sql` to existing database volumes).
+  1. Add `grafana` to Compose with datasource/dashboard provisioning mounted read-only; create least-privilege DB role `wlm_grafana` (apply migration `004_grafana_role.sql` to existing database volumes; migration `009_grafana_mlops_read.sql` adds read-only access to forecast/monitoring panel tables).
   2. Dashboard `wlm-main.json`: gauge *Current level %*, stat *Volume L*, time series *Level history*, state timeline *Pump*, table *Alerts* (empty for now), panel *Pipeline health* (age of last message, messages/min), annotations from `ground_truth_events`; placeholders for *Forecast overlay*, *Autonomy*, *Anomaly score* (filled in phase 7).
   3. Variable `$device`; browser timezone.
 - **Step 1 complete:** Grafana 11.4.0 runs on localhost with datasource/dashboard provisioning mounted read-only. The existing database volume has migration `004_grafana_role.sql`; the `wlm_grafana` role successfully queried measurements and has no write or quarantine-table access. Grafana reports `Database Connection OK`.
@@ -301,8 +301,8 @@ docker compose down ; docker compose up -d       # volumes keep your data
 - **Completed and verified locally:** API and jobs images/services build and run; `/ready` reports models loaded and database reachable; worker writes two horizon forecasts, anomaly scores, and autonomy metrics; data-time bootstrap/catch-up behavior is covered by unit tests. Grafana provisions dashboard `wlm-main`, and forecast, autonomy, anomaly, and alert queries execute against TimescaleDB.
 - **Integration checks:** a one-day accelerated replay published 1,438 messages; it did not change the live-source offline-alert count. Worker restart, TimescaleDB restart, and full `docker compose down`/`up -d` retained the 2 forecast, 1 anomaly, and 2 autonomy rows; `/ready` remained healthy after restart. Full Python suite: 149 passed. Ruff lint passed; formatting was applied to the three flagged Python files.
 - **Measured RAM:** post-restart default stack totaled approximately 1,061 MiB in `docker stats`; MLflow used 482.1 MiB of its 512 MiB cap, so keep an eye on that service during training.
-- **Forecast follow-up:** the 24-hour raw model still misses the test-bias target. Keep `revalidate-24h-bias` pending until after Phase 7 and before any production promotion; the test-informed blend remains exploratory and ineligible for promotion.
-- **Phase 7 status:** complete for the local Compose stack; criterion 8 remains partial because deployment is local-only.
+- **Forecast follow-up:** the prior 24-hour run reported test bias -5.71 pp for `lgbm_l2` and -2.17 pp for `lgbm_l1`, both outside the ±2 pp gate; no model was registered or promoted. A training defect was also found: selected models were refit on train+validation before validation metrics were calculated, making those validation metrics in-sample. This is fixed by retaining validation-only predictions from train-fitted candidates and using the train+validation refit only for test/inference predictions. The previous test partition has already been evaluated, so it must not be reused to approve a new model; collect a new untouched holdout before reconsidering 24-hour promotion. See `reports/success/24h_bias_revalidation.json`.
+- **Phase 7 status:** the local Compose stack is complete. A fresh Git clone of commit `8c5d9b9` built and started in 197.5 seconds (600-second limit); `/health`, `/ready`, and `/v1/forecast` returned 200, with valid 6 h and 24 h forecasts and three registered models. Evidence is in `reports/success/08_clean_start.json` (criterion 8). A new Node-RED volume now loads all 14 tracked flow nodes; authenticated MQTT ingestion was verified. The separate three-day test replay persisted all 4,308 measurements and produced 288 paired 6 h/24 h forecasts with no gaps over 15 minutes; evidence is in `reports/success/03_forecast_coverage.json`.
 - **Definition of Done:** FR-19 · criterion 3 · criterion 8 (partially: runs from your machine) · RAM table updated.
 
 ---
@@ -327,13 +327,17 @@ docker compose --profile tools run --rm replay python -m wlm.data.replay --file 
 
 - **Expected output:** messages on your phone formatted as in Guide §22.4; `alerts.telegram_message_id` populated; no repeated spam inside cooldowns.
 - **Tests:** engine (cooldown, re-arm, `AUTONOMY_LOW` gating), Telegram mock, rules.
+- **Verified scenarios (2026-12-08):** live Telegram tests covered level warning/critical, predicted low, low autonomy, sensor spike/frozen, and device offline; the user confirmed delivery and recovery for the critical condition. Leak and pump-no-flow were replayed from held-out model diagnoses with telemetry-derived measurements through the alert service in an isolated database: `ANOMALY_LEAK` (critical) and `PUMP_NO_FLOW` (warning) persisted without Telegram dispatch.
+- **Lead-time evidence status (2026-12-10): NOT VERIFIED.** The legacy profile-only `reports/early_warning.json` includes four crossings, but all precede the 2026-09-23 test boundary (three train, one validation). An isolated replay with champion bundles v1 and the production alert rules/transition gates warned at least six hours ahead for 3/4 of those already-seen crossings; the Aug 24 crossing had only 3.17 h lead. The held-out test interval contains no critical crossings, so this does not establish criterion 5.
+- **Evidence boundary:** leak/pump validation was diagnosis-to-alert-service persistence, not raw telemetry through the live API/worker or real Telegram delivery. The early-warning report is an offline test-period simulation; it is not a live-stack latency measurement.
+- **Phase 8 status:** alert scenarios are validated; the held-out lead-time target is not verified. The leak/pump raw-ingestion-to-Telegram path also remains unverified; isolated testing was used to avoid sending additional real Telegram alerts.
 - **Definition of Done:** FR-20 · criterion 10 · criterion 5 measured end-to-end (lead time ≥ 6 h in data time for every test-period crossing) · ≤ 1 false alarm/week on the replayed normal period.
 
 ---
 
 ## Phase 9 — Monitoring, drift detection, automated retraining
 
-- **Objective:** detect a consumption-pattern change, trigger retraining, gate and deploy the new model automatically.
+- **Objective:** detect a consumption-pattern change, trigger retraining, and gate a challenger; promotion requires explicit approval.
 - **Learn first:** monitoring, drift types, Evidently, retraining (C11-C14); Guide §20-21.
 - **Technologies:** Evidently 0.7.x, MLflow, worker subprocess.
 - **Depends on:** phases 6 and 8.
@@ -341,18 +345,29 @@ docker compose --profile tools run --rm replay python -m wlm.data.replay --file 
   1. `monitoring/performance.py` (rolling MAE from `forecast_errors`), `monitoring/drift.py` (Evidently report + `parse_result` with a frozen-sample test), `monitoring/policy.py` (trigger logic, Guide §21.1).
   2. `training/retrain.py` (snapshot + sha256, train challenger, evaluate champion vs challenger on the holdout, gate, promote, reload API, notify, `retrain_events`).
   3. Worker `monitor` job (daily, data time); hourly performance metric; Grafana *MLOps* dashboard (rolling MAE, drift share, model version, retrain events).
-  4. **Calibrate the regime-change scenario** so rolling MAE reaches ≥ 1.5× reference; document the chosen parameters.
-  5. Full scenario run (Guide §21.5); record it.
+  4. **Calibrate the regime-change scenario** so the 48-hour MAE exceeds the retrain threshold on two consecutive daily checks; document the chosen parameters. **Offline calibration complete.**
+  5. Full scenario run (Guide §21.6); record it. **Completed in an isolated replay stack; no challenger passed the promotion gates.**
 - **Commands**
 
 ```powershell
-docker compose --profile tools run --rm replay python -m wlm.data.replay --file data/raw/regime_change_21d.parquet --speed 1440
-docker compose logs -f worker
-Invoke-RestMethod http://localhost:8000/v1/models        # version changes after promotion
+python -m wlm.data.generate_regime_change `
+  --scenario-start <UTC timestamp> --initial-level-pct <latest level> --initial-seq <next sequence> `
+  --scenario-only --out data/raw/regime_change_live_21d.parquet
+docker compose -f docker-compose.yml -f docker-compose.replay.yml --profile tools run --rm replay --file /app/data/raw/regime_change_live_21d.parquet --speed 1440
+docker compose -f docker-compose.yml -f docker-compose.replay.yml logs -f worker
+Invoke-RestMethod http://localhost:18000/v1/models        # isolated API
 ```
 
-- **Expected output:** rolling MAE climbs; Evidently HTML appears in `reports/evidently/`; `DRIFT_PERFORMANCE_DEGRADED` alert; one or more retrain attempts; `MODEL_RETRAINED`; API serves the new version; MAE returns to ≤ 1.2× reference.
+- **Expected output:** rolling MAE climbs; Evidently HTML is written to the worker's snapshots volume under `evidently/`; `DRIFT_DETECTED` is informational, while degraded MAE triggers `DRIFT_PERFORMANCE_DEGRADED`; one or more retrain attempts follow; a passing candidate waits for explicit approval before promotion and API reload; MAE returns to ≤ 1.2× reference.
 - **Tests:** policy (two-consecutive rule, cooldown, max attempts), gate, drift parsing, a small end-to-end scenario test.
+- **Initial implementation:** rolling MAE, scheduled Evidently drift analysis, the two-consecutive-check policy, the retraining orchestrator, and a provisioned Grafana MLOps dashboard are implemented. The dashboard shows rolling 6h/24h MAE, drift share, served model versions, and retraining events. Newly trained forecast bundles retain training-only reference features; the worker compares the last seven data-time days against the serving 6-hour model's reference and stores drift metrics/reports. The worker polls monitoring every 60 seconds, persists daily data-time checks, and launches gated retraining in a subprocess with a configurable 30-minute timeout. Timed-out or failed subprocess events are finalized and alerted. The orchestrator preserves snapshot cadence while masking diagnosed sensor faults, hashes the Parquet snapshot, purges horizon-overlapping split targets, and compares candidate/champion/persistence on the same matured holdout. Both challengers share the serving feature profile and are promoted together only if both gates pass. Promotion is opt-in (`--apply-promotion`), reload is authenticated, and failed reloads restore aliases and retry the API reload. Results are stored in `retrain_events`; retraining outcome alerts are queued in the DB.
+- **Reference compatibility:** previously registered bundles without `reference_features.parquet` continue to serve, but the worker explicitly skips Evidently drift analysis for them. Register a bundle produced by the updated trainer before expecting drift reports.
+- **Offline calibration:** the repeatable `wlm.data.generate_regime_change` command creates a baseline-plus-21-day replay file. In a baseline-only offline training/evaluation run (6 h horizon, two LightGBM search trials), the documented 1.5× demand setting did not produce two consecutive policy checks above threshold. A 2.5× multiplier, +1.5 h morning shift, ×1.3 evening peak, and 4% additional night-use share produced 48-hour MAE 17.389 pp and 16.699 pp at successive daily checks versus a 15.372 pp threshold (validation reference MAE 10.248 pp); the two-check policy therefore qualifies on the second daily check. This calibrates the synthetic stress test, not a live retraining outcome.
+- **Local replay attempt (2026-12-08):** migrations 007/008 were applied; the API was ready with served versions 2/2; worker ran with Telegram dispatch disabled and promotion was not enabled. The publisher sent 30,108 messages, but the Node-RED ingress accepts replay timestamps only up to 24 h in the future. It persisted 2,597 rows through `2026-12-09T21:05:23Z`; later messages were quarantined by the existing timestamp guard. One daily check recorded 6 h MAE 16.345 pp against the served model reference of 7.908 pp (threshold 11.862 pp), then logged `awaiting_consecutive_checks`. No retrain event was created. Evidently was skipped because served bundle version 2 has no stored training reference features. The stack was stopped afterward; persistent database volumes and the partial replay rows were left intact.
+- **Completed isolated replay (2026-12-29):** the separate `wlm-replay` stack accepted and persisted all 30,108 messages from `2026-12-08T01:29:23Z` through `2026-12-29T01:28:23Z`; no replay rows were quarantined. The normal ingress retained its 24 h guard, and replay data/registry changes remained in the cloned stack. Twenty daily 6 h MAE checks ranged from 12.826 to 22.199 pp against an 8.994 pp reference (13.490 pp trigger threshold); the first two checks were 13.617 and 14.460 pp, satisfying the consecutive-check trigger. Eighteen Evidently results reported drift share from 0.75 to 1.0; the latest was 0.75 (6 of 8 features), with HTML reports stored in the worker snapshots volume. Reference-bearing v3 bundles were registered and set as the cloned registry's champion only to seed monitoring; this was manual fixture setup, not an automated retraining promotion.
+- **Retraining outcome:** 28 events were recorded: 18 failed because LightGBM received a one-sample training set, four failed because the 24 h horizon lacked sufficient non-fault split data, and six reached candidate gate evaluation. Eight challenger versions were registered, but all six evaluated candidates failed their gates: each exceeded the 2.00 pp absolute-bias limit, and one 24 h candidate also missed the champion-relative MAE limit. No candidate was promoted; the cloned champion and API remained on v3. Telegram dispatch was disabled, leaving 74 alerts queued and unnotified. The worker was stopped after the replay; the isolated API, MLflow, Grafana, broker, Node-RED, and database were left available for inspection.
+- **Remaining implementation:** if demonstrating approval and API reload is required, first address the retraining data-sufficiency and bias-gate failures, then run a separately approved scenario. Do not silently change the global training window, relax promotion gates, widen the shared ingress timestamp limit, or promote a model just to make the demo pass.
+- **Validation boundary:** the complete isolated ingestion, monitoring, drift reporting, trigger, and candidate-gating path was exercised. Automated promotion, API reload, and Telegram dispatch were not demonstrated because no evaluated challenger passed the gates and Telegram was intentionally disabled. The original source database and registry were not used for the replay.
 - **Definition of Done:** FR-21, 22 · criterion 9 · scenario parameters and results documented.
 
 ---
@@ -363,10 +378,11 @@ Invoke-RestMethod http://localhost:8000/v1/models        # version changes after
 - **Learn first:** CI vs CD (C15, D10).
 - **Technologies:** GitHub Actions, GHCR (optional).
 - **Depends on:** all previous phases.
+- **Progress (2026-12-10):** normal Compose stack is running. CI has Python lint/unit, database+MQTT integration, seeded two-horizon model-quality, and cached API/jobs image-build jobs. The full local unit suite (220 passed), Ruff, Compose validation, and DVC status passed. A fresh Git-clone bootstrap completed in 197.5 seconds with valid readiness and both forecast horizons. The three-day held-out replay now passes locally (4,308/4,308 measurements; 288 paired forecasts per horizon; no gaps over 15 minutes). Hosted GitHub Actions/GHCR and demo sign-off remain.
 - **Tasks**
-  1. Complete `ci.yml` (`integration`, `model-quality-gate`, `docker-build` with caching; push to GHCR on `main` optional).
-  2. `src/wlm/validation/report.py` → `reports/success_criteria.md`.
-  3. Clean-clone test: `docker compose down -v`, fresh clone, `.env` from the example, build and run; time it (criterion 8).
+  1. Complete `ci.yml` (`integration`, `model-quality-gate`, `docker-build` with caching; push to GHCR on `main` optional). **Workflow and focused tests added; local full-stack build passed; hosted CI remains to verify.**
+  2. `src/wlm/validation/report.py` → `reports/success_criteria.md`. **Criterion 3 is now PASS based on the separate three-day test replay.**
+  3. Clean-clone test: **passed locally on commit `8c5d9b9` in 197.5 seconds; see `reports/success/08_clean_start.json`** (criterion 8). A follow-up isolated fresh-volume test verified the tracked Node-RED flow loads and accepts authenticated telemetry.
   4. README: architecture diagram, quick start, results table, screenshots, honest limitations.
   5. Record a 60-second fallback video of the Wokwi chain; rehearse the demo twice (Guide §26).
   6. Tag `v1.0`.

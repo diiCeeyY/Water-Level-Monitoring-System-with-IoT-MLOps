@@ -1,0 +1,400 @@
+{
+  "evaluate": {
+    "summary": {
+      "previous_combined": {
+        "ordinary_days": 96,
+        "ordinary_false": 20,
+        "ordinary_crossings": 0,
+        "ordinary_rate": 1.4583333333333333,
+        "crossings": 66,
+        "timely": 52,
+        "post_change_timely": 48,
+        "first_crossings": 16,
+        "first_opportunities": 10,
+        "first_timely": 2,
+        "decisions": 78,
+        "distinct_6_24h": 33,
+        "first_standard": 5,
+        "first_also_on_control": 4
+      },
+      "confirmation_only": {
+        "ordinary_days": 96,
+        "ordinary_false": 6,
+        "ordinary_crossings": 0,
+        "ordinary_rate": 0.4375,
+        "crossings": 66,
+        "timely": 47,
+        "post_change_timely": 45,
+        "first_crossings": 16,
+        "first_opportunities": 10,
+        "first_timely": 0,
+        "decisions": 72,
+        "distinct_6_24h": 30,
+        "first_standard": 2,
+        "first_also_on_control": 2
+      },
+      "frequency": {
+        "ordinary_days": 96,
+        "ordinary_false": 6,
+        "ordinary_crossings": 0,
+        "ordinary_rate": 0.4375,
+        "crossings": 66,
+        "timely": 55,
+        "post_change_timely": 53,
+        "first_crossings": 16,
+        "first_opportunities": 10,
+        "first_timely": 3,
+        "decisions": 89,
+        "distinct_6_24h": 40,
+        "first_standard": 5,
+        "first_also_on_control": 2
+      }
+    },
+    "identical_count": 6,
+    "first_deadlines": [
+      {
+        "seed": 872000,
+        "deadline": "2034-04-10T02:23:00+00:00",
+        "identical_grid_inputs": false,
+        "first_level_difference": "2034-04-10T00:08:00+00:00",
+        "timely": [],
+        "same_times_on_control": []
+      },
+      {
+        "seed": 872001,
+        "deadline": "2034-04-10T01:24:00+00:00",
+        "identical_grid_inputs": false,
+        "first_level_difference": "2034-04-10T00:01:00+00:00",
+        "timely": [],
+        "same_times_on_control": []
+      },
+      {
+        "seed": 872002,
+        "deadline": "2034-04-10T01:31:00+00:00",
+        "identical_grid_inputs": true,
+        "first_level_difference": "2034-04-10T04:15:00+00:00",
+        "timely": [],
+        "same_times_on_control": []
+      },
+      {
+        "seed": 872003,
+        "deadline": "2034-04-10T13:06:00+00:00",
+        "identical_grid_inputs": false,
+        "first_level_difference": "2034-04-10T12:02:00+00:00",
+        "timely": [],
+        "same_times_on_control": []
+      },
+      {
+        "seed": 872004,
+        "deadline": "2034-04-11T04:44:00+00:00",
+        "identical_grid_inputs": false,
+        "first_level_difference": "2034-04-10T00:42:00+00:00",
+        "timely": [
+          "2034-04-10T09:00:00+00:00"
+        ],
+        "same_times_on_control": []
+      },
+      {
+        "seed": 872005,
+        "deadline": "2034-04-10T01:25:00+00:00",
+        "identical_grid_inputs": false,
+        "first_level_difference": "2034-04-10T00:29:00+00:00",
+        "timely": [
+          "2034-04-09T12:15:00+00:00"
+        ],
+        "same_times_on_control": [
+          "2034-04-09T12:15:00+00:00"
+        ]
+      },
+      {
+        "seed": 872006,
+        "deadline": "2034-04-10T01:09:00+00:00",
+        "identical_grid_inputs": true,
+        "first_level_difference": "2034-04-10T04:16:00+00:00",
+        "timely": [
+          "2034-04-08T20:45:00+00:00"
+        ],
+        "same_times_on_control": [
+          "2034-04-08T20:45:00+00:00"
+        ]
+      },
+      {
+        "seed": 872007,
+        "deadline": "2034-04-10T14:25:00+00:00",
+        "identical_grid_inputs": false,
+        "first_level_difference": "2034-04-10T12:02:00+00:00",
+        "timely": [
+          "2034-04-10T14:00:00+00:00"
+        ],
+        "same_times_on_control": []
+      },
+      {
+        "seed": 872008,
+        "deadline": "2034-04-10T14:46:00+00:00",
+        "identical_grid_inputs": false,
+        "first_level_difference": "2034-04-10T01:55:00+00:00",
+        "timely": [
+          "2034-04-10T10:30:00+00:00"
+        ],
+        "same_times_on_control": []
+      },
+      {
+        "seed": 872009,
+        "deadline": "2034-04-10T01:11:00+00:00",
+        "identical_grid_inputs": false,
+        "first_level_difference": "2034-04-10T00:09:00+00:00",
+        "timely": [],
+        "same_times_on_control": []
+      },
+      {
+        "seed": 872010,
+        "deadline": "2034-04-10T02:05:00+00:00",
+        "identical_grid_inputs": true,
+        "first_level_difference": "2034-04-10T04:27:00+00:00",
+        "timely": [],
+        "same_times_on_control": []
+      },
+      {
+        "seed": 872011,
+        "deadline": "2034-04-10T12:02:00+00:00",
+        "identical_grid_inputs": true,
+        "first_level_difference": "2034-04-10T12:09:00+00:00",
+        "timely": [],
+        "same_times_on_control": []
+      },
+      {
+        "seed": 872012,
+        "deadline": "2034-04-10T00:53:00+00:00",
+        "identical_grid_inputs": false,
+        "first_level_difference": "2034-04-10T00:15:00+00:00",
+        "timely": [],
+        "same_times_on_control": []
+      },
+      {
+        "seed": 872013,
+        "deadline": "2034-04-10T02:01:00+00:00",
+        "identical_grid_inputs": false,
+        "first_level_difference": "2034-04-10T00:11:00+00:00",
+        "timely": [],
+        "same_times_on_control": []
+      },
+      {
+        "seed": 872014,
+        "deadline": "2034-04-10T02:45:00+00:00",
+        "identical_grid_inputs": true,
+        "first_level_difference": "2034-04-10T04:15:00+00:00",
+        "timely": [],
+        "same_times_on_control": []
+      },
+      {
+        "seed": 872015,
+        "deadline": "2034-04-10T08:57:00+00:00",
+        "identical_grid_inputs": true,
+        "first_level_difference": "2034-04-10T12:01:00+00:00",
+        "timely": [],
+        "same_times_on_control": []
+      }
+    ]
+  },
+  "replicate": {
+    "summary": {
+      "previous_combined": {
+        "ordinary_days": 96,
+        "ordinary_false": 29,
+        "ordinary_crossings": 0,
+        "ordinary_rate": 2.1145833333333335,
+        "crossings": 60,
+        "timely": 49,
+        "post_change_timely": 42,
+        "first_crossings": 16,
+        "first_opportunities": 9,
+        "first_timely": 2,
+        "decisions": 83,
+        "distinct_6_24h": 31,
+        "first_standard": 9,
+        "first_also_on_control": 7
+      },
+      "confirmation_only": {
+        "ordinary_days": 96,
+        "ordinary_false": 7,
+        "ordinary_crossings": 0,
+        "ordinary_rate": 0.5104166666666666,
+        "crossings": 60,
+        "timely": 42,
+        "post_change_timely": 39,
+        "first_crossings": 16,
+        "first_opportunities": 9,
+        "first_timely": 1,
+        "decisions": 71,
+        "distinct_6_24h": 27,
+        "first_standard": 4,
+        "first_also_on_control": 3
+      },
+      "frequency": {
+        "ordinary_days": 96,
+        "ordinary_false": 7,
+        "ordinary_crossings": 0,
+        "ordinary_rate": 0.5104166666666666,
+        "crossings": 60,
+        "timely": 49,
+        "post_change_timely": 46,
+        "first_crossings": 16,
+        "first_opportunities": 9,
+        "first_timely": 2,
+        "decisions": 96,
+        "distinct_6_24h": 38,
+        "first_standard": 5,
+        "first_also_on_control": 3
+      }
+    },
+    "identical_count": 7,
+    "first_deadlines": [
+      {
+        "seed": 873000,
+        "deadline": "2034-07-10T02:01:00+00:00",
+        "identical_grid_inputs": false,
+        "first_level_difference": "2034-07-10T00:03:00+00:00",
+        "timely": [],
+        "same_times_on_control": []
+      },
+      {
+        "seed": 873001,
+        "deadline": "2034-07-10T02:07:00+00:00",
+        "identical_grid_inputs": false,
+        "first_level_difference": "2034-07-10T00:15:00+00:00",
+        "timely": [],
+        "same_times_on_control": []
+      },
+      {
+        "seed": 873002,
+        "deadline": "2034-07-10T02:51:00+00:00",
+        "identical_grid_inputs": true,
+        "first_level_difference": "2034-07-10T04:33:00+00:00",
+        "timely": [],
+        "same_times_on_control": []
+      },
+      {
+        "seed": 873003,
+        "deadline": "2034-07-11T02:41:00+00:00",
+        "identical_grid_inputs": false,
+        "first_level_difference": "2034-07-10T12:05:00+00:00",
+        "timely": [
+          "2034-07-10T13:30:00+00:00",
+          "2034-07-10T22:15:00+00:00"
+        ],
+        "same_times_on_control": []
+      },
+      {
+        "seed": 873004,
+        "deadline": "2034-07-10T01:56:00+00:00",
+        "identical_grid_inputs": false,
+        "first_level_difference": "2034-07-10T00:01:00+00:00",
+        "timely": [],
+        "same_times_on_control": []
+      },
+      {
+        "seed": 873005,
+        "deadline": "2034-07-11T03:35:00+00:00",
+        "identical_grid_inputs": false,
+        "first_level_difference": "2034-07-10T01:12:00+00:00",
+        "timely": [
+          "2034-07-10T02:45:00+00:00",
+          "2034-07-10T09:00:00+00:00"
+        ],
+        "same_times_on_control": []
+      },
+      {
+        "seed": 873006,
+        "deadline": "2034-07-10T00:33:00+00:00",
+        "identical_grid_inputs": true,
+        "first_level_difference": "2034-07-10T04:49:00+00:00",
+        "timely": [],
+        "same_times_on_control": []
+      },
+      {
+        "seed": 873007,
+        "deadline": "2034-07-10T11:59:00+00:00",
+        "identical_grid_inputs": true,
+        "first_level_difference": "2034-07-10T12:04:00+00:00",
+        "timely": [],
+        "same_times_on_control": []
+      },
+      {
+        "seed": 873008,
+        "deadline": "2034-07-10T02:44:00+00:00",
+        "identical_grid_inputs": false,
+        "first_level_difference": "2034-07-10T00:03:00+00:00",
+        "timely": [],
+        "same_times_on_control": []
+      },
+      {
+        "seed": 873009,
+        "deadline": "2034-07-10T02:57:00+00:00",
+        "identical_grid_inputs": false,
+        "first_level_difference": "2034-07-10T00:01:00+00:00",
+        "timely": [],
+        "same_times_on_control": []
+      },
+      {
+        "seed": 873010,
+        "deadline": "2034-07-10T02:01:00+00:00",
+        "identical_grid_inputs": true,
+        "first_level_difference": "2034-07-10T04:09:00+00:00",
+        "timely": [
+          "2034-07-09T10:00:00+00:00"
+        ],
+        "same_times_on_control": [
+          "2034-07-09T10:00:00+00:00"
+        ]
+      },
+      {
+        "seed": 873011,
+        "deadline": "2034-07-10T12:03:00+00:00",
+        "identical_grid_inputs": true,
+        "first_level_difference": "2034-07-10T12:02:00+00:00",
+        "timely": [],
+        "same_times_on_control": []
+      },
+      {
+        "seed": 873012,
+        "deadline": "2034-07-10T02:27:00+00:00",
+        "identical_grid_inputs": false,
+        "first_level_difference": "2034-07-10T00:05:00+00:00",
+        "timely": [
+          "2034-07-09T20:00:00+00:00"
+        ],
+        "same_times_on_control": [
+          "2034-07-09T20:00:00+00:00"
+        ]
+      },
+      {
+        "seed": 873013,
+        "deadline": "2034-07-10T01:10:00+00:00",
+        "identical_grid_inputs": false,
+        "first_level_difference": "2034-07-10T00:02:00+00:00",
+        "timely": [],
+        "same_times_on_control": []
+      },
+      {
+        "seed": 873014,
+        "deadline": "2034-07-10T01:56:00+00:00",
+        "identical_grid_inputs": true,
+        "first_level_difference": "2034-07-10T04:05:00+00:00",
+        "timely": [],
+        "same_times_on_control": []
+      },
+      {
+        "seed": 873015,
+        "deadline": "2034-07-10T09:11:00+00:00",
+        "identical_grid_inputs": true,
+        "first_level_difference": "2034-07-10T12:03:00+00:00",
+        "timely": [
+          "2034-07-09T05:15:00+00:00"
+        ],
+        "same_times_on_control": [
+          "2034-07-09T05:15:00+00:00"
+        ]
+      }
+    ]
+  }
+}

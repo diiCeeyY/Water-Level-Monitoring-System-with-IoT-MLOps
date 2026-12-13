@@ -54,7 +54,7 @@ The current project setup does not provide a terminal command to launch Wokwi. R
 firmware in the Wokwi simulator UI:
 
 1. Open the saved Wokwi project (or open this folder using the Wokwi VS Code extension).
-2. Ensure the project has the latest `sketch.ino`, `diagram.json`, `libraries.txt`, and
+2. Ensure the project has the latest `sketch.ino`, `controller.h`, `diagram.json`, `libraries.txt`, and
    generated `config.h`. The HC-SR04 must be wired **D5 → TRIG**, **D18 → ECHO**,
    **VIN → VCC**, and **GND → GND**.
 3. Start the simulation with Wokwi's play button. Keep it running while checking telemetry.
@@ -95,28 +95,51 @@ Get-Content schemas\measurement.v1.schema.json -Raw | ConvertFrom-Json | Out-Nul
 
 ## Validate live MQTT messages
 
-Start the Wokwi simulation first, then open a second VS Code terminal at the repository
-root. Subscribe for 60 seconds:
+Start the Wokwi simulation and wait for `SNTP synchronized`. In a second PowerShell
+terminal at the repository root, load the public topic prefix from `.env` and listen
+for 60 seconds:
 
 ```powershell
-python tools\validate_stream.py --prefix $env:MQTT_TOPIC_PREFIX --seconds 60
+$env:MQTT_TOPIC_PREFIX = (Select-String -Path .env -Pattern '^MQTT_TOPIC_PREFIX=' | Select-Object -First 1).Line -replace '^MQTT_TOPIC_PREFIX=', ''
+python tools\validate_stream.py --prefix $env:MQTT_TOPIC_PREFIX --host test.mosquitto.org --seconds 60
 ```
 
 The command prints one JSON result per received telemetry message and a final summary.
 Exit code `0` means messages arrived and passed validation; exit code `1` means at least
 one was invalid; exit code `2` means no message arrived or the broker connection failed.
-The public broker is best-effort, so a connection failure can be temporary.
+The host must match the firmware's public broker (`test.mosquitto.org`). The public
+broker is best-effort, so a connection failure can be temporary.
 
-If PowerShell says the environment variable is empty, the `.env` file is not automatically
-loaded into the terminal environment. Pass the prefix directly instead:
+## Forward Wokwi telemetry into the local Docker stack
+
+The stream validator above checks the public broker only. To ingest Wokwi readings into
+local Node-RED and TimescaleDB, set `MQTT_PUBLIC_HOST=test.mosquitto.org` in `.env` and
+ensure its `MQTT_TOPIC_PREFIX` matches the generated `config.h`. Render the inbound-only
+bridge and recreate both services so they load the current settings:
 
 ```powershell
-python tools\validate_stream.py --prefix wlm/tdia2-ensa-a1b2c3 --seconds 60
+.\scripts\render-bridge.ps1
+docker compose up -d --force-recreate mosquitto nodered
+docker compose ps mosquitto nodered
 ```
 
-Replace that sample prefix with the exact value from your `.env` and generated `config.h`.
+Keep Wokwi running after SNTP sync. A valid live message should update `device_status` to
+online and be stored in `measurements`; the worker resolves an active `DEVICE_OFFLINE`
+alert on its next watchdog check. Use only synthetic readings with the public broker.
 
-check status  :{"device_id":"tank-01","online":false}
-```powershell
-python -c "import paho.mqtt.client as m; c=m.Client(m.CallbackAPIVersion.VERSION2); c.on_connect=lambda client,userdata,flags,reason,properties: client.subscribe('wlm/tdia2-tdia2-d75171/tank-01/status'); c.on_message=lambda client,userdata,msg: print(msg.topic, msg.payload.decode(), flush=True); c.connect('broker.hivemq.com',1883,60); c.loop_forever()"
+## Measure 30-minute ingestion latency
+
+Keep Wokwi and the MQTT bridge running while capturing the 30-minute window.
+The ESP32 refreshes UTC via SNTP every minute. Its MQTT client identifier
+includes the topic namespace, so sessions on separate project prefixes can
+run concurrently.
+
+```bash
+python tools/measure_wokwi_latency.py --output reports/development/wokwi_30min.json
 ```
+
+The tool queries Wokwi readings for `tank-01` over a 30-minute window and
+checks sequence continuity, at least 342 of 360 readings, and a median
+`ingested_at - time` strictly below two seconds. It uses the local database
+settings from `.env`. For an isolated stack, use `--port`. To verify a
+completed capture again, pass its UTC start time with `--start`.

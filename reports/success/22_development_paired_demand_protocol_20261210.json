@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "protocol_type": "development_only_paired_demand_continuation",
+  "status": "frozen_before_simulation",
+  "created_date": "2026-12-10",
+  "sealed_data_access": false,
+  "mlflow_logging_enabled": false,
+  "production_changes": false,
+  "warning_benchmark_changed": false,
+  "question": "For fixed issue-time states, is the incumbent's 24h prediction below the mean of futures that vary only in future consumption randomness, or do those futures have a wide spread?",
+  "incumbent": {
+    "model_name": "wlm-forecast-24h",
+    "model_version": "2",
+    "mlflow_run_id": "d3c227ba8314471b84533739891e0a59",
+    "artifact_path": "models/serving_cache/wlm-forecast-24h",
+    "artifact_sha256": "d32e40694fda215bc281765ecbfcd5e68f557924834dd68a07e4dccbb2d5c5a0",
+    "feature_count": 51,
+    "feature_set_sha256_prefix": "f0a2641472d152b6"
+  },
+  "scenario": {
+    "base_seed": 20261224,
+    "start_time": "2026-09-29T00:00:00Z",
+    "days": 21,
+    "event_catalogue": "disabled",
+    "initial_level": "Last valid level from the frozen historical baseline",
+    "fixed_generator_settings": "All params.yaml generator settings except seed, start_time, days, event catalogue, split, and initial level; no simulator settings are changed between branches.",
+    "purpose": "Fresh synthetic development continuation; distinct from the already-diagnosed 20261223 scenario."
+  },
+  "starting_states": {
+    "selection": "Eight fixed UTC issue times, every 48 hours at 12:00, beginning 2026-09-30. These timestamps are fixed independently of future branch outcomes.",
+    "issue_times": [
+      "2026-09-30T12:00:00Z",
+      "2026-10-02T12:00:00Z",
+      "2026-10-04T12:00:00Z",
+      "2026-10-06T12:00:00Z",
+      "2026-10-08T12:00:00Z",
+      "2026-10-10T12:00:00Z",
+      "2026-10-12T12:00:00Z",
+      "2026-10-14T12:00:00Z"
+    ],
+    "recent_history": "Save the model's 51-value feature vector and the right-edge 15-minute observed grid for the preceding 24 hours.",
+    "simulator_state": "Save true volume before the issue-time interval, current relay state, pump-run start state, lockout state, and issue-time sensor reading."
+  },
+  "paired_continuations": {
+    "replicates_per_state": 12,
+    "demand_seeds": [
+      20270001,
+      20270002,
+      20270003,
+      20270004,
+      20270005,
+      20270006,
+      20270007,
+      20270008,
+      20270009,
+      20270010,
+      20270011,
+      20270012
+    ],
+    "horizon_hours": 24,
+    "horizon_steps": 1440,
+    "intervention": "For each issue-time branch, preserve baseline consumption before the issue and after the 24h horizon; replace only consumption in [issue_time, issue_time + 24h) with a fresh _consumption realization from the listed demand seed.",
+    "fixed_randomness": "Keep the simulator base seed, sensor-noise stream, message-loss and network-gap stream, relay logic, pump availability, tank configuration, and all other settings identical across demand replicates. Verify the generated sensor-noise values match across branches.",
+    "pump_behavior": "Let the unchanged relay logic respond normally to each future demand path.",
+    "exclusions": "If a fixed issue time or its 24h endpoint is unavailable in the baseline telemetry, exclude it and document why; do not substitute a different time."
+  },
+  "reporting": {
+    "cycle_grouping": "Group starting states by the most recent pump-on transition at or before the issue time in the baseline scenario. Keep state-level rows so multiple starts within a cycle do not become independent cycle evidence.",
+    "primary_level": "Sensor-visible simulated level at the exact 24h endpoint, matching the incumbent target; also report physical true level.",
+    "metrics": [
+      "Frozen incumbent prediction",
+      "Mean simulated final level",
+      "Prediction minus simulated mean",
+      "Sample standard deviation and 10th-90th percentile range of simulated final levels",
+      "Per-continuation total consumption, pump inflow, first refill start time, and final true/observed levels"
+    ],
+    "interpretation": "Diagnostic only; interval estimation, model changes, calibration, warning-policy changes, and promotion are out of scope."
+  }
+}

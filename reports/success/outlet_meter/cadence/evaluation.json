@@ -1,0 +1,5120 @@
+{
+  "script": "459901f96fa45abc50e213b0d9a1f0fe19b218b84bf0b409f31756d614b38fad",
+  "protocol": "3178019a2d42867cf4af3a04d1d68cef943892836fa4fa1dcae72e1f08de35b0",
+  "stage": [
+    "2040-01-01",
+    931000,
+    10,
+    8
+  ],
+  "choice": {
+    "fast": 25,
+    "slow": 3.5
+  },
+  "results": {
+    "15": {
+      "outlet": {
+        "summary": {
+          "control_weeks": 32,
+          "flag_rate": 0.0625,
+          "confirmation_rate": 0.03125,
+          "burst": {
+            "events": 30,
+            "flag": 30,
+            "flag_timely": 29,
+            "confirmation": 30,
+            "confirmation_timely": 27
+          },
+          "sensor_blocked": {
+            "events": 40,
+            "flag": 0,
+            "confirmation": 0
+          },
+          "sensor_frozen": {
+            "events": 50,
+            "flag": 0,
+            "confirmation": 0
+          },
+          "slow": {
+            "events": 30,
+            "flag": 30,
+            "flag_timely": 29,
+            "confirmation": 30,
+            "confirmation_timely": 29
+          }
+        },
+        "events": [
+          {
+            "seed": 931000,
+            "kind": "sensor_frozen",
+            "start": "2040-01-04T13:18:00Z",
+            "end": "2040-01-04T18:48:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931000,
+            "kind": "sensor_frozen",
+            "start": "2040-01-05T19:54:00Z",
+            "end": "2040-01-05T22:22:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931000,
+            "kind": "slow",
+            "start": "2040-01-06T23:31:00Z",
+            "end": "2040-01-09T13:43:00Z",
+            "flag": 74.0,
+            "confirmation": 89.0
+          },
+          {
+            "seed": 931000,
+            "kind": "sensor_blocked",
+            "start": "2040-01-10T16:50:00Z",
+            "end": "2040-01-11T05:08:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931000,
+            "kind": "burst",
+            "start": "2040-01-12T06:42:00Z",
+            "end": "2040-01-12T12:29:00Z",
+            "flag": 18.0,
+            "confirmation": 33.0
+          },
+          {
+            "seed": 931000,
+            "kind": "sensor_frozen",
+            "start": "2040-01-13T13:55:00Z",
+            "end": "2040-01-13T21:36:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931000,
+            "kind": "slow",
+            "start": "2040-01-14T23:21:00Z",
+            "end": "2040-01-17T17:51:00Z",
+            "flag": 84.0,
+            "confirmation": 99.0
+          },
+          {
+            "seed": 931000,
+            "kind": "sensor_frozen",
+            "start": "2040-01-18T19:27:00Z",
+            "end": "2040-01-19T07:19:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931000,
+            "kind": "sensor_blocked",
+            "start": "2040-01-20T09:58:00Z",
+            "end": "2040-01-20T23:09:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931000,
+            "kind": "slow",
+            "start": "2040-01-22T01:35:00Z",
+            "end": "2040-01-24T20:55:00Z",
+            "flag": 190.0,
+            "confirmation": 205.0
+          },
+          {
+            "seed": 931000,
+            "kind": "sensor_frozen",
+            "start": "2040-01-25T22:31:00Z",
+            "end": "2040-01-26T04:46:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931000,
+            "kind": "sensor_blocked",
+            "start": "2040-01-27T06:35:00Z",
+            "end": "2040-01-27T22:23:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931000,
+            "kind": "burst",
+            "start": "2040-01-29T00:58:00Z",
+            "end": "2040-01-29T06:42:00Z",
+            "flag": 17.0,
+            "confirmation": 32.0
+          },
+          {
+            "seed": 931000,
+            "kind": "burst",
+            "start": "2040-01-30T08:31:00Z",
+            "end": "2040-01-30T13:42:00Z",
+            "flag": 14.0,
+            "confirmation": 29.0
+          },
+          {
+            "seed": 931000,
+            "kind": "sensor_blocked",
+            "start": "2040-01-31T14:59:00Z",
+            "end": "2040-02-01T00:00:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931001,
+            "kind": "burst",
+            "start": "2040-01-04T18:19:00Z",
+            "end": "2040-01-04T22:07:00Z",
+            "flag": 11.0,
+            "confirmation": 26.0
+          },
+          {
+            "seed": 931001,
+            "kind": "slow",
+            "start": "2040-01-06T04:46:00Z",
+            "end": "2040-01-08T21:40:00Z",
+            "flag": 119.0,
+            "confirmation": 134.0
+          },
+          {
+            "seed": 931001,
+            "kind": "sensor_frozen",
+            "start": "2040-01-10T04:15:00Z",
+            "end": "2040-01-10T12:07:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931001,
+            "kind": "sensor_frozen",
+            "start": "2040-01-11T18:51:00Z",
+            "end": "2040-01-11T22:57:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931001,
+            "kind": "sensor_blocked",
+            "start": "2040-01-13T06:12:00Z",
+            "end": "2040-01-13T16:41:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931001,
+            "kind": "sensor_blocked",
+            "start": "2040-01-14T23:15:00Z",
+            "end": "2040-01-15T11:08:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931001,
+            "kind": "sensor_blocked",
+            "start": "2040-01-16T17:08:00Z",
+            "end": "2040-01-17T08:02:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931001,
+            "kind": "burst",
+            "start": "2040-01-18T15:42:00Z",
+            "end": "2040-01-18T18:14:00Z",
+            "flag": 18.0,
+            "confirmation": 33.0
+          },
+          {
+            "seed": 931001,
+            "kind": "sensor_frozen",
+            "start": "2040-01-20T00:39:00Z",
+            "end": "2040-01-20T04:55:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931001,
+            "kind": "sensor_frozen",
+            "start": "2040-01-21T11:07:00Z",
+            "end": "2040-01-21T21:15:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931001,
+            "kind": "burst",
+            "start": "2040-01-23T04:19:00Z",
+            "end": "2040-01-23T07:10:00Z",
+            "flag": 11.0,
+            "confirmation": 26.0
+          },
+          {
+            "seed": 931001,
+            "kind": "slow",
+            "start": "2040-01-24T14:23:00Z",
+            "end": "2040-01-26T09:39:00Z",
+            "flag": 97.0,
+            "confirmation": 277.0
+          },
+          {
+            "seed": 931001,
+            "kind": "sensor_frozen",
+            "start": "2040-01-27T16:15:00Z",
+            "end": "2040-01-27T21:10:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931001,
+            "kind": "slow",
+            "start": "2040-01-29T04:10:00Z",
+            "end": "2040-01-30T10:59:00Z",
+            "flag": 65.0,
+            "confirmation": 80.0
+          },
+          {
+            "seed": 931001,
+            "kind": "sensor_blocked",
+            "start": "2040-01-31T16:42:00Z",
+            "end": "2040-02-01T00:00:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931002,
+            "kind": "slow",
+            "start": "2040-01-04T16:58:00Z",
+            "end": "2040-01-07T14:43:00Z",
+            "flag": 107.0,
+            "confirmation": 347.0
+          },
+          {
+            "seed": 931002,
+            "kind": "slow",
+            "start": "2040-01-08T20:28:00Z",
+            "end": "2040-01-10T19:29:00Z",
+            "flag": 122.0,
+            "confirmation": 137.0
+          },
+          {
+            "seed": 931002,
+            "kind": "sensor_frozen",
+            "start": "2040-01-12T01:03:00Z",
+            "end": "2040-01-12T10:43:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931002,
+            "kind": "slow",
+            "start": "2040-01-13T16:21:00Z",
+            "end": "2040-01-15T00:09:00Z",
+            "flag": 69.0,
+            "confirmation": 84.0
+          },
+          {
+            "seed": 931002,
+            "kind": "sensor_blocked",
+            "start": "2040-01-16T05:25:00Z",
+            "end": "2040-01-16T20:37:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931002,
+            "kind": "sensor_blocked",
+            "start": "2040-01-18T01:30:00Z",
+            "end": "2040-01-18T14:48:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931002,
+            "kind": "sensor_frozen",
+            "start": "2040-01-19T20:21:00Z",
+            "end": "2040-01-20T03:12:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931002,
+            "kind": "sensor_frozen",
+            "start": "2040-01-21T08:40:00Z",
+            "end": "2040-01-21T20:30:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931002,
+            "kind": "sensor_blocked",
+            "start": "2040-01-23T00:33:00Z",
+            "end": "2040-01-23T06:18:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931002,
+            "kind": "burst",
+            "start": "2040-01-24T12:23:00Z",
+            "end": "2040-01-24T14:24:00Z",
+            "flag": 7.0,
+            "confirmation": 22.0
+          },
+          {
+            "seed": 931002,
+            "kind": "sensor_blocked",
+            "start": "2040-01-25T20:08:00Z",
+            "end": "2040-01-26T11:55:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931002,
+            "kind": "burst",
+            "start": "2040-01-27T17:19:00Z",
+            "end": "2040-01-27T19:53:00Z",
+            "flag": 11.0,
+            "confirmation": 26.0
+          },
+          {
+            "seed": 931002,
+            "kind": "burst",
+            "start": "2040-01-29T01:24:00Z",
+            "end": "2040-01-29T04:05:00Z",
+            "flag": 6.0,
+            "confirmation": 21.0
+          },
+          {
+            "seed": 931002,
+            "kind": "sensor_frozen",
+            "start": "2040-01-30T08:56:00Z",
+            "end": "2040-01-30T13:07:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931002,
+            "kind": "sensor_frozen",
+            "start": "2040-01-31T18:57:00Z",
+            "end": "2040-02-01T00:00:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931003,
+            "kind": "sensor_frozen",
+            "start": "2040-01-04T19:38:00Z",
+            "end": "2040-01-05T05:05:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931003,
+            "kind": "sensor_frozen",
+            "start": "2040-01-06T12:27:00Z",
+            "end": "2040-01-06T17:15:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931003,
+            "kind": "sensor_frozen",
+            "start": "2040-01-08T00:07:00Z",
+            "end": "2040-01-08T07:56:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931003,
+            "kind": "burst",
+            "start": "2040-01-09T14:04:00Z",
+            "end": "2040-01-09T17:16:00Z",
+            "flag": 11.0,
+            "confirmation": 26.0
+          },
+          {
+            "seed": 931003,
+            "kind": "sensor_frozen",
+            "start": "2040-01-11T00:39:00Z",
+            "end": "2040-01-11T02:53:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931003,
+            "kind": "burst",
+            "start": "2040-01-12T09:43:00Z",
+            "end": "2040-01-12T12:27:00Z",
+            "flag": 62.0,
+            "confirmation": 77.0
+          },
+          {
+            "seed": 931003,
+            "kind": "slow",
+            "start": "2040-01-13T18:52:00Z",
+            "end": "2040-01-14T21:14:00Z",
+            "flag": 233.0,
+            "confirmation": 248.0
+          },
+          {
+            "seed": 931003,
+            "kind": "sensor_frozen",
+            "start": "2040-01-16T03:16:00Z",
+            "end": "2040-01-16T09:49:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931003,
+            "kind": "sensor_blocked",
+            "start": "2040-01-17T16:04:00Z",
+            "end": "2040-01-18T02:20:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931003,
+            "kind": "slow",
+            "start": "2040-01-19T09:21:00Z",
+            "end": "2040-01-22T06:57:00Z",
+            "flag": 84.0,
+            "confirmation": 99.0
+          },
+          {
+            "seed": 931003,
+            "kind": "slow",
+            "start": "2040-01-23T13:22:00Z",
+            "end": "2040-01-25T09:40:00Z",
+            "flag": 248.0,
+            "confirmation": 263.0
+          },
+          {
+            "seed": 931003,
+            "kind": "burst",
+            "start": "2040-01-26T16:03:00Z",
+            "end": "2040-01-26T19:23:00Z",
+            "flag": 12.0,
+            "confirmation": 27.0
+          },
+          {
+            "seed": 931003,
+            "kind": "sensor_blocked",
+            "start": "2040-01-28T01:57:00Z",
+            "end": "2040-01-28T09:28:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931003,
+            "kind": "sensor_blocked",
+            "start": "2040-01-29T15:32:00Z",
+            "end": "2040-01-30T06:00:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931003,
+            "kind": "sensor_blocked",
+            "start": "2040-01-31T11:43:00Z",
+            "end": "2040-02-01T00:00:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931004,
+            "kind": "burst",
+            "start": "2040-01-04T20:15:00Z",
+            "end": "2040-01-04T22:52:00Z",
+            "flag": 15.0,
+            "confirmation": 75.0
+          },
+          {
+            "seed": 931004,
+            "kind": "burst",
+            "start": "2040-01-06T07:06:00Z",
+            "end": "2040-01-06T11:52:00Z",
+            "flag": 24.0,
+            "confirmation": 39.0
+          },
+          {
+            "seed": 931004,
+            "kind": "sensor_blocked",
+            "start": "2040-01-07T20:22:00Z",
+            "end": "2040-01-08T07:09:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931004,
+            "kind": "sensor_frozen",
+            "start": "2040-01-09T15:56:00Z",
+            "end": "2040-01-10T01:09:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931004,
+            "kind": "sensor_frozen",
+            "start": "2040-01-11T10:26:00Z",
+            "end": "2040-01-11T14:48:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931004,
+            "kind": "sensor_blocked",
+            "start": "2040-01-12T22:59:00Z",
+            "end": "2040-01-13T02:16:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931004,
+            "kind": "sensor_blocked",
+            "start": "2040-01-14T11:47:00Z",
+            "end": "2040-01-14T17:58:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931004,
+            "kind": "slow",
+            "start": "2040-01-16T03:40:00Z",
+            "end": "2040-01-18T06:21:00Z",
+            "flag": 80.0,
+            "confirmation": 95.0
+          },
+          {
+            "seed": 931004,
+            "kind": "burst",
+            "start": "2040-01-19T15:33:00Z",
+            "end": "2040-01-19T20:22:00Z",
+            "flag": 12.0,
+            "confirmation": 27.0
+          },
+          {
+            "seed": 931004,
+            "kind": "sensor_blocked",
+            "start": "2040-01-21T05:13:00Z",
+            "end": "2040-01-21T14:13:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931004,
+            "kind": "sensor_frozen",
+            "start": "2040-01-22T23:29:00Z",
+            "end": "2040-01-23T05:49:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931004,
+            "kind": "sensor_frozen",
+            "start": "2040-01-24T14:57:00Z",
+            "end": "2040-01-24T19:44:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931004,
+            "kind": "slow",
+            "start": "2040-01-26T06:07:00Z",
+            "end": "2040-01-27T12:50:00Z",
+            "flag": 203.0,
+            "confirmation": 218.0
+          },
+          {
+            "seed": 931004,
+            "kind": "slow",
+            "start": "2040-01-28T22:10:00Z",
+            "end": "2040-01-30T04:30:00Z",
+            "flag": 80.0,
+            "confirmation": 95.0
+          },
+          {
+            "seed": 931004,
+            "kind": "sensor_frozen",
+            "start": "2040-01-31T13:03:00Z",
+            "end": "2040-02-01T00:00:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931005,
+            "kind": "burst",
+            "start": "2040-01-04T15:46:00Z",
+            "end": "2040-01-04T19:31:00Z",
+            "flag": 14.0,
+            "confirmation": 29.0
+          },
+          {
+            "seed": 931005,
+            "kind": "slow",
+            "start": "2040-01-06T01:18:00Z",
+            "end": "2040-01-08T00:33:00Z",
+            "flag": 102.0,
+            "confirmation": 117.0
+          },
+          {
+            "seed": 931005,
+            "kind": "sensor_blocked",
+            "start": "2040-01-09T03:40:00Z",
+            "end": "2040-01-09T11:42:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931005,
+            "kind": "sensor_frozen",
+            "start": "2040-01-10T16:05:00Z",
+            "end": "2040-01-10T22:15:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931005,
+            "kind": "sensor_blocked",
+            "start": "2040-01-12T02:13:00Z",
+            "end": "2040-01-12T06:35:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931005,
+            "kind": "sensor_frozen",
+            "start": "2040-01-13T10:15:00Z",
+            "end": "2040-01-13T20:35:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931005,
+            "kind": "sensor_frozen",
+            "start": "2040-01-15T00:18:00Z",
+            "end": "2040-01-15T05:31:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931005,
+            "kind": "sensor_frozen",
+            "start": "2040-01-16T09:05:00Z",
+            "end": "2040-01-16T12:41:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931005,
+            "kind": "sensor_blocked",
+            "start": "2040-01-17T16:40:00Z",
+            "end": "2040-01-18T03:38:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931005,
+            "kind": "sensor_frozen",
+            "start": "2040-01-19T06:23:00Z",
+            "end": "2040-01-19T17:32:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931005,
+            "kind": "slow",
+            "start": "2040-01-20T20:59:00Z",
+            "end": "2040-01-23T13:25:00Z",
+            "flag": 76.0,
+            "confirmation": 91.0
+          },
+          {
+            "seed": 931005,
+            "kind": "burst",
+            "start": "2040-01-24T17:59:00Z",
+            "end": "2040-01-24T23:57:00Z",
+            "flag": 31.0,
+            "confirmation": 46.0
+          },
+          {
+            "seed": 931005,
+            "kind": "sensor_blocked",
+            "start": "2040-01-26T03:23:00Z",
+            "end": "2040-01-26T14:34:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931005,
+            "kind": "slow",
+            "start": "2040-01-27T18:19:00Z",
+            "end": "2040-01-30T14:43:00Z",
+            "flag": 131.0,
+            "confirmation": 146.0
+          },
+          {
+            "seed": 931005,
+            "kind": "burst",
+            "start": "2040-01-31T18:52:00Z",
+            "end": "2040-02-01T00:00:00Z",
+            "flag": 8.0,
+            "confirmation": 23.0
+          },
+          {
+            "seed": 931006,
+            "kind": "burst",
+            "start": "2040-01-04T16:47:00Z",
+            "end": "2040-01-04T21:05:00Z",
+            "flag": 58.0,
+            "confirmation": 73.0
+          },
+          {
+            "seed": 931006,
+            "kind": "sensor_blocked",
+            "start": "2040-01-06T02:37:00Z",
+            "end": "2040-01-06T18:47:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931006,
+            "kind": "burst",
+            "start": "2040-01-07T23:41:00Z",
+            "end": "2040-01-08T01:51:00Z",
+            "flag": 19.0,
+            "confirmation": 34.0
+          },
+          {
+            "seed": 931006,
+            "kind": "sensor_frozen",
+            "start": "2040-01-09T07:14:00Z",
+            "end": "2040-01-09T13:29:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931006,
+            "kind": "sensor_blocked",
+            "start": "2040-01-10T19:49:00Z",
+            "end": "2040-01-11T06:46:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931006,
+            "kind": "sensor_frozen",
+            "start": "2040-01-12T12:10:00Z",
+            "end": "2040-01-12T22:08:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931006,
+            "kind": "sensor_frozen",
+            "start": "2040-01-14T03:02:00Z",
+            "end": "2040-01-14T06:30:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931006,
+            "kind": "sensor_blocked",
+            "start": "2040-01-15T11:49:00Z",
+            "end": "2040-01-15T20:52:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931006,
+            "kind": "sensor_blocked",
+            "start": "2040-01-17T02:13:00Z",
+            "end": "2040-01-17T18:34:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931006,
+            "kind": "slow",
+            "start": "2040-01-18T23:45:00Z",
+            "end": "2040-01-21T21:39:00Z",
+            "flag": 90.0,
+            "confirmation": 105.0
+          },
+          {
+            "seed": 931006,
+            "kind": "slow",
+            "start": "2040-01-23T02:34:00Z",
+            "end": "2040-01-24T18:53:00Z",
+            "flag": 236.0,
+            "confirmation": 251.0
+          },
+          {
+            "seed": 931006,
+            "kind": "slow",
+            "start": "2040-01-26T00:36:00Z",
+            "end": "2040-01-27T12:36:00Z",
+            "flag": 69.0,
+            "confirmation": 84.0
+          },
+          {
+            "seed": 931006,
+            "kind": "sensor_frozen",
+            "start": "2040-01-28T17:52:00Z",
+            "end": "2040-01-29T01:05:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931006,
+            "kind": "burst",
+            "start": "2040-01-30T05:55:00Z",
+            "end": "2040-01-30T10:15:00Z",
+            "flag": 5.0,
+            "confirmation": 20.0
+          },
+          {
+            "seed": 931006,
+            "kind": "sensor_frozen",
+            "start": "2040-01-31T14:54:00Z",
+            "end": "2040-02-01T00:00:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931007,
+            "kind": "sensor_blocked",
+            "start": "2040-01-04T18:02:00Z",
+            "end": "2040-01-05T03:54:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931007,
+            "kind": "burst",
+            "start": "2040-01-06T09:15:00Z",
+            "end": "2040-01-06T11:52:00Z",
+            "flag": 15.0,
+            "confirmation": 30.0
+          },
+          {
+            "seed": 931007,
+            "kind": "sensor_frozen",
+            "start": "2040-01-07T16:35:00Z",
+            "end": "2040-01-07T19:24:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931007,
+            "kind": "sensor_frozen",
+            "start": "2040-01-08T23:45:00Z",
+            "end": "2040-01-09T06:56:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931007,
+            "kind": "burst",
+            "start": "2040-01-10T11:25:00Z",
+            "end": "2040-01-10T15:20:00Z",
+            "flag": 5.0,
+            "confirmation": 20.0
+          },
+          {
+            "seed": 931007,
+            "kind": "sensor_frozen",
+            "start": "2040-01-11T20:29:00Z",
+            "end": "2040-01-12T00:25:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931007,
+            "kind": "sensor_blocked",
+            "start": "2040-01-13T05:49:00Z",
+            "end": "2040-01-13T14:51:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931007,
+            "kind": "slow",
+            "start": "2040-01-14T19:40:00Z",
+            "end": "2040-01-17T06:05:00Z",
+            "flag": 65.0,
+            "confirmation": 80.0
+          },
+          {
+            "seed": 931007,
+            "kind": "burst",
+            "start": "2040-01-18T10:16:00Z",
+            "end": "2040-01-18T12:58:00Z",
+            "flag": 14.0,
+            "confirmation": 29.0
+          },
+          {
+            "seed": 931007,
+            "kind": "sensor_blocked",
+            "start": "2040-01-19T17:33:00Z",
+            "end": "2040-01-20T04:19:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931007,
+            "kind": "sensor_frozen",
+            "start": "2040-01-21T08:51:00Z",
+            "end": "2040-01-21T16:11:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931007,
+            "kind": "sensor_frozen",
+            "start": "2040-01-22T20:05:00Z",
+            "end": "2040-01-23T06:39:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931007,
+            "kind": "slow",
+            "start": "2040-01-24T10:34:00Z",
+            "end": "2040-01-27T02:16:00Z",
+            "flag": 401.0,
+            "confirmation": 416.0
+          },
+          {
+            "seed": 931007,
+            "kind": "sensor_blocked",
+            "start": "2040-01-28T08:04:00Z",
+            "end": "2040-01-28T22:55:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931007,
+            "kind": "slow",
+            "start": "2040-01-30T03:53:00Z",
+            "end": "2040-02-01T00:00:00Z",
+            "flag": 187.0,
+            "confirmation": 202.0
+          },
+          {
+            "seed": 931008,
+            "kind": "sensor_blocked",
+            "start": "2040-01-04T19:30:00Z",
+            "end": "2040-01-05T00:08:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931008,
+            "kind": "sensor_frozen",
+            "start": "2040-01-06T08:28:00Z",
+            "end": "2040-01-06T12:39:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931008,
+            "kind": "sensor_frozen",
+            "start": "2040-01-07T19:54:00Z",
+            "end": "2040-01-08T01:34:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931008,
+            "kind": "sensor_blocked",
+            "start": "2040-01-09T09:11:00Z",
+            "end": "2040-01-09T18:05:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931008,
+            "kind": "burst",
+            "start": "2040-01-11T01:15:00Z",
+            "end": "2040-01-11T06:51:00Z",
+            "flag": 15.0,
+            "confirmation": 30.0
+          },
+          {
+            "seed": 931008,
+            "kind": "sensor_frozen",
+            "start": "2040-01-12T13:48:00Z",
+            "end": "2040-01-13T00:44:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931008,
+            "kind": "sensor_blocked",
+            "start": "2040-01-14T09:17:00Z",
+            "end": "2040-01-14T20:25:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931008,
+            "kind": "burst",
+            "start": "2040-01-16T03:58:00Z",
+            "end": "2040-01-16T06:43:00Z",
+            "flag": 17.0,
+            "confirmation": 32.0
+          },
+          {
+            "seed": 931008,
+            "kind": "sensor_frozen",
+            "start": "2040-01-17T14:30:00Z",
+            "end": "2040-01-17T19:52:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931008,
+            "kind": "slow",
+            "start": "2040-01-19T05:11:00Z",
+            "end": "2040-01-20T16:39:00Z",
+            "flag": 139.0,
+            "confirmation": 154.0
+          },
+          {
+            "seed": 931008,
+            "kind": "slow",
+            "start": "2040-01-21T23:35:00Z",
+            "end": "2040-01-24T05:07:00Z",
+            "flag": 55.0,
+            "confirmation": 70.0
+          },
+          {
+            "seed": 931008,
+            "kind": "sensor_blocked",
+            "start": "2040-01-25T12:32:00Z",
+            "end": "2040-01-26T04:19:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931008,
+            "kind": "burst",
+            "start": "2040-01-27T11:53:00Z",
+            "end": "2040-01-27T17:24:00Z",
+            "flag": 7.0,
+            "confirmation": 22.0
+          },
+          {
+            "seed": 931008,
+            "kind": "sensor_frozen",
+            "start": "2040-01-29T00:46:00Z",
+            "end": "2040-01-29T08:43:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931008,
+            "kind": "slow",
+            "start": "2040-01-30T16:45:00Z",
+            "end": "2040-02-01T00:00:00Z",
+            "flag": 120.0,
+            "confirmation": 135.0
+          },
+          {
+            "seed": 931009,
+            "kind": "slow",
+            "start": "2040-01-04T18:42:00Z",
+            "end": "2040-01-06T20:47:00Z",
+            "flag": 273.0,
+            "confirmation": 288.0
+          },
+          {
+            "seed": 931009,
+            "kind": "sensor_frozen",
+            "start": "2040-01-08T03:58:00Z",
+            "end": "2040-01-08T10:41:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931009,
+            "kind": "sensor_frozen",
+            "start": "2040-01-09T17:37:00Z",
+            "end": "2040-01-10T00:02:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931009,
+            "kind": "sensor_frozen",
+            "start": "2040-01-11T08:18:00Z",
+            "end": "2040-01-11T18:01:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931009,
+            "kind": "burst",
+            "start": "2040-01-13T02:10:00Z",
+            "end": "2040-01-13T06:43:00Z",
+            "flag": 20.0,
+            "confirmation": 35.0
+          },
+          {
+            "seed": 931009,
+            "kind": "sensor_blocked",
+            "start": "2040-01-14T13:54:00Z",
+            "end": "2040-01-15T01:38:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931009,
+            "kind": "burst",
+            "start": "2040-01-16T09:10:00Z",
+            "end": "2040-01-16T11:26:00Z",
+            "flag": 5.0,
+            "confirmation": 20.0
+          },
+          {
+            "seed": 931009,
+            "kind": "sensor_blocked",
+            "start": "2040-01-17T19:03:00Z",
+            "end": "2040-01-17T22:36:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931009,
+            "kind": "slow",
+            "start": "2040-01-19T05:57:00Z",
+            "end": "2040-01-20T06:55:00Z",
+            "flag": 63.0,
+            "confirmation": 78.0
+          },
+          {
+            "seed": 931009,
+            "kind": "sensor_blocked",
+            "start": "2040-01-21T15:28:00Z",
+            "end": "2040-01-22T01:28:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931009,
+            "kind": "burst",
+            "start": "2040-01-23T09:20:00Z",
+            "end": "2040-01-23T14:00:00Z",
+            "flag": 10.0,
+            "confirmation": 25.0
+          },
+          {
+            "seed": 931009,
+            "kind": "sensor_blocked",
+            "start": "2040-01-24T20:27:00Z",
+            "end": "2040-01-25T03:51:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931009,
+            "kind": "slow",
+            "start": "2040-01-26T11:17:00Z",
+            "end": "2040-01-28T12:23:00Z",
+            "flag": 253.0,
+            "confirmation": 268.0
+          },
+          {
+            "seed": 931009,
+            "kind": "sensor_frozen",
+            "start": "2040-01-29T20:24:00Z",
+            "end": "2040-01-30T06:05:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931009,
+            "kind": "sensor_frozen",
+            "start": "2040-01-31T12:58:00Z",
+            "end": "2040-02-01T00:00:00Z",
+            "flag": null,
+            "confirmation": null
+          }
+        ],
+        "controls": [
+          {
+            "seed": 931010,
+            "flags": 0,
+            "confirmations": 0
+          },
+          {
+            "seed": 931011,
+            "flags": 1,
+            "confirmations": 1
+          },
+          {
+            "seed": 931012,
+            "flags": 1,
+            "confirmations": 0
+          },
+          {
+            "seed": 931013,
+            "flags": 0,
+            "confirmations": 0
+          },
+          {
+            "seed": 931014,
+            "flags": 0,
+            "confirmations": 0
+          },
+          {
+            "seed": 931015,
+            "flags": 0,
+            "confirmations": 0
+          },
+          {
+            "seed": 931016,
+            "flags": 0,
+            "confirmations": 0
+          },
+          {
+            "seed": 931017,
+            "flags": 0,
+            "confirmations": 0
+          }
+        ]
+      },
+      "upstream": {
+        "summary": {
+          "control_weeks": 32,
+          "flag_rate": 0.0625,
+          "confirmation_rate": 0.03125,
+          "burst": {
+            "events": 30,
+            "flag": 0,
+            "flag_timely": 0,
+            "confirmation": 0,
+            "confirmation_timely": 0
+          },
+          "sensor_blocked": {
+            "events": 40,
+            "flag": 0,
+            "confirmation": 0
+          },
+          "sensor_frozen": {
+            "events": 50,
+            "flag": 0,
+            "confirmation": 0
+          },
+          "slow": {
+            "events": 30,
+            "flag": 0,
+            "flag_timely": 0,
+            "confirmation": 0,
+            "confirmation_timely": 0
+          }
+        },
+        "events": [
+          {
+            "seed": 931000,
+            "kind": "sensor_frozen",
+            "start": "2040-01-04T13:18:00Z",
+            "end": "2040-01-04T18:48:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931000,
+            "kind": "sensor_frozen",
+            "start": "2040-01-05T19:54:00Z",
+            "end": "2040-01-05T22:22:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931000,
+            "kind": "slow",
+            "start": "2040-01-06T23:31:00Z",
+            "end": "2040-01-09T13:43:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931000,
+            "kind": "sensor_blocked",
+            "start": "2040-01-10T16:50:00Z",
+            "end": "2040-01-11T05:08:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931000,
+            "kind": "burst",
+            "start": "2040-01-12T06:42:00Z",
+            "end": "2040-01-12T12:29:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931000,
+            "kind": "sensor_frozen",
+            "start": "2040-01-13T13:55:00Z",
+            "end": "2040-01-13T21:36:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931000,
+            "kind": "slow",
+            "start": "2040-01-14T23:21:00Z",
+            "end": "2040-01-17T17:51:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931000,
+            "kind": "sensor_frozen",
+            "start": "2040-01-18T19:27:00Z",
+            "end": "2040-01-19T07:19:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931000,
+            "kind": "sensor_blocked",
+            "start": "2040-01-20T09:58:00Z",
+            "end": "2040-01-20T23:09:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931000,
+            "kind": "slow",
+            "start": "2040-01-22T01:35:00Z",
+            "end": "2040-01-24T20:55:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931000,
+            "kind": "sensor_frozen",
+            "start": "2040-01-25T22:31:00Z",
+            "end": "2040-01-26T04:46:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931000,
+            "kind": "sensor_blocked",
+            "start": "2040-01-27T06:35:00Z",
+            "end": "2040-01-27T22:23:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931000,
+            "kind": "burst",
+            "start": "2040-01-29T00:58:00Z",
+            "end": "2040-01-29T06:42:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931000,
+            "kind": "burst",
+            "start": "2040-01-30T08:31:00Z",
+            "end": "2040-01-30T13:42:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931000,
+            "kind": "sensor_blocked",
+            "start": "2040-01-31T14:59:00Z",
+            "end": "2040-02-01T00:00:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931001,
+            "kind": "burst",
+            "start": "2040-01-04T18:19:00Z",
+            "end": "2040-01-04T22:07:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931001,
+            "kind": "slow",
+            "start": "2040-01-06T04:46:00Z",
+            "end": "2040-01-08T21:40:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931001,
+            "kind": "sensor_frozen",
+            "start": "2040-01-10T04:15:00Z",
+            "end": "2040-01-10T12:07:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931001,
+            "kind": "sensor_frozen",
+            "start": "2040-01-11T18:51:00Z",
+            "end": "2040-01-11T22:57:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931001,
+            "kind": "sensor_blocked",
+            "start": "2040-01-13T06:12:00Z",
+            "end": "2040-01-13T16:41:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931001,
+            "kind": "sensor_blocked",
+            "start": "2040-01-14T23:15:00Z",
+            "end": "2040-01-15T11:08:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931001,
+            "kind": "sensor_blocked",
+            "start": "2040-01-16T17:08:00Z",
+            "end": "2040-01-17T08:02:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931001,
+            "kind": "burst",
+            "start": "2040-01-18T15:42:00Z",
+            "end": "2040-01-18T18:14:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931001,
+            "kind": "sensor_frozen",
+            "start": "2040-01-20T00:39:00Z",
+            "end": "2040-01-20T04:55:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931001,
+            "kind": "sensor_frozen",
+            "start": "2040-01-21T11:07:00Z",
+            "end": "2040-01-21T21:15:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931001,
+            "kind": "burst",
+            "start": "2040-01-23T04:19:00Z",
+            "end": "2040-01-23T07:10:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931001,
+            "kind": "slow",
+            "start": "2040-01-24T14:23:00Z",
+            "end": "2040-01-26T09:39:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931001,
+            "kind": "sensor_frozen",
+            "start": "2040-01-27T16:15:00Z",
+            "end": "2040-01-27T21:10:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931001,
+            "kind": "slow",
+            "start": "2040-01-29T04:10:00Z",
+            "end": "2040-01-30T10:59:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931001,
+            "kind": "sensor_blocked",
+            "start": "2040-01-31T16:42:00Z",
+            "end": "2040-02-01T00:00:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931002,
+            "kind": "slow",
+            "start": "2040-01-04T16:58:00Z",
+            "end": "2040-01-07T14:43:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931002,
+            "kind": "slow",
+            "start": "2040-01-08T20:28:00Z",
+            "end": "2040-01-10T19:29:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931002,
+            "kind": "sensor_frozen",
+            "start": "2040-01-12T01:03:00Z",
+            "end": "2040-01-12T10:43:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931002,
+            "kind": "slow",
+            "start": "2040-01-13T16:21:00Z",
+            "end": "2040-01-15T00:09:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931002,
+            "kind": "sensor_blocked",
+            "start": "2040-01-16T05:25:00Z",
+            "end": "2040-01-16T20:37:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931002,
+            "kind": "sensor_blocked",
+            "start": "2040-01-18T01:30:00Z",
+            "end": "2040-01-18T14:48:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931002,
+            "kind": "sensor_frozen",
+            "start": "2040-01-19T20:21:00Z",
+            "end": "2040-01-20T03:12:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931002,
+            "kind": "sensor_frozen",
+            "start": "2040-01-21T08:40:00Z",
+            "end": "2040-01-21T20:30:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931002,
+            "kind": "sensor_blocked",
+            "start": "2040-01-23T00:33:00Z",
+            "end": "2040-01-23T06:18:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931002,
+            "kind": "burst",
+            "start": "2040-01-24T12:23:00Z",
+            "end": "2040-01-24T14:24:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931002,
+            "kind": "sensor_blocked",
+            "start": "2040-01-25T20:08:00Z",
+            "end": "2040-01-26T11:55:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931002,
+            "kind": "burst",
+            "start": "2040-01-27T17:19:00Z",
+            "end": "2040-01-27T19:53:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931002,
+            "kind": "burst",
+            "start": "2040-01-29T01:24:00Z",
+            "end": "2040-01-29T04:05:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931002,
+            "kind": "sensor_frozen",
+            "start": "2040-01-30T08:56:00Z",
+            "end": "2040-01-30T13:07:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931002,
+            "kind": "sensor_frozen",
+            "start": "2040-01-31T18:57:00Z",
+            "end": "2040-02-01T00:00:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931003,
+            "kind": "sensor_frozen",
+            "start": "2040-01-04T19:38:00Z",
+            "end": "2040-01-05T05:05:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931003,
+            "kind": "sensor_frozen",
+            "start": "2040-01-06T12:27:00Z",
+            "end": "2040-01-06T17:15:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931003,
+            "kind": "sensor_frozen",
+            "start": "2040-01-08T00:07:00Z",
+            "end": "2040-01-08T07:56:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931003,
+            "kind": "burst",
+            "start": "2040-01-09T14:04:00Z",
+            "end": "2040-01-09T17:16:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931003,
+            "kind": "sensor_frozen",
+            "start": "2040-01-11T00:39:00Z",
+            "end": "2040-01-11T02:53:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931003,
+            "kind": "burst",
+            "start": "2040-01-12T09:43:00Z",
+            "end": "2040-01-12T12:27:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931003,
+            "kind": "slow",
+            "start": "2040-01-13T18:52:00Z",
+            "end": "2040-01-14T21:14:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931003,
+            "kind": "sensor_frozen",
+            "start": "2040-01-16T03:16:00Z",
+            "end": "2040-01-16T09:49:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931003,
+            "kind": "sensor_blocked",
+            "start": "2040-01-17T16:04:00Z",
+            "end": "2040-01-18T02:20:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931003,
+            "kind": "slow",
+            "start": "2040-01-19T09:21:00Z",
+            "end": "2040-01-22T06:57:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931003,
+            "kind": "slow",
+            "start": "2040-01-23T13:22:00Z",
+            "end": "2040-01-25T09:40:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931003,
+            "kind": "burst",
+            "start": "2040-01-26T16:03:00Z",
+            "end": "2040-01-26T19:23:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931003,
+            "kind": "sensor_blocked",
+            "start": "2040-01-28T01:57:00Z",
+            "end": "2040-01-28T09:28:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931003,
+            "kind": "sensor_blocked",
+            "start": "2040-01-29T15:32:00Z",
+            "end": "2040-01-30T06:00:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931003,
+            "kind": "sensor_blocked",
+            "start": "2040-01-31T11:43:00Z",
+            "end": "2040-02-01T00:00:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931004,
+            "kind": "burst",
+            "start": "2040-01-04T20:15:00Z",
+            "end": "2040-01-04T22:52:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931004,
+            "kind": "burst",
+            "start": "2040-01-06T07:06:00Z",
+            "end": "2040-01-06T11:52:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931004,
+            "kind": "sensor_blocked",
+            "start": "2040-01-07T20:22:00Z",
+            "end": "2040-01-08T07:09:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931004,
+            "kind": "sensor_frozen",
+            "start": "2040-01-09T15:56:00Z",
+            "end": "2040-01-10T01:09:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931004,
+            "kind": "sensor_frozen",
+            "start": "2040-01-11T10:26:00Z",
+            "end": "2040-01-11T14:48:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931004,
+            "kind": "sensor_blocked",
+            "start": "2040-01-12T22:59:00Z",
+            "end": "2040-01-13T02:16:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931004,
+            "kind": "sensor_blocked",
+            "start": "2040-01-14T11:47:00Z",
+            "end": "2040-01-14T17:58:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931004,
+            "kind": "slow",
+            "start": "2040-01-16T03:40:00Z",
+            "end": "2040-01-18T06:21:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931004,
+            "kind": "burst",
+            "start": "2040-01-19T15:33:00Z",
+            "end": "2040-01-19T20:22:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931004,
+            "kind": "sensor_blocked",
+            "start": "2040-01-21T05:13:00Z",
+            "end": "2040-01-21T14:13:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931004,
+            "kind": "sensor_frozen",
+            "start": "2040-01-22T23:29:00Z",
+            "end": "2040-01-23T05:49:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931004,
+            "kind": "sensor_frozen",
+            "start": "2040-01-24T14:57:00Z",
+            "end": "2040-01-24T19:44:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931004,
+            "kind": "slow",
+            "start": "2040-01-26T06:07:00Z",
+            "end": "2040-01-27T12:50:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931004,
+            "kind": "slow",
+            "start": "2040-01-28T22:10:00Z",
+            "end": "2040-01-30T04:30:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931004,
+            "kind": "sensor_frozen",
+            "start": "2040-01-31T13:03:00Z",
+            "end": "2040-02-01T00:00:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931005,
+            "kind": "burst",
+            "start": "2040-01-04T15:46:00Z",
+            "end": "2040-01-04T19:31:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931005,
+            "kind": "slow",
+            "start": "2040-01-06T01:18:00Z",
+            "end": "2040-01-08T00:33:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931005,
+            "kind": "sensor_blocked",
+            "start": "2040-01-09T03:40:00Z",
+            "end": "2040-01-09T11:42:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931005,
+            "kind": "sensor_frozen",
+            "start": "2040-01-10T16:05:00Z",
+            "end": "2040-01-10T22:15:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931005,
+            "kind": "sensor_blocked",
+            "start": "2040-01-12T02:13:00Z",
+            "end": "2040-01-12T06:35:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931005,
+            "kind": "sensor_frozen",
+            "start": "2040-01-13T10:15:00Z",
+            "end": "2040-01-13T20:35:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931005,
+            "kind": "sensor_frozen",
+            "start": "2040-01-15T00:18:00Z",
+            "end": "2040-01-15T05:31:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931005,
+            "kind": "sensor_frozen",
+            "start": "2040-01-16T09:05:00Z",
+            "end": "2040-01-16T12:41:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931005,
+            "kind": "sensor_blocked",
+            "start": "2040-01-17T16:40:00Z",
+            "end": "2040-01-18T03:38:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931005,
+            "kind": "sensor_frozen",
+            "start": "2040-01-19T06:23:00Z",
+            "end": "2040-01-19T17:32:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931005,
+            "kind": "slow",
+            "start": "2040-01-20T20:59:00Z",
+            "end": "2040-01-23T13:25:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931005,
+            "kind": "burst",
+            "start": "2040-01-24T17:59:00Z",
+            "end": "2040-01-24T23:57:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931005,
+            "kind": "sensor_blocked",
+            "start": "2040-01-26T03:23:00Z",
+            "end": "2040-01-26T14:34:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931005,
+            "kind": "slow",
+            "start": "2040-01-27T18:19:00Z",
+            "end": "2040-01-30T14:43:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931005,
+            "kind": "burst",
+            "start": "2040-01-31T18:52:00Z",
+            "end": "2040-02-01T00:00:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931006,
+            "kind": "burst",
+            "start": "2040-01-04T16:47:00Z",
+            "end": "2040-01-04T21:05:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931006,
+            "kind": "sensor_blocked",
+            "start": "2040-01-06T02:37:00Z",
+            "end": "2040-01-06T18:47:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931006,
+            "kind": "burst",
+            "start": "2040-01-07T23:41:00Z",
+            "end": "2040-01-08T01:51:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931006,
+            "kind": "sensor_frozen",
+            "start": "2040-01-09T07:14:00Z",
+            "end": "2040-01-09T13:29:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931006,
+            "kind": "sensor_blocked",
+            "start": "2040-01-10T19:49:00Z",
+            "end": "2040-01-11T06:46:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931006,
+            "kind": "sensor_frozen",
+            "start": "2040-01-12T12:10:00Z",
+            "end": "2040-01-12T22:08:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931006,
+            "kind": "sensor_frozen",
+            "start": "2040-01-14T03:02:00Z",
+            "end": "2040-01-14T06:30:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931006,
+            "kind": "sensor_blocked",
+            "start": "2040-01-15T11:49:00Z",
+            "end": "2040-01-15T20:52:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931006,
+            "kind": "sensor_blocked",
+            "start": "2040-01-17T02:13:00Z",
+            "end": "2040-01-17T18:34:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931006,
+            "kind": "slow",
+            "start": "2040-01-18T23:45:00Z",
+            "end": "2040-01-21T21:39:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931006,
+            "kind": "slow",
+            "start": "2040-01-23T02:34:00Z",
+            "end": "2040-01-24T18:53:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931006,
+            "kind": "slow",
+            "start": "2040-01-26T00:36:00Z",
+            "end": "2040-01-27T12:36:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931006,
+            "kind": "sensor_frozen",
+            "start": "2040-01-28T17:52:00Z",
+            "end": "2040-01-29T01:05:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931006,
+            "kind": "burst",
+            "start": "2040-01-30T05:55:00Z",
+            "end": "2040-01-30T10:15:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931006,
+            "kind": "sensor_frozen",
+            "start": "2040-01-31T14:54:00Z",
+            "end": "2040-02-01T00:00:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931007,
+            "kind": "sensor_blocked",
+            "start": "2040-01-04T18:02:00Z",
+            "end": "2040-01-05T03:54:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931007,
+            "kind": "burst",
+            "start": "2040-01-06T09:15:00Z",
+            "end": "2040-01-06T11:52:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931007,
+            "kind": "sensor_frozen",
+            "start": "2040-01-07T16:35:00Z",
+            "end": "2040-01-07T19:24:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931007,
+            "kind": "sensor_frozen",
+            "start": "2040-01-08T23:45:00Z",
+            "end": "2040-01-09T06:56:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931007,
+            "kind": "burst",
+            "start": "2040-01-10T11:25:00Z",
+            "end": "2040-01-10T15:20:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931007,
+            "kind": "sensor_frozen",
+            "start": "2040-01-11T20:29:00Z",
+            "end": "2040-01-12T00:25:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931007,
+            "kind": "sensor_blocked",
+            "start": "2040-01-13T05:49:00Z",
+            "end": "2040-01-13T14:51:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931007,
+            "kind": "slow",
+            "start": "2040-01-14T19:40:00Z",
+            "end": "2040-01-17T06:05:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931007,
+            "kind": "burst",
+            "start": "2040-01-18T10:16:00Z",
+            "end": "2040-01-18T12:58:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931007,
+            "kind": "sensor_blocked",
+            "start": "2040-01-19T17:33:00Z",
+            "end": "2040-01-20T04:19:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931007,
+            "kind": "sensor_frozen",
+            "start": "2040-01-21T08:51:00Z",
+            "end": "2040-01-21T16:11:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931007,
+            "kind": "sensor_frozen",
+            "start": "2040-01-22T20:05:00Z",
+            "end": "2040-01-23T06:39:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931007,
+            "kind": "slow",
+            "start": "2040-01-24T10:34:00Z",
+            "end": "2040-01-27T02:16:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931007,
+            "kind": "sensor_blocked",
+            "start": "2040-01-28T08:04:00Z",
+            "end": "2040-01-28T22:55:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931007,
+            "kind": "slow",
+            "start": "2040-01-30T03:53:00Z",
+            "end": "2040-02-01T00:00:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931008,
+            "kind": "sensor_blocked",
+            "start": "2040-01-04T19:30:00Z",
+            "end": "2040-01-05T00:08:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931008,
+            "kind": "sensor_frozen",
+            "start": "2040-01-06T08:28:00Z",
+            "end": "2040-01-06T12:39:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931008,
+            "kind": "sensor_frozen",
+            "start": "2040-01-07T19:54:00Z",
+            "end": "2040-01-08T01:34:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931008,
+            "kind": "sensor_blocked",
+            "start": "2040-01-09T09:11:00Z",
+            "end": "2040-01-09T18:05:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931008,
+            "kind": "burst",
+            "start": "2040-01-11T01:15:00Z",
+            "end": "2040-01-11T06:51:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931008,
+            "kind": "sensor_frozen",
+            "start": "2040-01-12T13:48:00Z",
+            "end": "2040-01-13T00:44:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931008,
+            "kind": "sensor_blocked",
+            "start": "2040-01-14T09:17:00Z",
+            "end": "2040-01-14T20:25:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931008,
+            "kind": "burst",
+            "start": "2040-01-16T03:58:00Z",
+            "end": "2040-01-16T06:43:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931008,
+            "kind": "sensor_frozen",
+            "start": "2040-01-17T14:30:00Z",
+            "end": "2040-01-17T19:52:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931008,
+            "kind": "slow",
+            "start": "2040-01-19T05:11:00Z",
+            "end": "2040-01-20T16:39:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931008,
+            "kind": "slow",
+            "start": "2040-01-21T23:35:00Z",
+            "end": "2040-01-24T05:07:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931008,
+            "kind": "sensor_blocked",
+            "start": "2040-01-25T12:32:00Z",
+            "end": "2040-01-26T04:19:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931008,
+            "kind": "burst",
+            "start": "2040-01-27T11:53:00Z",
+            "end": "2040-01-27T17:24:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931008,
+            "kind": "sensor_frozen",
+            "start": "2040-01-29T00:46:00Z",
+            "end": "2040-01-29T08:43:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931008,
+            "kind": "slow",
+            "start": "2040-01-30T16:45:00Z",
+            "end": "2040-02-01T00:00:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931009,
+            "kind": "slow",
+            "start": "2040-01-04T18:42:00Z",
+            "end": "2040-01-06T20:47:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931009,
+            "kind": "sensor_frozen",
+            "start": "2040-01-08T03:58:00Z",
+            "end": "2040-01-08T10:41:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931009,
+            "kind": "sensor_frozen",
+            "start": "2040-01-09T17:37:00Z",
+            "end": "2040-01-10T00:02:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931009,
+            "kind": "sensor_frozen",
+            "start": "2040-01-11T08:18:00Z",
+            "end": "2040-01-11T18:01:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931009,
+            "kind": "burst",
+            "start": "2040-01-13T02:10:00Z",
+            "end": "2040-01-13T06:43:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931009,
+            "kind": "sensor_blocked",
+            "start": "2040-01-14T13:54:00Z",
+            "end": "2040-01-15T01:38:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931009,
+            "kind": "burst",
+            "start": "2040-01-16T09:10:00Z",
+            "end": "2040-01-16T11:26:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931009,
+            "kind": "sensor_blocked",
+            "start": "2040-01-17T19:03:00Z",
+            "end": "2040-01-17T22:36:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931009,
+            "kind": "slow",
+            "start": "2040-01-19T05:57:00Z",
+            "end": "2040-01-20T06:55:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931009,
+            "kind": "sensor_blocked",
+            "start": "2040-01-21T15:28:00Z",
+            "end": "2040-01-22T01:28:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931009,
+            "kind": "burst",
+            "start": "2040-01-23T09:20:00Z",
+            "end": "2040-01-23T14:00:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931009,
+            "kind": "sensor_blocked",
+            "start": "2040-01-24T20:27:00Z",
+            "end": "2040-01-25T03:51:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931009,
+            "kind": "slow",
+            "start": "2040-01-26T11:17:00Z",
+            "end": "2040-01-28T12:23:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931009,
+            "kind": "sensor_frozen",
+            "start": "2040-01-29T20:24:00Z",
+            "end": "2040-01-30T06:05:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931009,
+            "kind": "sensor_frozen",
+            "start": "2040-01-31T12:58:00Z",
+            "end": "2040-02-01T00:00:00Z",
+            "flag": null,
+            "confirmation": null
+          }
+        ],
+        "controls": [
+          {
+            "seed": 931010,
+            "flags": 0,
+            "confirmations": 0
+          },
+          {
+            "seed": 931011,
+            "flags": 1,
+            "confirmations": 1
+          },
+          {
+            "seed": 931012,
+            "flags": 1,
+            "confirmations": 0
+          },
+          {
+            "seed": 931013,
+            "flags": 0,
+            "confirmations": 0
+          },
+          {
+            "seed": 931014,
+            "flags": 0,
+            "confirmations": 0
+          },
+          {
+            "seed": 931015,
+            "flags": 0,
+            "confirmations": 0
+          },
+          {
+            "seed": 931016,
+            "flags": 0,
+            "confirmations": 0
+          },
+          {
+            "seed": 931017,
+            "flags": 0,
+            "confirmations": 0
+          }
+        ]
+      }
+    },
+    "5": {
+      "outlet": {
+        "summary": {
+          "control_weeks": 32,
+          "flag_rate": 0.09375,
+          "confirmation_rate": 0.0625,
+          "burst": {
+            "events": 30,
+            "flag": 30,
+            "flag_timely": 30,
+            "confirmation": 30,
+            "confirmation_timely": 29
+          },
+          "sensor_blocked": {
+            "events": 40,
+            "flag": 0,
+            "confirmation": 0
+          },
+          "sensor_frozen": {
+            "events": 50,
+            "flag": 0,
+            "confirmation": 0
+          },
+          "slow": {
+            "events": 30,
+            "flag": 30,
+            "flag_timely": 29,
+            "confirmation": 30,
+            "confirmation_timely": 29
+          }
+        },
+        "events": [
+          {
+            "seed": 931000,
+            "kind": "sensor_frozen",
+            "start": "2040-01-04T13:18:00Z",
+            "end": "2040-01-04T18:48:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931000,
+            "kind": "sensor_frozen",
+            "start": "2040-01-05T19:54:00Z",
+            "end": "2040-01-05T22:22:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931000,
+            "kind": "slow",
+            "start": "2040-01-06T23:31:00Z",
+            "end": "2040-01-09T13:43:00Z",
+            "flag": 69.0,
+            "confirmation": 74.0
+          },
+          {
+            "seed": 931000,
+            "kind": "sensor_blocked",
+            "start": "2040-01-10T16:50:00Z",
+            "end": "2040-01-11T05:08:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931000,
+            "kind": "burst",
+            "start": "2040-01-12T06:42:00Z",
+            "end": "2040-01-12T12:29:00Z",
+            "flag": 8.0,
+            "confirmation": 13.0
+          },
+          {
+            "seed": 931000,
+            "kind": "sensor_frozen",
+            "start": "2040-01-13T13:55:00Z",
+            "end": "2040-01-13T21:36:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931000,
+            "kind": "slow",
+            "start": "2040-01-14T23:21:00Z",
+            "end": "2040-01-17T17:51:00Z",
+            "flag": 84.0,
+            "confirmation": 89.0
+          },
+          {
+            "seed": 931000,
+            "kind": "sensor_frozen",
+            "start": "2040-01-18T19:27:00Z",
+            "end": "2040-01-19T07:19:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931000,
+            "kind": "sensor_blocked",
+            "start": "2040-01-20T09:58:00Z",
+            "end": "2040-01-20T23:09:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931000,
+            "kind": "slow",
+            "start": "2040-01-22T01:35:00Z",
+            "end": "2040-01-24T20:55:00Z",
+            "flag": 165.0,
+            "confirmation": 195.0
+          },
+          {
+            "seed": 931000,
+            "kind": "sensor_frozen",
+            "start": "2040-01-25T22:31:00Z",
+            "end": "2040-01-26T04:46:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931000,
+            "kind": "sensor_blocked",
+            "start": "2040-01-27T06:35:00Z",
+            "end": "2040-01-27T22:23:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931000,
+            "kind": "burst",
+            "start": "2040-01-29T00:58:00Z",
+            "end": "2040-01-29T06:42:00Z",
+            "flag": 12.0,
+            "confirmation": 17.0
+          },
+          {
+            "seed": 931000,
+            "kind": "burst",
+            "start": "2040-01-30T08:31:00Z",
+            "end": "2040-01-30T13:42:00Z",
+            "flag": 9.0,
+            "confirmation": 14.0
+          },
+          {
+            "seed": 931000,
+            "kind": "sensor_blocked",
+            "start": "2040-01-31T14:59:00Z",
+            "end": "2040-02-01T00:00:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931001,
+            "kind": "burst",
+            "start": "2040-01-04T18:19:00Z",
+            "end": "2040-01-04T22:07:00Z",
+            "flag": 11.0,
+            "confirmation": 16.0
+          },
+          {
+            "seed": 931001,
+            "kind": "slow",
+            "start": "2040-01-06T04:46:00Z",
+            "end": "2040-01-08T21:40:00Z",
+            "flag": 119.0,
+            "confirmation": 124.0
+          },
+          {
+            "seed": 931001,
+            "kind": "sensor_frozen",
+            "start": "2040-01-10T04:15:00Z",
+            "end": "2040-01-10T12:07:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931001,
+            "kind": "sensor_frozen",
+            "start": "2040-01-11T18:51:00Z",
+            "end": "2040-01-11T22:57:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931001,
+            "kind": "sensor_blocked",
+            "start": "2040-01-13T06:12:00Z",
+            "end": "2040-01-13T16:41:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931001,
+            "kind": "sensor_blocked",
+            "start": "2040-01-14T23:15:00Z",
+            "end": "2040-01-15T11:08:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931001,
+            "kind": "sensor_blocked",
+            "start": "2040-01-16T17:08:00Z",
+            "end": "2040-01-17T08:02:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931001,
+            "kind": "burst",
+            "start": "2040-01-18T15:42:00Z",
+            "end": "2040-01-18T18:14:00Z",
+            "flag": 8.0,
+            "confirmation": 13.0
+          },
+          {
+            "seed": 931001,
+            "kind": "sensor_frozen",
+            "start": "2040-01-20T00:39:00Z",
+            "end": "2040-01-20T04:55:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931001,
+            "kind": "sensor_frozen",
+            "start": "2040-01-21T11:07:00Z",
+            "end": "2040-01-21T21:15:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931001,
+            "kind": "burst",
+            "start": "2040-01-23T04:19:00Z",
+            "end": "2040-01-23T07:10:00Z",
+            "flag": 6.0,
+            "confirmation": 11.0
+          },
+          {
+            "seed": 931001,
+            "kind": "slow",
+            "start": "2040-01-24T14:23:00Z",
+            "end": "2040-01-26T09:39:00Z",
+            "flag": 92.0,
+            "confirmation": 97.0
+          },
+          {
+            "seed": 931001,
+            "kind": "sensor_frozen",
+            "start": "2040-01-27T16:15:00Z",
+            "end": "2040-01-27T21:10:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931001,
+            "kind": "slow",
+            "start": "2040-01-29T04:10:00Z",
+            "end": "2040-01-30T10:59:00Z",
+            "flag": 55.0,
+            "confirmation": 60.0
+          },
+          {
+            "seed": 931001,
+            "kind": "sensor_blocked",
+            "start": "2040-01-31T16:42:00Z",
+            "end": "2040-02-01T00:00:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931002,
+            "kind": "slow",
+            "start": "2040-01-04T16:58:00Z",
+            "end": "2040-01-07T14:43:00Z",
+            "flag": 97.0,
+            "confirmation": 102.0
+          },
+          {
+            "seed": 931002,
+            "kind": "slow",
+            "start": "2040-01-08T20:28:00Z",
+            "end": "2040-01-10T19:29:00Z",
+            "flag": 122.0,
+            "confirmation": 127.0
+          },
+          {
+            "seed": 931002,
+            "kind": "sensor_frozen",
+            "start": "2040-01-12T01:03:00Z",
+            "end": "2040-01-12T10:43:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931002,
+            "kind": "slow",
+            "start": "2040-01-13T16:21:00Z",
+            "end": "2040-01-15T00:09:00Z",
+            "flag": 64.0,
+            "confirmation": 69.0
+          },
+          {
+            "seed": 931002,
+            "kind": "sensor_blocked",
+            "start": "2040-01-16T05:25:00Z",
+            "end": "2040-01-16T20:37:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931002,
+            "kind": "sensor_blocked",
+            "start": "2040-01-18T01:30:00Z",
+            "end": "2040-01-18T14:48:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931002,
+            "kind": "sensor_frozen",
+            "start": "2040-01-19T20:21:00Z",
+            "end": "2040-01-20T03:12:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931002,
+            "kind": "sensor_frozen",
+            "start": "2040-01-21T08:40:00Z",
+            "end": "2040-01-21T20:30:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931002,
+            "kind": "sensor_blocked",
+            "start": "2040-01-23T00:33:00Z",
+            "end": "2040-01-23T06:18:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931002,
+            "kind": "burst",
+            "start": "2040-01-24T12:23:00Z",
+            "end": "2040-01-24T14:24:00Z",
+            "flag": 7.0,
+            "confirmation": 12.0
+          },
+          {
+            "seed": 931002,
+            "kind": "sensor_blocked",
+            "start": "2040-01-25T20:08:00Z",
+            "end": "2040-01-26T11:55:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931002,
+            "kind": "burst",
+            "start": "2040-01-27T17:19:00Z",
+            "end": "2040-01-27T19:53:00Z",
+            "flag": 6.0,
+            "confirmation": 11.0
+          },
+          {
+            "seed": 931002,
+            "kind": "burst",
+            "start": "2040-01-29T01:24:00Z",
+            "end": "2040-01-29T04:05:00Z",
+            "flag": 6.0,
+            "confirmation": 11.0
+          },
+          {
+            "seed": 931002,
+            "kind": "sensor_frozen",
+            "start": "2040-01-30T08:56:00Z",
+            "end": "2040-01-30T13:07:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931002,
+            "kind": "sensor_frozen",
+            "start": "2040-01-31T18:57:00Z",
+            "end": "2040-02-01T00:00:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931003,
+            "kind": "sensor_frozen",
+            "start": "2040-01-04T19:38:00Z",
+            "end": "2040-01-05T05:05:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931003,
+            "kind": "sensor_frozen",
+            "start": "2040-01-06T12:27:00Z",
+            "end": "2040-01-06T17:15:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931003,
+            "kind": "sensor_frozen",
+            "start": "2040-01-08T00:07:00Z",
+            "end": "2040-01-08T07:56:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931003,
+            "kind": "burst",
+            "start": "2040-01-09T14:04:00Z",
+            "end": "2040-01-09T17:16:00Z",
+            "flag": 11.0,
+            "confirmation": 16.0
+          },
+          {
+            "seed": 931003,
+            "kind": "sensor_frozen",
+            "start": "2040-01-11T00:39:00Z",
+            "end": "2040-01-11T02:53:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931003,
+            "kind": "burst",
+            "start": "2040-01-12T09:43:00Z",
+            "end": "2040-01-12T12:27:00Z",
+            "flag": 37.0,
+            "confirmation": 67.0
+          },
+          {
+            "seed": 931003,
+            "kind": "slow",
+            "start": "2040-01-13T18:52:00Z",
+            "end": "2040-01-14T21:14:00Z",
+            "flag": 228.0,
+            "confirmation": 233.0
+          },
+          {
+            "seed": 931003,
+            "kind": "sensor_frozen",
+            "start": "2040-01-16T03:16:00Z",
+            "end": "2040-01-16T09:49:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931003,
+            "kind": "sensor_blocked",
+            "start": "2040-01-17T16:04:00Z",
+            "end": "2040-01-18T02:20:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931003,
+            "kind": "slow",
+            "start": "2040-01-19T09:21:00Z",
+            "end": "2040-01-22T06:57:00Z",
+            "flag": 84.0,
+            "confirmation": 89.0
+          },
+          {
+            "seed": 931003,
+            "kind": "slow",
+            "start": "2040-01-23T13:22:00Z",
+            "end": "2040-01-25T09:40:00Z",
+            "flag": 248.0,
+            "confirmation": 253.0
+          },
+          {
+            "seed": 931003,
+            "kind": "burst",
+            "start": "2040-01-26T16:03:00Z",
+            "end": "2040-01-26T19:23:00Z",
+            "flag": 7.0,
+            "confirmation": 12.0
+          },
+          {
+            "seed": 931003,
+            "kind": "sensor_blocked",
+            "start": "2040-01-28T01:57:00Z",
+            "end": "2040-01-28T09:28:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931003,
+            "kind": "sensor_blocked",
+            "start": "2040-01-29T15:32:00Z",
+            "end": "2040-01-30T06:00:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931003,
+            "kind": "sensor_blocked",
+            "start": "2040-01-31T11:43:00Z",
+            "end": "2040-02-01T00:00:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931004,
+            "kind": "burst",
+            "start": "2040-01-04T20:15:00Z",
+            "end": "2040-01-04T22:52:00Z",
+            "flag": 10.0,
+            "confirmation": 15.0
+          },
+          {
+            "seed": 931004,
+            "kind": "burst",
+            "start": "2040-01-06T07:06:00Z",
+            "end": "2040-01-06T11:52:00Z",
+            "flag": 19.0,
+            "confirmation": 24.0
+          },
+          {
+            "seed": 931004,
+            "kind": "sensor_blocked",
+            "start": "2040-01-07T20:22:00Z",
+            "end": "2040-01-08T07:09:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931004,
+            "kind": "sensor_frozen",
+            "start": "2040-01-09T15:56:00Z",
+            "end": "2040-01-10T01:09:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931004,
+            "kind": "sensor_frozen",
+            "start": "2040-01-11T10:26:00Z",
+            "end": "2040-01-11T14:48:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931004,
+            "kind": "sensor_blocked",
+            "start": "2040-01-12T22:59:00Z",
+            "end": "2040-01-13T02:16:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931004,
+            "kind": "sensor_blocked",
+            "start": "2040-01-14T11:47:00Z",
+            "end": "2040-01-14T17:58:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931004,
+            "kind": "slow",
+            "start": "2040-01-16T03:40:00Z",
+            "end": "2040-01-18T06:21:00Z",
+            "flag": 75.0,
+            "confirmation": 80.0
+          },
+          {
+            "seed": 931004,
+            "kind": "burst",
+            "start": "2040-01-19T15:33:00Z",
+            "end": "2040-01-19T20:22:00Z",
+            "flag": 12.0,
+            "confirmation": 17.0
+          },
+          {
+            "seed": 931004,
+            "kind": "sensor_blocked",
+            "start": "2040-01-21T05:13:00Z",
+            "end": "2040-01-21T14:13:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931004,
+            "kind": "sensor_frozen",
+            "start": "2040-01-22T23:29:00Z",
+            "end": "2040-01-23T05:49:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931004,
+            "kind": "sensor_frozen",
+            "start": "2040-01-24T14:57:00Z",
+            "end": "2040-01-24T19:44:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931004,
+            "kind": "slow",
+            "start": "2040-01-26T06:07:00Z",
+            "end": "2040-01-27T12:50:00Z",
+            "flag": 203.0,
+            "confirmation": 208.0
+          },
+          {
+            "seed": 931004,
+            "kind": "slow",
+            "start": "2040-01-28T22:10:00Z",
+            "end": "2040-01-30T04:30:00Z",
+            "flag": 75.0,
+            "confirmation": 80.0
+          },
+          {
+            "seed": 931004,
+            "kind": "sensor_frozen",
+            "start": "2040-01-31T13:03:00Z",
+            "end": "2040-02-01T00:00:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931005,
+            "kind": "burst",
+            "start": "2040-01-04T15:46:00Z",
+            "end": "2040-01-04T19:31:00Z",
+            "flag": 9.0,
+            "confirmation": 14.0
+          },
+          {
+            "seed": 931005,
+            "kind": "slow",
+            "start": "2040-01-06T01:18:00Z",
+            "end": "2040-01-08T00:33:00Z",
+            "flag": 77.0,
+            "confirmation": 82.0
+          },
+          {
+            "seed": 931005,
+            "kind": "sensor_blocked",
+            "start": "2040-01-09T03:40:00Z",
+            "end": "2040-01-09T11:42:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931005,
+            "kind": "sensor_frozen",
+            "start": "2040-01-10T16:05:00Z",
+            "end": "2040-01-10T22:15:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931005,
+            "kind": "sensor_blocked",
+            "start": "2040-01-12T02:13:00Z",
+            "end": "2040-01-12T06:35:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931005,
+            "kind": "sensor_frozen",
+            "start": "2040-01-13T10:15:00Z",
+            "end": "2040-01-13T20:35:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931005,
+            "kind": "sensor_frozen",
+            "start": "2040-01-15T00:18:00Z",
+            "end": "2040-01-15T05:31:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931005,
+            "kind": "sensor_frozen",
+            "start": "2040-01-16T09:05:00Z",
+            "end": "2040-01-16T12:41:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931005,
+            "kind": "sensor_blocked",
+            "start": "2040-01-17T16:40:00Z",
+            "end": "2040-01-18T03:38:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931005,
+            "kind": "sensor_frozen",
+            "start": "2040-01-19T06:23:00Z",
+            "end": "2040-01-19T17:32:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931005,
+            "kind": "slow",
+            "start": "2040-01-20T20:59:00Z",
+            "end": "2040-01-23T13:25:00Z",
+            "flag": 71.0,
+            "confirmation": 76.0
+          },
+          {
+            "seed": 931005,
+            "kind": "burst",
+            "start": "2040-01-24T17:59:00Z",
+            "end": "2040-01-24T23:57:00Z",
+            "flag": 21.0,
+            "confirmation": 26.0
+          },
+          {
+            "seed": 931005,
+            "kind": "sensor_blocked",
+            "start": "2040-01-26T03:23:00Z",
+            "end": "2040-01-26T14:34:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931005,
+            "kind": "slow",
+            "start": "2040-01-27T18:19:00Z",
+            "end": "2040-01-30T14:43:00Z",
+            "flag": 126.0,
+            "confirmation": 131.0
+          },
+          {
+            "seed": 931005,
+            "kind": "burst",
+            "start": "2040-01-31T18:52:00Z",
+            "end": "2040-02-01T00:00:00Z",
+            "flag": 8.0,
+            "confirmation": 13.0
+          },
+          {
+            "seed": 931006,
+            "kind": "burst",
+            "start": "2040-01-04T16:47:00Z",
+            "end": "2040-01-04T21:05:00Z",
+            "flag": 48.0,
+            "confirmation": 53.0
+          },
+          {
+            "seed": 931006,
+            "kind": "sensor_blocked",
+            "start": "2040-01-06T02:37:00Z",
+            "end": "2040-01-06T18:47:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931006,
+            "kind": "burst",
+            "start": "2040-01-07T23:41:00Z",
+            "end": "2040-01-08T01:51:00Z",
+            "flag": 9.0,
+            "confirmation": 14.0
+          },
+          {
+            "seed": 931006,
+            "kind": "sensor_frozen",
+            "start": "2040-01-09T07:14:00Z",
+            "end": "2040-01-09T13:29:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931006,
+            "kind": "sensor_blocked",
+            "start": "2040-01-10T19:49:00Z",
+            "end": "2040-01-11T06:46:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931006,
+            "kind": "sensor_frozen",
+            "start": "2040-01-12T12:10:00Z",
+            "end": "2040-01-12T22:08:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931006,
+            "kind": "sensor_frozen",
+            "start": "2040-01-14T03:02:00Z",
+            "end": "2040-01-14T06:30:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931006,
+            "kind": "sensor_blocked",
+            "start": "2040-01-15T11:49:00Z",
+            "end": "2040-01-15T20:52:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931006,
+            "kind": "sensor_blocked",
+            "start": "2040-01-17T02:13:00Z",
+            "end": "2040-01-17T18:34:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931006,
+            "kind": "slow",
+            "start": "2040-01-18T23:45:00Z",
+            "end": "2040-01-21T21:39:00Z",
+            "flag": 80.0,
+            "confirmation": 85.0
+          },
+          {
+            "seed": 931006,
+            "kind": "slow",
+            "start": "2040-01-23T02:34:00Z",
+            "end": "2040-01-24T18:53:00Z",
+            "flag": 231.0,
+            "confirmation": 236.0
+          },
+          {
+            "seed": 931006,
+            "kind": "slow",
+            "start": "2040-01-26T00:36:00Z",
+            "end": "2040-01-27T12:36:00Z",
+            "flag": 59.0,
+            "confirmation": 64.0
+          },
+          {
+            "seed": 931006,
+            "kind": "sensor_frozen",
+            "start": "2040-01-28T17:52:00Z",
+            "end": "2040-01-29T01:05:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931006,
+            "kind": "burst",
+            "start": "2040-01-30T05:55:00Z",
+            "end": "2040-01-30T10:15:00Z",
+            "flag": 5.0,
+            "confirmation": 10.0
+          },
+          {
+            "seed": 931006,
+            "kind": "sensor_frozen",
+            "start": "2040-01-31T14:54:00Z",
+            "end": "2040-02-01T00:00:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931007,
+            "kind": "sensor_blocked",
+            "start": "2040-01-04T18:02:00Z",
+            "end": "2040-01-05T03:54:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931007,
+            "kind": "burst",
+            "start": "2040-01-06T09:15:00Z",
+            "end": "2040-01-06T11:52:00Z",
+            "flag": 10.0,
+            "confirmation": 15.0
+          },
+          {
+            "seed": 931007,
+            "kind": "sensor_frozen",
+            "start": "2040-01-07T16:35:00Z",
+            "end": "2040-01-07T19:24:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931007,
+            "kind": "sensor_frozen",
+            "start": "2040-01-08T23:45:00Z",
+            "end": "2040-01-09T06:56:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931007,
+            "kind": "burst",
+            "start": "2040-01-10T11:25:00Z",
+            "end": "2040-01-10T15:20:00Z",
+            "flag": 5.0,
+            "confirmation": 10.0
+          },
+          {
+            "seed": 931007,
+            "kind": "sensor_frozen",
+            "start": "2040-01-11T20:29:00Z",
+            "end": "2040-01-12T00:25:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931007,
+            "kind": "sensor_blocked",
+            "start": "2040-01-13T05:49:00Z",
+            "end": "2040-01-13T14:51:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931007,
+            "kind": "slow",
+            "start": "2040-01-14T19:40:00Z",
+            "end": "2040-01-17T06:05:00Z",
+            "flag": 55.0,
+            "confirmation": 60.0
+          },
+          {
+            "seed": 931007,
+            "kind": "burst",
+            "start": "2040-01-18T10:16:00Z",
+            "end": "2040-01-18T12:58:00Z",
+            "flag": 9.0,
+            "confirmation": 14.0
+          },
+          {
+            "seed": 931007,
+            "kind": "sensor_blocked",
+            "start": "2040-01-19T17:33:00Z",
+            "end": "2040-01-20T04:19:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931007,
+            "kind": "sensor_frozen",
+            "start": "2040-01-21T08:51:00Z",
+            "end": "2040-01-21T16:11:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931007,
+            "kind": "sensor_frozen",
+            "start": "2040-01-22T20:05:00Z",
+            "end": "2040-01-23T06:39:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931007,
+            "kind": "slow",
+            "start": "2040-01-24T10:34:00Z",
+            "end": "2040-01-27T02:16:00Z",
+            "flag": 396.0,
+            "confirmation": 401.0
+          },
+          {
+            "seed": 931007,
+            "kind": "sensor_blocked",
+            "start": "2040-01-28T08:04:00Z",
+            "end": "2040-01-28T22:55:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931007,
+            "kind": "slow",
+            "start": "2040-01-30T03:53:00Z",
+            "end": "2040-02-01T00:00:00Z",
+            "flag": 47.0,
+            "confirmation": 192.0
+          },
+          {
+            "seed": 931008,
+            "kind": "sensor_blocked",
+            "start": "2040-01-04T19:30:00Z",
+            "end": "2040-01-05T00:08:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931008,
+            "kind": "sensor_frozen",
+            "start": "2040-01-06T08:28:00Z",
+            "end": "2040-01-06T12:39:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931008,
+            "kind": "sensor_frozen",
+            "start": "2040-01-07T19:54:00Z",
+            "end": "2040-01-08T01:34:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931008,
+            "kind": "sensor_blocked",
+            "start": "2040-01-09T09:11:00Z",
+            "end": "2040-01-09T18:05:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931008,
+            "kind": "burst",
+            "start": "2040-01-11T01:15:00Z",
+            "end": "2040-01-11T06:51:00Z",
+            "flag": 10.0,
+            "confirmation": 15.0
+          },
+          {
+            "seed": 931008,
+            "kind": "sensor_frozen",
+            "start": "2040-01-12T13:48:00Z",
+            "end": "2040-01-13T00:44:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931008,
+            "kind": "sensor_blocked",
+            "start": "2040-01-14T09:17:00Z",
+            "end": "2040-01-14T20:25:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931008,
+            "kind": "burst",
+            "start": "2040-01-16T03:58:00Z",
+            "end": "2040-01-16T06:43:00Z",
+            "flag": 7.0,
+            "confirmation": 12.0
+          },
+          {
+            "seed": 931008,
+            "kind": "sensor_frozen",
+            "start": "2040-01-17T14:30:00Z",
+            "end": "2040-01-17T19:52:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931008,
+            "kind": "slow",
+            "start": "2040-01-19T05:11:00Z",
+            "end": "2040-01-20T16:39:00Z",
+            "flag": 129.0,
+            "confirmation": 134.0
+          },
+          {
+            "seed": 931008,
+            "kind": "slow",
+            "start": "2040-01-21T23:35:00Z",
+            "end": "2040-01-24T05:07:00Z",
+            "flag": 45.0,
+            "confirmation": 50.0
+          },
+          {
+            "seed": 931008,
+            "kind": "sensor_blocked",
+            "start": "2040-01-25T12:32:00Z",
+            "end": "2040-01-26T04:19:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931008,
+            "kind": "burst",
+            "start": "2040-01-27T11:53:00Z",
+            "end": "2040-01-27T17:24:00Z",
+            "flag": 7.0,
+            "confirmation": 12.0
+          },
+          {
+            "seed": 931008,
+            "kind": "sensor_frozen",
+            "start": "2040-01-29T00:46:00Z",
+            "end": "2040-01-29T08:43:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931008,
+            "kind": "slow",
+            "start": "2040-01-30T16:45:00Z",
+            "end": "2040-02-01T00:00:00Z",
+            "flag": 115.0,
+            "confirmation": 120.0
+          },
+          {
+            "seed": 931009,
+            "kind": "slow",
+            "start": "2040-01-04T18:42:00Z",
+            "end": "2040-01-06T20:47:00Z",
+            "flag": 273.0,
+            "confirmation": 278.0
+          },
+          {
+            "seed": 931009,
+            "kind": "sensor_frozen",
+            "start": "2040-01-08T03:58:00Z",
+            "end": "2040-01-08T10:41:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931009,
+            "kind": "sensor_frozen",
+            "start": "2040-01-09T17:37:00Z",
+            "end": "2040-01-10T00:02:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931009,
+            "kind": "sensor_frozen",
+            "start": "2040-01-11T08:18:00Z",
+            "end": "2040-01-11T18:01:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931009,
+            "kind": "burst",
+            "start": "2040-01-13T02:10:00Z",
+            "end": "2040-01-13T06:43:00Z",
+            "flag": 10.0,
+            "confirmation": 15.0
+          },
+          {
+            "seed": 931009,
+            "kind": "sensor_blocked",
+            "start": "2040-01-14T13:54:00Z",
+            "end": "2040-01-15T01:38:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931009,
+            "kind": "burst",
+            "start": "2040-01-16T09:10:00Z",
+            "end": "2040-01-16T11:26:00Z",
+            "flag": 5.0,
+            "confirmation": 10.0
+          },
+          {
+            "seed": 931009,
+            "kind": "sensor_blocked",
+            "start": "2040-01-17T19:03:00Z",
+            "end": "2040-01-17T22:36:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931009,
+            "kind": "slow",
+            "start": "2040-01-19T05:57:00Z",
+            "end": "2040-01-20T06:55:00Z",
+            "flag": 63.0,
+            "confirmation": 68.0
+          },
+          {
+            "seed": 931009,
+            "kind": "sensor_blocked",
+            "start": "2040-01-21T15:28:00Z",
+            "end": "2040-01-22T01:28:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931009,
+            "kind": "burst",
+            "start": "2040-01-23T09:20:00Z",
+            "end": "2040-01-23T14:00:00Z",
+            "flag": 10.0,
+            "confirmation": 15.0
+          },
+          {
+            "seed": 931009,
+            "kind": "sensor_blocked",
+            "start": "2040-01-24T20:27:00Z",
+            "end": "2040-01-25T03:51:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931009,
+            "kind": "slow",
+            "start": "2040-01-26T11:17:00Z",
+            "end": "2040-01-28T12:23:00Z",
+            "flag": 203.0,
+            "confirmation": 258.0
+          },
+          {
+            "seed": 931009,
+            "kind": "sensor_frozen",
+            "start": "2040-01-29T20:24:00Z",
+            "end": "2040-01-30T06:05:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931009,
+            "kind": "sensor_frozen",
+            "start": "2040-01-31T12:58:00Z",
+            "end": "2040-02-01T00:00:00Z",
+            "flag": null,
+            "confirmation": null
+          }
+        ],
+        "controls": [
+          {
+            "seed": 931010,
+            "flags": 0,
+            "confirmations": 0
+          },
+          {
+            "seed": 931011,
+            "flags": 2,
+            "confirmations": 1
+          },
+          {
+            "seed": 931012,
+            "flags": 1,
+            "confirmations": 1
+          },
+          {
+            "seed": 931013,
+            "flags": 0,
+            "confirmations": 0
+          },
+          {
+            "seed": 931014,
+            "flags": 0,
+            "confirmations": 0
+          },
+          {
+            "seed": 931015,
+            "flags": 0,
+            "confirmations": 0
+          },
+          {
+            "seed": 931016,
+            "flags": 0,
+            "confirmations": 0
+          },
+          {
+            "seed": 931017,
+            "flags": 0,
+            "confirmations": 0
+          }
+        ]
+      },
+      "upstream": {
+        "summary": {
+          "control_weeks": 32,
+          "flag_rate": 0.09375,
+          "confirmation_rate": 0.0625,
+          "burst": {
+            "events": 30,
+            "flag": 0,
+            "flag_timely": 0,
+            "confirmation": 0,
+            "confirmation_timely": 0
+          },
+          "sensor_blocked": {
+            "events": 40,
+            "flag": 0,
+            "confirmation": 0
+          },
+          "sensor_frozen": {
+            "events": 50,
+            "flag": 0,
+            "confirmation": 0
+          },
+          "slow": {
+            "events": 30,
+            "flag": 0,
+            "flag_timely": 0,
+            "confirmation": 0,
+            "confirmation_timely": 0
+          }
+        },
+        "events": [
+          {
+            "seed": 931000,
+            "kind": "sensor_frozen",
+            "start": "2040-01-04T13:18:00Z",
+            "end": "2040-01-04T18:48:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931000,
+            "kind": "sensor_frozen",
+            "start": "2040-01-05T19:54:00Z",
+            "end": "2040-01-05T22:22:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931000,
+            "kind": "slow",
+            "start": "2040-01-06T23:31:00Z",
+            "end": "2040-01-09T13:43:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931000,
+            "kind": "sensor_blocked",
+            "start": "2040-01-10T16:50:00Z",
+            "end": "2040-01-11T05:08:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931000,
+            "kind": "burst",
+            "start": "2040-01-12T06:42:00Z",
+            "end": "2040-01-12T12:29:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931000,
+            "kind": "sensor_frozen",
+            "start": "2040-01-13T13:55:00Z",
+            "end": "2040-01-13T21:36:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931000,
+            "kind": "slow",
+            "start": "2040-01-14T23:21:00Z",
+            "end": "2040-01-17T17:51:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931000,
+            "kind": "sensor_frozen",
+            "start": "2040-01-18T19:27:00Z",
+            "end": "2040-01-19T07:19:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931000,
+            "kind": "sensor_blocked",
+            "start": "2040-01-20T09:58:00Z",
+            "end": "2040-01-20T23:09:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931000,
+            "kind": "slow",
+            "start": "2040-01-22T01:35:00Z",
+            "end": "2040-01-24T20:55:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931000,
+            "kind": "sensor_frozen",
+            "start": "2040-01-25T22:31:00Z",
+            "end": "2040-01-26T04:46:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931000,
+            "kind": "sensor_blocked",
+            "start": "2040-01-27T06:35:00Z",
+            "end": "2040-01-27T22:23:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931000,
+            "kind": "burst",
+            "start": "2040-01-29T00:58:00Z",
+            "end": "2040-01-29T06:42:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931000,
+            "kind": "burst",
+            "start": "2040-01-30T08:31:00Z",
+            "end": "2040-01-30T13:42:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931000,
+            "kind": "sensor_blocked",
+            "start": "2040-01-31T14:59:00Z",
+            "end": "2040-02-01T00:00:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931001,
+            "kind": "burst",
+            "start": "2040-01-04T18:19:00Z",
+            "end": "2040-01-04T22:07:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931001,
+            "kind": "slow",
+            "start": "2040-01-06T04:46:00Z",
+            "end": "2040-01-08T21:40:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931001,
+            "kind": "sensor_frozen",
+            "start": "2040-01-10T04:15:00Z",
+            "end": "2040-01-10T12:07:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931001,
+            "kind": "sensor_frozen",
+            "start": "2040-01-11T18:51:00Z",
+            "end": "2040-01-11T22:57:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931001,
+            "kind": "sensor_blocked",
+            "start": "2040-01-13T06:12:00Z",
+            "end": "2040-01-13T16:41:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931001,
+            "kind": "sensor_blocked",
+            "start": "2040-01-14T23:15:00Z",
+            "end": "2040-01-15T11:08:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931001,
+            "kind": "sensor_blocked",
+            "start": "2040-01-16T17:08:00Z",
+            "end": "2040-01-17T08:02:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931001,
+            "kind": "burst",
+            "start": "2040-01-18T15:42:00Z",
+            "end": "2040-01-18T18:14:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931001,
+            "kind": "sensor_frozen",
+            "start": "2040-01-20T00:39:00Z",
+            "end": "2040-01-20T04:55:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931001,
+            "kind": "sensor_frozen",
+            "start": "2040-01-21T11:07:00Z",
+            "end": "2040-01-21T21:15:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931001,
+            "kind": "burst",
+            "start": "2040-01-23T04:19:00Z",
+            "end": "2040-01-23T07:10:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931001,
+            "kind": "slow",
+            "start": "2040-01-24T14:23:00Z",
+            "end": "2040-01-26T09:39:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931001,
+            "kind": "sensor_frozen",
+            "start": "2040-01-27T16:15:00Z",
+            "end": "2040-01-27T21:10:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931001,
+            "kind": "slow",
+            "start": "2040-01-29T04:10:00Z",
+            "end": "2040-01-30T10:59:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931001,
+            "kind": "sensor_blocked",
+            "start": "2040-01-31T16:42:00Z",
+            "end": "2040-02-01T00:00:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931002,
+            "kind": "slow",
+            "start": "2040-01-04T16:58:00Z",
+            "end": "2040-01-07T14:43:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931002,
+            "kind": "slow",
+            "start": "2040-01-08T20:28:00Z",
+            "end": "2040-01-10T19:29:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931002,
+            "kind": "sensor_frozen",
+            "start": "2040-01-12T01:03:00Z",
+            "end": "2040-01-12T10:43:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931002,
+            "kind": "slow",
+            "start": "2040-01-13T16:21:00Z",
+            "end": "2040-01-15T00:09:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931002,
+            "kind": "sensor_blocked",
+            "start": "2040-01-16T05:25:00Z",
+            "end": "2040-01-16T20:37:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931002,
+            "kind": "sensor_blocked",
+            "start": "2040-01-18T01:30:00Z",
+            "end": "2040-01-18T14:48:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931002,
+            "kind": "sensor_frozen",
+            "start": "2040-01-19T20:21:00Z",
+            "end": "2040-01-20T03:12:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931002,
+            "kind": "sensor_frozen",
+            "start": "2040-01-21T08:40:00Z",
+            "end": "2040-01-21T20:30:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931002,
+            "kind": "sensor_blocked",
+            "start": "2040-01-23T00:33:00Z",
+            "end": "2040-01-23T06:18:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931002,
+            "kind": "burst",
+            "start": "2040-01-24T12:23:00Z",
+            "end": "2040-01-24T14:24:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931002,
+            "kind": "sensor_blocked",
+            "start": "2040-01-25T20:08:00Z",
+            "end": "2040-01-26T11:55:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931002,
+            "kind": "burst",
+            "start": "2040-01-27T17:19:00Z",
+            "end": "2040-01-27T19:53:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931002,
+            "kind": "burst",
+            "start": "2040-01-29T01:24:00Z",
+            "end": "2040-01-29T04:05:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931002,
+            "kind": "sensor_frozen",
+            "start": "2040-01-30T08:56:00Z",
+            "end": "2040-01-30T13:07:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931002,
+            "kind": "sensor_frozen",
+            "start": "2040-01-31T18:57:00Z",
+            "end": "2040-02-01T00:00:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931003,
+            "kind": "sensor_frozen",
+            "start": "2040-01-04T19:38:00Z",
+            "end": "2040-01-05T05:05:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931003,
+            "kind": "sensor_frozen",
+            "start": "2040-01-06T12:27:00Z",
+            "end": "2040-01-06T17:15:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931003,
+            "kind": "sensor_frozen",
+            "start": "2040-01-08T00:07:00Z",
+            "end": "2040-01-08T07:56:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931003,
+            "kind": "burst",
+            "start": "2040-01-09T14:04:00Z",
+            "end": "2040-01-09T17:16:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931003,
+            "kind": "sensor_frozen",
+            "start": "2040-01-11T00:39:00Z",
+            "end": "2040-01-11T02:53:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931003,
+            "kind": "burst",
+            "start": "2040-01-12T09:43:00Z",
+            "end": "2040-01-12T12:27:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931003,
+            "kind": "slow",
+            "start": "2040-01-13T18:52:00Z",
+            "end": "2040-01-14T21:14:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931003,
+            "kind": "sensor_frozen",
+            "start": "2040-01-16T03:16:00Z",
+            "end": "2040-01-16T09:49:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931003,
+            "kind": "sensor_blocked",
+            "start": "2040-01-17T16:04:00Z",
+            "end": "2040-01-18T02:20:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931003,
+            "kind": "slow",
+            "start": "2040-01-19T09:21:00Z",
+            "end": "2040-01-22T06:57:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931003,
+            "kind": "slow",
+            "start": "2040-01-23T13:22:00Z",
+            "end": "2040-01-25T09:40:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931003,
+            "kind": "burst",
+            "start": "2040-01-26T16:03:00Z",
+            "end": "2040-01-26T19:23:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931003,
+            "kind": "sensor_blocked",
+            "start": "2040-01-28T01:57:00Z",
+            "end": "2040-01-28T09:28:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931003,
+            "kind": "sensor_blocked",
+            "start": "2040-01-29T15:32:00Z",
+            "end": "2040-01-30T06:00:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931003,
+            "kind": "sensor_blocked",
+            "start": "2040-01-31T11:43:00Z",
+            "end": "2040-02-01T00:00:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931004,
+            "kind": "burst",
+            "start": "2040-01-04T20:15:00Z",
+            "end": "2040-01-04T22:52:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931004,
+            "kind": "burst",
+            "start": "2040-01-06T07:06:00Z",
+            "end": "2040-01-06T11:52:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931004,
+            "kind": "sensor_blocked",
+            "start": "2040-01-07T20:22:00Z",
+            "end": "2040-01-08T07:09:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931004,
+            "kind": "sensor_frozen",
+            "start": "2040-01-09T15:56:00Z",
+            "end": "2040-01-10T01:09:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931004,
+            "kind": "sensor_frozen",
+            "start": "2040-01-11T10:26:00Z",
+            "end": "2040-01-11T14:48:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931004,
+            "kind": "sensor_blocked",
+            "start": "2040-01-12T22:59:00Z",
+            "end": "2040-01-13T02:16:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931004,
+            "kind": "sensor_blocked",
+            "start": "2040-01-14T11:47:00Z",
+            "end": "2040-01-14T17:58:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931004,
+            "kind": "slow",
+            "start": "2040-01-16T03:40:00Z",
+            "end": "2040-01-18T06:21:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931004,
+            "kind": "burst",
+            "start": "2040-01-19T15:33:00Z",
+            "end": "2040-01-19T20:22:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931004,
+            "kind": "sensor_blocked",
+            "start": "2040-01-21T05:13:00Z",
+            "end": "2040-01-21T14:13:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931004,
+            "kind": "sensor_frozen",
+            "start": "2040-01-22T23:29:00Z",
+            "end": "2040-01-23T05:49:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931004,
+            "kind": "sensor_frozen",
+            "start": "2040-01-24T14:57:00Z",
+            "end": "2040-01-24T19:44:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931004,
+            "kind": "slow",
+            "start": "2040-01-26T06:07:00Z",
+            "end": "2040-01-27T12:50:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931004,
+            "kind": "slow",
+            "start": "2040-01-28T22:10:00Z",
+            "end": "2040-01-30T04:30:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931004,
+            "kind": "sensor_frozen",
+            "start": "2040-01-31T13:03:00Z",
+            "end": "2040-02-01T00:00:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931005,
+            "kind": "burst",
+            "start": "2040-01-04T15:46:00Z",
+            "end": "2040-01-04T19:31:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931005,
+            "kind": "slow",
+            "start": "2040-01-06T01:18:00Z",
+            "end": "2040-01-08T00:33:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931005,
+            "kind": "sensor_blocked",
+            "start": "2040-01-09T03:40:00Z",
+            "end": "2040-01-09T11:42:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931005,
+            "kind": "sensor_frozen",
+            "start": "2040-01-10T16:05:00Z",
+            "end": "2040-01-10T22:15:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931005,
+            "kind": "sensor_blocked",
+            "start": "2040-01-12T02:13:00Z",
+            "end": "2040-01-12T06:35:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931005,
+            "kind": "sensor_frozen",
+            "start": "2040-01-13T10:15:00Z",
+            "end": "2040-01-13T20:35:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931005,
+            "kind": "sensor_frozen",
+            "start": "2040-01-15T00:18:00Z",
+            "end": "2040-01-15T05:31:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931005,
+            "kind": "sensor_frozen",
+            "start": "2040-01-16T09:05:00Z",
+            "end": "2040-01-16T12:41:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931005,
+            "kind": "sensor_blocked",
+            "start": "2040-01-17T16:40:00Z",
+            "end": "2040-01-18T03:38:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931005,
+            "kind": "sensor_frozen",
+            "start": "2040-01-19T06:23:00Z",
+            "end": "2040-01-19T17:32:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931005,
+            "kind": "slow",
+            "start": "2040-01-20T20:59:00Z",
+            "end": "2040-01-23T13:25:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931005,
+            "kind": "burst",
+            "start": "2040-01-24T17:59:00Z",
+            "end": "2040-01-24T23:57:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931005,
+            "kind": "sensor_blocked",
+            "start": "2040-01-26T03:23:00Z",
+            "end": "2040-01-26T14:34:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931005,
+            "kind": "slow",
+            "start": "2040-01-27T18:19:00Z",
+            "end": "2040-01-30T14:43:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931005,
+            "kind": "burst",
+            "start": "2040-01-31T18:52:00Z",
+            "end": "2040-02-01T00:00:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931006,
+            "kind": "burst",
+            "start": "2040-01-04T16:47:00Z",
+            "end": "2040-01-04T21:05:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931006,
+            "kind": "sensor_blocked",
+            "start": "2040-01-06T02:37:00Z",
+            "end": "2040-01-06T18:47:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931006,
+            "kind": "burst",
+            "start": "2040-01-07T23:41:00Z",
+            "end": "2040-01-08T01:51:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931006,
+            "kind": "sensor_frozen",
+            "start": "2040-01-09T07:14:00Z",
+            "end": "2040-01-09T13:29:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931006,
+            "kind": "sensor_blocked",
+            "start": "2040-01-10T19:49:00Z",
+            "end": "2040-01-11T06:46:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931006,
+            "kind": "sensor_frozen",
+            "start": "2040-01-12T12:10:00Z",
+            "end": "2040-01-12T22:08:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931006,
+            "kind": "sensor_frozen",
+            "start": "2040-01-14T03:02:00Z",
+            "end": "2040-01-14T06:30:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931006,
+            "kind": "sensor_blocked",
+            "start": "2040-01-15T11:49:00Z",
+            "end": "2040-01-15T20:52:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931006,
+            "kind": "sensor_blocked",
+            "start": "2040-01-17T02:13:00Z",
+            "end": "2040-01-17T18:34:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931006,
+            "kind": "slow",
+            "start": "2040-01-18T23:45:00Z",
+            "end": "2040-01-21T21:39:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931006,
+            "kind": "slow",
+            "start": "2040-01-23T02:34:00Z",
+            "end": "2040-01-24T18:53:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931006,
+            "kind": "slow",
+            "start": "2040-01-26T00:36:00Z",
+            "end": "2040-01-27T12:36:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931006,
+            "kind": "sensor_frozen",
+            "start": "2040-01-28T17:52:00Z",
+            "end": "2040-01-29T01:05:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931006,
+            "kind": "burst",
+            "start": "2040-01-30T05:55:00Z",
+            "end": "2040-01-30T10:15:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931006,
+            "kind": "sensor_frozen",
+            "start": "2040-01-31T14:54:00Z",
+            "end": "2040-02-01T00:00:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931007,
+            "kind": "sensor_blocked",
+            "start": "2040-01-04T18:02:00Z",
+            "end": "2040-01-05T03:54:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931007,
+            "kind": "burst",
+            "start": "2040-01-06T09:15:00Z",
+            "end": "2040-01-06T11:52:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931007,
+            "kind": "sensor_frozen",
+            "start": "2040-01-07T16:35:00Z",
+            "end": "2040-01-07T19:24:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931007,
+            "kind": "sensor_frozen",
+            "start": "2040-01-08T23:45:00Z",
+            "end": "2040-01-09T06:56:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931007,
+            "kind": "burst",
+            "start": "2040-01-10T11:25:00Z",
+            "end": "2040-01-10T15:20:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931007,
+            "kind": "sensor_frozen",
+            "start": "2040-01-11T20:29:00Z",
+            "end": "2040-01-12T00:25:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931007,
+            "kind": "sensor_blocked",
+            "start": "2040-01-13T05:49:00Z",
+            "end": "2040-01-13T14:51:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931007,
+            "kind": "slow",
+            "start": "2040-01-14T19:40:00Z",
+            "end": "2040-01-17T06:05:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931007,
+            "kind": "burst",
+            "start": "2040-01-18T10:16:00Z",
+            "end": "2040-01-18T12:58:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931007,
+            "kind": "sensor_blocked",
+            "start": "2040-01-19T17:33:00Z",
+            "end": "2040-01-20T04:19:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931007,
+            "kind": "sensor_frozen",
+            "start": "2040-01-21T08:51:00Z",
+            "end": "2040-01-21T16:11:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931007,
+            "kind": "sensor_frozen",
+            "start": "2040-01-22T20:05:00Z",
+            "end": "2040-01-23T06:39:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931007,
+            "kind": "slow",
+            "start": "2040-01-24T10:34:00Z",
+            "end": "2040-01-27T02:16:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931007,
+            "kind": "sensor_blocked",
+            "start": "2040-01-28T08:04:00Z",
+            "end": "2040-01-28T22:55:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931007,
+            "kind": "slow",
+            "start": "2040-01-30T03:53:00Z",
+            "end": "2040-02-01T00:00:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931008,
+            "kind": "sensor_blocked",
+            "start": "2040-01-04T19:30:00Z",
+            "end": "2040-01-05T00:08:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931008,
+            "kind": "sensor_frozen",
+            "start": "2040-01-06T08:28:00Z",
+            "end": "2040-01-06T12:39:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931008,
+            "kind": "sensor_frozen",
+            "start": "2040-01-07T19:54:00Z",
+            "end": "2040-01-08T01:34:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931008,
+            "kind": "sensor_blocked",
+            "start": "2040-01-09T09:11:00Z",
+            "end": "2040-01-09T18:05:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931008,
+            "kind": "burst",
+            "start": "2040-01-11T01:15:00Z",
+            "end": "2040-01-11T06:51:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931008,
+            "kind": "sensor_frozen",
+            "start": "2040-01-12T13:48:00Z",
+            "end": "2040-01-13T00:44:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931008,
+            "kind": "sensor_blocked",
+            "start": "2040-01-14T09:17:00Z",
+            "end": "2040-01-14T20:25:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931008,
+            "kind": "burst",
+            "start": "2040-01-16T03:58:00Z",
+            "end": "2040-01-16T06:43:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931008,
+            "kind": "sensor_frozen",
+            "start": "2040-01-17T14:30:00Z",
+            "end": "2040-01-17T19:52:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931008,
+            "kind": "slow",
+            "start": "2040-01-19T05:11:00Z",
+            "end": "2040-01-20T16:39:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931008,
+            "kind": "slow",
+            "start": "2040-01-21T23:35:00Z",
+            "end": "2040-01-24T05:07:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931008,
+            "kind": "sensor_blocked",
+            "start": "2040-01-25T12:32:00Z",
+            "end": "2040-01-26T04:19:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931008,
+            "kind": "burst",
+            "start": "2040-01-27T11:53:00Z",
+            "end": "2040-01-27T17:24:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931008,
+            "kind": "sensor_frozen",
+            "start": "2040-01-29T00:46:00Z",
+            "end": "2040-01-29T08:43:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931008,
+            "kind": "slow",
+            "start": "2040-01-30T16:45:00Z",
+            "end": "2040-02-01T00:00:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931009,
+            "kind": "slow",
+            "start": "2040-01-04T18:42:00Z",
+            "end": "2040-01-06T20:47:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931009,
+            "kind": "sensor_frozen",
+            "start": "2040-01-08T03:58:00Z",
+            "end": "2040-01-08T10:41:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931009,
+            "kind": "sensor_frozen",
+            "start": "2040-01-09T17:37:00Z",
+            "end": "2040-01-10T00:02:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931009,
+            "kind": "sensor_frozen",
+            "start": "2040-01-11T08:18:00Z",
+            "end": "2040-01-11T18:01:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931009,
+            "kind": "burst",
+            "start": "2040-01-13T02:10:00Z",
+            "end": "2040-01-13T06:43:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931009,
+            "kind": "sensor_blocked",
+            "start": "2040-01-14T13:54:00Z",
+            "end": "2040-01-15T01:38:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931009,
+            "kind": "burst",
+            "start": "2040-01-16T09:10:00Z",
+            "end": "2040-01-16T11:26:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931009,
+            "kind": "sensor_blocked",
+            "start": "2040-01-17T19:03:00Z",
+            "end": "2040-01-17T22:36:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931009,
+            "kind": "slow",
+            "start": "2040-01-19T05:57:00Z",
+            "end": "2040-01-20T06:55:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931009,
+            "kind": "sensor_blocked",
+            "start": "2040-01-21T15:28:00Z",
+            "end": "2040-01-22T01:28:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931009,
+            "kind": "burst",
+            "start": "2040-01-23T09:20:00Z",
+            "end": "2040-01-23T14:00:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931009,
+            "kind": "sensor_blocked",
+            "start": "2040-01-24T20:27:00Z",
+            "end": "2040-01-25T03:51:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931009,
+            "kind": "slow",
+            "start": "2040-01-26T11:17:00Z",
+            "end": "2040-01-28T12:23:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931009,
+            "kind": "sensor_frozen",
+            "start": "2040-01-29T20:24:00Z",
+            "end": "2040-01-30T06:05:00Z",
+            "flag": null,
+            "confirmation": null
+          },
+          {
+            "seed": 931009,
+            "kind": "sensor_frozen",
+            "start": "2040-01-31T12:58:00Z",
+            "end": "2040-02-01T00:00:00Z",
+            "flag": null,
+            "confirmation": null
+          }
+        ],
+        "controls": [
+          {
+            "seed": 931010,
+            "flags": 0,
+            "confirmations": 0
+          },
+          {
+            "seed": 931011,
+            "flags": 2,
+            "confirmations": 1
+          },
+          {
+            "seed": 931012,
+            "flags": 1,
+            "confirmations": 1
+          },
+          {
+            "seed": 931013,
+            "flags": 0,
+            "confirmations": 0
+          },
+          {
+            "seed": 931014,
+            "flags": 0,
+            "confirmations": 0
+          },
+          {
+            "seed": 931015,
+            "flags": 0,
+            "confirmations": 0
+          },
+          {
+            "seed": 931016,
+            "flags": 0,
+            "confirmations": 0
+          },
+          {
+            "seed": 931017,
+            "flags": 0,
+            "confirmations": 0
+          }
+        ]
+      }
+    }
+  }
+}

@@ -9,9 +9,9 @@ description = "IoT water-level monitoring and low-water prediction"
 readme = "README.md"
 requires-python = ">=3.11,<3.14"
 dependencies = [
-    "pandas",
-    "numpy",
-    "pyarrow",
+    "pandas==2.3.3",
+    "numpy==2.4.6",
+    "pyarrow==26.0.1",
     "pyyaml",
     "pydantic>=2",
     "jsonschema>=4.21",
@@ -23,12 +23,12 @@ dependencies = [
 
 [project.optional-dependencies]
 ml = [
-    "scikit-learn",
-    "lightgbm",
+    "scikit-learn==1.9.1",
+    "lightgbm==4.7.0",
 ]
 api = [
-    "scikit-learn",
-    "lightgbm",
+    "scikit-learn==1.9.1",
+    "lightgbm==4.7.0",
     "fastapi",
     "pydantic-settings>=2",
     "python-dotenv>=1",
@@ -36,10 +36,10 @@ api = [
     "mlflow-skinny",
 ]
 jobs = [
-    "scikit-learn",
-    "lightgbm",
+    "scikit-learn==1.9.1",
+    "lightgbm==4.7.0",
     "mlflow",
-    "evidently==0.7.*",
+    "evidently==0.7.23",
     "apscheduler",
     "httpx",
     "matplotlib",
@@ -48,6 +48,7 @@ data = [
     "matplotlib",
 ]
 dev = [
+    "water-level-mlops[api,jobs]",
     "pytest",
     "pytest-cov",
     "ruff",
@@ -61,10 +62,11 @@ where = ["src"]
 include = ["wlm*"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests/unit"]
+testpaths = ["tests/unit", "tests/contract"]
 pythonpath = ["src", "."]
 markers = [
     "integration: requires external services or infrastructure",
+    "stack: requires an isolated running Compose stack",
     "slow: takes longer than a typical unit test",
 ]
 

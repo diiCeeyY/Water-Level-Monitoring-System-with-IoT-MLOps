@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "evaluation_type": "development_only_24h_pump_response_comparison",
+  "status": "frozen_before_evaluation",
+  "created_date": "2026-12-10",
+  "sealed_data_access": false,
+  "mlflow_logging_enabled": false,
+  "model_registry_modified": false,
+  "production_changes": false,
+  "warning_benchmark_changed": false,
+  "hypothesis": "Issue-time pump-response features may improve 24h level prediction when a later refill occurs, without worsening no-refill forecasts or low-level accuracy.",
+  "incumbent": {
+    "model_name": "wlm-forecast-24h",
+    "model_version": "2",
+    "mlflow_run_id": "d3c227ba8314471b84533739891e0a59",
+    "artifact_path": "models/serving_cache/wlm-forecast-24h",
+    "artifact_sha256": "d32e40694fda215bc281765ecbfcd5e68f557924834dd68a07e4dccbb2d5c5a0",
+    "data_sha256_prefix": "931b173244c5db02",
+    "feature_set_sha256_prefix": "f0a2641472d152b6",
+    "feature_count": 51,
+    "model_selection": {
+      "window_start": "2026-09-09T00:00:00Z",
+      "window_end_exclusive": "2026-09-23T00:00:00Z",
+      "selection": "The incumbent's selected LightGBM L1 configuration was selected on this chronological validation window. Freeze it for both arms; do not retune either arm."
+    },
+    "lightgbm_parameters": {
+      "objective": "regression_l1",
+      "boosting_type": "gbdt",
+      "n_estimators": 323,
+      "learning_rate": 0.03,
+      "num_leaves": 15,
+      "min_child_samples": 80,
+      "subsample": 1.0,
+      "subsample_freq": 1,
+      "colsample_bytree": 0.6,
+      "reg_alpha": 0.0,
+      "reg_lambda": 1.0,
+      "n_jobs": 1,
+      "random_state": null
+    }
+  },
+  "training": {
+    "data_path": "data/raw/historical_90d.parquet",
+    "data_sha256": "931b173244c5db02f51dfc0670956d0e07285b0aa7e09f7745001bb7100aa688",
+    "source_split": "params.yaml: 7-day warm-up, 63-day train, 14-day validation",
+    "train_and_validation_issue_start": "2026-07-08T00:00:00Z",
+    "train_and_validation_issue_end_exclusive": "2026-09-23T00:00:00Z",
+    "expected_training_rows": 7362,
+    "target": "Observed water level exactly 24h after issue time",
+    "feature_profile": "Reuse the incumbent bundle's training-only consumption profile in both arms.",
+    "same_rows_and_issue_times_for_both_arms": true
+  },
+  "candidate": {
+    "type": "incumbent_feature_set_plus_two_issue_time_features",
+    "added_features": {
+      "pump_on_duration_h": "Elapsed time since the current contiguous pump-on run began, measured on the 15-minute grid; zero when the pump is off.",
+      "level_change_since_pump_on_pp": "Current level minus the level at the beginning of the current contiguous pump-on run; zero when the pump is off."
+    },
+    "recent_level_trend": "Keep the incumbent's delta and net-rate features unchanged (1h, 3h, 6h, and 24h); do not duplicate them.",
+    "fit_settings": "Exact incumbent LightGBM parameters, estimator count, profile, training rows, and target timestamps; no feature search or calibration."
+  },
+  "evaluation": {
+    "data_generation": {
+      "base_data_path": "data/raw/historical_90d.parquet",
+      "scenario_seed": 20261223,
+      "start_time": "2026-09-29T00:00:00Z",
+      "days": 21,
+      "initial_level": "Last valid level from the historical baseline",
+      "event_catalogue": "disabled",
+      "other_generator_settings": "Unchanged from params.yaml",
+      "purpose": "Fresh independent synthetic development continuation; not a naturalistic field-data claim."
+    },
+    "issue_time_folds": [
+      {
+        "fold": 1,
+        "start": "2026-09-29T00:00:00Z",
+        "end_exclusive": "2026-10-06T00:00:00Z"
+      },
+      {
+        "fold": 2,
+        "start": "2026-10-06T00:00:00Z",
+        "end_exclusive": "2026-10-13T00:00:00Z"
+      },
+      {
+        "fold": 3,
+        "start": "2026-10-13T00:00:00Z",
+        "end_exclusive": "2026-10-19T00:15:00Z"
+      }
+    ],
+    "final_horizon_purge": "Exclude issue rows without an observed target exactly 24h later.",
+    "calibration": "None; no prediction offset or probability calibration is applied.",
+    "refill_proxy": {
+      "definition": "A proxy event is a measured level rise of at least 5 pp over a prior 6h interval containing pump activity. Label an issue time positive only if such an event is observed in (issue_time, issue_time + 24h].",
+      "use": "Post-evaluation breakdown only; never used for training, feature generation, model selection, or calibration."
+    },
+    "baselines": [
+      "persistence",
+      "seasonal_naive_24h"
+    ],
+    "normal_regime": "All generated evaluation rows have no injected event; report each fold separately.",
+    "metrics": [
+      "24h MAE",
+      "signed bias (prediction minus observation)",
+      "best naive MAE",
+      "low-level MAE for issue-time level below 40%",
+      "refill-proxy and no-refill-proxy subgroup counts, MAE, and signed bias"
+    ]
+  },
+  "acceptance_criteria": {
+    "candidate_mae_below_best_naive": "Strictly lower in every evaluation fold.",
+    "normal_regime_bias": "Absolute candidate signed bias <= 3 pp in every evaluation fold.",
+    "low_level_accuracy": "Candidate low-level MAE <= incumbent low-level MAE in every fold with low-level rows.",
+    "improvement_over_incumbent": "Candidate overall MAE < incumbent overall MAE in every fold.",
+    "decision": "Call the feature hypothesis supported only if all four criteria pass in all three folds; otherwise report per-fold failures without tuning on these evaluation windows."
+  },
+  "interpretation_limits": [
+    "The refill proxy is not a ground-truth refill label.",
+    "Adjacent 15-minute forecast origins have overlapping 24-hour targets and are not independent samples.",
+    "This offline forecast comparison does not evaluate six-hour crossing warnings, Telegram delivery, or promotion."
+  ]
+}

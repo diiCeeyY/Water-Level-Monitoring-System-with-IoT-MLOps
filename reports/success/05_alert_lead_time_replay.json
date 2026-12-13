@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "evaluation_split": "test",
+  "test_period_start_utc": "2026-09-23T00:00:00Z",
+  "test_critical_crossings": 0,
+  "test_crossings": [],
+  "target_lead_time_hours": 6.0,
+  "false_alarms_per_week": null,
+  "success_criterion_5_passed": null,
+  "model_versions": {
+    "forecast_6h": "1",
+    "forecast_24h": "1",
+    "anomaly": "1"
+  },
+  "alert_policy": {
+    "pump_no_flow_confirmation_steps": 2,
+    "production_rules_and_transitions_replayed": true
+  },
+  "diagnostic_train_validation_replay": {
+    "crossings": [
+      {
+        "crossing_time": "2026-08-21T17:38:00+00:00",
+        "split": "train",
+        "first_alert_time": "2026-08-21T09:30:00+00:00",
+        "first_alert_type": "AUTONOMY_LOW",
+        "lead_time_hours": 8.13,
+        "meets_target": true
+      },
+      {
+        "crossing_time": "2026-08-24T20:10:00+00:00",
+        "split": "train",
+        "first_alert_time": "2026-08-24T17:00:00+00:00",
+        "first_alert_type": "LEVEL_LOW_PREDICTED",
+        "lead_time_hours": 3.17,
+        "meets_target": false
+      },
+      {
+        "crossing_time": "2026-09-04T19:32:00+00:00",
+        "split": "train",
+        "first_alert_time": "2026-09-04T02:30:00+00:00",
+        "first_alert_type": "LEVEL_LOW_PREDICTED",
+        "lead_time_hours": 17.03,
+        "meets_target": true
+      },
+      {
+        "crossing_time": "2026-09-19T22:07:00+00:00",
+        "split": "validation",
+        "first_alert_time": "2026-09-18T23:00:00+00:00",
+        "first_alert_type": "LEVEL_LOW_PREDICTED",
+        "lead_time_hours": 23.12,
+        "meets_target": true
+      }
+    ],
+    "successful_crossings": 3,
+    "minimum_lead_time_hours": 3.17,
+    "validates_generalization": false
+  },
+  "sealed_data_used": false,
+  "live_database_modified": false,
+  "limitations": [
+    "All four observed critical crossings predate the development-test boundary; none are held-out events.",
+    "The 3/4 train-validation result is diagnostic only and cannot establish criterion 5.",
+    "The legacy reports/early_warning.json profile-only result is not held-out champion-model evidence."
+  ]
+}

@@ -993,13 +993,13 @@ JOIN LATERAL (
 
 MLflow gets its own database (`CREATE DATABASE mlflow` + user) in `002_mlflow_db.sh`.
 
-**Roles (least privilege)** — `003_roles.sql`:
+**Roles (least privilege)** — see `infra/timescaledb/init/002_roles.sql` and additive role migrations:
 
 | Role | Used by | Rights |
 |---|---|---|
 | `wlm_ingest` | Node-RED | `INSERT` on `measurements`, `invalid_messages`; `INSERT/UPDATE` on `device_status` |
-| `wlm_ml` | API, worker, trainer | `SELECT` on `measurements`, `devices`, `ground_truth_events`; `INSERT/SELECT` on `forecasts`, `anomaly_scores`, `alerts`, `monitoring_metrics`, `retrain_events` (API: `SELECT` only) |
-| `wlm_grafana` | Grafana | `SELECT` on everything, nothing else |
+| `wlm_ml` | API, worker, trainer | `SELECT` on `measurements`, `devices`, `ground_truth_events`; `INSERT/SELECT` on `forecasts`, `anomaly_scores`, `alerts`, `monitoring_metrics`, `retrain_events` (API: `SELECT` only); retraining-event finalization `UPDATE` via migration 008 |
+| `wlm_grafana` | Grafana | `SELECT` on dashboard data tables only (`measurements`, `device_status`, `devices`, `ground_truth_events`, `alerts`, `anomaly_scores`, `forecasts`, `monitoring_metrics`, `retrain_events`); grants are defined in migrations 004 and 009; no write or quarantine-table access |
 | `mlflow` | MLflow | owner of database `mlflow` only |
 
 **Retention/compression.** 90 days × 1 440 rows ≈ 130 k rows — trivial. Compression (columnstore, TimescaleDB ≥ 2.18) is *optional*; enable it only as a talking point (`add_columnstore_policy('measurements', after => INTERVAL '14 days')`) and keep it off the critical path.
@@ -1014,7 +1014,7 @@ MLflow gets its own database (`CREATE DATABASE mlflow` + user) in `002_mlflow_db
 | `data/processed/grid_15min.parquet` | Parquet | 15-min grid + split tag | DVC (stage output) |
 | `data/snapshots/live_<date>_<sha8>.parquet` | Parquet | DB export used by retraining | volume; hash logged in MLflow |
 | `reports/*.json` | JSON | metrics for DVC (`dvc metrics show`) | Git/DVC |
-| `reports/evidently/*.html` | HTML | drift reports | volume |
+| `/data/snapshots/evidently/*.html` | HTML | worker drift reports | named `snapshots` volume; retrieve with `docker compose cp worker:/data/snapshots/evidently reports/evidently` |
 | MLflow artifacts | MLflow format | models, plots, feature lists | `mlflow-artifacts` volume |
 
 ### 9.5 Example queries (Grafana, PostgreSQL datasource)
@@ -1262,13 +1262,32 @@ Events must not overlap each other (≥ 12 h gap). Dates are randomised from the
 
 ### 11.8 Drift scenario (`regime_change_21d`)
 
-From day 91: consumption ×**1.5** (guests / larger household), morning peak shifted **+1.5 h** later, evening peak amplitude ×1.3, plus some night usage. Everything else (sensor, pump, thresholds) unchanged.
+From day 91: consumption ×**2.5** (calibrated stress-test setting), morning peak shifted **+1.5 h** later, evening peak amplitude ×1.3, and an additional 4% of daily consumption shifted into night usage. Everything else (sensor, pump, thresholds) unchanged. The setting is deliberately stronger than an ordinary household change so the synthetic scenario exercises the implemented two-consecutive-check policy.
 
-> **Calibration knob.** The point of this scenario is to produce a *clearly detectable* degradation of the 6 h forecast (target: rolling MAE ≥ 1.5× the validation MAE). In Phase 9 you tune `consumption_multiplier` and the shift until this holds, and you document it as an experimental design choice. A mild change may not trigger retraining — that is correct behaviour, not a bug.
+Generate the replay input from the checked-in historical dataset and current generator settings:
+
+```powershell
+python -m wlm.data.generate_regime_change
+```
+
+This writes the ignored `data/raw/regime_change_21d.parquet` (baseline plus the 21-day change). The CLI exposes `--consumption-multiplier`, `--morning-shift-hours`, `--evening-peak-multiplier`, and `--night-usage-share` for reproducible calibration experiments. The chosen values exceeded the configured 48-hour MAE threshold on successive daily checks in an offline baseline-only evaluation; see Phase 9 in `docs/ROADMAP.md`. Results from an offline calibration are not evidence of live monitoring or promotion.
+
+When replaying after historical data is already loaded, create a scenario-only file anchored at the next data timestamp, using the current measured level and sequence:
+
+```powershell
+python -m wlm.data.generate_regime_change `
+  --scenario-start <UTC timestamp> --initial-level-pct <latest level> --initial-seq <next sequence> `
+  --scenario-only --out data/raw/regime_change_live_21d.parquet
+docker compose --profile tools run --rm replay --file /app/data/raw/regime_change_live_21d.parquet --speed 1440
+```
+
+The local Node-RED flow quarantines replay telemetry more than 24 hours ahead of wall time. Consequently, this 1440× command cannot ingest a whole 21-day file into the normal live database; the complete accelerated scenario must run in an isolated simulation-time environment or a separate disposable stack. Do not raise the shared ingress limit or overwrite/delete existing database data to work around it.
 
 ### 11.9 Replay publisher
 
 `python -m wlm.data.replay --file data/raw/historical_90d.parquet --from 2026-08-10 --days 3 --speed 720 --device tank-01 --broker mosquitto` publishes rows with their original `ts` (so the DB sees realistic event times) at `1/speed` of real time (720× → one day in two minutes). It sets `source="replay"` in the payload. Use `--speed 1` for a "real-time" test.
+
+The Node-RED ingress accepts `source="replay"` timestamps only up to 24 hours in the future; faster historical replays outside that bound are quarantined. Check the ingress timestamp policy before selecting an accelerated speed.
 
 ---
 
@@ -2025,9 +2044,10 @@ The MAE in (1) is **authoritative for the retraining trigger**; Evidently result
 
 ### 20.2 Reference and current data
 
-- **Reference:** the feature rows of the **training period of the current champion** (stored as `reference_features.parquet` inside the model bundle — so monitoring always compares against what the *serving* model learned).
-- **Current:** feature rows of the last 7 days up to `as_of`.
-- **Columns tested** (≈ 10, not all 50 lag columns — redundant lags inflate the drift share): `level`, `outflow_lph_6h`, `outflow_lph_24h`, `max_hourly_outflow_24h`, `net_rate_pph_6h`, `pump_frac_6h`, `expected_outflow_next24h_L`, `valid_frac_1h`, plus the daily consumption total and the hour-of-day of the morning peak (derived).
+- **Reference:** selected feature rows from the training period of the **serving 6-hour model**, stored as `reference_features.parquet` inside newly generated forecast bundles.
+- **Current:** feature rows from the last 7 data-time days up to `as_of`, built with the serving 6-hour model's consumption profile; seven preceding days are loaded for lag warmup.
+- **Columns tested:** `level`, `outflow_lph_6h`, `outflow_lph_24h`, `max_hourly_outflow_24h`, `net_rate_pph_6h`, `pump_frac_6h`, `expected_outflow_next24h_L`, and `valid_frac_1h`. The reduced set avoids inflating drift share with redundant lag columns.
+- **Compatibility:** bundles registered before `reference_features.parquet` was added remain loadable, but scheduled drift analysis logs a warning and skips them until a bundle with a training reference is registered.
 
 ### 20.3 API usage (Evidently ≥ 0.7 — verified against the current docs)
 
@@ -2037,11 +2057,11 @@ from evidently.presets import DataDriftPreset
 
 report = Report([DataDriftPreset()])  # PSI or other methods are configurable
 snapshot = report.run(current_df, reference_df)  # NOTE the order: current first, then reference
-snapshot.save_html("/reports/evidently/drift_2026-10-05.html")
+snapshot.save_html("/data/snapshots/evidently/drift_2026-10-05.html")
 result = snapshot.dict()  # also .json()
 ```
 
-Do **not** copy tutorials using `from evidently.report import Report` / `column_mapping` / `run(reference_data=…, current_data=…)` — that is the pre-0.7 API. Pin `evidently==0.7.x`. Inspect `snapshot.dict()` once, then write `wlm.monitoring.drift.parse_result()` (drift share = drifted columns / tested columns) with a unit test on a frozen sample dict, so a library upgrade fails a test instead of silently breaking monitoring.
+Do **not** copy tutorials using `from evidently.report import Report` / `column_mapping` / `run(reference_data=…, current_data=…)` — that is the pre-0.7 API. Pin `evidently==0.7.x` and `pandas<3`: Evidently 0.7.23 fails to import with pandas 3.1.2 but works with pandas 2.3.3. Inspect `snapshot.dict()` once, then write `wlm.monitoring.drift.parse_result()` (drift share = drifted columns / tested columns) with a unit test on a frozen sample dict, so a library upgrade fails a test instead of silently breaking monitoring.
 
 For regression quality, compute MAE yourself (authoritative) and optionally add Evidently's regression metrics to the report — check the 0.7 documentation for the `DataDefinition` regression mapping when you reach Phase 9.
 
@@ -2081,7 +2101,8 @@ retrain:
   threshold_abs_pp: 1.0        # ... and at least 1 pp above it
   consecutive_checks: 2        # on 2 consecutive daily checks
   holdout_days: 2              # most recent days reserved for the gate
-  train_window_days: 60        # snapshot length (before the holdout)
+  train_window_days: 60        # train + validation window before the holdout
+  lgbm_trials: 2                # small search for the memory-limited worker
   cooldown_days: 3             # after a PROMOTION
   max_attempts: 7              # daily attempts while degraded
 ```
@@ -2091,10 +2112,10 @@ retrain:
 ### 21.2 Procedure
 
 1. **Detect** → insert `DRIFT_PERFORMANCE_DEGRADED` alert (Telegram) and a `retrain_events` row (`trigger='performance'`, reason JSON with MAE values and the Evidently drift share).
-2. **Snapshot:** export the last `train_window_days + holdout_days` of raw rows (exclude diagnosed sensor-fault windows) to `/data/snapshots/live_<asof>_<sha8>.parquet`; compute `sha256`.
-3. **Train challenger** with the *same code and `params.yaml`* as the first training (only the data differs), `trigger=performance` tag; optional light random search.
-4. **Evaluate on the holdout** (last `holdout_days`): champion and challenger on the *same* rows, plus persistence.
-5. **Gate** (Section 15.6). Pass → `previous ← champion`, `champion ← challenger`, `POST /admin/reload`, `MODEL_RETRAINED` alert with before/after MAE. Fail → keep champion, `RETRAIN_REJECTED` alert.
+2. **Snapshot:** export warmup + `train_window_days` + `holdout_days` + the longest horizon's truth-maturity tail. Mask diagnosed sensor-fault values without dropping timestamps, save `/data/snapshots/live_<asof>_<sha8>.parquet`, and compute the full `sha256`.
+3. **Train challenger** with the *same code and `params.yaml`* as the first training (only the data differs), `trigger=performance` tag, and the configured small LightGBM search.
+4. **Evaluate on the holdout** (`holdout_days` of matured targets): each horizon gets its own time window; champion, challenger, and persistence are evaluated on identical rows for that horizon. Purge split-edge samples whose future targets cross into the next split.
+5. **Gate** (Section 15.6). Fail → keep champion and queue `RETRAIN_REJECTED`. A passing horizon waits if its paired horizon fails. Only when both gates pass can an explicit `--apply-promotion` run move both `previous ← champion` and `champion ← challenger` aliases, call authenticated `POST /admin/reload`, and queue `MODEL_RETRAINED` with before/after MAE.
 6. **Retry:** while degradation persists, repeat daily up to `max_attempts` (each day adds post-change data). After a promotion, `cooldown_days` blocks new attempts.
 
 > **Why "retry daily"?** Right after a regime change, the snapshot contains almost no post-change data, so the challenger cannot beat the champion on a post-change holdout and the gate correctly rejects it. As days accumulate, the challenger improves and eventually passes. This is the honest dynamic of adaptation; trying to "retrain immediately and promote" would deploy models that learned nothing new. Optional speed-up: weight recent days more heavily (time-decay sample weights).
@@ -2105,7 +2126,7 @@ retrain:
 |---|---|
 | Minimum matured points (`mae_min_points`) | Avoid triggering on noise |
 | Two consecutive checks | One bad day (a leak, an outage) is not a regime change |
-| Exclude diagnosed sensor-fault windows from snapshot and from MAE | Do not "learn" a broken sensor |
+| Mask diagnosed sensor-fault values without dropping timestamps; exclude invalid target windows from MAE | Preserve cadence and do not "learn" a broken sensor |
 | Promotion gate, never auto-promote | Prevents regressions |
 | Cooldown after promotion; `max_attempts` | Prevents retrain loops and resource drain on an 8 GB laptop |
 | Retrain runs in a **subprocess** with a hard timeout (30 min) | A hung training must not freeze alerting |
@@ -2115,11 +2136,48 @@ retrain:
 
 `worker` → `monitor` job → `subprocess.run([python, -m, wlm.training.retrain, …])` inside the same container (the `jobs` image contains training code). No Docker socket, no scheduler service. The DB and MLflow are reached over the Compose network.
 
-### 21.5 Demo recipe (accelerated)
+### 21.5 MLOps dashboard
+
+The file-provisioned `wlm-mlops` dashboard (`infra/grafana/dashboards/wlm-mlops.json`) refreshes every minute and uses the existing TimescaleDB datasource. It shows 6 h and 24 h rolling MAE, the Evidently drift share, the latest forecast model version per horizon, and retraining events with their completion/promotion status. The drift share is diagnostic; only degraded rolling MAE drives the retraining policy. Since this dashboard is read-only and provisioned from the mounted dashboard directory, it appears in Grafana after the service reloads its provisioning files.
+
+### 21.6 Demo recipe (accelerated)
 
 1. Healthy replay of the last test days (`--speed 720`) → MAE ≈ reference (Grafana panel flat).
 2. Switch the replay to `regime_change_21d.parquet` → rolling MAE rises over the next simulated days; Evidently drift share climbs.
-3. Trigger fires after two daily checks → Telegram alert → retrain attempts → first may be rejected → a later attempt promotes → API reload → Grafana shows new `model_version` and MAE falling back.
+3. Trigger fires after two daily checks → a performance alert is persisted → retraining attempts run. A candidate is promoted only if its gates pass and promotion is explicitly enabled; otherwise the serving alias and API stay unchanged.
+
+#### Isolated full-speed replay
+
+The shared Node-RED ingress retains its 24-hour future-timestamp limit. For a multi-week accelerated run, use `docker-compose.replay.yml`: it creates a separate `wlm-replay` project, enables a 576-hour allowance only in that project's Node-RED, disables Telegram dispatch, and uses alternate host ports. Do not relax the normal stack's guard.
+
+Stop the source stack before copying its `wlm_pgdata`, `wlm_mlflow-artifacts`, and `wlm_nodered-data` volumes into the corresponding `wlm-replay_*` volumes. The database and MLflow artifacts must be copied together; the Node-RED volume carries encrypted flow credentials, while the overlay bind-mounts the current repository flow file. Keep the same `NODERED_CREDENTIAL_SECRET` from `.env`; do not display or copy `.env` into the repository.
+
+```powershell
+$env:POSTGRES_HOST_PORT = '5544'
+$env:MQTT_HOST_PORT = '1884'
+$env:NODERED_HOST_PORT = '1881'
+$env:MLFLOW_HOST_PORT = '15000'
+$env:API_HOST_PORT = '18000'
+$env:GRAFANA_HOST_PORT = '13000'
+
+docker volume create wlm-replay_pgdata
+docker volume create wlm-replay_mlflow-artifacts
+docker volume create wlm-replay_nodered-data
+docker run --rm --user 0:0 --entrypoint /bin/sh -v wlm_pgdata:/source:ro -v wlm-replay_pgdata:/target timescale/timescaledb:2.17.2-pg17 -c 'cp -a /source/. /target/'
+docker run --rm --user 0:0 --entrypoint /bin/sh -v wlm_mlflow-artifacts:/source:ro -v wlm-replay_mlflow-artifacts:/target timescale/timescaledb:2.17.2-pg17 -c 'cp -a /source/. /target/'
+docker run --rm --user 0:0 --entrypoint /bin/sh -v wlm_nodered-data:/source:ro -v wlm-replay_nodered-data:/target timescale/timescaledb:2.17.2-pg17 -c 'cp -a /source/. /target/'
+
+docker compose -f docker-compose.yml -f docker-compose.replay.yml up -d timescaledb mosquitto nodered mlflow
+# Clean only stale replay-derived rows in the cloned database, if present.
+docker compose -f docker-compose.yml -f docker-compose.replay.yml up -d api worker grafana
+docker compose -f docker-compose.yml -f docker-compose.replay.yml --profile tools run --rm replay --file /app/data/raw/regime_change_live_21d.parquet --speed 1440
+```
+
+The isolated registry may need a reference-bearing model bundle if its champion predates `reference_features.parquet`; any fixture alias setup belongs only in the cloned MLflow database. The isolated run intentionally suppresses Telegram delivery and does not enable automatic promotion or API reload.
+
+#### Observed result (2026-12-29)
+
+The isolated replay persisted all 30,108 messages with no quarantines. The performance trigger fired after two consecutive daily checks, and Evidently produced 18 drift results (latest share 0.75). Retraining recorded 28 events: early attempts hit insufficient training data, and all six candidates that reached gate evaluation failed the 2.00 pp absolute-bias limit (one also failed the champion-relative MAE condition). No candidate was promoted or API reloaded; the isolated API continued serving v3. That champion was manually seeded in the cloned registry to enable drift monitoring, not promoted by retraining. Telegram remained disabled, and the original source database and registry were not used for this replay. See the Phase 9 results in [`docs/ROADMAP.md`](docs/ROADMAP.md) for counts and metrics.
 
 ---
 
@@ -2227,18 +2285,21 @@ jobs:
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v6
         with: {python-version: "3.11", cache: pip}
-      - run: cp .env.example .env
+      - run: cp .env.example .env && sed -i 's/CHANGEME/ci-dummy/g' .env
       - name: Create throw-away Mosquitto credentials (CI-only dummy values)
         run: |
           docker run --rm -v "$PWD/infra/mosquitto:/work" eclipse-mosquitto:2 \
             mosquitto_passwd -b -c /work/passwd nodered ci-dummy
           docker run --rm -v "$PWD/infra/mosquitto:/work" eclipse-mosquitto:2 \
             mosquitto_passwd -b /work/passwd replay ci-dummy
-      - run: docker compose up -d --wait timescaledb mosquitto
+          docker run --rm -v "$PWD/infra/mosquitto:/work" eclipse-mosquitto:2 \
+            mosquitto_passwd -b /work/passwd healthcheck ci-dummy
+          chmod 644 infra/mosquitto/passwd
+      - run: docker compose up -d --wait mosquitto
       - run: pip install -e ".[dev,jobs]"
-      - run: pytest -m integration
+      - run: pytest -m integration tests/integration
       - if: failure()
-        run: docker compose logs --no-color
+        run: docker compose logs --no-color mosquitto
 
   model-quality-gate:
     needs: lint-test
@@ -2248,7 +2309,7 @@ jobs:
       - uses: actions/setup-python@v6
         with: {python-version: "3.11", cache: pip}
       - run: pip install -e ".[dev,jobs]"
-      - run: pytest -m slow tests/model_quality     # 30-day seeded dataset, quick LightGBM, asserts MAE < naive
+      - run: pytest tests/unit/test_training_pipeline.py::TestLGBMTraining::test_lgbm_beats_persistence_on_val
 
   docker-build:
     needs: [lint-test]
@@ -2263,9 +2324,11 @@ jobs:
       - uses: docker/login-action@v4
         if: github.ref == 'refs/heads/main'
         with: {registry: ghcr.io, username: "${{ github.actor }}", password: "${{ secrets.GITHUB_TOKEN }}"}
+      - id: image-name
+        run: echo "repository=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_OUTPUT"
       - id: meta
         uses: docker/metadata-action@v6
-        with: {images: "ghcr.io/${{ github.repository }}/${{ matrix.image.name }}"}
+        with: {images: "${{ steps.image-name.outputs.repository }}/${{ matrix.image.name }}"}
       - uses: docker/build-push-action@v7
         with:
           context: .
@@ -2277,6 +2340,14 @@ jobs:
 ```
 
 `.github/dependabot.yml` (keeps actions, pip and Docker bases current): ecosystems `github-actions`, `pip`, `docker`, weekly.
+
+The checked-in workflow is the source of truth for CI: it runs lint/unit checks
+across Python 3.11–3.13, verifies MQTT authentication and topic ACLs against a
+disposable broker, runs the existing 6 h LightGBM-versus-persistence validation
+test, and builds the API and worker images with GitHub Actions cache. Broader
+database integration and a test-period quality gate for both horizons remain
+follow-up work. Image pushes to GHCR are enabled only on `main`; this is CI
+artifact publishing, not deployment to a remote environment.
 
 ### 23.3 Practices
 

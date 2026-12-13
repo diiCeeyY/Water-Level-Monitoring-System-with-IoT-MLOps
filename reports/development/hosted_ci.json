@@ -1,0 +1,38 @@
+{
+  "fix/validation-leakage": {
+    "commit": "d92c8cf69e1dd20e747bdd2372afeb0cb99b8e09",
+    "status": "completed",
+    "conclusion": "success",
+    "url": "https://github.com/diiCeeyY/Water-Level-Monitoring-System-with-IoT-MLOps/actions/runs/49067148366",
+    "jobs": {
+      "lint-test (3.13)": "success",
+      "lint-test (3.12)": "success",
+      "lint-test (3.11)": "success",
+      "integration": "success",
+      "model-quality-gate": "success",
+      "docker-build (api, docker/api.Dockerfile)": "success",
+      "docker-build (jobs, docker/jobs.Dockerfile)": "success"
+    }
+  },
+  "main": {
+    "commit": "d6c79fc293bba75275d7ff9d463fc21ecca63483",
+    "status": "completed",
+    "conclusion": "failure",
+    "url": "https://github.com/diiCeeyY/Water-Level-Monitoring-System-with-IoT-MLOps/actions/runs/47875127017",
+    "jobs": {
+      "lint-test (3.12)": "failure",
+      "lint-test (3.11)": "failure",
+      "lint-test (3.13)": "failure"
+    }
+  },
+  "ghcr_readonly": {
+    "api": {
+      "repository": "diiceeyy/water-level-monitoring-system-with-iot-mlops/api",
+      "token_http_status": 403
+    },
+    "jobs": {
+      "repository": "diiceeyy/water-level-monitoring-system-with-iot-mlops/jobs",
+      "token_http_status": 403
+    }
+  }
+}

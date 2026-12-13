@@ -60,7 +60,10 @@ class Measurement(BaseModel):
 
 @lru_cache(maxsize=1)
 def _json_schema_validator() -> Draft202012Validator:
-    with DEFAULT_SCHEMA_PATH.open(encoding="utf-8") as file:
+    schema_path = DEFAULT_SCHEMA_PATH
+    if not schema_path.is_file():
+        schema_path = Path.cwd() / "schemas" / "measurement.v1.schema.json"
+    with schema_path.open(encoding="utf-8") as file:
         schema = json.load(file)
     Draft202012Validator.check_schema(schema)
     return Draft202012Validator(schema, format_checker=FormatChecker())

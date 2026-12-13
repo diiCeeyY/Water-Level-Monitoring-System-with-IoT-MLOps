@@ -1,0 +1,25 @@
+{
+  "scope": "Wokwi browser and isolated public MQTT bridge, Node-RED and TimescaleDB",
+  "device_id": "tank-01",
+  "window": {
+    "start": "2026-12-13T13:16:23.298223+00:00",
+    "end": "2026-12-13T13:46:23.298223+00:00",
+    "duration_seconds": 1800
+  },
+  "expected_messages": 360,
+  "received_unique_sequence_numbers": 358,
+  "sequence": {
+    "continuous": true,
+    "first_seq": 1,
+    "last_seq": 358
+  },
+  "latency_seconds": {
+    "median": 0.4405555,
+    "min": 0.128143,
+    "max": 3.928458
+  },
+  "passed": true,
+  "pull_verified_from_sql": true,
+  "ntp_sync_interval_ms": 60000,
+  "firmware_sha256": "baa908f9645b4e572da91cd0fde33621ef2c553890977f2e41b91dbb20c44fc6"
+}

@@ -1,0 +1,30 @@
+{
+  "scope": "Production-rule replay on generated stress data. Uses local registry champion forecast bundles.",
+  "versions": {
+    "6h": "1",
+    "24h": "2"
+  },
+  "stress": {
+    "20261222": {
+      "status": "PASS",
+      "critical_crossings": 35,
+      "timely_crossings": 35,
+      "minimum_lead_hours": 8.67,
+      "false_alarms_per_week": 0.2121
+    },
+    "20261258": {
+      "status": "PASS",
+      "critical_crossings": 36,
+      "timely_crossings": 36,
+      "minimum_lead_hours": 7.2,
+      "false_alarms_per_week": 0.0
+    },
+    "20261259": {
+      "status": "PASS",
+      "critical_crossings": 37,
+      "timely_crossings": 37,
+      "minimum_lead_hours": 7.72,
+      "false_alarms_per_week": 0.4242
+    }
+  }
+}

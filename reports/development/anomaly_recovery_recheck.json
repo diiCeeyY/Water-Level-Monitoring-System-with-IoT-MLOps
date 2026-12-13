@@ -1,0 +1,61 @@
+{
+  "generated_at": "2026-12-12",
+  "purpose": "Development-only recheck of anomaly false-alarm episode counting, blocked-sensor recovery diagnosis, and pump-refill diagnosis.",
+  "sealed_holdout_used": false,
+  "acceptance_targets": {
+    "false_alarms_per_week_max": 1.0,
+    "event_recall_min": 1.0
+  },
+  "fresh_generated_seed_results": [
+    {
+      "seed": 20261255,
+      "measurements_sha256": "371db52b9a979bea5ec2c8e6742e492b3f887e0d03a9467d15e9900bbb06584e",
+      "events_sha256": "97a81e869fa6057071fcf7d4664d106388d02859711959391c21fe954da978b1",
+      "test_detected_events": 12,
+      "test_total_events": 12,
+      "test_event_recall": 1.0,
+      "test_false_alarm_episodes": 0,
+      "test_false_alarms_per_week": 0.0,
+      "test_diagnosis_accuracy": 0.9167,
+      "supply_outage_mean_detection_delay_minutes": 1055.0,
+      "sensor_blocked_mean_detection_delay_minutes": 15.0
+    },
+    {
+      "seed": 20261256,
+      "measurements_sha256": "1d1a21f3979c24b051486fa53908e3c4568c712db238cafeff886aa759f854d5",
+      "events_sha256": "b28352bdf6e24f8d96b7697e7aff30cadec060dc9aa58f468c67bf5dd2f8ca1d",
+      "test_detected_events": 11,
+      "test_total_events": 11,
+      "test_event_recall": 1.0,
+      "test_false_alarm_episodes": 3,
+      "test_false_alarms_per_week": 1.401,
+      "test_diagnosis_accuracy": 1.0,
+      "supply_outage_mean_detection_delay_minutes": 114.0,
+      "sensor_blocked_mean_detection_delay_minutes": 25.0
+    },
+    {
+      "seed": 20261257,
+      "measurements_sha256": "6b77d7109f37e83e6b664e6a6f0b3a7856138427883b6e890adee2e9f7097ab7",
+      "events_sha256": "89afc035ca8afda17a3860531c9b323a4e1307a5362605126b0415a70b186290",
+      "test_detected_events": 11,
+      "test_total_events": 12,
+      "test_event_recall": 0.9167,
+      "test_false_alarm_episodes": 2,
+      "test_false_alarms_per_week": 0.934,
+      "test_diagnosis_accuracy": 1.0,
+      "supply_outage_event_recall": 0.5,
+      "supply_outage_mean_detection_delay_minutes": 1614.0,
+      "sensor_blocked_mean_detection_delay_minutes": 27.0
+    }
+  ],
+  "result": "Not consistently passing. Seed 20261256 exceeds the false-alarm target; seed 20261257 misses one test event, including one supply outage. A low false-alarm rate alone is not sufficient to pass.",
+  "regression_validation": {
+    "python_3_11_unit_and_contract_tests": "271 passed",
+    "python_3_12_unit_and_contract_tests": "271 passed",
+    "python_3_13_unit_and_contract_tests": "271 passed",
+    "focused_anomaly_tests": "19 passed",
+    "ruff_check": "passed",
+    "ruff_format_check": "passed",
+    "stack_ingestion_test": "1 passed"
+  }
+}

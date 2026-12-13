@@ -1,0 +1,114 @@
+{
+  "seed": 20270221,
+  "events": [
+    {
+      "start": "2026-09-17T16:40:00+00:00",
+      "record_at_injection": true,
+      "readings": [
+        {
+          "ts": "2026-09-17T16:38:00Z",
+          "distance_cm": 67.2,
+          "sensor_ok": true
+        },
+        {
+          "ts": "2026-09-17T16:39:00Z",
+          "distance_cm": 67.5,
+          "sensor_ok": true
+        },
+        {
+          "ts": "2026-09-17T16:40:00Z",
+          "distance_cm": 208.0,
+          "sensor_ok": true
+        },
+        {
+          "ts": "2026-09-17T16:41:00Z",
+          "distance_cm": 62.3,
+          "sensor_ok": true
+        },
+        {
+          "ts": "2026-09-17T16:42:00Z",
+          "distance_cm": 57.5,
+          "sensor_ok": true
+        }
+      ]
+    },
+    {
+      "start": "2026-09-20T16:23:00+00:00",
+      "record_at_injection": false,
+      "readings": [
+        {
+          "ts": "2026-09-20T16:21:00Z",
+          "distance_cm": 48.0,
+          "sensor_ok": true
+        },
+        {
+          "ts": "2026-09-20T16:22:00Z",
+          "distance_cm": 48.3,
+          "sensor_ok": true
+        },
+        {
+          "ts": "2026-09-20T16:24:00Z",
+          "distance_cm": 48.5,
+          "sensor_ok": true
+        },
+        {
+          "ts": "2026-09-20T16:25:00Z",
+          "distance_cm": 48.1,
+          "sensor_ok": true
+        }
+      ]
+    },
+    {
+      "start": "2026-09-21T08:31:00+00:00",
+      "record_at_injection": true,
+      "readings": [
+        {
+          "ts": "2026-09-21T08:29:00Z",
+          "distance_cm": 94.7,
+          "sensor_ok": true
+        },
+        {
+          "ts": "2026-09-21T08:30:00Z",
+          "distance_cm": 94.8,
+          "sensor_ok": true
+        },
+        {
+          "ts": "2026-09-21T08:31:00Z",
+          "distance_cm": 265.3,
+          "sensor_ok": true
+        },
+        {
+          "ts": "2026-09-21T08:32:00Z",
+          "distance_cm": 89.0,
+          "sensor_ok": true
+        },
+        {
+          "ts": "2026-09-21T08:33:00Z",
+          "distance_cm": 84.1,
+          "sensor_ok": true
+        }
+      ]
+    },
+    {
+      "start": "2026-09-28T23:59:00+00:00",
+      "record_at_injection": true,
+      "readings": [
+        {
+          "ts": "2026-09-28T23:57:00Z",
+          "distance_cm": 62.1,
+          "sensor_ok": true
+        },
+        {
+          "ts": "2026-09-28T23:58:00Z",
+          "distance_cm": 62.4,
+          "sensor_ok": true
+        },
+        {
+          "ts": "2026-09-28T23:59:00Z",
+          "distance_cm": 115.3,
+          "sensor_ok": true
+        }
+      ]
+    }
+  ]
+}

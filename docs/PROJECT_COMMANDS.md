@@ -1,12 +1,17 @@
-# Project command reference (Phases 0–7)
+# Project command reference (Phases 0–10)
 
 Windows PowerShell command sheet for the implemented project so far. Run commands
 from the repository root unless stated otherwise. Values in angle brackets are
 placeholders: replace them with your own non-secret values.
 
-This file documents the current commands and services. Phase 7 adds the
-containerized API and worker integration; Phases 8–10 remain planned. Never
-paste `.env` contents into Git, chat, screenshots, or the public Wokwi project.
+This file documents the current commands and services. Phase 7's local Compose
+stack and first-run bootstrap are implemented; the fresh Git-clone startup
+test passed, and the separate three-day test-period replay passed with 4,308
+measurements and 288 paired forecasts per horizon. Phase 8 alerting and
+Phase 9 monitoring/retraining are implemented, but some end-to-end alert,
+promotion, and reload evidence is still incomplete. Phase 10 validation is in
+progress; hosted CI and demo sign-off remain. Never paste
+`.env` contents into Git, chat, screenshots, or the public Wokwi project.
 
 ## 1. Python environment and tests
 
@@ -69,6 +74,24 @@ not resolve from the host.
 
 ## 3. Environment and Docker Compose
 
+From Bash on Linux, initialize credentials before starting Compose:
+
+```bash
+python scripts/setup_local.py --env-only
+python scripts/setup_local.py
+docker compose config --quiet
+docker compose up -d --build --wait
+docker compose ps
+```
+
+The setup command preserves existing credentials. On the project machine
+with the dedicated rootless Docker daemon, run `./scripts/rootless-compose ps`
+to start the daemon and inspect the stack. Point the setup command at that
+daemon with `DOCKER_HOST="unix://$XDG_RUNTIME_DIR/wlm-docker/docker.sock"`
+and use `./scripts/rootless-compose` for the Compose commands above.
+`TELEGRAM_ENABLED=false ./scripts/rootless-compose up -d --wait` keeps
+notification dispatch disabled for a local demo.
+
 Create `.env` from the example only if it does not exist. Edit local passwords
 and settings in `.env`; do not put their values in this file:
 
@@ -93,6 +116,15 @@ docker compose ps
 docker compose logs --tail 50 timescaledb mosquitto nodered grafana mlflow
 docker stats --no-stream
 ```
+
+On a brand-new deployment, Compose runs a one-shot bootstrap before starting
+the API. It seeds synthetic telemetry and trains, registers, and gates the
+initial forecast and anomaly champions. Existing deployments with telemetry
+and all three champions are left unchanged. If a previous bootstrap was
+interrupted, it resumes; an unmarked partial database or registry fails
+explicitly rather than mixing seed data with existing state. The anomaly
+bootstrap uses the untouched test partition for its one-time release gate,
+because its threshold is calibrated on validation data.
 
 Start only the database and MLflow for local model training:
 
@@ -275,6 +307,34 @@ training uses `--no-mlflow`; those stages save model bundles and metric reports
 without changing the MLflow registry. Manual registration remains a separate
 explicit operation.
 
+Run the development-only regime-change retraining check without starting
+MLflow, writing to a database, or promoting/reloading a model:
+
+```powershell
+.\.venv\Scripts\python.exe scripts\evaluate_retraining_regime_change.py
+```
+
+It reads the repository-local serving-cache bundles and historical dataset,
+then writes `reports/success/26_development_retraining_regime_change_20261211.json`.
+The cached v1 models are not assumed to be the MLflow v3 champion from the
+earlier isolated replay.
+
+Run the worker-trigger integration check against a dedicated disposable
+TimescaleDB and MLflow registry:
+
+```powershell
+docker compose --env-file scripts\retraining-test-empty.env -p wlm-retrain-integration-20261211 -f docker-compose.retraining-test.yml up -d --build timescaledb mlflow worker
+docker compose --env-file scripts\retraining-test-empty.env -p wlm-retrain-integration-20261211 -f docker-compose.retraining-test.yml run --rm fixture
+docker compose --env-file scripts\retraining-test-empty.env -p wlm-retrain-integration-20261211 -f docker-compose.retraining-test.yml down --volumes --remove-orphans
+```
+
+The empty explicit env file prevents Compose from using the workspace `.env`.
+The isolated worker runs the actual monitoring loop and retraining subprocess;
+the fixture releases measurements by data-time and seeds forecasts from local
+incumbent bundles. No host ports are published, the network has no egress, and
+the test never requests model promotion or Telegram delivery. The report is
+written to `reports/success/27_worker_retraining_integration_20261211.json`.
+
 ## 8. TimescaleDB migrations and database state
 
 For an already-initialized database, the Phase 2 guide documents applying
@@ -289,6 +349,14 @@ For the ground-truth event table and Grafana read-only role, use
 `003_ground_truth_events.sql` and `004_grafana_role.sql` as documented in the
 roadmap. For the MLflow role/database, see the Phase 6 command above. Init
 scripts are not automatically reapplied to an existing Postgres volume.
+
+The Phase 9 forecast-error view, retraining-event update grant, and Grafana
+read access to the forecast/monitoring panels are additive migrations. Apply
+them to an existing database without deleting its volume:
+
+```powershell
+docker compose --profile migrate run --rm db-migrate
+```
 
 ## 9. FastAPI serving (after model registration)
 
@@ -350,7 +418,45 @@ To check persistence, `docker compose down` followed by `docker compose up -d`
 preserves named volumes. Do not add `-v` unless you intend to delete database,
 Grafana, broker, MLflow artifact, and model-cache data.
 
-## 11. Helpful links in the repository
+## 11. Phase 8 alerts and Telegram
+
+The worker writes alerts to TimescaleDB. Telegram is disabled by default. To
+enable it, set `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, and
+`TELEGRAM_ENABLED=true` in the local `.env` file; never paste the token into
+commands, Git, chat, or logs. Apply the idempotent database role grants, then
+recreate the worker after changing `.env`:
+
+```powershell
+docker compose --profile migrate run --rm db-migrate
+docker compose up -d --build worker
+```
+
+Preview the test message without contacting Telegram, then send a real test
+only after you have configured the bot and chat:
+
+```powershell
+docker compose run --rm worker python -m wlm.alerts.telegram --test --dry-run
+docker compose run --rm worker python -m wlm.alerts.telegram --test
+```
+
+The sender retries transient failures and Telegram rate limits. Failed
+deliveries remain unnotified in the `alerts` table and are retried by the
+worker. The Grafana **Alerts** panel shows persisted events.
+
+For an arrival-timing test, the normal worker now logs `alert_decision` with
+the alert ID, forecast issue time, and decision wall-clock time, followed by
+`telegram_api_ack` with the alert ID, Telegram message ID, and API-ack
+wall-clock time. Record the receiving client's first-observed time separately;
+an API acknowledgment is not proof of receipt. Synchronize the worker and
+receiving-client clocks before the run. The standalone `--test` command only
+checks the test-message path and does not prove a predicted-low alert or its
+warning lead time. The worker currently accepts `CLOCK_MODE=data`, so a
+six-hour end-to-end claim requires wall-clock live telemetry, not accelerated
+replay. Current status: **pending destination and receiver verification**.
+Do not send until the intended private chat and synchronized receiving client
+are confirmed and one predicted-low test alert is explicitly authorized.
+
+## 12. Helpful links in the repository
 
 - [Phase 1 Wokwi command sheet](../iot/wokwi/COMMANDS.md)
 - [Phase 2 Docker walkthrough](./PHASE2-DOCKER.md)

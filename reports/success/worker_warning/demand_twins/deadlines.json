@@ -1,0 +1,320 @@
+{
+  "calibration": [
+    {
+      "seed": 971000,
+      "deadline": "2044-01-12T11:51:00+00:00",
+      "deadline_before_or_at_first_inflow_difference": false,
+      "available_minutes": 305.0,
+      "conditional": 636.0,
+      "selected": 636.0
+    },
+    {
+      "seed": 971001,
+      "deadline": "2044-01-13T13:40:00+00:00",
+      "deadline_before_or_at_first_inflow_difference": false,
+      "available_minutes": 283.0,
+      "conditional": 610.0,
+      "selected": 610.0
+    },
+    {
+      "seed": 971002,
+      "deadline": "2044-01-13T10:04:00+00:00",
+      "deadline_before_or_at_first_inflow_difference": false,
+      "available_minutes": 217.0,
+      "conditional": 544.0,
+      "selected": 544.0
+    },
+    {
+      "seed": 971003,
+      "deadline": "2044-01-12T18:56:00+00:00",
+      "deadline_before_or_at_first_inflow_difference": true,
+      "available_minutes": -31.0,
+      "conditional": 296.0,
+      "selected": 296.0
+    },
+    {
+      "seed": 971004,
+      "deadline": "2044-01-12T04:06:00+00:00",
+      "deadline_before_or_at_first_inflow_difference": true,
+      "available_minutes": -131.0,
+      "conditional": 171.0,
+      "selected": 201.0
+    },
+    {
+      "seed": 971005,
+      "deadline": "2044-01-13T01:51:00+00:00",
+      "deadline_before_or_at_first_inflow_difference": false,
+      "available_minutes": 416.0,
+      "conditional": 741.0,
+      "selected": 741.0
+    },
+    {
+      "seed": 971006,
+      "deadline": "2044-01-13T08:30:00+00:00",
+      "deadline_before_or_at_first_inflow_difference": false,
+      "available_minutes": 799.0,
+      "conditional": 1125.0,
+      "selected": 1125.0
+    },
+    {
+      "seed": 971007,
+      "deadline": "2044-01-12T14:09:00+00:00",
+      "deadline_before_or_at_first_inflow_difference": false,
+      "available_minutes": 142.0,
+      "conditional": 294.0,
+      "selected": 474.0
+    }
+  ],
+  "evaluation": [
+    {
+      "seed": 972001,
+      "deadline": "2044-04-12T23:49:00+00:00",
+      "deadline_before_or_at_first_inflow_difference": false,
+      "available_minutes": 661.0,
+      "conditional": 949.0,
+      "selected": 994.0
+    },
+    {
+      "seed": 972002,
+      "deadline": "2044-04-13T01:04:00+00:00",
+      "deadline_before_or_at_first_inflow_difference": false,
+      "available_minutes": 901.0,
+      "conditional": 994.0,
+      "selected": 1234.0
+    },
+    {
+      "seed": 972003,
+      "deadline": "2044-04-12T12:03:00+00:00",
+      "deadline_before_or_at_first_inflow_difference": false,
+      "available_minutes": 255.0,
+      "conditional": 588.0,
+      "selected": 588.0
+    },
+    {
+      "seed": 972004,
+      "deadline": "2044-04-13T04:04:00+00:00",
+      "deadline_before_or_at_first_inflow_difference": false,
+      "available_minutes": 523.0,
+      "conditional": 829.0,
+      "selected": 859.0
+    },
+    {
+      "seed": 972005,
+      "deadline": "2044-04-12T09:21:00+00:00",
+      "deadline_before_or_at_first_inflow_difference": false,
+      "available_minutes": 125.0,
+      "conditional": 381.0,
+      "selected": 456.0
+    },
+    {
+      "seed": 972006,
+      "deadline": "2044-04-13T02:51:00+00:00",
+      "deadline_before_or_at_first_inflow_difference": false,
+      "available_minutes": 473.0,
+      "conditional": 786.0,
+      "selected": 801.0
+    },
+    {
+      "seed": 972007,
+      "deadline": "2044-04-12T11:52:00+00:00",
+      "deadline_before_or_at_first_inflow_difference": false,
+      "available_minutes": 807.0,
+      "conditional": 1087.0,
+      "selected": 1132.0
+    },
+    {
+      "seed": 972008,
+      "deadline": "2044-04-13T12:21:00+00:00",
+      "deadline_before_or_at_first_inflow_difference": false,
+      "available_minutes": 315.0,
+      "conditional": 636.0,
+      "selected": 651.0
+    },
+    {
+      "seed": 972009,
+      "deadline": "2044-04-13T08:46:00+00:00",
+      "deadline_before_or_at_first_inflow_difference": false,
+      "available_minutes": 748.0,
+      "conditional": 1036.0,
+      "selected": 1081.0
+    },
+    {
+      "seed": 972010,
+      "deadline": "2044-04-13T11:20:00+00:00",
+      "deadline_before_or_at_first_inflow_difference": false,
+      "available_minutes": 312.0,
+      "conditional": 515.0,
+      "selected": 635.0
+    },
+    {
+      "seed": 972011,
+      "deadline": "2044-04-13T03:05:00+00:00",
+      "deadline_before_or_at_first_inflow_difference": false,
+      "available_minutes": 324.0,
+      "conditional": 560.0,
+      "selected": 650.0
+    },
+    {
+      "seed": 972012,
+      "deadline": "2044-04-13T13:58:00+00:00",
+      "deadline_before_or_at_first_inflow_difference": false,
+      "available_minutes": 385.0,
+      "conditional": 658.0,
+      "selected": 718.0
+    },
+    {
+      "seed": 972013,
+      "deadline": "2044-04-12T16:50:00+00:00",
+      "deadline_before_or_at_first_inflow_difference": true,
+      "available_minutes": -149.0,
+      "conditional": 185.0,
+      "selected": 185.0
+    },
+    {
+      "seed": 972014,
+      "deadline": "2044-04-13T15:17:00+00:00",
+      "deadline_before_or_at_first_inflow_difference": false,
+      "available_minutes": 373.0,
+      "conditional": 692.0,
+      "selected": 707.0
+    },
+    {
+      "seed": 972015,
+      "deadline": "2044-04-13T13:43:00+00:00",
+      "deadline_before_or_at_first_inflow_difference": false,
+      "available_minutes": 417.0,
+      "conditional": 733.0,
+      "selected": 748.0
+    }
+  ],
+  "heavy": [
+    {
+      "seed": 973000,
+      "deadline": "2044-07-12T09:11:00+00:00",
+      "deadline_before_or_at_first_inflow_difference": true,
+      "available_minutes": -41.0,
+      "conditional": 251.0,
+      "selected": 296.0
+    },
+    {
+      "seed": 973001,
+      "deadline": "2044-07-12T07:04:00+00:00",
+      "deadline_before_or_at_first_inflow_difference": true,
+      "available_minutes": -117.0,
+      "conditional": 214.0,
+      "selected": 214.0
+    },
+    {
+      "seed": 973002,
+      "deadline": "2044-07-12T06:53:00+00:00",
+      "deadline_before_or_at_first_inflow_difference": true,
+      "available_minutes": -79.0,
+      "conditional": 248.0,
+      "selected": 248.0
+    },
+    {
+      "seed": 973003,
+      "deadline": "2044-07-12T02:19:00+00:00",
+      "deadline_before_or_at_first_inflow_difference": false,
+      "available_minutes": 140.0,
+      "conditional": 304.0,
+      "selected": 469.0
+    },
+    {
+      "seed": 973004,
+      "deadline": "2044-07-12T02:17:00+00:00",
+      "deadline_before_or_at_first_inflow_difference": true,
+      "available_minutes": -246.0,
+      "conditional": 77.0,
+      "selected": 77.0
+    },
+    {
+      "seed": 973005,
+      "deadline": "2044-07-12T09:07:00+00:00",
+      "deadline_before_or_at_first_inflow_difference": true,
+      "available_minutes": -95.0,
+      "conditional": 217.0,
+      "selected": 232.0
+    },
+    {
+      "seed": 973006,
+      "deadline": "2044-07-12T21:45:00+00:00",
+      "deadline_before_or_at_first_inflow_difference": false,
+      "available_minutes": 181.0,
+      "conditional": 510.0,
+      "selected": 510.0
+    },
+    {
+      "seed": 973007,
+      "deadline": "2044-07-12T17:35:00+00:00",
+      "deadline_before_or_at_first_inflow_difference": true,
+      "available_minutes": -119.0,
+      "conditional": 185.0,
+      "selected": 215.0
+    },
+    {
+      "seed": 973008,
+      "deadline": "2044-07-12T13:06:00+00:00",
+      "deadline_before_or_at_first_inflow_difference": true,
+      "available_minutes": -148.0,
+      "conditional": 126.0,
+      "selected": 186.0
+    },
+    {
+      "seed": 973009,
+      "deadline": "2044-07-12T05:35:00+00:00",
+      "deadline_before_or_at_first_inflow_difference": true,
+      "available_minutes": -140.0,
+      "conditional": 185.0,
+      "selected": 185.0
+    },
+    {
+      "seed": 973010,
+      "deadline": "2044-07-12T12:46:00+00:00",
+      "deadline_before_or_at_first_inflow_difference": true,
+      "available_minutes": -139.0,
+      "conditional": 121.0,
+      "selected": 196.0
+    },
+    {
+      "seed": 973011,
+      "deadline": "2044-07-12T16:42:00+00:00",
+      "deadline_before_or_at_first_inflow_difference": true,
+      "available_minutes": -52.0,
+      "conditional": 267.0,
+      "selected": 282.0
+    },
+    {
+      "seed": 973012,
+      "deadline": "2044-07-12T07:10:00+00:00",
+      "deadline_before_or_at_first_inflow_difference": true,
+      "available_minutes": -57.0,
+      "conditional": 265.0,
+      "selected": 280.0
+    },
+    {
+      "seed": 973013,
+      "deadline": "2044-07-12T04:00:00+00:00",
+      "deadline_before_or_at_first_inflow_difference": true,
+      "available_minutes": -180.0,
+      "conditional": 150.0,
+      "selected": 150.0
+    },
+    {
+      "seed": 973014,
+      "deadline": "2044-07-12T09:10:00+00:00",
+      "deadline_before_or_at_first_inflow_difference": true,
+      "available_minutes": -50.0,
+      "conditional": 250.0,
+      "selected": 280.0
+    },
+    {
+      "seed": 973015,
+      "deadline": "2044-07-12T07:40:00+00:00",
+      "deadline_before_or_at_first_inflow_difference": true,
+      "available_minutes": -54.0,
+      "conditional": 280.0,
+      "selected": 280.0
+    }
+  ]
+}

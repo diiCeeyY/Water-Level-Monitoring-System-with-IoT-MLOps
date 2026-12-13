@@ -1,0 +1,221 @@
+{
+  "experiment": "fresh_development_regime_change_retraining_check",
+  "generated_at_utc": "2026-12-10T23:39:28.412832+00:00",
+  "incumbent_source": {
+    "path": "models\\serving_cache",
+    "versions": "repository-local serving-cache v1 bundles",
+    "mlflow_champion_consulted": false,
+    "threshold_reference": "cached 6h bundle validation MAE",
+    "not_equivalent_to_prior_isolated_stack_v3": true
+  },
+  "scenario": {
+    "start": "2026-09-29T00:00:00+00:00",
+    "end_exclusive": "2026-10-20T00:00:00+00:00",
+    "days": 21,
+    "generator_seed": 20261240,
+    "segment_seed": 20261241,
+    "consumption_multiplier": 2.5,
+    "morning_shift_hours": 1.5,
+    "evening_peak_multiplier": 1.3,
+    "night_usage_share": 0.04,
+    "grid_rows": 10657
+  },
+  "incumbents": {
+    "6h": {
+      "model_name": "wlm-forecast-6h",
+      "version": "1",
+      "validation_mae_pp": 7.908483769184884,
+      "model_sha256": "6b1935b9dd945c33ec4a51d0a6fbbbd7d6f9bfa4040020d5bc3b4d8c562874bd"
+    },
+    "24h": {
+      "model_name": "wlm-forecast-24h",
+      "version": "1",
+      "validation_mae_pp": 6.048383415353252,
+      "model_sha256": "d32e40694fda215bc281765ecbfcd5e68f557924834dd68a07e4dccbb2d5c5a0"
+    }
+  },
+  "trigger": {
+    "metric": "mae_6h_rolling",
+    "reference_mae_6h_pp": 7.908483769184884,
+    "threshold_mae_6h_pp": 11.862725653777327,
+    "threshold_ratio": 1.5,
+    "threshold_abs_pp": 1.0,
+    "threshold_basis": "configured policy applied to the local cached 6h model's validation MAE",
+    "consecutive_checks_required": 2,
+    "window_hours": 48,
+    "minimum_samples": 96,
+    "trigger_fired": true,
+    "trigger_at": "2026-10-03T00:00:00+00:00",
+    "daily_checks": [
+      {
+        "checked_at": "2026-09-30T00:00:00+00:00",
+        "mae_6h": {
+          "sample_count": 73,
+          "mae_pp": null
+        },
+        "mae_24h": {
+          "sample_count": 1,
+          "mae_pp": null
+        },
+        "consecutive_degraded_checks": 0,
+        "reason": "insufficient_mae_samples",
+        "should_retrain": false
+      },
+      {
+        "checked_at": "2026-10-01T00:00:00+00:00",
+        "mae_6h": {
+          "sample_count": 169,
+          "mae_pp": 11.753521662976459
+        },
+        "mae_24h": {
+          "sample_count": 97,
+          "mae_pp": 12.49988596250388
+        },
+        "consecutive_degraded_checks": 0,
+        "reason": "performance_healthy",
+        "should_retrain": false
+      },
+      {
+        "checked_at": "2026-10-02T00:00:00+00:00",
+        "mae_6h": {
+          "sample_count": 192,
+          "mae_pp": 12.479295248536891
+        },
+        "mae_24h": {
+          "sample_count": 192,
+          "mae_pp": 17.797268227852985
+        },
+        "consecutive_degraded_checks": 1,
+        "reason": "awaiting_consecutive_checks",
+        "should_retrain": false
+      },
+      {
+        "checked_at": "2026-10-03T00:00:00+00:00",
+        "mae_6h": {
+          "sample_count": 192,
+          "mae_pp": 14.751007158662125
+        },
+        "mae_24h": {
+          "sample_count": 192,
+          "mae_pp": 19.74351939459532
+        },
+        "consecutive_degraded_checks": 2,
+        "reason": "performance_degradation_triggered",
+        "should_retrain": true
+      }
+    ]
+  },
+  "24h_maturation": {
+    "first_valid_rolling_mae_at": "2026-10-01T00:00:00+00:00",
+    "matured_post_shift_outcomes_at_that_time": 97
+  },
+  "candidate": {
+    "status": "trained_in_memory",
+    "trigger_at": "2026-10-03T00:00:00+00:00",
+    "training_boundaries": {
+      "start": "2026-07-25T00:15:00+00:00",
+      "train_start": "2026-08-01T00:15:00+00:00",
+      "val_start": "2026-09-16T00:15:00+00:00",
+      "test_start": "2026-09-30T00:15:00+00:00",
+      "end": "2026-10-03T00:15:00+00:00"
+    },
+    "later_window_definition": {
+      "start": "2026-10-04T00:00:00+00:00",
+      "end_exclusive": "2026-10-18T00:00:00+00:00",
+      "description": "Begins 24 hours after trigger; 14 chronological days; targets fully available."
+    },
+    "horizons": {
+      "6h": {
+        "selected_model": "lgbm_l1",
+        "internal_retraining_holdout": {
+          "mae": 17.594940743376526,
+          "mae_litres": 207.26840195697545,
+          "rmse": 20.141147639729994,
+          "bias": -3.3044631587569877,
+          "skill": null,
+          "mae_low": 15.631603336917982,
+          "n_total": 192,
+          "n_low": 10
+        },
+        "later_window": {
+          "start_inclusive": "2026-10-04T00:00:00+00:00",
+          "end_exclusive": "2026-10-18T00:00:00+00:00",
+          "sample_count": 1344,
+          "incumbent": {
+            "mae": 15.670111283108868,
+            "mae_litres": 184.59391091502246,
+            "rmse": 18.87470038522849,
+            "bias": 0.8837644306356063,
+            "skill": null,
+            "mae_low": 8.338803631420658,
+            "n_total": 1344,
+            "n_low": 100
+          },
+          "candidate": {
+            "mae": 17.461283805743825,
+            "mae_litres": 205.69392323166224,
+            "rmse": 21.118016233425948,
+            "bias": -4.416477256491178,
+            "skill": null,
+            "mae_low": 22.18141207070908,
+            "n_total": 1344,
+            "n_low": 100
+          },
+          "candidate_minus_incumbent_mae_pp": 1.791172522634957,
+          "beats_incumbent_on_mae": false
+        }
+      },
+      "24h": {
+        "selected_model": "lgbm_l2",
+        "internal_retraining_holdout": {
+          "mae": 16.01575520919157,
+          "mae_litres": 188.6655963642767,
+          "rmse": 18.66721083936776,
+          "bias": -7.438927136074263,
+          "skill": null,
+          "mae_low": 16.489426843382503,
+          "n_total": 192,
+          "n_low": 17
+        },
+        "later_window": {
+          "start_inclusive": "2026-10-04T00:00:00+00:00",
+          "end_exclusive": "2026-10-18T00:00:00+00:00",
+          "sample_count": 1344,
+          "incumbent": {
+            "mae": 19.254770989413743,
+            "mae_litres": 226.82120225529388,
+            "rmse": 23.667718418017852,
+            "bias": -13.610205484162856,
+            "skill": null,
+            "mae_low": 25.324117504533824,
+            "n_total": 1344,
+            "n_low": 100
+          },
+          "candidate": {
+            "mae": 17.907542164647186,
+            "mae_litres": 210.95084669954383,
+            "rmse": 21.761728888688953,
+            "bias": -13.996215320712674,
+            "skill": null,
+            "mae_low": 22.781639291678324,
+            "n_total": 1344,
+            "n_low": 100
+          },
+          "candidate_minus_incumbent_mae_pp": -1.3472288247665567,
+          "beats_incumbent_on_mae": true
+        }
+      }
+    },
+    "beats_incumbent_on_both_horizons": false
+  },
+  "isolation": {
+    "worker_subprocess_executed": false,
+    "mlflow_accessed": false,
+    "mlflow_runs_or_registry_writes": false,
+    "database_writes": false,
+    "production_api_reload": false,
+    "telegram_requests": false,
+    "sealed_evaluation_used": false,
+    "candidate_saved_or_promoted": false
+  }
+}

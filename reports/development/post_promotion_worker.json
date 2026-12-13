@@ -1,0 +1,25 @@
+{
+  "drift_share": 0.75,
+  "drift_checked_at": "2026-10-17T00:00:00+00:00",
+  "previous_version": "1",
+  "last_evaluation_at": "2026-10-27T00:00:00+00:00",
+  "scenarios_processed": 336,
+  "persisted_metrics": [
+    {
+      "horizon_h": 6,
+      "model_version": "12",
+      "sample_count": 192,
+      "mae": 13.415364583333334,
+      "limit": 14.241561448740006,
+      "recovered": true
+    },
+    {
+      "horizon_h": 24,
+      "model_version": "12",
+      "sample_count": 192,
+      "mae": 14.318489583333331,
+      "limit": 22.423565341157047,
+      "recovered": true
+    }
+  ]
+}

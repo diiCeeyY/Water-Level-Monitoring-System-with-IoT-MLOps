@@ -1,0 +1,596 @@
+{
+  "protocol": "Fresh offline synthetic stress and event-free control scenarios; same 15-minute right-edge features, cached v1 IF and threshold, priority and rules. Only the blocked predicate uses trailing 30 vs 60 minutes of valid raw distances. Default raw interval 1 minute. Three warmup days, fourteen evaluation days, one tail day; event matching through end plus 30 minutes. Control episodes count runs of consecutive flagged grid points within each seed; no cross-seed merging.",
+  "version": "1",
+  "threshold": 0.6991401955850717,
+  "bundle_sha256": {
+    "detector.joblib": "394be8d11125c07d0050987c8f8328e5adf2ea4cd5647f23c6ea5f7f262d9b6b",
+    "metadata.json": "08a2b2ec0ad5e88fc65154bd4e46bce4b3df07b3205b21102017efef929b2017",
+    "profile.json": "003a5c6adbe8895ba04b96084323d19b733848d4f8f255312e5187c968ab1d07",
+    "thresholds.json": "1acd5ce23b7f97969775d8409581f13b07e600659b83a353b88b666b5a09a2e9"
+  },
+  "events_count": 30,
+  "control_weeks": 12,
+  "healthy_full_idle_hours": 82.75,
+  "summary": {
+    "60min": {
+      "correct_min": {
+        "detected": 30,
+        "within_hour": 3,
+        "median": 65.0,
+        "max": 73.0
+      },
+      "any_flag_min": {
+        "detected": 30,
+        "within_hour": 30,
+        "median": 5.5,
+        "max": 14.0
+      },
+      "control_totals": {
+        "blocked_bins": 0,
+        "blocked_full_idle_bins": 0,
+        "blocked_episodes": 0,
+        "any_anomaly_episodes": 4,
+        "actionable_flagged_bins": 24
+      }
+    },
+    "30min": {
+      "correct_min": {
+        "detected": 30,
+        "within_hour": 30,
+        "median": 35.0,
+        "max": 43.0
+      },
+      "any_flag_min": {
+        "detected": 30,
+        "within_hour": 30,
+        "median": 5.5,
+        "max": 14.0
+      },
+      "control_totals": {
+        "blocked_bins": 0,
+        "blocked_full_idle_bins": 0,
+        "blocked_episodes": 0,
+        "any_anomaly_episodes": 4,
+        "actionable_flagged_bins": 24
+      }
+    }
+  },
+  "events": [
+    {
+      "seed": 781201,
+      "id": 1,
+      "start_utc": "2027-03-05 21:26:00+00:00",
+      "end_utc": "2027-03-06 06:57:00+00:00",
+      "60min": {
+        "correct_min": 64.0,
+        "any_flag_min": 4.0
+      },
+      "30min": {
+        "correct_min": 34.0,
+        "any_flag_min": 4.0
+      }
+    },
+    {
+      "seed": 781201,
+      "id": 2,
+      "start_utc": "2027-03-08 15:49:00+00:00",
+      "end_utc": "2027-03-09 04:13:00+00:00",
+      "60min": {
+        "correct_min": 71.0,
+        "any_flag_min": 11.0
+      },
+      "30min": {
+        "correct_min": 41.0,
+        "any_flag_min": 11.0
+      }
+    },
+    {
+      "seed": 781201,
+      "id": 3,
+      "start_utc": "2027-03-11 13:55:00+00:00",
+      "end_utc": "2027-03-11 22:36:00+00:00",
+      "60min": {
+        "correct_min": 65.0,
+        "any_flag_min": 5.0
+      },
+      "30min": {
+        "correct_min": 35.0,
+        "any_flag_min": 5.0
+      }
+    },
+    {
+      "seed": 781201,
+      "id": 4,
+      "start_utc": "2027-03-14 08:22:00+00:00",
+      "end_utc": "2027-03-14 19:05:00+00:00",
+      "60min": {
+        "correct_min": 68.0,
+        "any_flag_min": 8.0
+      },
+      "30min": {
+        "correct_min": 38.0,
+        "any_flag_min": 8.0
+      }
+    },
+    {
+      "seed": 781201,
+      "id": 5,
+      "start_utc": "2027-03-17 06:07:00+00:00",
+      "end_utc": "2027-03-18 00:00:00+00:00",
+      "60min": {
+        "correct_min": 68.0,
+        "any_flag_min": 8.0
+      },
+      "30min": {
+        "correct_min": 38.0,
+        "any_flag_min": 8.0
+      }
+    },
+    {
+      "seed": 781202,
+      "id": 1,
+      "start_utc": "2027-03-06 01:13:00+00:00",
+      "end_utc": "2027-03-06 10:00:00+00:00",
+      "60min": {
+        "correct_min": 62.0,
+        "any_flag_min": 2.0
+      },
+      "30min": {
+        "correct_min": 32.0,
+        "any_flag_min": 2.0
+      }
+    },
+    {
+      "seed": 781202,
+      "id": 2,
+      "start_utc": "2027-03-08 21:00:00+00:00",
+      "end_utc": "2027-03-09 05:09:00+00:00",
+      "60min": {
+        "correct_min": 60.0,
+        "any_flag_min": 0.0
+      },
+      "30min": {
+        "correct_min": 30.0,
+        "any_flag_min": 0.0
+      }
+    },
+    {
+      "seed": 781202,
+      "id": 3,
+      "start_utc": "2027-03-11 15:51:00+00:00",
+      "end_utc": "2027-03-12 00:43:00+00:00",
+      "60min": {
+        "correct_min": 69.0,
+        "any_flag_min": 9.0
+      },
+      "30min": {
+        "correct_min": 39.0,
+        "any_flag_min": 9.0
+      }
+    },
+    {
+      "seed": 781202,
+      "id": 4,
+      "start_utc": "2027-03-14 13:29:00+00:00",
+      "end_utc": "2027-03-15 04:35:00+00:00",
+      "60min": {
+        "correct_min": 61.0,
+        "any_flag_min": 1.0
+      },
+      "30min": {
+        "correct_min": 31.0,
+        "any_flag_min": 1.0
+      }
+    },
+    {
+      "seed": 781202,
+      "id": 5,
+      "start_utc": "2027-03-17 17:09:00+00:00",
+      "end_utc": "2027-03-18 00:00:00+00:00",
+      "60min": {
+        "correct_min": 66.0,
+        "any_flag_min": 6.0
+      },
+      "30min": {
+        "correct_min": 36.0,
+        "any_flag_min": 6.0
+      }
+    },
+    {
+      "seed": 781203,
+      "id": 1,
+      "start_utc": "2027-03-06 00:22:00+00:00",
+      "end_utc": "2027-03-06 04:09:00+00:00",
+      "60min": {
+        "correct_min": 68.0,
+        "any_flag_min": 8.0
+      },
+      "30min": {
+        "correct_min": 38.0,
+        "any_flag_min": 8.0
+      }
+    },
+    {
+      "seed": 781203,
+      "id": 2,
+      "start_utc": "2027-03-08 17:44:00+00:00",
+      "end_utc": "2027-03-09 08:00:00+00:00",
+      "60min": {
+        "correct_min": 61.0,
+        "any_flag_min": 1.0
+      },
+      "30min": {
+        "correct_min": 31.0,
+        "any_flag_min": 1.0
+      }
+    },
+    {
+      "seed": 781203,
+      "id": 3,
+      "start_utc": "2027-03-11 21:09:00+00:00",
+      "end_utc": "2027-03-12 04:34:00+00:00",
+      "60min": {
+        "correct_min": 66.0,
+        "any_flag_min": 6.0
+      },
+      "30min": {
+        "correct_min": 36.0,
+        "any_flag_min": 6.0
+      }
+    },
+    {
+      "seed": 781203,
+      "id": 4,
+      "start_utc": "2027-03-14 18:37:00+00:00",
+      "end_utc": "2027-03-14 22:09:00+00:00",
+      "60min": {
+        "correct_min": 68.0,
+        "any_flag_min": 8.0
+      },
+      "30min": {
+        "correct_min": 38.0,
+        "any_flag_min": 8.0
+      }
+    },
+    {
+      "seed": 781203,
+      "id": 5,
+      "start_utc": "2027-03-17 11:32:00+00:00",
+      "end_utc": "2027-03-18 00:00:00+00:00",
+      "60min": {
+        "correct_min": 73.0,
+        "any_flag_min": 13.0
+      },
+      "30min": {
+        "correct_min": 43.0,
+        "any_flag_min": 13.0
+      }
+    },
+    {
+      "seed": 781204,
+      "id": 1,
+      "start_utc": "2027-03-05 20:45:00+00:00",
+      "end_utc": "2027-03-06 05:06:00+00:00",
+      "60min": {
+        "correct_min": 60.0,
+        "any_flag_min": 0.0
+      },
+      "30min": {
+        "correct_min": 30.0,
+        "any_flag_min": 0.0
+      }
+    },
+    {
+      "seed": 781204,
+      "id": 2,
+      "start_utc": "2027-03-08 14:25:00+00:00",
+      "end_utc": "2027-03-09 08:22:00+00:00",
+      "60min": {
+        "correct_min": 65.0,
+        "any_flag_min": 5.0
+      },
+      "30min": {
+        "correct_min": 35.0,
+        "any_flag_min": 5.0
+      }
+    },
+    {
+      "seed": 781204,
+      "id": 3,
+      "start_utc": "2027-03-11 17:20:00+00:00",
+      "end_utc": "2027-03-12 05:42:00+00:00",
+      "60min": {
+        "correct_min": 70.0,
+        "any_flag_min": 10.0
+      },
+      "30min": {
+        "correct_min": 40.0,
+        "any_flag_min": 10.0
+      }
+    },
+    {
+      "seed": 781204,
+      "id": 4,
+      "start_utc": "2027-03-14 14:26:00+00:00",
+      "end_utc": "2027-03-14 23:02:00+00:00",
+      "60min": {
+        "correct_min": 64.0,
+        "any_flag_min": 4.0
+      },
+      "30min": {
+        "correct_min": 34.0,
+        "any_flag_min": 4.0
+      }
+    },
+    {
+      "seed": 781204,
+      "id": 5,
+      "start_utc": "2027-03-17 07:41:00+00:00",
+      "end_utc": "2027-03-18 00:00:00+00:00",
+      "60min": {
+        "correct_min": 64.0,
+        "any_flag_min": 4.0
+      },
+      "30min": {
+        "correct_min": 34.0,
+        "any_flag_min": 4.0
+      }
+    },
+    {
+      "seed": 781205,
+      "id": 1,
+      "start_utc": "2027-03-06 00:55:00+00:00",
+      "end_utc": "2027-03-06 15:02:00+00:00",
+      "60min": {
+        "correct_min": 65.0,
+        "any_flag_min": 5.0
+      },
+      "30min": {
+        "correct_min": 35.0,
+        "any_flag_min": 5.0
+      }
+    },
+    {
+      "seed": 781205,
+      "id": 2,
+      "start_utc": "2027-03-09 01:54:00+00:00",
+      "end_utc": "2027-03-09 17:11:00+00:00",
+      "60min": {
+        "correct_min": 66.0,
+        "any_flag_min": 6.0
+      },
+      "30min": {
+        "correct_min": 36.0,
+        "any_flag_min": 6.0
+      }
+    },
+    {
+      "seed": 781205,
+      "id": 3,
+      "start_utc": "2027-03-12 04:25:00+00:00",
+      "end_utc": "2027-03-12 15:13:00+00:00",
+      "60min": {
+        "correct_min": 65.0,
+        "any_flag_min": 5.0
+      },
+      "30min": {
+        "correct_min": 35.0,
+        "any_flag_min": 5.0
+      }
+    },
+    {
+      "seed": 781205,
+      "id": 4,
+      "start_utc": "2027-03-15 01:39:00+00:00",
+      "end_utc": "2027-03-15 06:11:00+00:00",
+      "60min": {
+        "correct_min": 66.0,
+        "any_flag_min": 6.0
+      },
+      "30min": {
+        "correct_min": 36.0,
+        "any_flag_min": 6.0
+      }
+    },
+    {
+      "seed": 781205,
+      "id": 5,
+      "start_utc": "2027-03-17 17:12:00+00:00",
+      "end_utc": "2027-03-18 00:00:00+00:00",
+      "60min": {
+        "correct_min": 63.0,
+        "any_flag_min": 3.0
+      },
+      "30min": {
+        "correct_min": 33.0,
+        "any_flag_min": 3.0
+      }
+    },
+    {
+      "seed": 781206,
+      "id": 1,
+      "start_utc": "2027-03-05 21:22:00+00:00",
+      "end_utc": "2027-03-06 03:03:00+00:00",
+      "60min": {
+        "correct_min": 68.0,
+        "any_flag_min": 8.0
+      },
+      "30min": {
+        "correct_min": 38.0,
+        "any_flag_min": 8.0
+      }
+    },
+    {
+      "seed": 781206,
+      "id": 2,
+      "start_utc": "2027-03-08 13:08:00+00:00",
+      "end_utc": "2027-03-09 01:11:00+00:00",
+      "60min": {
+        "correct_min": 67.0,
+        "any_flag_min": 7.0
+      },
+      "30min": {
+        "correct_min": 37.0,
+        "any_flag_min": 7.0
+      }
+    },
+    {
+      "seed": 781206,
+      "id": 3,
+      "start_utc": "2027-03-11 10:29:00+00:00",
+      "end_utc": "2027-03-12 02:50:00+00:00",
+      "60min": {
+        "correct_min": 61.0,
+        "any_flag_min": 1.0
+      },
+      "30min": {
+        "correct_min": 31.0,
+        "any_flag_min": 1.0
+      }
+    },
+    {
+      "seed": 781206,
+      "id": 4,
+      "start_utc": "2027-03-14 13:27:00+00:00",
+      "end_utc": "2027-03-14 21:14:00+00:00",
+      "60min": {
+        "correct_min": 63.0,
+        "any_flag_min": 3.0
+      },
+      "30min": {
+        "correct_min": 33.0,
+        "any_flag_min": 3.0
+      }
+    },
+    {
+      "seed": 781206,
+      "id": 5,
+      "start_utc": "2027-03-17 06:31:00+00:00",
+      "end_utc": "2027-03-18 00:00:00+00:00",
+      "60min": {
+        "correct_min": 59.0,
+        "any_flag_min": 14.0
+      },
+      "30min": {
+        "correct_min": 29.0,
+        "any_flag_min": 14.0
+      }
+    }
+  ],
+  "controls": [
+    {
+      "seed": 781301,
+      "weeks": 2,
+      "full_idle_bins": 52,
+      "60min": {
+        "blocked_bins": 0,
+        "blocked_full_idle_bins": 0,
+        "blocked_episodes": 0,
+        "any_anomaly_episodes": 1,
+        "actionable_flagged_bins": 1
+      },
+      "30min": {
+        "blocked_bins": 0,
+        "blocked_full_idle_bins": 0,
+        "blocked_episodes": 0,
+        "any_anomaly_episodes": 1,
+        "actionable_flagged_bins": 1
+      }
+    },
+    {
+      "seed": 781302,
+      "weeks": 2,
+      "full_idle_bins": 44,
+      "60min": {
+        "blocked_bins": 0,
+        "blocked_full_idle_bins": 0,
+        "blocked_episodes": 0,
+        "any_anomaly_episodes": 0,
+        "actionable_flagged_bins": 0
+      },
+      "30min": {
+        "blocked_bins": 0,
+        "blocked_full_idle_bins": 0,
+        "blocked_episodes": 0,
+        "any_anomaly_episodes": 0,
+        "actionable_flagged_bins": 0
+      }
+    },
+    {
+      "seed": 781303,
+      "weeks": 2,
+      "full_idle_bins": 62,
+      "60min": {
+        "blocked_bins": 0,
+        "blocked_full_idle_bins": 0,
+        "blocked_episodes": 0,
+        "any_anomaly_episodes": 1,
+        "actionable_flagged_bins": 8
+      },
+      "30min": {
+        "blocked_bins": 0,
+        "blocked_full_idle_bins": 0,
+        "blocked_episodes": 0,
+        "any_anomaly_episodes": 1,
+        "actionable_flagged_bins": 8
+      }
+    },
+    {
+      "seed": 781304,
+      "weeks": 2,
+      "full_idle_bins": 60,
+      "60min": {
+        "blocked_bins": 0,
+        "blocked_full_idle_bins": 0,
+        "blocked_episodes": 0,
+        "any_anomaly_episodes": 0,
+        "actionable_flagged_bins": 0
+      },
+      "30min": {
+        "blocked_bins": 0,
+        "blocked_full_idle_bins": 0,
+        "blocked_episodes": 0,
+        "any_anomaly_episodes": 0,
+        "actionable_flagged_bins": 0
+      }
+    },
+    {
+      "seed": 781305,
+      "weeks": 2,
+      "full_idle_bins": 63,
+      "60min": {
+        "blocked_bins": 0,
+        "blocked_full_idle_bins": 0,
+        "blocked_episodes": 0,
+        "any_anomaly_episodes": 0,
+        "actionable_flagged_bins": 0
+      },
+      "30min": {
+        "blocked_bins": 0,
+        "blocked_full_idle_bins": 0,
+        "blocked_episodes": 0,
+        "any_anomaly_episodes": 0,
+        "actionable_flagged_bins": 0
+      }
+    },
+    {
+      "seed": 781306,
+      "weeks": 2,
+      "full_idle_bins": 50,
+      "60min": {
+        "blocked_bins": 0,
+        "blocked_full_idle_bins": 0,
+        "blocked_episodes": 0,
+        "any_anomaly_episodes": 2,
+        "actionable_flagged_bins": 15
+      },
+      "30min": {
+        "blocked_bins": 0,
+        "blocked_full_idle_bins": 0,
+        "blocked_episodes": 0,
+        "any_anomaly_episodes": 2,
+        "actionable_flagged_bins": 15
+      }
+    }
+  ]
+}

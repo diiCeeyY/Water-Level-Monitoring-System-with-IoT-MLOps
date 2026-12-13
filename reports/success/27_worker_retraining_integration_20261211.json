@@ -1,0 +1,497 @@
+{
+  "experiment": "isolated_running_worker_retraining_integration",
+  "generated_at_utc": "2026-12-11T14:39:53.679583+00:00",
+  "scenario": {
+    "fixture_source": "existing development regime-change scenario",
+    "start": "2026-09-29T00:00:00+00:00",
+    "planned_end_exclusive": "2026-10-20T00:00:00+00:00",
+    "data_released_through": "2026-10-03T00:00:00+00:00",
+    "replay_stopped_after_worker_retraining_completed": true,
+    "shift_days_released": 4.0,
+    "days": 21,
+    "seed": 20261240,
+    "consumption_multiplier": 2.5,
+    "morning_shift_hours": 1.5,
+    "evening_peak_multiplier": 1.3,
+    "night_usage_share": 0.04,
+    "measurements_released_incrementally": true,
+    "outcome_maturity": "forecast_errors is a view joining forecast targets to measurements; each daily worker call saw only measurements inserted through that data time"
+  },
+  "isolation": {
+    "compose_project": "wlm-retrain-integration-20261211",
+    "no_host_ports_published": true,
+    "network_internal_no_egress": true,
+    "workspace_env_file_used": false,
+    "dummy_credentials_only": true,
+    "telegram_enabled": false,
+    "sealed_evaluation_used": false,
+    "production_database_or_registry_used": false,
+    "promotion_requested_by_worker": false
+  },
+  "starting_models": {
+    "6h": {
+      "registered_model_name": "wlm-forecast-6h",
+      "version": "1",
+      "mlflow_run_id": "7ea3ea5906364285a44753b46778d6af",
+      "source_uri": "runs:/7ea3ea5906364285a44753b46778d6af/model_bundle",
+      "local_bundle_sha256": "f24297520ea00afa7bd9c4aa45215a10965c8fb5752e7315ceb43cacb21c4b9a",
+      "model_file_sha256": "6b1935b9dd945c33ec4a51d0a6fbbbd7d6f9bfa4040020d5bc3b4d8c562874bd",
+      "validation_mae_pp": 7.908483769184884
+    },
+    "24h": {
+      "registered_model_name": "wlm-forecast-24h",
+      "version": "1",
+      "mlflow_run_id": "51e4bad4c365411ba80f65c54614bfc4",
+      "source_uri": "runs:/51e4bad4c365411ba80f65c54614bfc4/model_bundle",
+      "local_bundle_sha256": "a536fd634aff2155b375d435d29732c383d42437a9c338eb9d70b79bef28168d",
+      "model_file_sha256": "d32e40694fda215bc281765ecbfcd5e68f557924834dd68a07e4dccbb2d5c5a0",
+      "validation_mae_pp": 6.048383415353252
+    }
+  },
+  "ingestion": {
+    "measurement_rows_inserted": 134893,
+    "forecast_rows_inserted": 18050,
+    "total_measurements_after_run": 134893,
+    "matured_scenario_forecast_errors_by_horizon": {
+      "6": 385,
+      "24": 385
+    }
+  },
+  "daily_worker_checks": [
+    {
+      "requested_boundary": "2026-09-30T00:00:00+00:00",
+      "latest_measurement_time": "2026-09-30T00:00:00+00:00",
+      "new_measurement_rows": 1429,
+      "rolling_metrics_at_check": [
+        {
+          "time": "2026-09-30T00:00:00+00:00",
+          "metric": "mae_24h_rolling",
+          "value_pp": 18.584413775839856,
+          "model_version": "1",
+          "details": {
+            "window_h": 48,
+            "sample_count": 192
+          }
+        },
+        {
+          "time": "2026-09-30T00:00:00+00:00",
+          "metric": "mae_6h_daily_check",
+          "value_pp": 9.555642008801085,
+          "model_version": "1",
+          "details": {
+            "sample_count": 192
+          }
+        },
+        {
+          "time": "2026-09-30T00:00:00+00:00",
+          "metric": "mae_6h_rolling",
+          "value_pp": 9.555642008801085,
+          "model_version": "1",
+          "details": {
+            "window_h": 48,
+            "sample_count": 192
+          }
+        }
+      ]
+    },
+    {
+      "requested_boundary": "2026-10-01T00:00:00+00:00",
+      "latest_measurement_time": "2026-10-01T00:00:00+00:00",
+      "new_measurement_rows": 1436,
+      "rolling_metrics_at_check": [
+        {
+          "time": "2026-10-01T00:00:00+00:00",
+          "metric": "mae_24h_rolling",
+          "value_pp": 14.8976695580879,
+          "model_version": "1",
+          "details": {
+            "window_h": 48,
+            "sample_count": 192
+          }
+        },
+        {
+          "time": "2026-10-01T00:00:00+00:00",
+          "metric": "mae_6h_daily_check",
+          "value_pp": 11.766046603557648,
+          "model_version": "1",
+          "details": {
+            "sample_count": 192
+          }
+        },
+        {
+          "time": "2026-10-01T00:00:00+00:00",
+          "metric": "mae_6h_rolling",
+          "value_pp": 11.766046603557648,
+          "model_version": "1",
+          "details": {
+            "window_h": 48,
+            "sample_count": 192
+          }
+        }
+      ]
+    },
+    {
+      "requested_boundary": "2026-10-02T00:00:00+00:00",
+      "latest_measurement_time": "2026-10-02T00:00:00+00:00",
+      "new_measurement_rows": 1436,
+      "rolling_metrics_at_check": [
+        {
+          "time": "2026-10-02T00:00:00+00:00",
+          "metric": "mae_24h_rolling",
+          "value_pp": 17.797268227852985,
+          "model_version": "1",
+          "details": {
+            "window_h": 48,
+            "sample_count": 192
+          }
+        },
+        {
+          "time": "2026-10-02T00:00:00+00:00",
+          "metric": "mae_6h_daily_check",
+          "value_pp": 12.479295248536891,
+          "model_version": "1",
+          "details": {
+            "sample_count": 192
+          }
+        },
+        {
+          "time": "2026-10-02T00:00:00+00:00",
+          "metric": "mae_6h_rolling",
+          "value_pp": 12.479295248536891,
+          "model_version": "1",
+          "details": {
+            "window_h": 48,
+            "sample_count": 192
+          }
+        }
+      ]
+    },
+    {
+      "requested_boundary": "2026-10-03T00:00:00+00:00",
+      "latest_measurement_time": "2026-10-03T00:00:00+00:00",
+      "new_measurement_rows": 1433,
+      "rolling_metrics_at_check": [
+        {
+          "time": "2026-10-03T00:00:00+00:00",
+          "metric": "mae_24h_rolling",
+          "value_pp": 19.74351939459532,
+          "model_version": "1",
+          "details": {
+            "window_h": 48,
+            "sample_count": 192
+          }
+        },
+        {
+          "time": "2026-10-03T00:00:00+00:00",
+          "metric": "mae_6h_daily_check",
+          "value_pp": 14.751007158662125,
+          "model_version": "1",
+          "details": {
+            "sample_count": 192
+          }
+        },
+        {
+          "time": "2026-10-03T00:00:00+00:00",
+          "metric": "mae_6h_rolling",
+          "value_pp": 14.751007158662125,
+          "model_version": "1",
+          "details": {
+            "window_h": 48,
+            "sample_count": 192
+          }
+        }
+      ]
+    }
+  ],
+  "daily_metrics": [
+    {
+      "time": "2026-09-30T00:00:00+00:00",
+      "metric": "mae_24h_rolling",
+      "value_pp": 18.584413775839856,
+      "model_version": "1",
+      "details": {
+        "window_h": 48,
+        "sample_count": 192
+      }
+    },
+    {
+      "time": "2026-09-30T00:00:00+00:00",
+      "metric": "mae_6h_daily_check",
+      "value_pp": 9.555642008801085,
+      "model_version": "1",
+      "details": {
+        "sample_count": 192
+      }
+    },
+    {
+      "time": "2026-09-30T00:00:00+00:00",
+      "metric": "mae_6h_rolling",
+      "value_pp": 9.555642008801085,
+      "model_version": "1",
+      "details": {
+        "window_h": 48,
+        "sample_count": 192
+      }
+    },
+    {
+      "time": "2026-10-01T00:00:00+00:00",
+      "metric": "mae_24h_rolling",
+      "value_pp": 14.8976695580879,
+      "model_version": "1",
+      "details": {
+        "window_h": 48,
+        "sample_count": 192
+      }
+    },
+    {
+      "time": "2026-10-01T00:00:00+00:00",
+      "metric": "mae_6h_daily_check",
+      "value_pp": 11.766046603557648,
+      "model_version": "1",
+      "details": {
+        "sample_count": 192
+      }
+    },
+    {
+      "time": "2026-10-01T00:00:00+00:00",
+      "metric": "mae_6h_rolling",
+      "value_pp": 11.766046603557648,
+      "model_version": "1",
+      "details": {
+        "window_h": 48,
+        "sample_count": 192
+      }
+    },
+    {
+      "time": "2026-10-02T00:00:00+00:00",
+      "metric": "mae_24h_rolling",
+      "value_pp": 17.797268227852985,
+      "model_version": "1",
+      "details": {
+        "window_h": 48,
+        "sample_count": 192
+      }
+    },
+    {
+      "time": "2026-10-02T00:00:00+00:00",
+      "metric": "mae_6h_daily_check",
+      "value_pp": 12.479295248536891,
+      "model_version": "1",
+      "details": {
+        "sample_count": 192
+      }
+    },
+    {
+      "time": "2026-10-02T00:00:00+00:00",
+      "metric": "mae_6h_rolling",
+      "value_pp": 12.479295248536891,
+      "model_version": "1",
+      "details": {
+        "window_h": 48,
+        "sample_count": 192
+      }
+    },
+    {
+      "time": "2026-10-03T00:00:00+00:00",
+      "metric": "mae_24h_rolling",
+      "value_pp": 19.74351939459532,
+      "model_version": "1",
+      "details": {
+        "window_h": 48,
+        "sample_count": 192
+      }
+    },
+    {
+      "time": "2026-10-03T00:00:00+00:00",
+      "metric": "mae_6h_daily_check",
+      "value_pp": 14.751007158662125,
+      "model_version": "1",
+      "details": {
+        "sample_count": 192
+      }
+    },
+    {
+      "time": "2026-10-03T00:00:00+00:00",
+      "metric": "mae_6h_rolling",
+      "value_pp": 14.751007158662125,
+      "model_version": "1",
+      "details": {
+        "window_h": 48,
+        "sample_count": 192
+      }
+    }
+  ],
+  "worker_retraining": {
+    "subprocess_launched": true,
+    "trigger_data_times": [
+      "2026-10-03T00:00:00+00:00"
+    ],
+    "events": [
+      {
+        "event_id": 1,
+        "trigger": "performance",
+        "trigger_as_of": "2026-10-03T00:00:00+00:00",
+        "horizon": "6h",
+        "started_at": "2026-12-11T14:39:37.099801+00:00",
+        "finished_at": "2026-12-11T14:39:51.015535+00:00",
+        "status": "rejected",
+        "gate_passed": false,
+        "gate_reasons": [
+          "Condition B failed: challenger MAE (17.08) > 0.95 * champion MAE (14.75) = 14.01",
+          "Condition C failed: |bias| (2.34) > 2.00 pp"
+        ],
+        "gate_metrics": {
+          "champion_mae": 14.751007158662125,
+          "challenger_mae": 17.076741912669032,
+          "challenger_bias": 2.34301672169493,
+          "persistence_mae": 20.606510416666662,
+          "smoke_test_passed": true,
+          "feature_hash_match": true
+        },
+        "champion_before": "1",
+        "database_champion_before": "1",
+        "challenger_version": "2",
+        "champion_holdout_mae_pp": 14.751007158662125,
+        "candidate_holdout_mae_pp": 17.076741912669032,
+        "promoted": false,
+        "mlflow_run": {
+          "run_id": "773b923f9cdb48f8b93ca3d6606615bb",
+          "status": "FINISHED",
+          "artifact_uri": "mlflow-artifacts:/1/773b923f9cdb48f8b93ca3d6606615bb/artifacts",
+          "metrics": {
+            "val_mae": 15.246924466111462,
+            "val_rmse": 24.002143840144058,
+            "val_bias": 2.1297012134306437,
+            "val_skill": 0.03402834416885214,
+            "val_mae_low": 35.128275386658174,
+            "test_mae": 17.076741912669032,
+            "test_rmse": 19.356985979950085,
+            "test_bias": -2.34301672169493
+          },
+          "tags": {
+            "mlflow.user": "app",
+            "mlflow.source.name": "/usr/local/lib/python3.11/site-packages/wlm/training/retrain.py",
+            "mlflow.source.type": "LOCAL",
+            "mlflow.runName": "retrain-6h-performance",
+            "git_commit": "unknown",
+            "data_sha256": "1ebc2110aef09d25",
+            "trigger": "performance",
+            "feature_set_hash": "110624efa505b8ee",
+            "horizon": "6h",
+            "best_model": "lgbm_l1",
+            "snapshot_sha256": "1ebc2110aef09d252733b237de51adff31ef4a623898b9c450e7ab1f67dec665",
+            "snapshot_rows": "100454",
+            "masked_sensor_fault_rows": "0",
+            "retraining_as_of": "2026-10-03T00:00:00+00:00",
+            "split_boundaries_purged": "true"
+          }
+        },
+        "candidate_artifact_uri": "models:/wlm-forecast-6h/2",
+        "candidate_artifact_sha256": "794efecf56c4058cc121d7cefb448b149da5dad578ee138ba357358aabef7e8d",
+        "candidate_registry_tags": {
+          "snapshot_sha256": "1ebc2110aef09d252733b237de51adff31ef4a623898b9c450e7ab1f67dec665",
+          "validated": "false",
+          "gate_status": "REJECTED: Condition B failed: challenger MAE (17.08) > 0.95 * champion MAE (14.75) = 14.01; Condition C failed: |bias| (2.34) > 2.00 pp"
+        },
+        "snapshot_sha256": "1ebc2110aef09d252733b237de51adff31ef4a623898b9c450e7ab1f67dec665",
+        "snapshot_rows": 100454
+      },
+      {
+        "event_id": 2,
+        "trigger": "performance",
+        "trigger_as_of": "2026-10-03T00:00:00+00:00",
+        "horizon": "24h",
+        "started_at": "2026-12-11T14:39:37.099801+00:00",
+        "finished_at": "2026-12-11T14:39:51.023262+00:00",
+        "status": "gate_passed_pending_manual_approval",
+        "gate_passed": true,
+        "gate_reasons": [
+          "All forecast gate conditions passed."
+        ],
+        "gate_metrics": {
+          "champion_mae": 19.74351939459532,
+          "challenger_mae": 15.50288043489059,
+          "challenger_bias": 1.3018400383989006,
+          "persistence_mae": 21.330729166666668,
+          "smoke_test_passed": true,
+          "feature_hash_match": true
+        },
+        "champion_before": "1",
+        "database_champion_before": "1",
+        "challenger_version": "2",
+        "champion_holdout_mae_pp": 19.74351939459532,
+        "candidate_holdout_mae_pp": 15.50288043489059,
+        "promoted": false,
+        "mlflow_run": {
+          "run_id": "0e31a04e8b584cb8af65a725ce4e2fe9",
+          "status": "FINISHED",
+          "artifact_uri": "mlflow-artifacts:/1/0e31a04e8b584cb8af65a725ce4e2fe9/artifacts",
+          "metrics": {
+            "val_mae": 22.105587881679135,
+            "val_rmse": 28.067220518719203,
+            "val_bias": 4.936417738943576,
+            "val_skill": 0.2506906546883667,
+            "val_mae_low": 36.23715885162353,
+            "test_mae": 15.50288043489059,
+            "test_rmse": 17.12146284836519,
+            "test_bias": -1.3018400383989006
+          },
+          "tags": {
+            "mlflow.user": "app",
+            "mlflow.source.name": "/usr/local/lib/python3.11/site-packages/wlm/training/retrain.py",
+            "mlflow.source.type": "LOCAL",
+            "mlflow.runName": "retrain-24h-performance",
+            "git_commit": "unknown",
+            "data_sha256": "1ebc2110aef09d25",
+            "trigger": "performance",
+            "feature_set_hash": "110624efa505b8ee",
+            "horizon": "24h",
+            "best_model": "lgbm_l1",
+            "snapshot_sha256": "1ebc2110aef09d252733b237de51adff31ef4a623898b9c450e7ab1f67dec665",
+            "snapshot_rows": "100454",
+            "masked_sensor_fault_rows": "0",
+            "retraining_as_of": "2026-10-03T00:00:00+00:00",
+            "split_boundaries_purged": "true"
+          }
+        },
+        "candidate_artifact_uri": "models:/wlm-forecast-24h/2",
+        "candidate_artifact_sha256": "d28f8253bdea728b68bebc535ccdd229c3e87f5ec92da5c82a8b853e23fb2282",
+        "candidate_registry_tags": {
+          "snapshot_sha256": "1ebc2110aef09d252733b237de51adff31ef4a623898b9c450e7ab1f67dec665",
+          "validated": "true",
+          "gate_status": "GATE_PASSED_AWAITING_APPROVAL"
+        },
+        "snapshot_sha256": "1ebc2110aef09d252733b237de51adff31ef4a623898b9c450e7ab1f67dec665",
+        "snapshot_rows": 100454
+      }
+    ],
+    "completion_status": "completed",
+    "gate_result_by_horizon": {
+      "6h": false,
+      "24h": true
+    },
+    "failed_horizons": [
+      "6h"
+    ],
+    "passed_horizons": [
+      "24h"
+    ],
+    "both_horizon_gates_passed": false,
+    "paired_promotion_decision": "pair_rejected_one_or_more_horizon_gates_failed"
+  },
+  "active_models_after": {
+    "6h": {
+      "model_name": "wlm-forecast-6h",
+      "champion_version": "1",
+      "champion_run_id": "7ea3ea5906364285a44753b46778d6af",
+      "unchanged_from_start": true
+    },
+    "24h": {
+      "model_name": "wlm-forecast-24h",
+      "champion_version": "1",
+      "champion_run_id": "51e4bad4c365411ba80f65c54614bfc4",
+      "unchanged_from_start": true
+    }
+  },
+  "incumbent_still_serving": true
+}

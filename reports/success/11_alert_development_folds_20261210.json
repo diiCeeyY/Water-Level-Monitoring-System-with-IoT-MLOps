@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "evaluation_type": "development_only_alert_diagnostic",
+  "date": "2026-12-10",
+  "sealed_holdout_read": false,
+  "input": {
+    "measurements": "data/raw/historical_90d.parquet",
+    "end_exclusive": "2026-09-23T00:00:00Z",
+    "forecast_model_versions": {
+      "6h": "1",
+      "24h": "1"
+    },
+    "anomaly_model_version": "1"
+  },
+  "provenance": {
+    "git_head": "92cccc6",
+    "replay_entry_point": "src/wlm/validation/sealed_eval.py::replay_production_alerts",
+    "replay_source_sha256": "3FEE0F9D346675DEA4D8330ADE26266D9F04C75D141CC49470A8061E10C458EB",
+    "development_measurements_sha256": "931B173244C5DB02F51DFC0670956D0E07285B0AA7E09F7745001BB7100AA688",
+    "alert_policy_sha256": "E77764E2CC77D7B78709B9A6CDA640BBD0B64AC2E8F7359ACA8CDD614A89FE01",
+    "model_run_ids": {
+      "6h_v1": "8c71fccc630d4bc7a3895b3ddd103ac1",
+      "24h_v1": "b081855c47d94c5aa8f72e163fa168bd",
+      "anomaly_v1": "f9f212d4674d4a9abe7e9134a7754c04"
+    },
+    "older_report": {
+      "path": "reports/success/05_alert_lead_time_replay.json",
+      "sha256": "EE4BE72E499464A2A75C27A97A6EE5A3CE8E51C2DBA132DAF5BF0A6583ACD757",
+      "last_modified_utc": "2026-12-10T11:35:25.4968470Z",
+      "tracked_in_git": false,
+      "generating_code_found_in_repository": false,
+      "limitation": "The older report does not include model run IDs, source hashes, or the exact replay command; its 3/4 result cannot be reproduced from its recorded metadata."
+    }
+  },
+  "method": {
+    "time_grid": "15min",
+    "splitter": "TimeSeriesSplit",
+    "folds": 3,
+    "gap_steps": 96,
+    "lead_time_target_hours": 6,
+    "false_alarm_target_per_week": 1,
+    "policies": {
+      "current": "Existing production alert rules.",
+      "autonomy_ungated": "Add AUTONOMY_LOW whenever profile autonomy is <=12h, regardless of level or pump diagnosis.",
+      "autonomy_at_level_35": "Add AUTONOMY_LOW when profile autonomy is <=12h and level is <=35%, preserving all existing triggers."
+    }
+  },
+  "folds": [
+    {
+      "fold": 1,
+      "start": "2026-07-22T00:00:00Z",
+      "end_exclusive": "2026-08-12T00:00:00Z",
+      "critical_crossings": 0,
+      "policies": {
+        "current": {
+          "crossings_met_6h": 0,
+          "lead_times_hours": [],
+          "false_alarms_per_week": 0.33,
+          "early_warning_alerts": 1
+        },
+        "autonomy_ungated": {
+          "crossings_met_6h": 0,
+          "lead_times_hours": [],
+          "false_alarms_per_week": 0.67,
+          "early_warning_alerts": 2
+        },
+        "autonomy_at_level_35": {
+          "crossings_met_6h": 0,
+          "lead_times_hours": [],
+          "false_alarms_per_week": 0.33,
+          "early_warning_alerts": 1
+        }
+      }
+    },
+    {
+      "fold": 2,
+      "start": "2026-08-12T00:00:00Z",
+      "end_exclusive": "2026-09-02T00:00:00Z",
+      "critical_crossings": 2,
+      "policies": {
+        "current": {
+          "crossings_met_6h": 2,
+          "lead_times_hours": [9.88, 17.92],
+          "false_alarms_per_week": 0.33,
+          "early_warning_alerts": 8
+        },
+        "autonomy_ungated": {
+          "crossings_met_6h": 2,
+          "lead_times_hours": [9.88, 17.92],
+          "false_alarms_per_week": 0.67,
+          "early_warning_alerts": 9
+        },
+        "autonomy_at_level_35": {
+          "crossings_met_6h": 2,
+          "lead_times_hours": [9.88, 17.92],
+          "false_alarms_per_week": 0.33,
+          "early_warning_alerts": 8
+        }
+      }
+    },
+    {
+      "fold": 3,
+      "start": "2026-09-02T00:00:00Z",
+      "end_exclusive": "2026-09-23T00:00:00Z",
+      "critical_crossings": 2,
+      "policies": {
+        "current": {
+          "crossings_met_6h": 2,
+          "lead_times_hours": [17.28, 10.62],
+          "false_alarms_per_week": 1.0,
+          "early_warning_alerts": 16
+        },
+        "autonomy_ungated": {
+          "crossings_met_6h": 2,
+          "lead_times_hours": [17.28, 10.62],
+          "false_alarms_per_week": 1.67,
+          "early_warning_alerts": 18
+        },
+        "autonomy_at_level_35": {
+          "crossings_met_6h": 2,
+          "lead_times_hours": [17.28, 10.62],
+          "false_alarms_per_week": 1.0,
+          "early_warning_alerts": 16
+        }
+      }
+    }
+  ],
+  "conclusion": {
+    "current_policy_development_crossings_met_6h": "4/4",
+    "policy_change_recommended": false,
+    "reason": "The ungated autonomy variant did not improve any crossing lead time and exceeded the false-alarm target in fold 3. The 35% variant matched current-policy outcomes in all folds.",
+    "comparison_note": "The older reports/success/05_alert_lead_time_replay.json reports 3/4 development crossings with a 3.17 h minimum, while this replay reported 4/4. The difference is not reconciled; retain both as run-specific diagnostics and do not treat this replay as holdout validation.",
+    "sealed_evaluation_status_unchanged": "FAIL",
+    "limitation": "This is development-only diagnostic evidence using registered v1 bundles; it does not validate generalization to the sealed replacement dataset."
+  }
+}

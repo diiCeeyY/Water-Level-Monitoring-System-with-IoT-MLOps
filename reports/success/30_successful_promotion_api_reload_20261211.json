@@ -1,0 +1,341 @@
+{
+  "experiment": "paired_promotion_and_fastapi_reload_integration",
+  "fixture_type": "prepared integration pair; no retrained-model quality claim",
+  "prepared_at_utc": "2026-12-11T15:54:01.858081+00:00",
+  "device_id": "tank-01",
+  "fixed_request": {
+    "device_id": "tank-01",
+    "as_of": "2026-09-28T23:59:00Z"
+  },
+  "measurement_rows_inserted": 129159,
+  "starting_champions": {
+    "6h": {
+      "model_name": "wlm-forecast-6h",
+      "version": "1",
+      "run_id": "79aa676348f648398dd7954fc91a6556",
+      "bundle_sha256": "f24297520ea00afa7bd9c4aa45215a10965c8fb5752e7315ceb43cacb21c4b9a",
+      "model_sha256": "6b1935b9dd945c33ec4a51d0a6fbbbd7d6f9bfa4040020d5bc3b4d8c562874bd",
+      "feature_set_hash": "f0a2641472d152b6",
+      "validation_mae_pp": 7.908483769184884
+    },
+    "24h": {
+      "model_name": "wlm-forecast-24h",
+      "version": "1",
+      "run_id": "0b1eaa2df53544519d8806cd70c7c7a2",
+      "bundle_sha256": "a536fd634aff2155b375d435d29732c383d42437a9c338eb9d70b79bef28168d",
+      "model_sha256": "d32e40694fda215bc281765ecbfcd5e68f557924834dd68a07e4dccbb2d5c5a0",
+      "feature_set_hash": "f0a2641472d152b6",
+      "validation_mae_pp": 6.048383415353252
+    }
+  },
+  "starting_anomaly": {
+    "model_name": "wlm-anomaly-iforest",
+    "version": "1",
+    "run_id": "aa6e34783ecf41b99011c6663dfcc4a7",
+    "bundle_sha256": "e8d48f96fb4dc352295e224ed0f65a4190030e61d26cb1fa1f657616ae3f02c3"
+  },
+  "promotion": {
+    "fixture_pair": true,
+    "candidate_quality_assessed": false,
+    "gate_policy": {
+      "minimum_relative_improvement": 0.05,
+      "maximum_absolute_bias_pp": 2.0
+    },
+    "gate_results": {
+      "6h": {
+        "decision": "PASS",
+        "reasons": [
+          "All forecast gate conditions passed."
+        ],
+        "metrics_summary": {
+          "challenger_mae": 0.07908483769184885,
+          "challenger_bias": 0.0,
+          "persistence_mae": 15.816967538369768,
+          "champion_mae": 7.908483769184884,
+          "feature_hash_match": true,
+          "smoke_test_passed": true
+        },
+        "inputs_are_synthetic_gate_fixture": true,
+        "model_sha256": "c51edf902b940b098f71635622f1a8ea1eb663e66a055472ecd4c666dbcdacc0",
+        "bundle_sha256": "71d89fb23094fbcf5b4fe293b312b010ee03a7d37755d19ca759b99963d1462a",
+        "smoke_prediction_pct": 58.2
+      },
+      "24h": {
+        "decision": "PASS",
+        "reasons": [
+          "All forecast gate conditions passed."
+        ],
+        "metrics_summary": {
+          "challenger_mae": 0.06048383415353252,
+          "challenger_bias": 0.0,
+          "persistence_mae": 12.096766830706503,
+          "champion_mae": 6.048383415353252,
+          "feature_hash_match": true,
+          "smoke_test_passed": true
+        },
+        "inputs_are_synthetic_gate_fixture": true,
+        "model_sha256": "05e63d4cdd6f0166dfc05e881b6f538f57828ea38e3df20412c8ba0e65311015",
+        "bundle_sha256": "66f624dfbf3dc788d87b60b85422895e9c97cc77cbc85f3d32f5f07fcdb365ba",
+        "smoke_prediction_pct": 42.6
+      }
+    },
+    "starting_artifact_direct_predictions": {
+      "6h": {
+        "version": "1",
+        "direct_prediction_pct": 79.04993318139762,
+        "api_expected_rounded_pct": 79.0
+      },
+      "24h": {
+        "version": "1",
+        "direct_prediction_pct": 59.62502495047178,
+        "api_expected_rounded_pct": 59.6
+      }
+    },
+    "candidate_versions": {
+      "6h": "2",
+      "24h": "2"
+    },
+    "registry_champions_after": {
+      "6h": {
+        "model_name": "wlm-forecast-6h",
+        "version": "2",
+        "run_id": "183f9d3e745443c388531d8e9c0d5550"
+      },
+      "24h": {
+        "model_name": "wlm-forecast-24h",
+        "version": "2",
+        "run_id": "6a7a1f3c15184f17bc2c2f49572720d6"
+      }
+    },
+    "reload_response": {
+      "route": "POST /admin/reload",
+      "executed_by": "_promote_pair",
+      "expected_forecast_versions": [
+        "wlm-forecast-6h:v2",
+        "wlm-forecast-24h:v2"
+      ]
+    }
+  },
+  "baseline": {
+    "ready": {
+      "status": "ready",
+      "models_loaded": true,
+      "database_reachable": true,
+      "degraded": false
+    },
+    "registry_champions": {
+      "6h": {
+        "model_name": "wlm-forecast-6h",
+        "version": "1",
+        "run_id": "79aa676348f648398dd7954fc91a6556"
+      },
+      "24h": {
+        "model_name": "wlm-forecast-24h",
+        "version": "1",
+        "run_id": "0b1eaa2df53544519d8806cd70c7c7a2"
+      }
+    },
+    "fastapi_loaded_models": {
+      "wlm-forecast-6h": {
+        "model": "wlm-forecast-6h",
+        "version": "1",
+        "horizon_h": 6,
+        "feature_set_hash": "f0a2641472d152b6",
+        "loaded_at": "2026-12-11T15:54:15.657801Z"
+      },
+      "wlm-forecast-24h": {
+        "model": "wlm-forecast-24h",
+        "version": "1",
+        "horizon_h": 24,
+        "feature_set_hash": "f0a2641472d152b6",
+        "loaded_at": "2026-12-11T15:54:15.657801Z"
+      },
+      "wlm-anomaly-iforest": {
+        "model": "wlm-anomaly-iforest",
+        "version": "1",
+        "horizon_h": null,
+        "feature_set_hash": "iforest_16f",
+        "loaded_at": "2026-12-11T15:54:15.657801Z"
+      }
+    },
+    "fixed_request": {
+      "device_id": "tank-01",
+      "as_of": "2026-09-28T23:59:00Z"
+    },
+    "api_response": {
+      "device_id": "tank-01",
+      "as_of": "2026-09-29T00:00:00Z",
+      "level_now_pct": 85.3,
+      "forecasts": [
+        {
+          "horizon_h": 6,
+          "target_time": "2026-09-29T06:00:00Z",
+          "pred_level_pct": 79.0,
+          "model": "wlm-forecast-6h",
+          "version": "1"
+        },
+        {
+          "horizon_h": 24,
+          "target_time": "2026-09-30T00:00:00Z",
+          "pred_level_pct": 59.6,
+          "model": "wlm-forecast-24h",
+          "version": "1"
+        }
+      ],
+      "autonomy": {
+        "rate_h": 41.5,
+        "profile_h": 72.0,
+        "forecast_eta_h": null,
+        "critical_pct": 15.0
+      },
+      "data_quality": {
+        "valid_frac_1h": 0.93,
+        "sensor_fault": null,
+        "low_confidence": false
+      }
+    },
+    "direct_artifact_comparison": {
+      "6h": {
+        "version": "1",
+        "direct_prediction_pct": 79.04993318139762,
+        "api_expected_rounded_pct": 79.0
+      },
+      "24h": {
+        "version": "1",
+        "direct_prediction_pct": 59.62502495047178,
+        "api_expected_rounded_pct": 59.6
+      }
+    },
+    "api_container_id": "3b2f30793b82",
+    "api_started_at": "2026-12-11T15:54:06.193255803Z"
+  },
+  "phase": "verified",
+  "api_after_promotion": {
+    "fastapi_loaded_models": {
+      "wlm-forecast-6h": {
+        "model": "wlm-forecast-6h",
+        "version": "2",
+        "horizon_h": 6,
+        "feature_set_hash": "f0a2641472d152b6",
+        "loaded_at": "2026-12-11T15:54:47.314977Z"
+      },
+      "wlm-forecast-24h": {
+        "model": "wlm-forecast-24h",
+        "version": "2",
+        "horizon_h": 24,
+        "feature_set_hash": "f0a2641472d152b6",
+        "loaded_at": "2026-12-11T15:54:47.314977Z"
+      },
+      "wlm-anomaly-iforest": {
+        "model": "wlm-anomaly-iforest",
+        "version": "1",
+        "horizon_h": null,
+        "feature_set_hash": "iforest_16f",
+        "loaded_at": "2026-12-11T15:54:47.314977Z"
+      }
+    },
+    "registry_champions": {
+      "6h": {
+        "model_name": "wlm-forecast-6h",
+        "version": "2",
+        "run_id": "183f9d3e745443c388531d8e9c0d5550"
+      },
+      "24h": {
+        "model_name": "wlm-forecast-24h",
+        "version": "2",
+        "run_id": "6a7a1f3c15184f17bc2c2f49572720d6"
+      }
+    },
+    "fixed_request": {
+      "device_id": "tank-01",
+      "as_of": "2026-09-28T23:59:00Z"
+    },
+    "fixed_requests_by_horizon": {
+      "6h": {
+        "device_id": "tank-01",
+        "as_of": "2026-09-28T23:59:00Z"
+      },
+      "24h": {
+        "device_id": "tank-01",
+        "as_of": "2026-09-28T23:59:00Z"
+      }
+    },
+    "api_response": {
+      "device_id": "tank-01",
+      "as_of": "2026-09-29T00:00:00Z",
+      "level_now_pct": 85.3,
+      "forecasts": [
+        {
+          "horizon_h": 6,
+          "target_time": "2026-09-29T06:00:00Z",
+          "pred_level_pct": 58.2,
+          "model": "wlm-forecast-6h",
+          "version": "2"
+        },
+        {
+          "horizon_h": 24,
+          "target_time": "2026-09-30T00:00:00Z",
+          "pred_level_pct": 42.6,
+          "model": "wlm-forecast-24h",
+          "version": "2"
+        }
+      ],
+      "autonomy": {
+        "rate_h": 41.5,
+        "profile_h": 72.0,
+        "forecast_eta_h": null,
+        "critical_pct": 15.0
+      },
+      "data_quality": {
+        "valid_frac_1h": 0.93,
+        "sensor_fault": null,
+        "low_confidence": false
+      }
+    },
+    "direct_artifact_comparison": {
+      "6h": {
+        "version": "2",
+        "direct_prediction_pct": 58.2,
+        "api_expected_rounded_pct": 58.2
+      },
+      "24h": {
+        "version": "2",
+        "direct_prediction_pct": 42.6,
+        "api_expected_rounded_pct": 42.6
+      }
+    },
+    "inference_comparisons": {
+      "6h": {
+        "api_model_version": "2",
+        "api_prediction_pct": 58.2,
+        "direct_artifact_prediction_pct": 58.2,
+        "api_rounded_direct_prediction_pct": 58.2,
+        "absolute_delta_pp": 0.0,
+        "within_rounding_tolerance": true
+      },
+      "24h": {
+        "api_model_version": "2",
+        "api_prediction_pct": 42.6,
+        "direct_artifact_prediction_pct": 42.6,
+        "api_rounded_direct_prediction_pct": 42.6,
+        "absolute_delta_pp": 0.0,
+        "within_rounding_tolerance": true
+      }
+    },
+    "container_id": "3b2f30793b82",
+    "started_at": "2026-12-11T15:54:06.193255803Z",
+    "image_id": "sha256:3e325816d5b09eff0ee6f483efb10d248b9d8270f99880c2c0c6c68589d23905",
+    "container_id_unchanged": true,
+    "started_at_unchanged": true,
+    "reloaded_without_restart": true
+  },
+  "result": {
+    "paired_promotion_passed": true,
+    "registry_and_api_versions_match": true,
+    "fixed_inference_matches_expected_artifacts": true,
+    "service_restart_required": false,
+    "integration_test_only": true,
+    "retrained_model_quality_evidence": false
+  },
+  "verified_at_utc": "2026-12-11T15:55:21.381155+00:00"
+}

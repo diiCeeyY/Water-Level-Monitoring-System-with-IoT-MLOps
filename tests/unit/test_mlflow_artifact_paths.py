@@ -58,6 +58,7 @@ def test_log_to_mlflow_uses_and_cleans_platform_temp_artifacts(monkeypatch, tmp_
         "best_model_name": "ridge",
         "best_naive_name": "persistence",
         "bias_blend_weight": 0.35,
+        "normal_bias_labels_available": False,
         "val_metrics": {
             "mae": 1.0,
             "rmse": 1.0,
@@ -115,6 +116,8 @@ def test_log_to_mlflow_reuses_training_parent_run(monkeypatch, tmp_path):
         "feature_cols": ["lag_1"],
         "best_model_name": "ridge",
         "best_naive_name": "persistence",
+        "bias_blend_weight": 0.0,
+        "normal_bias_labels_available": False,
         "val_metrics": {
             "mae": 1.0,
             "rmse": 1.0,

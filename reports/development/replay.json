@@ -1,0 +1,976 @@
+{
+  "development": {
+    "6h": {
+      "rows": 1398,
+      "model_mae_pp": 11.394367609104462,
+      "baseline_mae_pp": {
+        "persistence": 15.883905579399142,
+        "seasonal_naive": 26.53333333333333
+      },
+      "best_baseline": "persistence",
+      "best_baseline_mae_pp": 15.883905579399142,
+      "mae_beats_best_naive": true,
+      "low_level_rows": 226,
+      "low_level_model_mae_pp": 19.485222231420305,
+      "low_level_baseline_mae_pp": {
+        "persistence": 29.217035398230088,
+        "seasonal_naive": 30.6570796460177
+      },
+      "best_low_level_baseline": "persistence",
+      "best_low_level_baseline_mae_pp": 29.217035398230088,
+      "low_level_mae_not_worse_than_best_naive": true,
+      "normal_rows": 1073,
+      "normal_bias_pp": -0.09362559214072019,
+      "normal_bias_limit_pp": 2.0,
+      "normal_bias_passed": true,
+      "outage_rows": 325,
+      "outage_bias_pp": -0.7691422614535404,
+      "outage_model_mae_pp": 18.846031126495177,
+      "pooled_bias_pp": -0.2506663056791082,
+      "pooled_bias_within_old_2pp_gate": true
+    },
+    "24h": {
+      "rows": 1332,
+      "model_mae_pp": 19.852130164627496,
+      "baseline_mae_pp": {
+        "persistence": 26.5490990990991,
+        "seasonal_naive": 26.5490990990991
+      },
+      "best_baseline": "persistence",
+      "best_baseline_mae_pp": 26.5490990990991,
+      "mae_beats_best_naive": true,
+      "low_level_rows": 220,
+      "low_level_model_mae_pp": 17.658852127186503,
+      "low_level_baseline_mae_pp": {
+        "persistence": 45.20136363636363,
+        "seasonal_naive": 45.20136363636363
+      },
+      "best_low_level_baseline": "persistence",
+      "best_low_level_baseline_mae_pp": 45.20136363636363,
+      "low_level_mae_not_worse_than_best_naive": true,
+      "normal_rows": 1007,
+      "normal_bias_pp": -3.7610678456758637,
+      "normal_bias_limit_pp": 3.0,
+      "normal_bias_passed": false,
+      "outage_rows": 325,
+      "outage_bias_pp": 16.580038659473914,
+      "outage_model_mae_pp": 28.831599030617017,
+      "pooled_bias_pp": 1.2020399727728428,
+      "pooled_bias_within_old_2pp_gate": true
+    },
+    "warnings": {
+      "false_alerts": 2,
+      "decisions": [
+        {
+          "time": "2026-09-16T20:30:00+00:00",
+          "alert_type": "LEVEL_LOW_PREDICTED",
+          "level_pct": 33.1
+        },
+        {
+          "time": "2026-09-16T21:00:00+00:00",
+          "alert_type": "PUMP_NO_FLOW",
+          "level_pct": 32.3
+        },
+        {
+          "time": "2026-09-22T09:15:00+00:00",
+          "alert_type": "LEVEL_LOW_PREDICTED",
+          "level_pct": 33.3
+        },
+        {
+          "time": "2026-09-22T09:45:00+00:00",
+          "alert_type": "PUMP_NO_FLOW",
+          "level_pct": 32.8
+        },
+        {
+          "time": "2026-09-22T17:30:00+00:00",
+          "alert_type": "AUTONOMY_LOW",
+          "level_pct": 24.2
+        },
+        {
+          "time": "2026-09-22T18:00:00+00:00",
+          "alert_type": "LEVEL_LOW_PREDICTED",
+          "level_pct": 22.5
+        }
+      ],
+      "status": "PASS",
+      "critical_crossings": [
+        {
+          "crossing_time": "2026-09-22T20:24:00+00:00",
+          "first_alert_time": "2026-09-22T09:15:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_time_hours": 11.15,
+          "meets_6h_target": true
+        }
+      ],
+      "early_warning_alerts_in_test": 6,
+      "false_alarm_episodes_in_test": 1,
+      "false_alarms_per_week": 0.9333,
+      "alert_types": [
+        "AUTONOMY_LOW",
+        "LEVEL_LOW_PREDICTED",
+        "PUMP_NO_FLOW"
+      ]
+    }
+  },
+  "without_warmup_alerts": {
+    "20261222": {
+      "status": "FAIL",
+      "critical_crossings": 35,
+      "timely_crossings": 33,
+      "minimum_lead_hours": 0.0,
+      "false_alarms_per_week": 0.2121
+    },
+    "20261258": {
+      "status": "FAIL",
+      "critical_crossings": 36,
+      "timely_crossings": 35,
+      "minimum_lead_hours": 0.0,
+      "false_alarms_per_week": 0.0
+    },
+    "20261259": {
+      "status": "FAIL",
+      "critical_crossings": 37,
+      "timely_crossings": 36,
+      "minimum_lead_hours": 0.0,
+      "false_alarms_per_week": 0.4242
+    },
+    "20270211": {
+      "status": "FAIL",
+      "critical_crossings": 28,
+      "timely_crossings": 27,
+      "minimum_lead_hours": 0.0,
+      "false_alarms_per_week": 0.2121
+    },
+    "20270212": {
+      "status": "PASS",
+      "critical_crossings": 34,
+      "timely_crossings": 34,
+      "minimum_lead_hours": 6.65,
+      "false_alarms_per_week": 0.2121
+    },
+    "20270213": {
+      "status": "FAIL",
+      "critical_crossings": 33,
+      "timely_crossings": 32,
+      "minimum_lead_hours": 0.0,
+      "false_alarms_per_week": 0.6364
+    }
+  },
+  "heavy_demand": {
+    "cold_start": {
+      "status": "FAIL",
+      "critical_crossings": 35,
+      "timely_crossings": 33,
+      "minimum_lead_hours": 0.0,
+      "false_alarms_per_week": 0.2121
+    },
+    "warnings": {
+      "false_alerts": 1,
+      "decisions": [
+        {
+          "time": "2026-07-08T00:15:00+00:00",
+          "alert_type": "LEVEL_LOW_PREDICTED",
+          "level_pct": 15.5
+        },
+        {
+          "time": "2026-07-09T00:00:00+00:00",
+          "alert_type": "AUTONOMY_LOW",
+          "level_pct": 4.2
+        },
+        {
+          "time": "2026-07-09T07:45:00+00:00",
+          "alert_type": "LEVEL_LOW_PREDICTED",
+          "level_pct": 46.1
+        },
+        {
+          "time": "2026-07-09T19:15:00+00:00",
+          "alert_type": "LEVEL_LOW_PREDICTED",
+          "level_pct": 37.0
+        },
+        {
+          "time": "2026-07-09T20:15:00+00:00",
+          "alert_type": "AUTONOMY_LOW",
+          "level_pct": 23.2
+        },
+        {
+          "time": "2026-07-09T20:45:00+00:00",
+          "alert_type": "PUMP_NO_FLOW",
+          "level_pct": 16.8
+        },
+        {
+          "time": "2026-07-10T07:15:00+00:00",
+          "alert_type": "LEVEL_LOW_PREDICTED",
+          "level_pct": 31.6
+        },
+        {
+          "time": "2026-07-10T07:30:00+00:00",
+          "alert_type": "AUTONOMY_LOW",
+          "level_pct": 22.9
+        },
+        {
+          "time": "2026-07-10T17:00:00+00:00",
+          "alert_type": "AUTONOMY_LOW",
+          "level_pct": 21.8
+        },
+        {
+          "time": "2026-07-10T23:00:00+00:00",
+          "alert_type": "LEVEL_LOW_PREDICTED",
+          "level_pct": 14.1
+        },
+        {
+          "time": "2026-07-11T06:45:00+00:00",
+          "alert_type": "LEVEL_LOW_PREDICTED",
+          "level_pct": 34.7
+        },
+        {
+          "time": "2026-07-11T07:15:00+00:00",
+          "alert_type": "AUTONOMY_LOW",
+          "level_pct": 22.3
+        },
+        {
+          "time": "2026-07-11T19:15:00+00:00",
+          "alert_type": "LEVEL_LOW_PREDICTED",
+          "level_pct": 27.7
+        },
+        {
+          "time": "2026-07-11T20:00:00+00:00",
+          "alert_type": "AUTONOMY_LOW",
+          "level_pct": 23.9
+        },
+        {
+          "time": "2026-07-12T06:45:00+00:00",
+          "alert_type": "LEVEL_LOW_PREDICTED",
+          "level_pct": 29.7
+        },
+        {
+          "time": "2026-07-12T07:00:00+00:00",
+          "alert_type": "AUTONOMY_LOW",
+          "level_pct": 15.1
+        },
+        {
+          "time": "2026-07-13T07:45:00+00:00",
+          "alert_type": "LEVEL_LOW_PREDICTED",
+          "level_pct": 39.3
+        },
+        {
+          "time": "2026-07-13T18:30:00+00:00",
+          "alert_type": "LEVEL_LOW_PREDICTED",
+          "level_pct": 33.2
+        },
+        {
+          "time": "2026-07-13T19:00:00+00:00",
+          "alert_type": "AUTONOMY_LOW",
+          "level_pct": 17.9
+        },
+        {
+          "time": "2026-07-14T07:00:00+00:00",
+          "alert_type": "LEVEL_LOW_PREDICTED",
+          "level_pct": 31.7
+        },
+        {
+          "time": "2026-07-14T07:30:00+00:00",
+          "alert_type": "AUTONOMY_LOW",
+          "level_pct": 21.5
+        },
+        {
+          "time": "2026-07-14T18:45:00+00:00",
+          "alert_type": "LEVEL_LOW_PREDICTED",
+          "level_pct": 26.7
+        },
+        {
+          "time": "2026-07-14T19:15:00+00:00",
+          "alert_type": "AUTONOMY_LOW",
+          "level_pct": 20.7
+        },
+        {
+          "time": "2026-07-15T07:30:00+00:00",
+          "alert_type": "LEVEL_LOW_PREDICTED",
+          "level_pct": 58.3
+        },
+        {
+          "time": "2026-07-15T19:15:00+00:00",
+          "alert_type": "LEVEL_LOW_PREDICTED",
+          "level_pct": 47.9
+        },
+        {
+          "time": "2026-07-15T20:45:00+00:00",
+          "alert_type": "AUTONOMY_LOW",
+          "level_pct": 23.1
+        },
+        {
+          "time": "2026-07-16T07:15:00+00:00",
+          "alert_type": "LEVEL_LOW_PREDICTED",
+          "level_pct": 30.9
+        },
+        {
+          "time": "2026-07-16T07:45:00+00:00",
+          "alert_type": "AUTONOMY_LOW",
+          "level_pct": 22.15
+        },
+        {
+          "time": "2026-07-16T19:15:00+00:00",
+          "alert_type": "LEVEL_LOW_PREDICTED",
+          "level_pct": 28.3
+        },
+        {
+          "time": "2026-07-16T19:45:00+00:00",
+          "alert_type": "AUTONOMY_LOW",
+          "level_pct": 17.0
+        },
+        {
+          "time": "2026-07-17T07:30:00+00:00",
+          "alert_type": "LEVEL_LOW_PREDICTED",
+          "level_pct": 54.1
+        },
+        {
+          "time": "2026-07-17T19:15:00+00:00",
+          "alert_type": "LEVEL_LOW_PREDICTED",
+          "level_pct": 39.1
+        },
+        {
+          "time": "2026-07-17T20:00:00+00:00",
+          "alert_type": "AUTONOMY_LOW",
+          "level_pct": 22.9
+        },
+        {
+          "time": "2026-07-18T07:15:00+00:00",
+          "alert_type": "AUTONOMY_LOW",
+          "level_pct": 23.1
+        },
+        {
+          "time": "2026-07-18T07:30:00+00:00",
+          "alert_type": "LEVEL_LOW_PREDICTED",
+          "level_pct": 17.3
+        },
+        {
+          "time": "2026-07-19T00:00:00+00:00",
+          "alert_type": "LEVEL_LOW_PREDICTED",
+          "level_pct": 14.8
+        },
+        {
+          "time": "2026-07-19T07:15:00+00:00",
+          "alert_type": "LEVEL_LOW_PREDICTED",
+          "level_pct": 30.1
+        },
+        {
+          "time": "2026-07-19T08:00:00+00:00",
+          "alert_type": "AUTONOMY_LOW",
+          "level_pct": 24.4
+        },
+        {
+          "time": "2026-07-20T00:30:00+00:00",
+          "alert_type": "LEVEL_LOW_PREDICTED",
+          "level_pct": 13.7
+        },
+        {
+          "time": "2026-07-20T07:30:00+00:00",
+          "alert_type": "LEVEL_LOW_PREDICTED",
+          "level_pct": 60.6
+        },
+        {
+          "time": "2026-07-20T18:45:00+00:00",
+          "alert_type": "LEVEL_LOW_PREDICTED",
+          "level_pct": 27.8
+        },
+        {
+          "time": "2026-07-20T19:15:00+00:00",
+          "alert_type": "AUTONOMY_LOW",
+          "level_pct": 22.1
+        },
+        {
+          "time": "2026-07-21T00:45:00+00:00",
+          "alert_type": "LEVEL_LOW_PREDICTED",
+          "level_pct": 29.3
+        },
+        {
+          "time": "2026-07-21T08:00:00+00:00",
+          "alert_type": "LEVEL_LOW_PREDICTED",
+          "level_pct": 45.1
+        },
+        {
+          "time": "2026-07-21T19:00:00+00:00",
+          "alert_type": "LEVEL_LOW_PREDICTED",
+          "level_pct": 28.8
+        },
+        {
+          "time": "2026-07-21T19:30:00+00:00",
+          "alert_type": "AUTONOMY_LOW",
+          "level_pct": 18.5
+        },
+        {
+          "time": "2026-07-22T07:45:00+00:00",
+          "alert_type": "LEVEL_LOW_PREDICTED",
+          "level_pct": 28.65
+        },
+        {
+          "time": "2026-07-22T08:00:00+00:00",
+          "alert_type": "AUTONOMY_LOW",
+          "level_pct": 19.2
+        },
+        {
+          "time": "2026-07-22T16:45:00+00:00",
+          "alert_type": "LEVEL_LOW_PREDICTED",
+          "level_pct": 17.9
+        },
+        {
+          "time": "2026-07-23T08:00:00+00:00",
+          "alert_type": "LEVEL_LOW_PREDICTED",
+          "level_pct": 38.0
+        },
+        {
+          "time": "2026-07-23T19:30:00+00:00",
+          "alert_type": "LEVEL_LOW_PREDICTED",
+          "level_pct": 29.9
+        },
+        {
+          "time": "2026-07-23T20:45:00+00:00",
+          "alert_type": "AUTONOMY_LOW",
+          "level_pct": 22.1
+        },
+        {
+          "time": "2026-07-24T07:00:00+00:00",
+          "alert_type": "LEVEL_LOW_PREDICTED",
+          "level_pct": 29.5
+        },
+        {
+          "time": "2026-07-24T07:15:00+00:00",
+          "alert_type": "AUTONOMY_LOW",
+          "level_pct": 21.1
+        },
+        {
+          "time": "2026-07-24T18:30:00+00:00",
+          "alert_type": "AUTONOMY_LOW",
+          "level_pct": 21.3
+        },
+        {
+          "time": "2026-07-24T18:45:00+00:00",
+          "alert_type": "LEVEL_LOW_PREDICTED",
+          "level_pct": 15.1
+        },
+        {
+          "time": "2026-07-25T06:45:00+00:00",
+          "alert_type": "LEVEL_LOW_PREDICTED",
+          "level_pct": 39.7
+        },
+        {
+          "time": "2026-07-25T07:30:00+00:00",
+          "alert_type": "AUTONOMY_LOW",
+          "level_pct": 25.3
+        },
+        {
+          "time": "2026-07-26T00:15:00+00:00",
+          "alert_type": "LEVEL_LOW_PREDICTED",
+          "level_pct": 14.3
+        },
+        {
+          "time": "2026-07-26T06:45:00+00:00",
+          "alert_type": "LEVEL_LOW_PREDICTED",
+          "level_pct": 65.5
+        },
+        {
+          "time": "2026-07-26T19:45:00+00:00",
+          "alert_type": "LEVEL_LOW_PREDICTED",
+          "level_pct": 31.5
+        },
+        {
+          "time": "2026-07-26T20:30:00+00:00",
+          "alert_type": "AUTONOMY_LOW",
+          "level_pct": 17.9
+        },
+        {
+          "time": "2026-07-27T06:45:00+00:00",
+          "alert_type": "LEVEL_LOW_PREDICTED",
+          "level_pct": 36.1
+        },
+        {
+          "time": "2026-07-27T07:15:00+00:00",
+          "alert_type": "AUTONOMY_LOW",
+          "level_pct": 16.1
+        },
+        {
+          "time": "2026-07-28T00:00:00+00:00",
+          "alert_type": "LEVEL_LOW_PREDICTED",
+          "level_pct": 16.3
+        },
+        {
+          "time": "2026-07-28T06:45:00+00:00",
+          "alert_type": "LEVEL_LOW_PREDICTED",
+          "level_pct": 69.8
+        },
+        {
+          "time": "2026-07-28T19:45:00+00:00",
+          "alert_type": "LEVEL_LOW_PREDICTED",
+          "level_pct": 51.5
+        },
+        {
+          "time": "2026-07-29T06:45:00+00:00",
+          "alert_type": "LEVEL_LOW_PREDICTED",
+          "level_pct": 41.0
+        },
+        {
+          "time": "2026-07-29T07:45:00+00:00",
+          "alert_type": "AUTONOMY_LOW",
+          "level_pct": 23.0
+        },
+        {
+          "time": "2026-07-29T23:15:00+00:00",
+          "alert_type": "LEVEL_LOW_PREDICTED",
+          "level_pct": 14.9
+        },
+        {
+          "time": "2026-07-30T07:30:00+00:00",
+          "alert_type": "LEVEL_LOW_PREDICTED",
+          "level_pct": 28.3
+        },
+        {
+          "time": "2026-07-30T07:45:00+00:00",
+          "alert_type": "AUTONOMY_LOW",
+          "level_pct": 21.2
+        },
+        {
+          "time": "2026-07-31T00:30:00+00:00",
+          "alert_type": "LEVEL_LOW_PREDICTED",
+          "level_pct": 16.5
+        },
+        {
+          "time": "2026-07-31T07:45:00+00:00",
+          "alert_type": "LEVEL_LOW_PREDICTED",
+          "level_pct": 29.3
+        },
+        {
+          "time": "2026-07-31T08:30:00+00:00",
+          "alert_type": "AUTONOMY_LOW",
+          "level_pct": 24.0
+        },
+        {
+          "time": "2026-07-31T17:30:00+00:00",
+          "alert_type": "LEVEL_LOW_PREDICTED",
+          "level_pct": 32.9
+        },
+        {
+          "time": "2026-07-31T19:00:00+00:00",
+          "alert_type": "AUTONOMY_LOW",
+          "level_pct": 22.2
+        },
+        {
+          "time": "2026-08-01T00:00:00+00:00",
+          "alert_type": "LEVEL_LOW_PREDICTED",
+          "level_pct": 14.5
+        },
+        {
+          "time": "2026-08-01T06:30:00+00:00",
+          "alert_type": "AUTONOMY_LOW",
+          "level_pct": 20.5
+        },
+        {
+          "time": "2026-08-01T06:45:00+00:00",
+          "alert_type": "LEVEL_LOW_PREDICTED",
+          "level_pct": 17.7
+        },
+        {
+          "time": "2026-08-02T00:30:00+00:00",
+          "alert_type": "LEVEL_LOW_PREDICTED",
+          "level_pct": 14.8
+        },
+        {
+          "time": "2026-08-02T07:15:00+00:00",
+          "alert_type": "AUTONOMY_LOW",
+          "level_pct": 28.9
+        },
+        {
+          "time": "2026-08-02T07:30:00+00:00",
+          "alert_type": "LEVEL_LOW_PREDICTED",
+          "level_pct": 20.5
+        },
+        {
+          "time": "2026-08-03T00:30:00+00:00",
+          "alert_type": "LEVEL_LOW_PREDICTED",
+          "level_pct": 13.9
+        },
+        {
+          "time": "2026-08-03T19:15:00+00:00",
+          "alert_type": "LEVEL_LOW_PREDICTED",
+          "level_pct": 30.9
+        },
+        {
+          "time": "2026-08-03T20:00:00+00:00",
+          "alert_type": "AUTONOMY_LOW",
+          "level_pct": 20.7
+        },
+        {
+          "time": "2026-08-04T07:00:00+00:00",
+          "alert_type": "LEVEL_LOW_PREDICTED",
+          "level_pct": 30.8
+        },
+        {
+          "time": "2026-08-04T07:30:00+00:00",
+          "alert_type": "AUTONOMY_LOW",
+          "level_pct": 24.3
+        },
+        {
+          "time": "2026-08-04T13:00:00+00:00",
+          "alert_type": "LEVEL_LOW_PREDICTED",
+          "level_pct": 17.6
+        },
+        {
+          "time": "2026-08-05T00:00:00+00:00",
+          "alert_type": "LEVEL_LOW_PREDICTED",
+          "level_pct": 16.2
+        },
+        {
+          "time": "2026-08-05T08:00:00+00:00",
+          "alert_type": "LEVEL_LOW_PREDICTED",
+          "level_pct": 45.3
+        },
+        {
+          "time": "2026-08-05T18:15:00+00:00",
+          "alert_type": "LEVEL_LOW_PREDICTED",
+          "level_pct": 28.450000000000003
+        },
+        {
+          "time": "2026-08-05T18:30:00+00:00",
+          "alert_type": "AUTONOMY_LOW",
+          "level_pct": 17.3
+        },
+        {
+          "time": "2026-08-06T07:15:00+00:00",
+          "alert_type": "LEVEL_LOW_PREDICTED",
+          "level_pct": 57.2
+        },
+        {
+          "time": "2026-08-06T18:00:00+00:00",
+          "alert_type": "LEVEL_LOW_PREDICTED",
+          "level_pct": 31.0
+        },
+        {
+          "time": "2026-08-06T18:30:00+00:00",
+          "alert_type": "AUTONOMY_LOW",
+          "level_pct": 15.3
+        },
+        {
+          "time": "2026-08-07T06:45:00+00:00",
+          "alert_type": "LEVEL_LOW_PREDICTED",
+          "level_pct": 59.2
+        },
+        {
+          "time": "2026-08-07T08:00:00+00:00",
+          "alert_type": "AUTONOMY_LOW",
+          "level_pct": 25.1
+        },
+        {
+          "time": "2026-08-07T16:15:00+00:00",
+          "alert_type": "LEVEL_LOW_PREDICTED",
+          "level_pct": 29.0
+        },
+        {
+          "time": "2026-08-08T06:30:00+00:00",
+          "alert_type": "LEVEL_LOW_PREDICTED",
+          "level_pct": 63.6
+        },
+        {
+          "time": "2026-08-08T12:15:00+00:00",
+          "alert_type": "AUTONOMY_LOW",
+          "level_pct": 25.8
+        },
+        {
+          "time": "2026-08-08T13:30:00+00:00",
+          "alert_type": "LEVEL_LOW_PREDICTED",
+          "level_pct": 26.2
+        }
+      ],
+      "status": "PASS",
+      "critical_crossings": [
+        {
+          "crossing_time": "2026-07-08T08:55:00+00:00",
+          "first_alert_time": "2026-07-08T00:15:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_time_hours": 8.67,
+          "meets_6h_target": true
+        },
+        {
+          "crossing_time": "2026-07-08T19:41:00+00:00",
+          "first_alert_time": "2026-07-08T00:15:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_time_hours": 19.43,
+          "meets_6h_target": true
+        },
+        {
+          "crossing_time": "2026-07-09T20:44:00+00:00",
+          "first_alert_time": "2026-07-08T00:15:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_time_hours": 44.48,
+          "meets_6h_target": true
+        },
+        {
+          "crossing_time": "2026-07-10T07:34:00+00:00",
+          "first_alert_time": "2026-07-09T00:00:00+00:00",
+          "first_alert_type": "AUTONOMY_LOW",
+          "lead_time_hours": 31.57,
+          "meets_6h_target": true
+        },
+        {
+          "crossing_time": "2026-07-11T07:13:00+00:00",
+          "first_alert_time": "2026-07-09T07:45:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_time_hours": 47.47,
+          "meets_6h_target": true
+        },
+        {
+          "crossing_time": "2026-07-12T06:54:00+00:00",
+          "first_alert_time": "2026-07-10T07:15:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_time_hours": 47.65,
+          "meets_6h_target": true
+        },
+        {
+          "crossing_time": "2026-07-13T18:56:00+00:00",
+          "first_alert_time": "2026-07-11T19:15:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_time_hours": 47.68,
+          "meets_6h_target": true
+        },
+        {
+          "crossing_time": "2026-07-14T07:47:00+00:00",
+          "first_alert_time": "2026-07-13T07:45:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_time_hours": 24.03,
+          "meets_6h_target": true
+        },
+        {
+          "crossing_time": "2026-07-14T19:19:00+00:00",
+          "first_alert_time": "2026-07-13T07:45:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_time_hours": 35.57,
+          "meets_6h_target": true
+        },
+        {
+          "crossing_time": "2026-07-16T07:54:00+00:00",
+          "first_alert_time": "2026-07-14T18:45:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_time_hours": 37.15,
+          "meets_6h_target": true
+        },
+        {
+          "crossing_time": "2026-07-16T19:48:00+00:00",
+          "first_alert_time": "2026-07-15T07:30:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_time_hours": 36.3,
+          "meets_6h_target": true
+        },
+        {
+          "crossing_time": "2026-07-17T20:13:00+00:00",
+          "first_alert_time": "2026-07-15T20:45:00+00:00",
+          "first_alert_type": "AUTONOMY_LOW",
+          "lead_time_hours": 47.47,
+          "meets_6h_target": true
+        },
+        {
+          "crossing_time": "2026-07-18T07:29:00+00:00",
+          "first_alert_time": "2026-07-16T07:45:00+00:00",
+          "first_alert_type": "AUTONOMY_LOW",
+          "lead_time_hours": 47.73,
+          "meets_6h_target": true
+        },
+        {
+          "crossing_time": "2026-07-19T08:53:00+00:00",
+          "first_alert_time": "2026-07-17T19:15:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_time_hours": 37.63,
+          "meets_6h_target": true
+        },
+        {
+          "crossing_time": "2026-07-20T20:00:00+00:00",
+          "first_alert_time": "2026-07-19T00:00:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_time_hours": 44.0,
+          "meets_6h_target": true
+        },
+        {
+          "crossing_time": "2026-07-21T19:49:00+00:00",
+          "first_alert_time": "2026-07-20T00:30:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_time_hours": 43.32,
+          "meets_6h_target": true
+        },
+        {
+          "crossing_time": "2026-07-22T08:07:00+00:00",
+          "first_alert_time": "2026-07-20T18:45:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_time_hours": 37.37,
+          "meets_6h_target": true
+        },
+        {
+          "crossing_time": "2026-07-22T16:58:00+00:00",
+          "first_alert_time": "2026-07-20T18:45:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_time_hours": 46.22,
+          "meets_6h_target": true
+        },
+        {
+          "crossing_time": "2026-07-24T07:41:00+00:00",
+          "first_alert_time": "2026-07-22T07:45:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_time_hours": 47.93,
+          "meets_6h_target": true
+        },
+        {
+          "crossing_time": "2026-07-24T18:38:00+00:00",
+          "first_alert_time": "2026-07-23T08:00:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_time_hours": 34.63,
+          "meets_6h_target": true
+        },
+        {
+          "crossing_time": "2026-07-25T07:44:00+00:00",
+          "first_alert_time": "2026-07-23T08:00:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_time_hours": 47.73,
+          "meets_6h_target": true
+        },
+        {
+          "crossing_time": "2026-07-26T20:44:00+00:00",
+          "first_alert_time": "2026-07-25T06:45:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_time_hours": 37.98,
+          "meets_6h_target": true
+        },
+        {
+          "crossing_time": "2026-07-27T07:10:00+00:00",
+          "first_alert_time": "2026-07-25T07:30:00+00:00",
+          "first_alert_type": "AUTONOMY_LOW",
+          "lead_time_hours": 47.67,
+          "meets_6h_target": true
+        },
+        {
+          "crossing_time": "2026-07-29T07:58:00+00:00",
+          "first_alert_time": "2026-07-28T00:00:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_time_hours": 31.97,
+          "meets_6h_target": true
+        },
+        {
+          "crossing_time": "2026-07-30T07:44:00+00:00",
+          "first_alert_time": "2026-07-28T19:45:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_time_hours": 35.98,
+          "meets_6h_target": true
+        },
+        {
+          "crossing_time": "2026-07-31T19:13:00+00:00",
+          "first_alert_time": "2026-07-29T23:15:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_time_hours": 43.97,
+          "meets_6h_target": true
+        },
+        {
+          "crossing_time": "2026-08-01T06:51:00+00:00",
+          "first_alert_time": "2026-07-30T07:30:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_time_hours": 47.35,
+          "meets_6h_target": true
+        },
+        {
+          "crossing_time": "2026-08-02T07:28:00+00:00",
+          "first_alert_time": "2026-07-31T07:45:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_time_hours": 47.72,
+          "meets_6h_target": true
+        },
+        {
+          "crossing_time": "2026-08-03T19:58:00+00:00",
+          "first_alert_time": "2026-08-02T00:30:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_time_hours": 43.47,
+          "meets_6h_target": true
+        },
+        {
+          "crossing_time": "2026-08-04T07:57:00+00:00",
+          "first_alert_time": "2026-08-03T00:30:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_time_hours": 31.45,
+          "meets_6h_target": true
+        },
+        {
+          "crossing_time": "2026-08-05T18:39:00+00:00",
+          "first_alert_time": "2026-08-03T19:15:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_time_hours": 47.4,
+          "meets_6h_target": true
+        },
+        {
+          "crossing_time": "2026-08-06T18:25:00+00:00",
+          "first_alert_time": "2026-08-05T00:00:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_time_hours": 42.42,
+          "meets_6h_target": true
+        },
+        {
+          "crossing_time": "2026-08-07T16:50:00+00:00",
+          "first_alert_time": "2026-08-05T18:15:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_time_hours": 46.58,
+          "meets_6h_target": true
+        },
+        {
+          "crossing_time": "2026-08-08T16:54:00+00:00",
+          "first_alert_time": "2026-08-06T18:00:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_time_hours": 46.9,
+          "meets_6h_target": true
+        },
+        {
+          "crossing_time": "2026-08-09T20:18:00+00:00",
+          "first_alert_time": "2026-08-08T06:30:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_time_hours": 37.8,
+          "meets_6h_target": true
+        }
+      ],
+      "early_warning_alerts_in_test": 102,
+      "false_alarm_episodes_in_test": 1,
+      "false_alarms_per_week": 0.2121,
+      "alert_types": [
+        "AUTONOMY_LOW",
+        "LEVEL_LOW_PREDICTED",
+        "PUMP_NO_FLOW"
+      ]
+    }
+  },
+  "fresh_heavy_demand": {
+    "20261258": {
+      "status": "PASS",
+      "critical_crossings": 36,
+      "timely_crossings": 36,
+      "minimum_lead_hours": 7.2,
+      "false_alarms_per_week": 0.0
+    },
+    "20261259": {
+      "status": "PASS",
+      "critical_crossings": 37,
+      "timely_crossings": 37,
+      "minimum_lead_hours": 7.72,
+      "false_alarms_per_week": 0.4242
+    },
+    "20270211": {
+      "status": "PASS",
+      "critical_crossings": 28,
+      "timely_crossings": 28,
+      "minimum_lead_hours": 20.43,
+      "false_alarms_per_week": 0.2121
+    },
+    "20270212": {
+      "status": "PASS",
+      "critical_crossings": 34,
+      "timely_crossings": 34,
+      "minimum_lead_hours": 23.62,
+      "false_alarms_per_week": 0.2121
+    },
+    "20270213": {
+      "status": "PASS",
+      "critical_crossings": 33,
+      "timely_crossings": 33,
+      "minimum_lead_hours": 7.5,
+      "false_alarms_per_week": 0.6364
+    }
+  }
+}

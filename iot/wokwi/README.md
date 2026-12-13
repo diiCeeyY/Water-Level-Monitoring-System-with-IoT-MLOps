@@ -11,7 +11,7 @@ For copy/paste PowerShell setup, test, and MQTT commands, see [COMMANDS.md](COMM
 1. From the repository root, copy `.env.example` to `.env`:
 
    ```powershell
-   Copy-Item .env.example .env
+   if (-not (Test-Path .env)) { Copy-Item .env.example .env }
    ```
 
 2. Generate a group-specific public MQTT topic prefix:
@@ -31,7 +31,7 @@ For copy/paste PowerShell setup, test, and MQTT commands, see [COMMANDS.md](COMM
    ```
 
 4. Create an ESP32 project in Wokwi (browser or VS Code extension), then copy in
-   `sketch.ino`, `diagram.json`, `libraries.txt`, and the generated `config.h`.
+   `sketch.ino`, `controller.h`, `diagram.json`, `libraries.txt`, and the generated `config.h`.
 5. Start the simulation and use the HC-SR04 distance control. The telemetry topic is
    `<MQTT_TOPIC_PREFIX>/tank-01/telemetry`; status is retained on
    `<MQTT_TOPIC_PREFIX>/tank-01/status`.
@@ -67,7 +67,7 @@ use a voltage divider. Real hardware and pump power wiring are outside this simu
 - Turns the relay on at or below 35% and off at or above 90% (hysteresis).
 - Trips dry-run protection if the level has not risen by 1 percentage point within
   10 minutes of pumping, then delays another attempt for 30 minutes.
-- Uses `Wokwi-GUEST`, NTP, HiveMQ's public broker, a retained Last-Will status, and a
+- Uses `Wokwi-GUEST`, NTP, the public test.mosquitto.org broker, a retained Last-Will status, and a
   512-byte MQTT packet buffer. Telemetry is published every 5 seconds and is not retained.
 - Set `SIMULATE_NOISE` to `true` in `sketch.ino` to add small per-ping noise and observe
   the median filter.

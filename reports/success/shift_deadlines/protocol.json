@@ -1,0 +1,1668 @@
+{
+  "choice": {
+    "steps": 8,
+    "multiple": 5,
+    "confirm": 3
+  },
+  "trials": [
+    {
+      "choice": {
+        "steps": 4,
+        "multiple": 2,
+        "confirm": 1
+      },
+      "metrics": {
+        "ordinary_days": 48,
+        "ordinary_false": 71,
+        "ordinary_crossings": 0,
+        "ordinary_rate": 10.354166666666666,
+        "crossings": 35,
+        "timely": 35,
+        "post_change_timely": 27,
+        "first_crossings": 8,
+        "first_opportunities": 5,
+        "first_timely": 0,
+        "decisions": 80
+      }
+    },
+    {
+      "choice": {
+        "steps": 4,
+        "multiple": 3,
+        "confirm": 1
+      },
+      "metrics": {
+        "ordinary_days": 48,
+        "ordinary_false": 35,
+        "ordinary_crossings": 0,
+        "ordinary_rate": 5.104166666666667,
+        "crossings": 35,
+        "timely": 32,
+        "post_change_timely": 29,
+        "first_crossings": 8,
+        "first_opportunities": 5,
+        "first_timely": 2,
+        "decisions": 70
+      }
+    },
+    {
+      "choice": {
+        "steps": 4,
+        "multiple": 4,
+        "confirm": 1
+      },
+      "metrics": {
+        "ordinary_days": 48,
+        "ordinary_false": 21,
+        "ordinary_crossings": 0,
+        "ordinary_rate": 3.0625,
+        "crossings": 35,
+        "timely": 31,
+        "post_change_timely": 28,
+        "first_crossings": 8,
+        "first_opportunities": 5,
+        "first_timely": 1,
+        "decisions": 70
+      }
+    },
+    {
+      "choice": {
+        "steps": 4,
+        "multiple": 5,
+        "confirm": 1
+      },
+      "metrics": {
+        "ordinary_days": 48,
+        "ordinary_false": 16,
+        "ordinary_crossings": 0,
+        "ordinary_rate": 2.3333333333333335,
+        "crossings": 35,
+        "timely": 30,
+        "post_change_timely": 27,
+        "first_crossings": 8,
+        "first_opportunities": 5,
+        "first_timely": 0,
+        "decisions": 69
+      }
+    },
+    {
+      "choice": {
+        "steps": 4,
+        "multiple": 6,
+        "confirm": 1
+      },
+      "metrics": {
+        "ordinary_days": 48,
+        "ordinary_false": 12,
+        "ordinary_crossings": 0,
+        "ordinary_rate": 1.75,
+        "crossings": 35,
+        "timely": 29,
+        "post_change_timely": 27,
+        "first_crossings": 8,
+        "first_opportunities": 5,
+        "first_timely": 0,
+        "decisions": 64
+      }
+    },
+    {
+      "choice": {
+        "steps": 4,
+        "multiple": 8,
+        "confirm": 1
+      },
+      "metrics": {
+        "ordinary_days": 48,
+        "ordinary_false": 12,
+        "ordinary_crossings": 0,
+        "ordinary_rate": 1.75,
+        "crossings": 35,
+        "timely": 29,
+        "post_change_timely": 27,
+        "first_crossings": 8,
+        "first_opportunities": 5,
+        "first_timely": 0,
+        "decisions": 56
+      }
+    },
+    {
+      "choice": {
+        "steps": 4,
+        "multiple": 10,
+        "confirm": 1
+      },
+      "metrics": {
+        "ordinary_days": 48,
+        "ordinary_false": 12,
+        "ordinary_crossings": 0,
+        "ordinary_rate": 1.75,
+        "crossings": 35,
+        "timely": 28,
+        "post_change_timely": 26,
+        "first_crossings": 8,
+        "first_opportunities": 5,
+        "first_timely": 0,
+        "decisions": 51
+      }
+    },
+    {
+      "choice": {
+        "steps": 4,
+        "multiple": 12,
+        "confirm": 1
+      },
+      "metrics": {
+        "ordinary_days": 48,
+        "ordinary_false": 12,
+        "ordinary_crossings": 0,
+        "ordinary_rate": 1.75,
+        "crossings": 35,
+        "timely": 28,
+        "post_change_timely": 26,
+        "first_crossings": 8,
+        "first_opportunities": 5,
+        "first_timely": 0,
+        "decisions": 43
+      }
+    },
+    {
+      "choice": {
+        "steps": 4,
+        "multiple": 16,
+        "confirm": 1
+      },
+      "metrics": {
+        "ordinary_days": 48,
+        "ordinary_false": 12,
+        "ordinary_crossings": 0,
+        "ordinary_rate": 1.75,
+        "crossings": 35,
+        "timely": 27,
+        "post_change_timely": 25,
+        "first_crossings": 8,
+        "first_opportunities": 5,
+        "first_timely": 0,
+        "decisions": 37
+      }
+    },
+    {
+      "choice": {
+        "steps": 8,
+        "multiple": 2,
+        "confirm": 1
+      },
+      "metrics": {
+        "ordinary_days": 48,
+        "ordinary_false": 66,
+        "ordinary_crossings": 0,
+        "ordinary_rate": 9.625,
+        "crossings": 35,
+        "timely": 31,
+        "post_change_timely": 24,
+        "first_crossings": 8,
+        "first_opportunities": 5,
+        "first_timely": 1,
+        "decisions": 50
+      }
+    },
+    {
+      "choice": {
+        "steps": 8,
+        "multiple": 3,
+        "confirm": 1
+      },
+      "metrics": {
+        "ordinary_days": 48,
+        "ordinary_false": 35,
+        "ordinary_crossings": 0,
+        "ordinary_rate": 5.104166666666667,
+        "crossings": 35,
+        "timely": 31,
+        "post_change_timely": 27,
+        "first_crossings": 8,
+        "first_opportunities": 5,
+        "first_timely": 1,
+        "decisions": 51
+      }
+    },
+    {
+      "choice": {
+        "steps": 8,
+        "multiple": 4,
+        "confirm": 1
+      },
+      "metrics": {
+        "ordinary_days": 48,
+        "ordinary_false": 19,
+        "ordinary_crossings": 0,
+        "ordinary_rate": 2.7708333333333335,
+        "crossings": 35,
+        "timely": 32,
+        "post_change_timely": 28,
+        "first_crossings": 8,
+        "first_opportunities": 5,
+        "first_timely": 1,
+        "decisions": 55
+      }
+    },
+    {
+      "choice": {
+        "steps": 8,
+        "multiple": 5,
+        "confirm": 1
+      },
+      "metrics": {
+        "ordinary_days": 48,
+        "ordinary_false": 14,
+        "ordinary_crossings": 0,
+        "ordinary_rate": 2.0416666666666665,
+        "crossings": 35,
+        "timely": 31,
+        "post_change_timely": 28,
+        "first_crossings": 8,
+        "first_opportunities": 5,
+        "first_timely": 1,
+        "decisions": 62
+      }
+    },
+    {
+      "choice": {
+        "steps": 8,
+        "multiple": 6,
+        "confirm": 1
+      },
+      "metrics": {
+        "ordinary_days": 48,
+        "ordinary_false": 12,
+        "ordinary_crossings": 0,
+        "ordinary_rate": 1.75,
+        "crossings": 35,
+        "timely": 29,
+        "post_change_timely": 27,
+        "first_crossings": 8,
+        "first_opportunities": 5,
+        "first_timely": 0,
+        "decisions": 60
+      }
+    },
+    {
+      "choice": {
+        "steps": 8,
+        "multiple": 8,
+        "confirm": 1
+      },
+      "metrics": {
+        "ordinary_days": 48,
+        "ordinary_false": 12,
+        "ordinary_crossings": 0,
+        "ordinary_rate": 1.75,
+        "crossings": 35,
+        "timely": 29,
+        "post_change_timely": 27,
+        "first_crossings": 8,
+        "first_opportunities": 5,
+        "first_timely": 0,
+        "decisions": 62
+      }
+    },
+    {
+      "choice": {
+        "steps": 8,
+        "multiple": 10,
+        "confirm": 1
+      },
+      "metrics": {
+        "ordinary_days": 48,
+        "ordinary_false": 12,
+        "ordinary_crossings": 0,
+        "ordinary_rate": 1.75,
+        "crossings": 35,
+        "timely": 28,
+        "post_change_timely": 26,
+        "first_crossings": 8,
+        "first_opportunities": 5,
+        "first_timely": 0,
+        "decisions": 52
+      }
+    },
+    {
+      "choice": {
+        "steps": 8,
+        "multiple": 12,
+        "confirm": 1
+      },
+      "metrics": {
+        "ordinary_days": 48,
+        "ordinary_false": 12,
+        "ordinary_crossings": 0,
+        "ordinary_rate": 1.75,
+        "crossings": 35,
+        "timely": 28,
+        "post_change_timely": 26,
+        "first_crossings": 8,
+        "first_opportunities": 5,
+        "first_timely": 0,
+        "decisions": 47
+      }
+    },
+    {
+      "choice": {
+        "steps": 8,
+        "multiple": 16,
+        "confirm": 1
+      },
+      "metrics": {
+        "ordinary_days": 48,
+        "ordinary_false": 12,
+        "ordinary_crossings": 0,
+        "ordinary_rate": 1.75,
+        "crossings": 35,
+        "timely": 24,
+        "post_change_timely": 22,
+        "first_crossings": 8,
+        "first_opportunities": 5,
+        "first_timely": 0,
+        "decisions": 36
+      }
+    },
+    {
+      "choice": {
+        "steps": 12,
+        "multiple": 2,
+        "confirm": 1
+      },
+      "metrics": {
+        "ordinary_days": 48,
+        "ordinary_false": 60,
+        "ordinary_crossings": 0,
+        "ordinary_rate": 8.75,
+        "crossings": 35,
+        "timely": 24,
+        "post_change_timely": 20,
+        "first_crossings": 8,
+        "first_opportunities": 5,
+        "first_timely": 3,
+        "decisions": 36
+      }
+    },
+    {
+      "choice": {
+        "steps": 12,
+        "multiple": 3,
+        "confirm": 1
+      },
+      "metrics": {
+        "ordinary_days": 48,
+        "ordinary_false": 27,
+        "ordinary_crossings": 0,
+        "ordinary_rate": 3.9375,
+        "crossings": 35,
+        "timely": 28,
+        "post_change_timely": 24,
+        "first_crossings": 8,
+        "first_opportunities": 5,
+        "first_timely": 1,
+        "decisions": 42
+      }
+    },
+    {
+      "choice": {
+        "steps": 12,
+        "multiple": 4,
+        "confirm": 1
+      },
+      "metrics": {
+        "ordinary_days": 48,
+        "ordinary_false": 17,
+        "ordinary_crossings": 0,
+        "ordinary_rate": 2.4791666666666665,
+        "crossings": 35,
+        "timely": 31,
+        "post_change_timely": 27,
+        "first_crossings": 8,
+        "first_opportunities": 5,
+        "first_timely": 1,
+        "decisions": 48
+      }
+    },
+    {
+      "choice": {
+        "steps": 12,
+        "multiple": 5,
+        "confirm": 1
+      },
+      "metrics": {
+        "ordinary_days": 48,
+        "ordinary_false": 12,
+        "ordinary_crossings": 0,
+        "ordinary_rate": 1.75,
+        "crossings": 35,
+        "timely": 29,
+        "post_change_timely": 27,
+        "first_crossings": 8,
+        "first_opportunities": 5,
+        "first_timely": 0,
+        "decisions": 54
+      }
+    },
+    {
+      "choice": {
+        "steps": 12,
+        "multiple": 6,
+        "confirm": 1
+      },
+      "metrics": {
+        "ordinary_days": 48,
+        "ordinary_false": 12,
+        "ordinary_crossings": 0,
+        "ordinary_rate": 1.75,
+        "crossings": 35,
+        "timely": 29,
+        "post_change_timely": 27,
+        "first_crossings": 8,
+        "first_opportunities": 5,
+        "first_timely": 0,
+        "decisions": 56
+      }
+    },
+    {
+      "choice": {
+        "steps": 12,
+        "multiple": 8,
+        "confirm": 1
+      },
+      "metrics": {
+        "ordinary_days": 48,
+        "ordinary_false": 12,
+        "ordinary_crossings": 0,
+        "ordinary_rate": 1.75,
+        "crossings": 35,
+        "timely": 29,
+        "post_change_timely": 27,
+        "first_crossings": 8,
+        "first_opportunities": 5,
+        "first_timely": 0,
+        "decisions": 60
+      }
+    },
+    {
+      "choice": {
+        "steps": 12,
+        "multiple": 10,
+        "confirm": 1
+      },
+      "metrics": {
+        "ordinary_days": 48,
+        "ordinary_false": 12,
+        "ordinary_crossings": 0,
+        "ordinary_rate": 1.75,
+        "crossings": 35,
+        "timely": 28,
+        "post_change_timely": 26,
+        "first_crossings": 8,
+        "first_opportunities": 5,
+        "first_timely": 0,
+        "decisions": 53
+      }
+    },
+    {
+      "choice": {
+        "steps": 12,
+        "multiple": 12,
+        "confirm": 1
+      },
+      "metrics": {
+        "ordinary_days": 48,
+        "ordinary_false": 12,
+        "ordinary_crossings": 0,
+        "ordinary_rate": 1.75,
+        "crossings": 35,
+        "timely": 27,
+        "post_change_timely": 25,
+        "first_crossings": 8,
+        "first_opportunities": 5,
+        "first_timely": 0,
+        "decisions": 45
+      }
+    },
+    {
+      "choice": {
+        "steps": 12,
+        "multiple": 16,
+        "confirm": 1
+      },
+      "metrics": {
+        "ordinary_days": 48,
+        "ordinary_false": 12,
+        "ordinary_crossings": 0,
+        "ordinary_rate": 1.75,
+        "crossings": 35,
+        "timely": 24,
+        "post_change_timely": 22,
+        "first_crossings": 8,
+        "first_opportunities": 5,
+        "first_timely": 0,
+        "decisions": 35
+      }
+    },
+    {
+      "choice": {
+        "steps": 4,
+        "multiple": 2,
+        "confirm": 2
+      },
+      "metrics": {
+        "ordinary_days": 48,
+        "ordinary_false": 69,
+        "ordinary_crossings": 0,
+        "ordinary_rate": 10.0625,
+        "crossings": 35,
+        "timely": 35,
+        "post_change_timely": 27,
+        "first_crossings": 8,
+        "first_opportunities": 5,
+        "first_timely": 0,
+        "decisions": 79
+      }
+    },
+    {
+      "choice": {
+        "steps": 4,
+        "multiple": 3,
+        "confirm": 2
+      },
+      "metrics": {
+        "ordinary_days": 48,
+        "ordinary_false": 31,
+        "ordinary_crossings": 0,
+        "ordinary_rate": 4.520833333333333,
+        "crossings": 35,
+        "timely": 32,
+        "post_change_timely": 29,
+        "first_crossings": 8,
+        "first_opportunities": 5,
+        "first_timely": 2,
+        "decisions": 69
+      }
+    },
+    {
+      "choice": {
+        "steps": 4,
+        "multiple": 4,
+        "confirm": 2
+      },
+      "metrics": {
+        "ordinary_days": 48,
+        "ordinary_false": 13,
+        "ordinary_crossings": 0,
+        "ordinary_rate": 1.8958333333333333,
+        "crossings": 35,
+        "timely": 31,
+        "post_change_timely": 28,
+        "first_crossings": 8,
+        "first_opportunities": 5,
+        "first_timely": 1,
+        "decisions": 69
+      }
+    },
+    {
+      "choice": {
+        "steps": 4,
+        "multiple": 5,
+        "confirm": 2
+      },
+      "metrics": {
+        "ordinary_days": 48,
+        "ordinary_false": 8,
+        "ordinary_crossings": 0,
+        "ordinary_rate": 1.1666666666666667,
+        "crossings": 35,
+        "timely": 30,
+        "post_change_timely": 27,
+        "first_crossings": 8,
+        "first_opportunities": 5,
+        "first_timely": 0,
+        "decisions": 68
+      }
+    },
+    {
+      "choice": {
+        "steps": 4,
+        "multiple": 6,
+        "confirm": 2
+      },
+      "metrics": {
+        "ordinary_days": 48,
+        "ordinary_false": 3,
+        "ordinary_crossings": 0,
+        "ordinary_rate": 0.4375,
+        "crossings": 35,
+        "timely": 29,
+        "post_change_timely": 27,
+        "first_crossings": 8,
+        "first_opportunities": 5,
+        "first_timely": 0,
+        "decisions": 63
+      }
+    },
+    {
+      "choice": {
+        "steps": 4,
+        "multiple": 8,
+        "confirm": 2
+      },
+      "metrics": {
+        "ordinary_days": 48,
+        "ordinary_false": 3,
+        "ordinary_crossings": 0,
+        "ordinary_rate": 0.4375,
+        "crossings": 35,
+        "timely": 29,
+        "post_change_timely": 27,
+        "first_crossings": 8,
+        "first_opportunities": 5,
+        "first_timely": 0,
+        "decisions": 55
+      }
+    },
+    {
+      "choice": {
+        "steps": 4,
+        "multiple": 10,
+        "confirm": 2
+      },
+      "metrics": {
+        "ordinary_days": 48,
+        "ordinary_false": 3,
+        "ordinary_crossings": 0,
+        "ordinary_rate": 0.4375,
+        "crossings": 35,
+        "timely": 28,
+        "post_change_timely": 26,
+        "first_crossings": 8,
+        "first_opportunities": 5,
+        "first_timely": 0,
+        "decisions": 50
+      }
+    },
+    {
+      "choice": {
+        "steps": 4,
+        "multiple": 12,
+        "confirm": 2
+      },
+      "metrics": {
+        "ordinary_days": 48,
+        "ordinary_false": 3,
+        "ordinary_crossings": 0,
+        "ordinary_rate": 0.4375,
+        "crossings": 35,
+        "timely": 28,
+        "post_change_timely": 26,
+        "first_crossings": 8,
+        "first_opportunities": 5,
+        "first_timely": 0,
+        "decisions": 41
+      }
+    },
+    {
+      "choice": {
+        "steps": 4,
+        "multiple": 16,
+        "confirm": 2
+      },
+      "metrics": {
+        "ordinary_days": 48,
+        "ordinary_false": 3,
+        "ordinary_crossings": 0,
+        "ordinary_rate": 0.4375,
+        "crossings": 35,
+        "timely": 27,
+        "post_change_timely": 25,
+        "first_crossings": 8,
+        "first_opportunities": 5,
+        "first_timely": 0,
+        "decisions": 35
+      }
+    },
+    {
+      "choice": {
+        "steps": 8,
+        "multiple": 2,
+        "confirm": 2
+      },
+      "metrics": {
+        "ordinary_days": 48,
+        "ordinary_false": 62,
+        "ordinary_crossings": 0,
+        "ordinary_rate": 9.041666666666666,
+        "crossings": 35,
+        "timely": 31,
+        "post_change_timely": 24,
+        "first_crossings": 8,
+        "first_opportunities": 5,
+        "first_timely": 1,
+        "decisions": 49
+      }
+    },
+    {
+      "choice": {
+        "steps": 8,
+        "multiple": 3,
+        "confirm": 2
+      },
+      "metrics": {
+        "ordinary_days": 48,
+        "ordinary_false": 27,
+        "ordinary_crossings": 0,
+        "ordinary_rate": 3.9375,
+        "crossings": 35,
+        "timely": 31,
+        "post_change_timely": 27,
+        "first_crossings": 8,
+        "first_opportunities": 5,
+        "first_timely": 1,
+        "decisions": 50
+      }
+    },
+    {
+      "choice": {
+        "steps": 8,
+        "multiple": 4,
+        "confirm": 2
+      },
+      "metrics": {
+        "ordinary_days": 48,
+        "ordinary_false": 11,
+        "ordinary_crossings": 0,
+        "ordinary_rate": 1.6041666666666667,
+        "crossings": 35,
+        "timely": 32,
+        "post_change_timely": 28,
+        "first_crossings": 8,
+        "first_opportunities": 5,
+        "first_timely": 1,
+        "decisions": 54
+      }
+    },
+    {
+      "choice": {
+        "steps": 8,
+        "multiple": 5,
+        "confirm": 2
+      },
+      "metrics": {
+        "ordinary_days": 48,
+        "ordinary_false": 5,
+        "ordinary_crossings": 0,
+        "ordinary_rate": 0.7291666666666666,
+        "crossings": 35,
+        "timely": 31,
+        "post_change_timely": 28,
+        "first_crossings": 8,
+        "first_opportunities": 5,
+        "first_timely": 1,
+        "decisions": 61
+      }
+    },
+    {
+      "choice": {
+        "steps": 8,
+        "multiple": 6,
+        "confirm": 2
+      },
+      "metrics": {
+        "ordinary_days": 48,
+        "ordinary_false": 3,
+        "ordinary_crossings": 0,
+        "ordinary_rate": 0.4375,
+        "crossings": 35,
+        "timely": 29,
+        "post_change_timely": 27,
+        "first_crossings": 8,
+        "first_opportunities": 5,
+        "first_timely": 0,
+        "decisions": 59
+      }
+    },
+    {
+      "choice": {
+        "steps": 8,
+        "multiple": 8,
+        "confirm": 2
+      },
+      "metrics": {
+        "ordinary_days": 48,
+        "ordinary_false": 3,
+        "ordinary_crossings": 0,
+        "ordinary_rate": 0.4375,
+        "crossings": 35,
+        "timely": 29,
+        "post_change_timely": 27,
+        "first_crossings": 8,
+        "first_opportunities": 5,
+        "first_timely": 0,
+        "decisions": 61
+      }
+    },
+    {
+      "choice": {
+        "steps": 8,
+        "multiple": 10,
+        "confirm": 2
+      },
+      "metrics": {
+        "ordinary_days": 48,
+        "ordinary_false": 3,
+        "ordinary_crossings": 0,
+        "ordinary_rate": 0.4375,
+        "crossings": 35,
+        "timely": 28,
+        "post_change_timely": 26,
+        "first_crossings": 8,
+        "first_opportunities": 5,
+        "first_timely": 0,
+        "decisions": 51
+      }
+    },
+    {
+      "choice": {
+        "steps": 8,
+        "multiple": 12,
+        "confirm": 2
+      },
+      "metrics": {
+        "ordinary_days": 48,
+        "ordinary_false": 3,
+        "ordinary_crossings": 0,
+        "ordinary_rate": 0.4375,
+        "crossings": 35,
+        "timely": 28,
+        "post_change_timely": 26,
+        "first_crossings": 8,
+        "first_opportunities": 5,
+        "first_timely": 0,
+        "decisions": 46
+      }
+    },
+    {
+      "choice": {
+        "steps": 8,
+        "multiple": 16,
+        "confirm": 2
+      },
+      "metrics": {
+        "ordinary_days": 48,
+        "ordinary_false": 3,
+        "ordinary_crossings": 0,
+        "ordinary_rate": 0.4375,
+        "crossings": 35,
+        "timely": 24,
+        "post_change_timely": 22,
+        "first_crossings": 8,
+        "first_opportunities": 5,
+        "first_timely": 0,
+        "decisions": 34
+      }
+    },
+    {
+      "choice": {
+        "steps": 12,
+        "multiple": 2,
+        "confirm": 2
+      },
+      "metrics": {
+        "ordinary_days": 48,
+        "ordinary_false": 57,
+        "ordinary_crossings": 0,
+        "ordinary_rate": 8.3125,
+        "crossings": 35,
+        "timely": 24,
+        "post_change_timely": 20,
+        "first_crossings": 8,
+        "first_opportunities": 5,
+        "first_timely": 3,
+        "decisions": 35
+      }
+    },
+    {
+      "choice": {
+        "steps": 12,
+        "multiple": 3,
+        "confirm": 2
+      },
+      "metrics": {
+        "ordinary_days": 48,
+        "ordinary_false": 21,
+        "ordinary_crossings": 0,
+        "ordinary_rate": 3.0625,
+        "crossings": 35,
+        "timely": 28,
+        "post_change_timely": 24,
+        "first_crossings": 8,
+        "first_opportunities": 5,
+        "first_timely": 1,
+        "decisions": 41
+      }
+    },
+    {
+      "choice": {
+        "steps": 12,
+        "multiple": 4,
+        "confirm": 2
+      },
+      "metrics": {
+        "ordinary_days": 48,
+        "ordinary_false": 8,
+        "ordinary_crossings": 0,
+        "ordinary_rate": 1.1666666666666667,
+        "crossings": 35,
+        "timely": 31,
+        "post_change_timely": 27,
+        "first_crossings": 8,
+        "first_opportunities": 5,
+        "first_timely": 1,
+        "decisions": 47
+      }
+    },
+    {
+      "choice": {
+        "steps": 12,
+        "multiple": 5,
+        "confirm": 2
+      },
+      "metrics": {
+        "ordinary_days": 48,
+        "ordinary_false": 3,
+        "ordinary_crossings": 0,
+        "ordinary_rate": 0.4375,
+        "crossings": 35,
+        "timely": 29,
+        "post_change_timely": 27,
+        "first_crossings": 8,
+        "first_opportunities": 5,
+        "first_timely": 0,
+        "decisions": 53
+      }
+    },
+    {
+      "choice": {
+        "steps": 12,
+        "multiple": 6,
+        "confirm": 2
+      },
+      "metrics": {
+        "ordinary_days": 48,
+        "ordinary_false": 3,
+        "ordinary_crossings": 0,
+        "ordinary_rate": 0.4375,
+        "crossings": 35,
+        "timely": 29,
+        "post_change_timely": 27,
+        "first_crossings": 8,
+        "first_opportunities": 5,
+        "first_timely": 0,
+        "decisions": 55
+      }
+    },
+    {
+      "choice": {
+        "steps": 12,
+        "multiple": 8,
+        "confirm": 2
+      },
+      "metrics": {
+        "ordinary_days": 48,
+        "ordinary_false": 3,
+        "ordinary_crossings": 0,
+        "ordinary_rate": 0.4375,
+        "crossings": 35,
+        "timely": 29,
+        "post_change_timely": 27,
+        "first_crossings": 8,
+        "first_opportunities": 5,
+        "first_timely": 0,
+        "decisions": 59
+      }
+    },
+    {
+      "choice": {
+        "steps": 12,
+        "multiple": 10,
+        "confirm": 2
+      },
+      "metrics": {
+        "ordinary_days": 48,
+        "ordinary_false": 3,
+        "ordinary_crossings": 0,
+        "ordinary_rate": 0.4375,
+        "crossings": 35,
+        "timely": 28,
+        "post_change_timely": 26,
+        "first_crossings": 8,
+        "first_opportunities": 5,
+        "first_timely": 0,
+        "decisions": 52
+      }
+    },
+    {
+      "choice": {
+        "steps": 12,
+        "multiple": 12,
+        "confirm": 2
+      },
+      "metrics": {
+        "ordinary_days": 48,
+        "ordinary_false": 3,
+        "ordinary_crossings": 0,
+        "ordinary_rate": 0.4375,
+        "crossings": 35,
+        "timely": 27,
+        "post_change_timely": 25,
+        "first_crossings": 8,
+        "first_opportunities": 5,
+        "first_timely": 0,
+        "decisions": 43
+      }
+    },
+    {
+      "choice": {
+        "steps": 12,
+        "multiple": 16,
+        "confirm": 2
+      },
+      "metrics": {
+        "ordinary_days": 48,
+        "ordinary_false": 3,
+        "ordinary_crossings": 0,
+        "ordinary_rate": 0.4375,
+        "crossings": 35,
+        "timely": 24,
+        "post_change_timely": 22,
+        "first_crossings": 8,
+        "first_opportunities": 5,
+        "first_timely": 0,
+        "decisions": 33
+      }
+    },
+    {
+      "choice": {
+        "steps": 4,
+        "multiple": 2,
+        "confirm": 3
+      },
+      "metrics": {
+        "ordinary_days": 48,
+        "ordinary_false": 68,
+        "ordinary_crossings": 0,
+        "ordinary_rate": 9.916666666666666,
+        "crossings": 35,
+        "timely": 35,
+        "post_change_timely": 27,
+        "first_crossings": 8,
+        "first_opportunities": 5,
+        "first_timely": 0,
+        "decisions": 78
+      }
+    },
+    {
+      "choice": {
+        "steps": 4,
+        "multiple": 3,
+        "confirm": 3
+      },
+      "metrics": {
+        "ordinary_days": 48,
+        "ordinary_false": 30,
+        "ordinary_crossings": 0,
+        "ordinary_rate": 4.375,
+        "crossings": 35,
+        "timely": 31,
+        "post_change_timely": 29,
+        "first_crossings": 8,
+        "first_opportunities": 5,
+        "first_timely": 2,
+        "decisions": 68
+      }
+    },
+    {
+      "choice": {
+        "steps": 4,
+        "multiple": 4,
+        "confirm": 3
+      },
+      "metrics": {
+        "ordinary_days": 48,
+        "ordinary_false": 12,
+        "ordinary_crossings": 0,
+        "ordinary_rate": 1.75,
+        "crossings": 35,
+        "timely": 30,
+        "post_change_timely": 28,
+        "first_crossings": 8,
+        "first_opportunities": 5,
+        "first_timely": 1,
+        "decisions": 68
+      }
+    },
+    {
+      "choice": {
+        "steps": 4,
+        "multiple": 5,
+        "confirm": 3
+      },
+      "metrics": {
+        "ordinary_days": 48,
+        "ordinary_false": 7,
+        "ordinary_crossings": 0,
+        "ordinary_rate": 1.0208333333333333,
+        "crossings": 35,
+        "timely": 29,
+        "post_change_timely": 27,
+        "first_crossings": 8,
+        "first_opportunities": 5,
+        "first_timely": 0,
+        "decisions": 67
+      }
+    },
+    {
+      "choice": {
+        "steps": 4,
+        "multiple": 6,
+        "confirm": 3
+      },
+      "metrics": {
+        "ordinary_days": 48,
+        "ordinary_false": 1,
+        "ordinary_crossings": 0,
+        "ordinary_rate": 0.14583333333333334,
+        "crossings": 35,
+        "timely": 27,
+        "post_change_timely": 27,
+        "first_crossings": 8,
+        "first_opportunities": 5,
+        "first_timely": 0,
+        "decisions": 61
+      }
+    },
+    {
+      "choice": {
+        "steps": 4,
+        "multiple": 8,
+        "confirm": 3
+      },
+      "metrics": {
+        "ordinary_days": 48,
+        "ordinary_false": 1,
+        "ordinary_crossings": 0,
+        "ordinary_rate": 0.14583333333333334,
+        "crossings": 35,
+        "timely": 27,
+        "post_change_timely": 27,
+        "first_crossings": 8,
+        "first_opportunities": 5,
+        "first_timely": 0,
+        "decisions": 53
+      }
+    },
+    {
+      "choice": {
+        "steps": 4,
+        "multiple": 10,
+        "confirm": 3
+      },
+      "metrics": {
+        "ordinary_days": 48,
+        "ordinary_false": 1,
+        "ordinary_crossings": 0,
+        "ordinary_rate": 0.14583333333333334,
+        "crossings": 35,
+        "timely": 26,
+        "post_change_timely": 26,
+        "first_crossings": 8,
+        "first_opportunities": 5,
+        "first_timely": 0,
+        "decisions": 48
+      }
+    },
+    {
+      "choice": {
+        "steps": 4,
+        "multiple": 12,
+        "confirm": 3
+      },
+      "metrics": {
+        "ordinary_days": 48,
+        "ordinary_false": 1,
+        "ordinary_crossings": 0,
+        "ordinary_rate": 0.14583333333333334,
+        "crossings": 35,
+        "timely": 26,
+        "post_change_timely": 26,
+        "first_crossings": 8,
+        "first_opportunities": 5,
+        "first_timely": 0,
+        "decisions": 39
+      }
+    },
+    {
+      "choice": {
+        "steps": 4,
+        "multiple": 16,
+        "confirm": 3
+      },
+      "metrics": {
+        "ordinary_days": 48,
+        "ordinary_false": 1,
+        "ordinary_crossings": 0,
+        "ordinary_rate": 0.14583333333333334,
+        "crossings": 35,
+        "timely": 26,
+        "post_change_timely": 26,
+        "first_crossings": 8,
+        "first_opportunities": 5,
+        "first_timely": 0,
+        "decisions": 33
+      }
+    },
+    {
+      "choice": {
+        "steps": 8,
+        "multiple": 2,
+        "confirm": 3
+      },
+      "metrics": {
+        "ordinary_days": 48,
+        "ordinary_false": 62,
+        "ordinary_crossings": 0,
+        "ordinary_rate": 9.041666666666666,
+        "crossings": 35,
+        "timely": 31,
+        "post_change_timely": 24,
+        "first_crossings": 8,
+        "first_opportunities": 5,
+        "first_timely": 1,
+        "decisions": 49
+      }
+    },
+    {
+      "choice": {
+        "steps": 8,
+        "multiple": 3,
+        "confirm": 3
+      },
+      "metrics": {
+        "ordinary_days": 48,
+        "ordinary_false": 27,
+        "ordinary_crossings": 0,
+        "ordinary_rate": 3.9375,
+        "crossings": 35,
+        "timely": 31,
+        "post_change_timely": 27,
+        "first_crossings": 8,
+        "first_opportunities": 5,
+        "first_timely": 1,
+        "decisions": 49
+      }
+    },
+    {
+      "choice": {
+        "steps": 8,
+        "multiple": 4,
+        "confirm": 3
+      },
+      "metrics": {
+        "ordinary_days": 48,
+        "ordinary_false": 9,
+        "ordinary_crossings": 0,
+        "ordinary_rate": 1.3125,
+        "crossings": 35,
+        "timely": 31,
+        "post_change_timely": 28,
+        "first_crossings": 8,
+        "first_opportunities": 5,
+        "first_timely": 1,
+        "decisions": 52
+      }
+    },
+    {
+      "choice": {
+        "steps": 8,
+        "multiple": 5,
+        "confirm": 3
+      },
+      "metrics": {
+        "ordinary_days": 48,
+        "ordinary_false": 3,
+        "ordinary_crossings": 0,
+        "ordinary_rate": 0.4375,
+        "crossings": 35,
+        "timely": 29,
+        "post_change_timely": 28,
+        "first_crossings": 8,
+        "first_opportunities": 5,
+        "first_timely": 1,
+        "decisions": 59
+      }
+    },
+    {
+      "choice": {
+        "steps": 8,
+        "multiple": 6,
+        "confirm": 3
+      },
+      "metrics": {
+        "ordinary_days": 48,
+        "ordinary_false": 1,
+        "ordinary_crossings": 0,
+        "ordinary_rate": 0.14583333333333334,
+        "crossings": 35,
+        "timely": 27,
+        "post_change_timely": 27,
+        "first_crossings": 8,
+        "first_opportunities": 5,
+        "first_timely": 0,
+        "decisions": 57
+      }
+    },
+    {
+      "choice": {
+        "steps": 8,
+        "multiple": 8,
+        "confirm": 3
+      },
+      "metrics": {
+        "ordinary_days": 48,
+        "ordinary_false": 1,
+        "ordinary_crossings": 0,
+        "ordinary_rate": 0.14583333333333334,
+        "crossings": 35,
+        "timely": 27,
+        "post_change_timely": 27,
+        "first_crossings": 8,
+        "first_opportunities": 5,
+        "first_timely": 0,
+        "decisions": 59
+      }
+    },
+    {
+      "choice": {
+        "steps": 8,
+        "multiple": 10,
+        "confirm": 3
+      },
+      "metrics": {
+        "ordinary_days": 48,
+        "ordinary_false": 1,
+        "ordinary_crossings": 0,
+        "ordinary_rate": 0.14583333333333334,
+        "crossings": 35,
+        "timely": 26,
+        "post_change_timely": 26,
+        "first_crossings": 8,
+        "first_opportunities": 5,
+        "first_timely": 0,
+        "decisions": 49
+      }
+    },
+    {
+      "choice": {
+        "steps": 8,
+        "multiple": 12,
+        "confirm": 3
+      },
+      "metrics": {
+        "ordinary_days": 48,
+        "ordinary_false": 1,
+        "ordinary_crossings": 0,
+        "ordinary_rate": 0.14583333333333334,
+        "crossings": 35,
+        "timely": 26,
+        "post_change_timely": 26,
+        "first_crossings": 8,
+        "first_opportunities": 5,
+        "first_timely": 0,
+        "decisions": 44
+      }
+    },
+    {
+      "choice": {
+        "steps": 8,
+        "multiple": 16,
+        "confirm": 3
+      },
+      "metrics": {
+        "ordinary_days": 48,
+        "ordinary_false": 1,
+        "ordinary_crossings": 0,
+        "ordinary_rate": 0.14583333333333334,
+        "crossings": 35,
+        "timely": 23,
+        "post_change_timely": 23,
+        "first_crossings": 8,
+        "first_opportunities": 5,
+        "first_timely": 0,
+        "decisions": 32
+      }
+    },
+    {
+      "choice": {
+        "steps": 12,
+        "multiple": 2,
+        "confirm": 3
+      },
+      "metrics": {
+        "ordinary_days": 48,
+        "ordinary_false": 57,
+        "ordinary_crossings": 0,
+        "ordinary_rate": 8.3125,
+        "crossings": 35,
+        "timely": 24,
+        "post_change_timely": 20,
+        "first_crossings": 8,
+        "first_opportunities": 5,
+        "first_timely": 3,
+        "decisions": 35
+      }
+    },
+    {
+      "choice": {
+        "steps": 12,
+        "multiple": 3,
+        "confirm": 3
+      },
+      "metrics": {
+        "ordinary_days": 48,
+        "ordinary_false": 20,
+        "ordinary_crossings": 0,
+        "ordinary_rate": 2.9166666666666665,
+        "crossings": 35,
+        "timely": 27,
+        "post_change_timely": 24,
+        "first_crossings": 8,
+        "first_opportunities": 5,
+        "first_timely": 1,
+        "decisions": 40
+      }
+    },
+    {
+      "choice": {
+        "steps": 12,
+        "multiple": 4,
+        "confirm": 3
+      },
+      "metrics": {
+        "ordinary_days": 48,
+        "ordinary_false": 6,
+        "ordinary_crossings": 0,
+        "ordinary_rate": 0.875,
+        "crossings": 35,
+        "timely": 30,
+        "post_change_timely": 27,
+        "first_crossings": 8,
+        "first_opportunities": 5,
+        "first_timely": 1,
+        "decisions": 45
+      }
+    },
+    {
+      "choice": {
+        "steps": 12,
+        "multiple": 5,
+        "confirm": 3
+      },
+      "metrics": {
+        "ordinary_days": 48,
+        "ordinary_false": 1,
+        "ordinary_crossings": 0,
+        "ordinary_rate": 0.14583333333333334,
+        "crossings": 35,
+        "timely": 27,
+        "post_change_timely": 27,
+        "first_crossings": 8,
+        "first_opportunities": 5,
+        "first_timely": 0,
+        "decisions": 51
+      }
+    },
+    {
+      "choice": {
+        "steps": 12,
+        "multiple": 6,
+        "confirm": 3
+      },
+      "metrics": {
+        "ordinary_days": 48,
+        "ordinary_false": 1,
+        "ordinary_crossings": 0,
+        "ordinary_rate": 0.14583333333333334,
+        "crossings": 35,
+        "timely": 27,
+        "post_change_timely": 27,
+        "first_crossings": 8,
+        "first_opportunities": 5,
+        "first_timely": 0,
+        "decisions": 53
+      }
+    },
+    {
+      "choice": {
+        "steps": 12,
+        "multiple": 8,
+        "confirm": 3
+      },
+      "metrics": {
+        "ordinary_days": 48,
+        "ordinary_false": 1,
+        "ordinary_crossings": 0,
+        "ordinary_rate": 0.14583333333333334,
+        "crossings": 35,
+        "timely": 27,
+        "post_change_timely": 27,
+        "first_crossings": 8,
+        "first_opportunities": 5,
+        "first_timely": 0,
+        "decisions": 57
+      }
+    },
+    {
+      "choice": {
+        "steps": 12,
+        "multiple": 10,
+        "confirm": 3
+      },
+      "metrics": {
+        "ordinary_days": 48,
+        "ordinary_false": 1,
+        "ordinary_crossings": 0,
+        "ordinary_rate": 0.14583333333333334,
+        "crossings": 35,
+        "timely": 26,
+        "post_change_timely": 26,
+        "first_crossings": 8,
+        "first_opportunities": 5,
+        "first_timely": 0,
+        "decisions": 50
+      }
+    },
+    {
+      "choice": {
+        "steps": 12,
+        "multiple": 12,
+        "confirm": 3
+      },
+      "metrics": {
+        "ordinary_days": 48,
+        "ordinary_false": 1,
+        "ordinary_crossings": 0,
+        "ordinary_rate": 0.14583333333333334,
+        "crossings": 35,
+        "timely": 25,
+        "post_change_timely": 25,
+        "first_crossings": 8,
+        "first_opportunities": 5,
+        "first_timely": 0,
+        "decisions": 41
+      }
+    },
+    {
+      "choice": {
+        "steps": 12,
+        "multiple": 16,
+        "confirm": 3
+      },
+      "metrics": {
+        "ordinary_days": 48,
+        "ordinary_false": 1,
+        "ordinary_crossings": 0,
+        "ordinary_rate": 0.14583333333333334,
+        "crossings": 35,
+        "timely": 23,
+        "post_change_timely": 23,
+        "first_crossings": 8,
+        "first_opportunities": 5,
+        "first_timely": 0,
+        "decisions": 31
+      }
+    }
+  ],
+  "stages": {
+    "trace": [
+      "2029-07-01",
+      823000,
+      4
+    ],
+    "calibrate": [
+      "2030-01-01",
+      831000,
+      8
+    ],
+    "evaluate": [
+      "2030-04-01",
+      832000,
+      12
+    ]
+  },
+  "hashes": {
+    "scripts/study_warning_history.py": "da3885d23889958e721914a864e6acfc2e6cde5e7997b2f95994da90c7b68bee",
+    "scripts/evaluate_crossing_risk_followup.py": "0276a3ea2b30b54c54a73242cce3dcacd37b092649033a8863b66d4e430e9cfe",
+    "params.yaml": "e41e924074d26eac788bbe3ad9c6b2f79931a2fb14a4d3f06a7cb56f6a969931",
+    "config/tank.yaml": "a3e7e466bb80a8f2fd259f9d17bd6ceffe3545d18a27722881aa88c25112caee",
+    "reports/success/16_development_crossing_risk_v2_protocol_20261210.json": "7060b6479222b05d8b115aafe8a3fde4b2ea50f4ef451219d026be4073374fd9",
+    "src/wlm/models/rules.py": "e3a2776714432b43f5b31f65d9eb46be149932b6db673e1e36aaa656fa6a13f2",
+    "src/wlm/features/anomaly.py": "3a7074e2ed0f8958e66f3d6f1c0206a04f4722006a52274afc064edd3271c1ef",
+    "src/wlm/data/generator.py": "0024180b9a8f7a2b58e9bdafb8bb555cde4c22db38d0b4edea92f2bab4f086f3",
+    "src/wlm/features/forecasting.py": "8bf9591c44ca39edb7273cea345a2eea76016278650b22710edbbb459e8d2486",
+    "src/wlm/training/evaluate_early_warning.py": "c5b4a474f7ca6b8c5cf253c59b0a5efa6aac1b8eab5964a10bd8b7eb92d812af",
+    "v2": "1920951638c0a99b6ff6618f0172b37999373e9618f452b2325a7c78261cff6b",
+    "study_shift_deadlines.py": "0aad30b8ed3772b8783db7f87df3088d92e46705a7fe2fd9add74d4da27264ee",
+    "prepare_shift_windows.py": "39d720754ceccc992d0601b0a3c00452a4d740d33b3bc8b108c4cbbb9ae71f09"
+  },
+  "shift_hours_utc": [
+    0,
+    0,
+    4,
+    12
+  ],
+  "objective": "Within 1 ordinary false episode/week, maintain existing timely count, maximize first then total timely decisions after measurable divergence, then minimize ordinary false episodes and decision count."
+}

@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "revalidated_at_utc": "2026-12-10T00:44:54.4192912Z",
+  "source_dataset": "data/raw/historical_90d.parquet",
+  "horizon_h": 24,
+  "training_trials_per_lightgbm": 2,
+  "mlflow_enabled": false,
+  "validation_metrics_valid": false,
+  "validation_metric_note": "This run refit each selected model on train plus validation before calculating validation metrics. The validation scores are in-sample and must not be used to justify promotion.",
+  "test_metrics_held_out_for_this_run": true,
+  "followup_note": "The code defect is fixed, but this test partition has already been evaluated. Do not reuse it as a fresh holdout for retraining or promotion approval.",
+  "validation_selection_metric": "mae",
+  "validation_candidates": {
+    "lgbm_l2": {
+      "mae_pp": 14.642867393926668,
+      "bias_pp": -1.5207288118149647
+    },
+    "lgbm_l1": {
+      "mae_pp": 16.731506026017946,
+      "bias_pp": 2.31779274001985
+    }
+  },
+  "selected_model": "lgbm_l2",
+  "test_evaluation_count": 1,
+  "selected_model_test_metrics": {
+    "mae_pp": 17.349290377873274,
+    "bias_pp": -5.706553855068919
+  },
+  "absolute_bias_gate_pp": 2.0,
+  "gate_passed": false,
+  "registered": false,
+  "promoted": false
+}

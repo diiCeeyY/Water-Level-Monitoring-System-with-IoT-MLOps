@@ -1,0 +1,72 @@
+{
+  "warmup_response": 409,
+  "warmup_detail": {
+    "detail": {
+      "reason": "insufficient_history",
+      "message": "Insufficient telemetry. Eight days of history required.",
+      "recurring_low": true
+    }
+  },
+  "warmup_alerts": [
+    [
+      "LEVEL_LOW_PREDICTED",
+      {
+        "basis": "recurring_demand",
+        "device_id": "tank-start",
+        "window_hours": [
+          6,
+          12
+        ]
+      }
+    ]
+  ],
+  "warmup_forecast_rows": 0,
+  "ready": {
+    "status": "ready",
+    "models_loaded": true,
+    "database_reachable": true,
+    "degraded": false
+  },
+  "reload": {
+    "status": "reloaded",
+    "reloaded": [
+      "wlm-forecast-6h:v1",
+      "wlm-forecast-24h:v1",
+      "wlm-anomaly-iforest:v1"
+    ]
+  },
+  "forecast": {
+    "device_id": "tank-01",
+    "as_of": "2026-12-12T20:45:00Z",
+    "level_now_pct": 53.8,
+    "forecasts": [
+      {
+        "horizon_h": 6,
+        "target_time": "2026-12-13T02:45:00Z",
+        "pred_level_pct": 58.8,
+        "model": "wlm-forecast-6h",
+        "version": "1"
+      },
+      {
+        "horizon_h": 24,
+        "target_time": "2026-12-13T20:45:00Z",
+        "pred_level_pct": 55.8,
+        "model": "wlm-forecast-24h",
+        "version": "1"
+      }
+    ],
+    "autonomy": {
+      "rate_h": 5.3,
+      "profile_h": 46.2,
+      "forecast_eta_h": null,
+      "critical_pct": 15.0,
+      "recurring_low": false
+    },
+    "data_quality": {
+      "valid_frac_1h": 1.0,
+      "sensor_fault": null,
+      "low_confidence": false
+    }
+  },
+  "new_load_time": true
+}

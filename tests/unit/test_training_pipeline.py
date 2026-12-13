@@ -116,10 +116,13 @@ class TestRidgeTraining:
         y_va = val["target_level_6h"].to_numpy(dtype=float)
 
         pipe = train_ridge(X_tr, y_tr, X_va, y_va)
-        preds = pipe.predict(X_va)
+        preds = pipe.validation_predictions_
+        final_preds = pipe.predict(X_va)
 
         assert len(preds) == len(y_va)
         assert np.isfinite(preds).all(), "Ridge produced non-finite predictions"
+        assert len(final_preds) == len(y_va)
+        assert np.isfinite(final_preds).all()
 
     def test_ridge_mae_beats_or_matches_persistence_on_val(self, tiny_features):
         """Ridge should not be dramatically worse than persistence."""
@@ -135,7 +138,7 @@ class TestRidgeTraining:
         y_va = val["target_level_6h"].to_numpy(dtype=float)
 
         pipe = train_ridge(X_tr, y_tr, X_va, y_va)
-        ridge_mae = float(np.mean(np.abs(y_va - pipe.predict(X_va))))
+        ridge_mae = float(np.mean(np.abs(y_va - pipe.validation_predictions_)))
 
         # Persistence baseline
         persist_mae = float(np.mean(np.abs(y_va - val["level"].to_numpy())))
@@ -184,9 +187,12 @@ class TestLGBMTraining:
 
         model = train_lgbm(X_tr, y_tr, X_va, y_va, objective="regression", n_trials=3)
         assert model is not None
-        preds = model.predict(X_va)
+        preds = model.validation_predictions_
+        final_preds = model.predict(X_va)
         assert len(preds) == len(y_va)
         assert np.isfinite(preds).all()
+        assert len(final_preds) == len(y_va)
+        assert np.isfinite(final_preds).all()
 
     def test_lgbm_beats_persistence_on_val(self, tiny_features):
         """LightGBM MAE must be < persistence MAE on val (the mandatory criterion)."""
@@ -202,7 +208,7 @@ class TestLGBMTraining:
         y_va = val["target_level_6h"].to_numpy(dtype=float)
 
         model = train_lgbm(X_tr, y_tr, X_va, y_va, objective="regression", n_trials=5)
-        lgbm_mae = float(np.mean(np.abs(y_va - model.predict(X_va))))
+        lgbm_mae = float(np.mean(np.abs(y_va - model.validation_predictions_)))
         persist_mae = float(np.mean(np.abs(y_va - val["level"].to_numpy())))
 
         assert lgbm_mae < persist_mae, (
@@ -245,3 +251,38 @@ class TestLGBMTraining:
 
         for col in ("val_mae", "val_rmse", "val_skill", "test_mae", "test_rmse"):
             assert col in result["comparison"].columns, f"Missing column: {col}"
+
+
+def test_forecast_selection_calibrates_normal_bias_without_harming_low_levels():
+    from wlm.training.train_forecast import select_forecast
+
+    actual = np.r_[np.full(80, 50.0), 20.0]
+    level = np.r_[np.full(80, 50.0), 12.0]
+    predictions = {"candidate": np.r_[np.full(80, 40.0), 60.0]}
+
+    name, weight = select_forecast(
+        predictions,
+        actual,
+        level,
+        baseline_mae=15.0,
+        normal_mask=np.r_[np.ones(80, dtype=bool), False],
+        low_level_baseline_mae=1.0,
+    )
+
+    assert name == "candidate"
+    assert weight == 0.85
+
+
+def test_forecast_selection_rejects_candidates_that_miss_validation_constraints():
+    from wlm.training.train_forecast import select_forecast
+
+    with pytest.raises(ValueError, match="No forecast candidate satisfies"):
+        select_forecast(
+            {"candidate": np.full(20, 40.0)},
+            np.full(20, 50.0),
+            np.full(20, 50.0),
+            baseline_mae=15.0,
+            normal_mask=np.ones(20, dtype=bool),
+            max_bias=0.1,
+            max_abs_pooled_bias=0.1,
+        )

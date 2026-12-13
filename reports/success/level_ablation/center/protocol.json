@@ -1,0 +1,246 @@
+{
+  "reference": 64.54065476190476,
+  "stages": {
+    "calibration": [
+      "2032-01-01",
+      851000,
+      4
+    ],
+    "evaluation": [
+      "2032-04-01",
+      852000,
+      6
+    ]
+  },
+  "hashes": {
+    "inputs": {
+      "scripts/study_level_ablation.py": "5984a7c4a255cb616f679356c54f5891104b1f848a05aeb676ff1ec4970e9723",
+      "scripts/prepare_level_study.py": "7e673da9d0ea254bd8f023534843975e15b3f474deaae76cc2885e3627c83f6c",
+      "scripts/evaluate_crossing_risk_followup.py": "0276a3ea2b30b54c54a73242cce3dcacd37b092649033a8863b66d4e430e9cfe",
+      "src/wlm/features/forecasting.py": "8bf9591c44ca39edb7273cea345a2eea76016278650b22710edbbb459e8d2486",
+      "src/wlm/features/grid.py": "3e210967a09f2fd0f7a07fb84b30884c5dd1236e3e530f2679c011c53b2f6243",
+      "src/wlm/data/generator.py": "0024180b9a8f7a2b58e9bdafb8bb555cde4c22db38d0b4edea92f2bab4f086f3",
+      "params.yaml": "e41e924074d26eac788bbe3ad9c6b2f79931a2fb14a4d3f06a7cb56f6a969931",
+      "config/tank.yaml": "a3e7e466bb80a8f2fd259f9d17bd6ceffe3545d18a27722881aa88c25112caee",
+      "models/serving_cache/wlm-forecast-24h/model.joblib": "d32e40694fda215bc281765ecbfcd5e68f557924834dd68a07e4dccbb2d5c5a0",
+      "models/serving_cache/wlm-forecast-24h/feature_list.json": "b0f53798648b56989a59c0be7fd3ab2cf4813b011c325160538004b91508f335",
+      "models/serving_cache/wlm-forecast-24h/metadata.json": "ca37c2e25ba0d005669224c2b05782428bcc0433b9b288ec6c05dff21283f254",
+      "models/serving_cache/wlm-forecast-24h/profile.json": "003a5c6adbe8895ba04b96084323d19b733848d4f8f255312e5187c968ab1d07",
+      "reports/success/level_ablation/models.json.gz": "260d6aa94c1479d670c5116d083adbe8522957739e9f60d43b8aa9dee2b78f2d"
+    },
+    "script": "5be654ee38f825b32e17cdb0bc795093c55b05df2eabba57c87436ae6443bb5a",
+    "original_protocol": "69e3e3c8e53f28289c789c9cab0416ffe786b3b20d2c20f6e764ed63db885e51"
+  },
+  "trials": [
+    {
+      "hours": 24,
+      "strength": 0.0,
+      "bias_passes": 10,
+      "passes": 5,
+      "pooled": {
+        "n": 8064,
+        "mae": 10.481448826959173,
+        "bias": 0.40656578771854346,
+        "low_count": 694,
+        "low_mae": 6.428826770355088
+      }
+    },
+    {
+      "hours": 24,
+      "strength": 0.25,
+      "bias_passes": 10,
+      "passes": 5,
+      "pooled": {
+        "n": 8064,
+        "mae": 10.56753803013498,
+        "bias": 0.5323405062744327,
+        "low_count": 694,
+        "low_mae": 6.5344300682246645
+      }
+    },
+    {
+      "hours": 24,
+      "strength": 0.5,
+      "bias_passes": 10,
+      "passes": 5,
+      "pooled": {
+        "n": 8064,
+        "mae": 10.808289858951877,
+        "bias": 0.6581152248303224,
+        "low_count": 694,
+        "low_mae": 6.841082820075346
+      }
+    },
+    {
+      "hours": 24,
+      "strength": 0.75,
+      "bias_passes": 10,
+      "passes": 5,
+      "pooled": {
+        "n": 8064,
+        "mae": 11.152245356662256,
+        "bias": 0.7838899433862117,
+        "low_count": 694,
+        "low_mae": 7.276018618702073
+      }
+    },
+    {
+      "hours": 24,
+      "strength": 1.0,
+      "bias_passes": 10,
+      "passes": 5,
+      "pooled": {
+        "n": 8064,
+        "mae": 11.574407223231646,
+        "bias": 0.9096646619421012,
+        "low_count": 694,
+        "low_mae": 7.827635914209281
+      }
+    },
+    {
+      "hours": 48,
+      "strength": 0.0,
+      "bias_passes": 10,
+      "passes": 5,
+      "pooled": {
+        "n": 8064,
+        "mae": 10.481448826959173,
+        "bias": 0.40656578771854346,
+        "low_count": 694,
+        "low_mae": 6.428826770355088
+      }
+    },
+    {
+      "hours": 48,
+      "strength": 0.25,
+      "bias_passes": 10,
+      "passes": 5,
+      "pooled": {
+        "n": 8064,
+        "mae": 10.51113970415458,
+        "bias": 0.5074007970305295,
+        "low_count": 694,
+        "low_mae": 6.449845209951653
+      }
+    },
+    {
+      "hours": 48,
+      "strength": 0.5,
+      "bias_passes": 10,
+      "passes": 5,
+      "pooled": {
+        "n": 8064,
+        "mae": 10.586609011506049,
+        "bias": 0.6082358063425152,
+        "low_count": 694,
+        "low_mae": 6.512947202178557
+      }
+    },
+    {
+      "hours": 48,
+      "strength": 0.75,
+      "bias_passes": 9,
+      "passes": 5,
+      "pooled": {
+        "n": 8064,
+        "mae": 10.697906418317178,
+        "bias": 0.7090708156545014,
+        "low_count": 694,
+        "low_mae": 6.6129845716341205
+      }
+    },
+    {
+      "hours": 48,
+      "strength": 1.0,
+      "bias_passes": 9,
+      "passes": 5,
+      "pooled": {
+        "n": 8064,
+        "mae": 10.840455070798866,
+        "bias": 0.8099058249664871,
+        "low_count": 694,
+        "low_mae": 6.758385701240067
+      }
+    },
+    {
+      "hours": 72,
+      "strength": 0.0,
+      "bias_passes": 10,
+      "passes": 5,
+      "pooled": {
+        "n": 8064,
+        "mae": 10.481448826959173,
+        "bias": 0.40656578771854346,
+        "low_count": 694,
+        "low_mae": 6.428826770355088
+      }
+    },
+    {
+      "hours": 72,
+      "strength": 0.25,
+      "bias_passes": 10,
+      "passes": 5,
+      "pooled": {
+        "n": 8064,
+        "mae": 10.495904205672256,
+        "bias": 0.5152336206419162,
+        "low_count": 694,
+        "low_mae": 6.346798157595127
+      }
+    },
+    {
+      "hours": 72,
+      "strength": 0.5,
+      "bias_passes": 10,
+      "passes": 5,
+      "pooled": {
+        "n": 8064,
+        "mae": 10.54037650124826,
+        "bias": 0.6239014535652889,
+        "low_count": 694,
+        "low_mae": 6.37432332214839
+      }
+    },
+    {
+      "hours": 72,
+      "strength": 0.75,
+      "bias_passes": 9,
+      "passes": 5,
+      "pooled": {
+        "n": 8064,
+        "mae": 10.610410043500847,
+        "bias": 0.7325692864886617,
+        "low_count": 694,
+        "low_mae": 6.45726926534421
+      }
+    },
+    {
+      "hours": 72,
+      "strength": 1.0,
+      "bias_passes": 10,
+      "passes": 6,
+      "pooled": {
+        "n": 8064,
+        "mae": 10.703119732734102,
+        "bias": 0.8412371194120344,
+        "low_count": 694,
+        "low_mae": 6.56172999502984
+      }
+    }
+  ],
+  "selected": {
+    "hours": 72,
+    "strength": 1.0,
+    "bias_passes": 10,
+    "passes": 6,
+    "pooled": {
+      "n": 8064,
+      "mae": 10.703119732734102,
+      "bias": 0.8412371194120344,
+      "low_count": 694,
+      "low_mae": 6.56172999502984
+    }
+  },
+  "selection": "Maximize bias passes, then full passes, then minimize MAE and strength.",
+  "gate": "Same four gates in every week as the original study. Stationary simulation only."
+}

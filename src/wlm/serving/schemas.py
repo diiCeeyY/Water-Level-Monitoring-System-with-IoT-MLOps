@@ -33,6 +33,7 @@ class AutonomyInfo(BaseModel):
     profile_h: float
     forecast_eta_h: float | None
     critical_pct: float = 15.0
+    recurring_low: bool = False
 
 
 class DataQualityInfo(BaseModel):

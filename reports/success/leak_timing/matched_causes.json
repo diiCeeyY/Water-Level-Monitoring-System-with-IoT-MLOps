@@ -1,0 +1,68 @@
+[
+  {
+    "seed": 815000,
+    "flow_lph": 90,
+    "volume_l": 270,
+    "start": "2028-09-04T21:00:00Z",
+    "rows": 7142,
+    "telemetry_equal": true,
+    "columns": [
+      "schema_version",
+      "device_id",
+      "ts",
+      "seq",
+      "distance_cm",
+      "level_pct",
+      "volume_l",
+      "pump_on",
+      "sensor_ok",
+      "rssi",
+      "source"
+    ],
+    "sha256": "0f4e0f36ef7d35b85f023803bd6f85677f50358803efd19a50a0dc4b2bc89e00"
+  },
+  {
+    "seed": 815001,
+    "flow_lph": 120,
+    "volume_l": 360,
+    "start": "2028-09-04T21:00:00Z",
+    "rows": 7140,
+    "telemetry_equal": true,
+    "columns": [
+      "schema_version",
+      "device_id",
+      "ts",
+      "seq",
+      "distance_cm",
+      "level_pct",
+      "volume_l",
+      "pump_on",
+      "sensor_ok",
+      "rssi",
+      "source"
+    ],
+    "sha256": "3f697e0a8e32cb25f84aab9422b068a94af1a97c082f76b56e3e4b9d65080853"
+  },
+  {
+    "seed": 815002,
+    "flow_lph": 140,
+    "volume_l": 420,
+    "start": "2028-09-04T21:00:00Z",
+    "rows": 7146,
+    "telemetry_equal": true,
+    "columns": [
+      "schema_version",
+      "device_id",
+      "ts",
+      "seq",
+      "distance_cm",
+      "level_pct",
+      "volume_l",
+      "pump_on",
+      "sensor_ok",
+      "rssi",
+      "source"
+    ],
+    "sha256": "6d67b9aacc43860ba37d7cd7fa9ba36c35e38d3331873fb9e7596513b671bdf8"
+  }
+]

@@ -1,0 +1,3382 @@
+{
+  "stage": [
+    "2034-07-01",
+    873000,
+    16
+  ],
+  "paths": {
+    "previous_combined": {
+      "ordinary_days": 96,
+      "ordinary_false": 29,
+      "ordinary_crossings": 0,
+      "ordinary_rate": 2.1145833333333335,
+      "crossings": 60,
+      "timely": 49,
+      "post_change_timely": 42,
+      "first_crossings": 16,
+      "first_opportunities": 9,
+      "first_timely": 2,
+      "decisions": 83,
+      "runs": [
+        {
+          "seed": 873000,
+          "scenario": "ordinary",
+          "divergence": "2034-07-10T00:03:00+00:00",
+          "shift": "2034-07-10T00:00:00+00:00",
+          "crossings": [],
+          "alerts": [
+            "2034-07-11T20:15:00+00:00",
+            "2034-07-13T20:30:00+00:00"
+          ],
+          "false_episodes": 2,
+          "matches": []
+        },
+        {
+          "seed": 873000,
+          "scenario": "shift",
+          "divergence": "2034-07-10T00:03:00+00:00",
+          "shift": "2034-07-10T00:00:00+00:00",
+          "crossings": [
+            "2034-07-10T08:01:00+00:00",
+            "2034-07-12T09:16:00+00:00",
+            "2034-07-13T08:58:00+00:00",
+            "2034-07-13T20:14:00+00:00",
+            "2034-07-14T08:38:00+00:00",
+            "2034-07-15T09:01:00+00:00"
+          ],
+          "alerts": [
+            "2034-07-10T18:00:00+00:00",
+            "2034-07-12T08:30:00+00:00",
+            "2034-07-12T17:30:00+00:00",
+            "2034-07-13T07:30:00+00:00",
+            "2034-07-13T18:45:00+00:00"
+          ],
+          "false_episodes": 0,
+          "matches": [
+            {
+              "crossing_time": "2034-07-10T08:01:00+00:00",
+              "first_alert_time": null,
+              "first_alert_type": "NONE",
+              "lead_hours": null,
+              "meets_6h": false,
+              "timely_after_divergence": false,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-12T09:16:00+00:00",
+              "first_alert_time": "2034-07-10T18:00:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 39.27,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-13T08:58:00+00:00",
+              "first_alert_time": "2034-07-12T08:30:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 24.47,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-13T20:14:00+00:00",
+              "first_alert_time": "2034-07-12T08:30:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 35.73,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            }
+          ]
+        },
+        {
+          "seed": 873001,
+          "scenario": "ordinary",
+          "divergence": "2034-07-10T00:15:00+00:00",
+          "shift": "2034-07-10T00:00:00+00:00",
+          "crossings": [],
+          "alerts": [
+            "2034-07-08T07:15:00+00:00"
+          ],
+          "false_episodes": 1,
+          "matches": []
+        },
+        {
+          "seed": 873001,
+          "scenario": "shift",
+          "divergence": "2034-07-10T00:15:00+00:00",
+          "shift": "2034-07-10T00:00:00+00:00",
+          "crossings": [
+            "2034-07-10T08:07:00+00:00",
+            "2034-07-11T08:54:00+00:00",
+            "2034-07-11T21:11:00+00:00",
+            "2034-07-12T08:58:00+00:00",
+            "2034-07-13T08:56:00+00:00",
+            "2034-07-14T20:31:00+00:00",
+            "2034-07-15T07:57:00+00:00"
+          ],
+          "alerts": [
+            "2034-07-08T07:15:00+00:00",
+            "2034-07-10T07:45:00+00:00",
+            "2034-07-11T08:15:00+00:00",
+            "2034-07-11T20:30:00+00:00",
+            "2034-07-12T08:15:00+00:00"
+          ],
+          "false_episodes": 1,
+          "matches": [
+            {
+              "crossing_time": "2034-07-10T08:07:00+00:00",
+              "first_alert_time": "2034-07-10T07:45:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 0.37,
+              "meets_6h": false,
+              "timely_after_divergence": false,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-11T08:54:00+00:00",
+              "first_alert_time": "2034-07-10T07:45:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 25.15,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-11T21:11:00+00:00",
+              "first_alert_time": "2034-07-10T07:45:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 37.43,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-12T08:58:00+00:00",
+              "first_alert_time": "2034-07-11T08:15:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 24.72,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-13T08:56:00+00:00",
+              "first_alert_time": "2034-07-11T20:30:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 36.43,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            }
+          ]
+        },
+        {
+          "seed": 873002,
+          "scenario": "ordinary",
+          "divergence": "2034-07-10T04:33:00+00:00",
+          "shift": "2034-07-10T04:00:00+00:00",
+          "crossings": [],
+          "alerts": [
+            "2034-07-11T09:30:00+00:00"
+          ],
+          "false_episodes": 1,
+          "matches": []
+        },
+        {
+          "seed": 873002,
+          "scenario": "shift",
+          "divergence": "2034-07-10T04:33:00+00:00",
+          "shift": "2034-07-10T04:00:00+00:00",
+          "crossings": [
+            "2034-07-10T08:51:00+00:00",
+            "2034-07-10T21:16:00+00:00",
+            "2034-07-11T07:58:00+00:00",
+            "2034-07-13T08:31:00+00:00",
+            "2034-07-14T08:54:00+00:00"
+          ],
+          "alerts": [
+            "2034-07-10T08:00:00+00:00",
+            "2034-07-10T18:45:00+00:00",
+            "2034-07-11T07:45:00+00:00",
+            "2034-07-12T21:00:00+00:00",
+            "2034-07-13T08:00:00+00:00",
+            "2034-07-13T14:15:00+00:00"
+          ],
+          "false_episodes": 0,
+          "matches": [
+            {
+              "crossing_time": "2034-07-10T08:51:00+00:00",
+              "first_alert_time": "2034-07-10T08:00:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 0.85,
+              "meets_6h": false,
+              "timely_after_divergence": false,
+              "opportunity": false
+            },
+            {
+              "crossing_time": "2034-07-10T21:16:00+00:00",
+              "first_alert_time": "2034-07-10T08:00:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 13.27,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-11T07:58:00+00:00",
+              "first_alert_time": "2034-07-10T08:00:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 23.97,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-13T08:31:00+00:00",
+              "first_alert_time": "2034-07-12T21:00:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 11.52,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            }
+          ]
+        },
+        {
+          "seed": 873003,
+          "scenario": "ordinary",
+          "divergence": "2034-07-10T12:05:00+00:00",
+          "shift": "2034-07-10T12:00:00+00:00",
+          "crossings": [],
+          "alerts": [
+            "2034-07-11T17:45:00+00:00",
+            "2034-07-13T00:45:00+00:00"
+          ],
+          "false_episodes": 2,
+          "matches": []
+        },
+        {
+          "seed": 873003,
+          "scenario": "shift",
+          "divergence": "2034-07-10T12:05:00+00:00",
+          "shift": "2034-07-10T12:00:00+00:00",
+          "crossings": [
+            "2034-07-11T08:41:00+00:00",
+            "2034-07-12T08:30:00+00:00",
+            "2034-07-13T19:27:00+00:00",
+            "2034-07-14T19:53:00+00:00",
+            "2034-07-15T08:03:00+00:00"
+          ],
+          "alerts": [
+            "2034-07-10T22:15:00+00:00",
+            "2034-07-11T08:15:00+00:00",
+            "2034-07-11T14:45:00+00:00",
+            "2034-07-13T01:30:00+00:00"
+          ],
+          "false_episodes": 0,
+          "matches": [
+            {
+              "crossing_time": "2034-07-11T08:41:00+00:00",
+              "first_alert_time": "2034-07-10T22:15:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 10.43,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-12T08:30:00+00:00",
+              "first_alert_time": "2034-07-10T22:15:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 34.25,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-13T19:27:00+00:00",
+              "first_alert_time": "2034-07-13T01:30:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 17.95,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            }
+          ]
+        },
+        {
+          "seed": 873004,
+          "scenario": "ordinary",
+          "divergence": "2034-07-10T00:01:00+00:00",
+          "shift": "2034-07-10T00:00:00+00:00",
+          "crossings": [],
+          "alerts": [
+            "2034-07-11T13:45:00+00:00",
+            "2034-07-12T17:45:00+00:00"
+          ],
+          "false_episodes": 2,
+          "matches": []
+        },
+        {
+          "seed": 873004,
+          "scenario": "shift",
+          "divergence": "2034-07-10T00:01:00+00:00",
+          "shift": "2034-07-10T00:00:00+00:00",
+          "crossings": [
+            "2034-07-10T07:56:00+00:00",
+            "2034-07-11T09:12:00+00:00",
+            "2034-07-12T20:23:00+00:00",
+            "2034-07-13T08:34:00+00:00",
+            "2034-07-13T19:01:00+00:00",
+            "2034-07-14T09:20:00+00:00",
+            "2034-07-14T18:24:00+00:00",
+            "2034-07-15T09:57:00+00:00"
+          ],
+          "alerts": [
+            "2034-07-10T07:45:00+00:00",
+            "2034-07-10T15:30:00+00:00",
+            "2034-07-12T01:45:00+00:00",
+            "2034-07-12T22:30:00+00:00",
+            "2034-07-13T08:15:00+00:00",
+            "2034-07-13T19:00:00+00:00"
+          ],
+          "false_episodes": 0,
+          "matches": [
+            {
+              "crossing_time": "2034-07-10T07:56:00+00:00",
+              "first_alert_time": "2034-07-10T07:45:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 0.18,
+              "meets_6h": false,
+              "timely_after_divergence": false,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-11T09:12:00+00:00",
+              "first_alert_time": "2034-07-10T07:45:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 25.45,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-12T20:23:00+00:00",
+              "first_alert_time": "2034-07-12T01:45:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 18.63,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-13T08:34:00+00:00",
+              "first_alert_time": "2034-07-12T01:45:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 30.82,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-13T19:01:00+00:00",
+              "first_alert_time": "2034-07-12T01:45:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 41.27,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            }
+          ]
+        },
+        {
+          "seed": 873005,
+          "scenario": "ordinary",
+          "divergence": "2034-07-10T01:12:00+00:00",
+          "shift": "2034-07-10T00:00:00+00:00",
+          "crossings": [],
+          "alerts": [
+            "2034-07-08T16:00:00+00:00",
+            "2034-07-10T08:15:00+00:00"
+          ],
+          "false_episodes": 2,
+          "matches": []
+        },
+        {
+          "seed": 873005,
+          "scenario": "shift",
+          "divergence": "2034-07-10T01:12:00+00:00",
+          "shift": "2034-07-10T00:00:00+00:00",
+          "crossings": [
+            "2034-07-11T09:35:00+00:00",
+            "2034-07-12T19:46:00+00:00",
+            "2034-07-13T08:05:00+00:00",
+            "2034-07-14T08:49:00+00:00",
+            "2034-07-14T17:55:00+00:00",
+            "2034-07-15T09:00:00+00:00",
+            "2034-07-15T17:59:00+00:00"
+          ],
+          "alerts": [
+            "2034-07-08T16:00:00+00:00",
+            "2034-07-10T02:15:00+00:00",
+            "2034-07-10T09:15:00+00:00",
+            "2034-07-11T09:00:00+00:00",
+            "2034-07-11T17:30:00+00:00",
+            "2034-07-13T07:45:00+00:00"
+          ],
+          "false_episodes": 1,
+          "matches": [
+            {
+              "crossing_time": "2034-07-11T09:35:00+00:00",
+              "first_alert_time": "2034-07-10T02:15:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 31.33,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-12T19:46:00+00:00",
+              "first_alert_time": "2034-07-11T09:00:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 34.77,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-13T08:05:00+00:00",
+              "first_alert_time": "2034-07-11T09:00:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 47.08,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            }
+          ]
+        },
+        {
+          "seed": 873006,
+          "scenario": "ordinary",
+          "divergence": "2034-07-10T04:49:00+00:00",
+          "shift": "2034-07-10T04:00:00+00:00",
+          "crossings": [],
+          "alerts": [
+            "2034-07-10T07:30:00+00:00",
+            "2034-07-13T17:30:00+00:00"
+          ],
+          "false_episodes": 2,
+          "matches": []
+        },
+        {
+          "seed": 873006,
+          "scenario": "shift",
+          "divergence": "2034-07-10T04:49:00+00:00",
+          "shift": "2034-07-10T04:00:00+00:00",
+          "crossings": [
+            "2034-07-10T06:33:00+00:00",
+            "2034-07-12T08:09:00+00:00",
+            "2034-07-13T08:30:00+00:00",
+            "2034-07-14T08:22:00+00:00",
+            "2034-07-15T08:49:00+00:00"
+          ],
+          "alerts": [
+            "2034-07-10T06:30:00+00:00",
+            "2034-07-12T08:00:00+00:00",
+            "2034-07-12T17:45:00+00:00",
+            "2034-07-13T08:00:00+00:00"
+          ],
+          "false_episodes": 0,
+          "matches": [
+            {
+              "crossing_time": "2034-07-10T06:33:00+00:00",
+              "first_alert_time": "2034-07-10T06:30:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 0.05,
+              "meets_6h": false,
+              "timely_after_divergence": false,
+              "opportunity": false
+            },
+            {
+              "crossing_time": "2034-07-12T08:09:00+00:00",
+              "first_alert_time": "2034-07-12T08:00:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 0.15,
+              "meets_6h": false,
+              "timely_after_divergence": false,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-13T08:30:00+00:00",
+              "first_alert_time": "2034-07-12T08:00:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 24.5,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            }
+          ]
+        },
+        {
+          "seed": 873007,
+          "scenario": "ordinary",
+          "divergence": "2034-07-10T12:04:00+00:00",
+          "shift": "2034-07-10T12:00:00+00:00",
+          "crossings": [],
+          "alerts": [
+            "2034-07-13T09:00:00+00:00"
+          ],
+          "false_episodes": 1,
+          "matches": []
+        },
+        {
+          "seed": 873007,
+          "scenario": "shift",
+          "divergence": "2034-07-10T12:04:00+00:00",
+          "shift": "2034-07-10T12:00:00+00:00",
+          "crossings": [
+            "2034-07-10T17:59:00+00:00",
+            "2034-07-11T08:37:00+00:00",
+            "2034-07-12T17:18:00+00:00",
+            "2034-07-13T19:18:00+00:00",
+            "2034-07-14T09:49:00+00:00",
+            "2034-07-15T07:54:00+00:00"
+          ],
+          "alerts": [
+            "2034-07-10T13:45:00+00:00",
+            "2034-07-11T08:15:00+00:00",
+            "2034-07-12T17:00:00+00:00",
+            "2034-07-13T06:00:00+00:00",
+            "2034-07-13T18:30:00+00:00"
+          ],
+          "false_episodes": 0,
+          "matches": [
+            {
+              "crossing_time": "2034-07-10T17:59:00+00:00",
+              "first_alert_time": "2034-07-10T13:45:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 4.23,
+              "meets_6h": false,
+              "timely_after_divergence": false,
+              "opportunity": false
+            },
+            {
+              "crossing_time": "2034-07-11T08:37:00+00:00",
+              "first_alert_time": "2034-07-10T13:45:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 18.87,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-12T17:18:00+00:00",
+              "first_alert_time": "2034-07-11T08:15:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 33.05,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-13T19:18:00+00:00",
+              "first_alert_time": "2034-07-12T17:00:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 26.3,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            }
+          ]
+        },
+        {
+          "seed": 873008,
+          "scenario": "ordinary",
+          "divergence": "2034-07-10T00:03:00+00:00",
+          "shift": "2034-07-10T00:00:00+00:00",
+          "crossings": [],
+          "alerts": [
+            "2034-07-09T17:30:00+00:00",
+            "2034-07-11T13:15:00+00:00",
+            "2034-07-12T20:30:00+00:00"
+          ],
+          "false_episodes": 3,
+          "matches": []
+        },
+        {
+          "seed": 873008,
+          "scenario": "shift",
+          "divergence": "2034-07-10T00:03:00+00:00",
+          "shift": "2034-07-10T00:00:00+00:00",
+          "crossings": [
+            "2034-07-10T08:44:00+00:00",
+            "2034-07-11T20:45:00+00:00",
+            "2034-07-12T18:30:00+00:00",
+            "2034-07-13T08:42:00+00:00",
+            "2034-07-14T08:59:00+00:00",
+            "2034-07-14T19:01:00+00:00",
+            "2034-07-15T08:18:00+00:00",
+            "2034-07-15T18:40:00+00:00"
+          ],
+          "alerts": [
+            "2034-07-09T17:30:00+00:00",
+            "2034-07-10T08:30:00+00:00",
+            "2034-07-10T17:00:00+00:00",
+            "2034-07-13T07:45:00+00:00",
+            "2034-07-13T17:45:00+00:00"
+          ],
+          "false_episodes": 0,
+          "matches": [
+            {
+              "crossing_time": "2034-07-10T08:44:00+00:00",
+              "first_alert_time": "2034-07-09T17:30:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 15.23,
+              "meets_6h": true,
+              "timely_after_divergence": false,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-11T20:45:00+00:00",
+              "first_alert_time": "2034-07-10T08:30:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 36.25,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-12T18:30:00+00:00",
+              "first_alert_time": null,
+              "first_alert_type": "NONE",
+              "lead_hours": null,
+              "meets_6h": false,
+              "timely_after_divergence": false,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-13T08:42:00+00:00",
+              "first_alert_time": "2034-07-13T07:45:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 0.95,
+              "meets_6h": false,
+              "timely_after_divergence": false,
+              "opportunity": true
+            }
+          ]
+        },
+        {
+          "seed": 873009,
+          "scenario": "ordinary",
+          "divergence": "2034-07-10T00:01:00+00:00",
+          "shift": "2034-07-10T00:00:00+00:00",
+          "crossings": [],
+          "alerts": [
+            "2034-07-09T20:45:00+00:00",
+            "2034-07-11T10:00:00+00:00"
+          ],
+          "false_episodes": 2,
+          "matches": []
+        },
+        {
+          "seed": 873009,
+          "scenario": "shift",
+          "divergence": "2034-07-10T00:01:00+00:00",
+          "shift": "2034-07-10T00:00:00+00:00",
+          "crossings": [
+            "2034-07-10T08:57:00+00:00",
+            "2034-07-11T07:53:00+00:00",
+            "2034-07-12T21:37:00+00:00",
+            "2034-07-13T09:07:00+00:00",
+            "2034-07-14T18:49:00+00:00",
+            "2034-07-15T08:45:00+00:00"
+          ],
+          "alerts": [
+            "2034-07-09T20:45:00+00:00",
+            "2034-07-10T09:00:00+00:00",
+            "2034-07-10T17:45:00+00:00",
+            "2034-07-12T01:00:00+00:00",
+            "2034-07-12T21:00:00+00:00",
+            "2034-07-13T08:15:00+00:00",
+            "2034-07-13T18:00:00+00:00"
+          ],
+          "false_episodes": 0,
+          "matches": [
+            {
+              "crossing_time": "2034-07-10T08:57:00+00:00",
+              "first_alert_time": "2034-07-09T20:45:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 12.2,
+              "meets_6h": true,
+              "timely_after_divergence": false,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-11T07:53:00+00:00",
+              "first_alert_time": "2034-07-09T20:45:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 35.13,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-12T21:37:00+00:00",
+              "first_alert_time": "2034-07-12T01:00:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 20.62,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-13T09:07:00+00:00",
+              "first_alert_time": "2034-07-12T01:00:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 32.12,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            }
+          ]
+        },
+        {
+          "seed": 873010,
+          "scenario": "ordinary",
+          "divergence": "2034-07-10T04:09:00+00:00",
+          "shift": "2034-07-10T04:00:00+00:00",
+          "crossings": [],
+          "alerts": [
+            "2034-07-09T09:30:00+00:00"
+          ],
+          "false_episodes": 1,
+          "matches": []
+        },
+        {
+          "seed": 873010,
+          "scenario": "shift",
+          "divergence": "2034-07-10T04:09:00+00:00",
+          "shift": "2034-07-10T04:00:00+00:00",
+          "crossings": [
+            "2034-07-10T08:01:00+00:00",
+            "2034-07-11T09:35:00+00:00",
+            "2034-07-12T09:26:00+00:00",
+            "2034-07-14T07:45:00+00:00",
+            "2034-07-15T09:58:00+00:00",
+            "2034-07-15T18:24:00+00:00"
+          ],
+          "alerts": [
+            "2034-07-09T09:30:00+00:00",
+            "2034-07-10T07:30:00+00:00",
+            "2034-07-11T09:15:00+00:00",
+            "2034-07-12T08:45:00+00:00",
+            "2034-07-12T16:30:00+00:00",
+            "2034-07-13T21:30:00+00:00"
+          ],
+          "false_episodes": 0,
+          "matches": [
+            {
+              "crossing_time": "2034-07-10T08:01:00+00:00",
+              "first_alert_time": "2034-07-09T09:30:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 22.52,
+              "meets_6h": true,
+              "timely_after_divergence": false,
+              "opportunity": false
+            },
+            {
+              "crossing_time": "2034-07-11T09:35:00+00:00",
+              "first_alert_time": "2034-07-10T07:30:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 26.08,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-12T09:26:00+00:00",
+              "first_alert_time": "2034-07-11T09:15:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 24.18,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            }
+          ]
+        },
+        {
+          "seed": 873011,
+          "scenario": "ordinary",
+          "divergence": "2034-07-10T12:02:00+00:00",
+          "shift": "2034-07-10T12:00:00+00:00",
+          "crossings": [],
+          "alerts": [],
+          "false_episodes": 0,
+          "matches": []
+        },
+        {
+          "seed": 873011,
+          "scenario": "shift",
+          "divergence": "2034-07-10T12:02:00+00:00",
+          "shift": "2034-07-10T12:00:00+00:00",
+          "crossings": [
+            "2034-07-10T18:03:00+00:00",
+            "2034-07-11T22:54:00+00:00",
+            "2034-07-12T08:57:00+00:00",
+            "2034-07-13T19:55:00+00:00",
+            "2034-07-15T08:16:00+00:00"
+          ],
+          "alerts": [
+            "2034-07-10T12:15:00+00:00",
+            "2034-07-12T08:15:00+00:00",
+            "2034-07-12T17:30:00+00:00",
+            "2034-07-13T11:00:00+00:00",
+            "2034-07-13T19:15:00+00:00"
+          ],
+          "false_episodes": 0,
+          "matches": [
+            {
+              "crossing_time": "2034-07-10T18:03:00+00:00",
+              "first_alert_time": "2034-07-10T12:15:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 5.8,
+              "meets_6h": false,
+              "timely_after_divergence": false,
+              "opportunity": false
+            },
+            {
+              "crossing_time": "2034-07-11T22:54:00+00:00",
+              "first_alert_time": "2034-07-10T12:15:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 34.65,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-12T08:57:00+00:00",
+              "first_alert_time": "2034-07-10T12:15:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 44.7,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-13T19:55:00+00:00",
+              "first_alert_time": "2034-07-12T08:15:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 35.67,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            }
+          ]
+        },
+        {
+          "seed": 873012,
+          "scenario": "ordinary",
+          "divergence": "2034-07-10T00:05:00+00:00",
+          "shift": "2034-07-10T00:00:00+00:00",
+          "crossings": [],
+          "alerts": [
+            "2034-07-09T18:45:00+00:00",
+            "2034-07-12T22:15:00+00:00"
+          ],
+          "false_episodes": 2,
+          "matches": []
+        },
+        {
+          "seed": 873012,
+          "scenario": "shift",
+          "divergence": "2034-07-10T00:05:00+00:00",
+          "shift": "2034-07-10T00:00:00+00:00",
+          "crossings": [
+            "2034-07-10T08:27:00+00:00",
+            "2034-07-11T08:11:00+00:00",
+            "2034-07-12T09:42:00+00:00",
+            "2034-07-13T10:24:00+00:00",
+            "2034-07-14T08:13:00+00:00",
+            "2034-07-15T09:21:00+00:00"
+          ],
+          "alerts": [
+            "2034-07-09T18:45:00+00:00",
+            "2034-07-10T15:30:00+00:00",
+            "2034-07-11T08:00:00+00:00",
+            "2034-07-13T01:15:00+00:00"
+          ],
+          "false_episodes": 0,
+          "matches": [
+            {
+              "crossing_time": "2034-07-10T08:27:00+00:00",
+              "first_alert_time": "2034-07-09T18:45:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 13.7,
+              "meets_6h": true,
+              "timely_after_divergence": false,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-11T08:11:00+00:00",
+              "first_alert_time": "2034-07-09T18:45:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 37.43,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-12T09:42:00+00:00",
+              "first_alert_time": "2034-07-10T15:30:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 42.2,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-13T10:24:00+00:00",
+              "first_alert_time": "2034-07-13T01:15:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 9.15,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            }
+          ]
+        },
+        {
+          "seed": 873013,
+          "scenario": "ordinary",
+          "divergence": "2034-07-10T00:02:00+00:00",
+          "shift": "2034-07-10T00:00:00+00:00",
+          "crossings": [],
+          "alerts": [
+            "2034-07-08T19:15:00+00:00",
+            "2034-07-13T17:30:00+00:00"
+          ],
+          "false_episodes": 2,
+          "matches": []
+        },
+        {
+          "seed": 873013,
+          "scenario": "shift",
+          "divergence": "2034-07-10T00:02:00+00:00",
+          "shift": "2034-07-10T00:00:00+00:00",
+          "crossings": [
+            "2034-07-10T07:10:00+00:00",
+            "2034-07-11T09:59:00+00:00",
+            "2034-07-11T17:33:00+00:00",
+            "2034-07-14T07:42:00+00:00"
+          ],
+          "alerts": [
+            "2034-07-08T19:15:00+00:00",
+            "2034-07-10T04:30:00+00:00",
+            "2034-07-10T15:30:00+00:00",
+            "2034-07-11T17:15:00+00:00",
+            "2034-07-13T00:45:00+00:00",
+            "2034-07-13T22:00:00+00:00"
+          ],
+          "false_episodes": 0,
+          "matches": [
+            {
+              "crossing_time": "2034-07-10T07:10:00+00:00",
+              "first_alert_time": "2034-07-08T19:15:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 35.92,
+              "meets_6h": true,
+              "timely_after_divergence": false,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-11T09:59:00+00:00",
+              "first_alert_time": "2034-07-10T04:30:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 29.48,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-11T17:33:00+00:00",
+              "first_alert_time": "2034-07-10T04:30:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 37.05,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            }
+          ]
+        },
+        {
+          "seed": 873014,
+          "scenario": "ordinary",
+          "divergence": "2034-07-10T04:05:00+00:00",
+          "shift": "2034-07-10T04:00:00+00:00",
+          "crossings": [],
+          "alerts": [
+            "2034-07-09T07:45:00+00:00",
+            "2034-07-11T06:45:00+00:00",
+            "2034-07-12T16:00:00+00:00",
+            "2034-07-13T21:30:00+00:00"
+          ],
+          "false_episodes": 4,
+          "matches": []
+        },
+        {
+          "seed": 873014,
+          "scenario": "shift",
+          "divergence": "2034-07-10T04:05:00+00:00",
+          "shift": "2034-07-10T04:00:00+00:00",
+          "crossings": [
+            "2034-07-10T07:56:00+00:00",
+            "2034-07-12T08:08:00+00:00",
+            "2034-07-13T07:51:00+00:00",
+            "2034-07-15T08:00:00+00:00"
+          ],
+          "alerts": [
+            "2034-07-09T07:45:00+00:00",
+            "2034-07-10T07:30:00+00:00",
+            "2034-07-10T14:15:00+00:00",
+            "2034-07-12T08:00:00+00:00"
+          ],
+          "false_episodes": 0,
+          "matches": [
+            {
+              "crossing_time": "2034-07-10T07:56:00+00:00",
+              "first_alert_time": "2034-07-09T07:45:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 24.18,
+              "meets_6h": true,
+              "timely_after_divergence": false,
+              "opportunity": false
+            },
+            {
+              "crossing_time": "2034-07-12T08:08:00+00:00",
+              "first_alert_time": "2034-07-10T14:15:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 41.88,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-13T07:51:00+00:00",
+              "first_alert_time": "2034-07-12T08:00:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 23.85,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            }
+          ]
+        },
+        {
+          "seed": 873015,
+          "scenario": "ordinary",
+          "divergence": "2034-07-10T12:03:00+00:00",
+          "shift": "2034-07-10T12:00:00+00:00",
+          "crossings": [],
+          "alerts": [
+            "2034-07-09T04:45:00+00:00",
+            "2034-07-10T22:00:00+00:00"
+          ],
+          "false_episodes": 2,
+          "matches": []
+        },
+        {
+          "seed": 873015,
+          "scenario": "shift",
+          "divergence": "2034-07-10T12:03:00+00:00",
+          "shift": "2034-07-10T12:00:00+00:00",
+          "crossings": [
+            "2034-07-10T15:11:00+00:00",
+            "2034-07-11T08:56:00+00:00",
+            "2034-07-13T09:46:00+00:00",
+            "2034-07-13T19:34:00+00:00",
+            "2034-07-14T08:50:00+00:00",
+            "2034-07-15T08:39:00+00:00"
+          ],
+          "alerts": [
+            "2034-07-09T04:45:00+00:00",
+            "2034-07-10T13:30:00+00:00",
+            "2034-07-11T07:45:00+00:00",
+            "2034-07-13T08:15:00+00:00",
+            "2034-07-13T18:30:00+00:00"
+          ],
+          "false_episodes": 0,
+          "matches": [
+            {
+              "crossing_time": "2034-07-10T15:11:00+00:00",
+              "first_alert_time": "2034-07-09T04:45:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 34.43,
+              "meets_6h": true,
+              "timely_after_divergence": false,
+              "opportunity": false
+            },
+            {
+              "crossing_time": "2034-07-11T08:56:00+00:00",
+              "first_alert_time": "2034-07-10T13:30:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 19.43,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-13T09:46:00+00:00",
+              "first_alert_time": "2034-07-13T08:15:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 1.52,
+              "meets_6h": false,
+              "timely_after_divergence": false,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-13T19:34:00+00:00",
+              "first_alert_time": "2034-07-13T08:15:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 11.32,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            }
+          ]
+        }
+      ]
+    },
+    "confirmation_only": {
+      "ordinary_days": 96,
+      "ordinary_false": 7,
+      "ordinary_crossings": 0,
+      "ordinary_rate": 0.5104166666666666,
+      "crossings": 60,
+      "timely": 42,
+      "post_change_timely": 39,
+      "first_crossings": 16,
+      "first_opportunities": 9,
+      "first_timely": 1,
+      "decisions": 71,
+      "runs": [
+        {
+          "seed": 873000,
+          "scenario": "ordinary",
+          "divergence": "2034-07-10T00:03:00+00:00",
+          "shift": "2034-07-10T00:00:00+00:00",
+          "crossings": [],
+          "alerts": [],
+          "false_episodes": 0,
+          "matches": []
+        },
+        {
+          "seed": 873000,
+          "scenario": "shift",
+          "divergence": "2034-07-10T00:03:00+00:00",
+          "shift": "2034-07-10T00:00:00+00:00",
+          "crossings": [
+            "2034-07-10T08:01:00+00:00",
+            "2034-07-12T09:16:00+00:00",
+            "2034-07-13T08:58:00+00:00",
+            "2034-07-13T20:14:00+00:00",
+            "2034-07-14T08:38:00+00:00",
+            "2034-07-15T09:01:00+00:00"
+          ],
+          "alerts": [
+            "2034-07-10T18:00:00+00:00",
+            "2034-07-12T08:45:00+00:00",
+            "2034-07-12T18:00:00+00:00",
+            "2034-07-13T08:00:00+00:00",
+            "2034-07-13T20:00:00+00:00"
+          ],
+          "false_episodes": 0,
+          "matches": [
+            {
+              "crossing_time": "2034-07-10T08:01:00+00:00",
+              "first_alert_time": null,
+              "first_alert_type": "NONE",
+              "lead_hours": null,
+              "meets_6h": false,
+              "timely_after_divergence": false,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-12T09:16:00+00:00",
+              "first_alert_time": "2034-07-10T18:00:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 39.27,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-13T08:58:00+00:00",
+              "first_alert_time": "2034-07-12T08:45:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 24.22,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-13T20:14:00+00:00",
+              "first_alert_time": "2034-07-12T08:45:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 35.48,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            }
+          ]
+        },
+        {
+          "seed": 873001,
+          "scenario": "ordinary",
+          "divergence": "2034-07-10T00:15:00+00:00",
+          "shift": "2034-07-10T00:00:00+00:00",
+          "crossings": [],
+          "alerts": [],
+          "false_episodes": 0,
+          "matches": []
+        },
+        {
+          "seed": 873001,
+          "scenario": "shift",
+          "divergence": "2034-07-10T00:15:00+00:00",
+          "shift": "2034-07-10T00:00:00+00:00",
+          "crossings": [
+            "2034-07-10T08:07:00+00:00",
+            "2034-07-11T08:54:00+00:00",
+            "2034-07-11T21:11:00+00:00",
+            "2034-07-12T08:58:00+00:00",
+            "2034-07-13T08:56:00+00:00",
+            "2034-07-14T20:31:00+00:00",
+            "2034-07-15T07:57:00+00:00"
+          ],
+          "alerts": [
+            "2034-07-10T07:45:00+00:00",
+            "2034-07-11T08:45:00+00:00",
+            "2034-07-11T20:45:00+00:00",
+            "2034-07-12T08:45:00+00:00"
+          ],
+          "false_episodes": 0,
+          "matches": [
+            {
+              "crossing_time": "2034-07-10T08:07:00+00:00",
+              "first_alert_time": "2034-07-10T07:45:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 0.37,
+              "meets_6h": false,
+              "timely_after_divergence": false,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-11T08:54:00+00:00",
+              "first_alert_time": "2034-07-10T07:45:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 25.15,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-11T21:11:00+00:00",
+              "first_alert_time": "2034-07-10T07:45:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 37.43,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-12T08:58:00+00:00",
+              "first_alert_time": "2034-07-11T08:45:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 24.22,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-13T08:56:00+00:00",
+              "first_alert_time": "2034-07-11T20:45:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 36.18,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            }
+          ]
+        },
+        {
+          "seed": 873002,
+          "scenario": "ordinary",
+          "divergence": "2034-07-10T04:33:00+00:00",
+          "shift": "2034-07-10T04:00:00+00:00",
+          "crossings": [],
+          "alerts": [],
+          "false_episodes": 0,
+          "matches": []
+        },
+        {
+          "seed": 873002,
+          "scenario": "shift",
+          "divergence": "2034-07-10T04:33:00+00:00",
+          "shift": "2034-07-10T04:00:00+00:00",
+          "crossings": [
+            "2034-07-10T08:51:00+00:00",
+            "2034-07-10T21:16:00+00:00",
+            "2034-07-11T07:58:00+00:00",
+            "2034-07-13T08:31:00+00:00",
+            "2034-07-14T08:54:00+00:00"
+          ],
+          "alerts": [
+            "2034-07-10T08:45:00+00:00",
+            "2034-07-10T19:45:00+00:00",
+            "2034-07-11T08:00:00+00:00",
+            "2034-07-12T21:00:00+00:00",
+            "2034-07-13T14:15:00+00:00"
+          ],
+          "false_episodes": 0,
+          "matches": [
+            {
+              "crossing_time": "2034-07-10T08:51:00+00:00",
+              "first_alert_time": "2034-07-10T08:45:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 0.1,
+              "meets_6h": false,
+              "timely_after_divergence": false,
+              "opportunity": false
+            },
+            {
+              "crossing_time": "2034-07-10T21:16:00+00:00",
+              "first_alert_time": "2034-07-10T08:45:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 12.52,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-11T07:58:00+00:00",
+              "first_alert_time": "2034-07-10T08:45:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 23.22,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-13T08:31:00+00:00",
+              "first_alert_time": "2034-07-12T21:00:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 11.52,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            }
+          ]
+        },
+        {
+          "seed": 873003,
+          "scenario": "ordinary",
+          "divergence": "2034-07-10T12:05:00+00:00",
+          "shift": "2034-07-10T12:00:00+00:00",
+          "crossings": [],
+          "alerts": [
+            "2034-07-13T01:15:00+00:00"
+          ],
+          "false_episodes": 1,
+          "matches": []
+        },
+        {
+          "seed": 873003,
+          "scenario": "shift",
+          "divergence": "2034-07-10T12:05:00+00:00",
+          "shift": "2034-07-10T12:00:00+00:00",
+          "crossings": [
+            "2034-07-11T08:41:00+00:00",
+            "2034-07-12T08:30:00+00:00",
+            "2034-07-13T19:27:00+00:00",
+            "2034-07-14T19:53:00+00:00",
+            "2034-07-15T08:03:00+00:00"
+          ],
+          "alerts": [
+            "2034-07-11T08:30:00+00:00",
+            "2034-07-11T14:45:00+00:00",
+            "2034-07-13T01:30:00+00:00"
+          ],
+          "false_episodes": 0,
+          "matches": [
+            {
+              "crossing_time": "2034-07-11T08:41:00+00:00",
+              "first_alert_time": "2034-07-11T08:30:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 0.18,
+              "meets_6h": false,
+              "timely_after_divergence": false,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-12T08:30:00+00:00",
+              "first_alert_time": "2034-07-11T08:30:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 24.0,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-13T19:27:00+00:00",
+              "first_alert_time": "2034-07-13T01:30:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 17.95,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            }
+          ]
+        },
+        {
+          "seed": 873004,
+          "scenario": "ordinary",
+          "divergence": "2034-07-10T00:01:00+00:00",
+          "shift": "2034-07-10T00:00:00+00:00",
+          "crossings": [],
+          "alerts": [
+            "2034-07-12T18:15:00+00:00"
+          ],
+          "false_episodes": 1,
+          "matches": []
+        },
+        {
+          "seed": 873004,
+          "scenario": "shift",
+          "divergence": "2034-07-10T00:01:00+00:00",
+          "shift": "2034-07-10T00:00:00+00:00",
+          "crossings": [
+            "2034-07-10T07:56:00+00:00",
+            "2034-07-11T09:12:00+00:00",
+            "2034-07-12T20:23:00+00:00",
+            "2034-07-13T08:34:00+00:00",
+            "2034-07-13T19:01:00+00:00",
+            "2034-07-14T09:20:00+00:00",
+            "2034-07-14T18:24:00+00:00",
+            "2034-07-15T09:57:00+00:00"
+          ],
+          "alerts": [
+            "2034-07-10T08:00:00+00:00",
+            "2034-07-10T15:30:00+00:00",
+            "2034-07-12T01:45:00+00:00",
+            "2034-07-12T22:30:00+00:00",
+            "2034-07-13T08:15:00+00:00",
+            "2034-07-13T19:00:00+00:00"
+          ],
+          "false_episodes": 0,
+          "matches": [
+            {
+              "crossing_time": "2034-07-10T07:56:00+00:00",
+              "first_alert_time": null,
+              "first_alert_type": "NONE",
+              "lead_hours": null,
+              "meets_6h": false,
+              "timely_after_divergence": false,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-11T09:12:00+00:00",
+              "first_alert_time": "2034-07-10T08:00:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 25.2,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-12T20:23:00+00:00",
+              "first_alert_time": "2034-07-12T01:45:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 18.63,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-13T08:34:00+00:00",
+              "first_alert_time": "2034-07-12T01:45:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 30.82,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-13T19:01:00+00:00",
+              "first_alert_time": "2034-07-12T01:45:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 41.27,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            }
+          ]
+        },
+        {
+          "seed": 873005,
+          "scenario": "ordinary",
+          "divergence": "2034-07-10T01:12:00+00:00",
+          "shift": "2034-07-10T00:00:00+00:00",
+          "crossings": [],
+          "alerts": [
+            "2034-07-10T08:45:00+00:00"
+          ],
+          "false_episodes": 1,
+          "matches": []
+        },
+        {
+          "seed": 873005,
+          "scenario": "shift",
+          "divergence": "2034-07-10T01:12:00+00:00",
+          "shift": "2034-07-10T00:00:00+00:00",
+          "crossings": [
+            "2034-07-11T09:35:00+00:00",
+            "2034-07-12T19:46:00+00:00",
+            "2034-07-13T08:05:00+00:00",
+            "2034-07-14T08:49:00+00:00",
+            "2034-07-14T17:55:00+00:00",
+            "2034-07-15T09:00:00+00:00",
+            "2034-07-15T17:59:00+00:00"
+          ],
+          "alerts": [
+            "2034-07-10T02:45:00+00:00",
+            "2034-07-10T09:30:00+00:00",
+            "2034-07-11T09:00:00+00:00",
+            "2034-07-11T17:45:00+00:00",
+            "2034-07-13T08:00:00+00:00"
+          ],
+          "false_episodes": 0,
+          "matches": [
+            {
+              "crossing_time": "2034-07-11T09:35:00+00:00",
+              "first_alert_time": "2034-07-10T02:45:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 30.83,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-12T19:46:00+00:00",
+              "first_alert_time": "2034-07-11T09:00:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 34.77,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-13T08:05:00+00:00",
+              "first_alert_time": "2034-07-11T09:00:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 47.08,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            }
+          ]
+        },
+        {
+          "seed": 873006,
+          "scenario": "ordinary",
+          "divergence": "2034-07-10T04:49:00+00:00",
+          "shift": "2034-07-10T04:00:00+00:00",
+          "crossings": [],
+          "alerts": [],
+          "false_episodes": 0,
+          "matches": []
+        },
+        {
+          "seed": 873006,
+          "scenario": "shift",
+          "divergence": "2034-07-10T04:49:00+00:00",
+          "shift": "2034-07-10T04:00:00+00:00",
+          "crossings": [
+            "2034-07-10T06:33:00+00:00",
+            "2034-07-12T08:09:00+00:00",
+            "2034-07-13T08:30:00+00:00",
+            "2034-07-14T08:22:00+00:00",
+            "2034-07-15T08:49:00+00:00"
+          ],
+          "alerts": [
+            "2034-07-12T08:00:00+00:00",
+            "2034-07-12T17:45:00+00:00",
+            "2034-07-13T08:15:00+00:00"
+          ],
+          "false_episodes": 0,
+          "matches": [
+            {
+              "crossing_time": "2034-07-10T06:33:00+00:00",
+              "first_alert_time": null,
+              "first_alert_type": "NONE",
+              "lead_hours": null,
+              "meets_6h": false,
+              "timely_after_divergence": false,
+              "opportunity": false
+            },
+            {
+              "crossing_time": "2034-07-12T08:09:00+00:00",
+              "first_alert_time": "2034-07-12T08:00:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 0.15,
+              "meets_6h": false,
+              "timely_after_divergence": false,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-13T08:30:00+00:00",
+              "first_alert_time": "2034-07-12T08:00:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 24.5,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            }
+          ]
+        },
+        {
+          "seed": 873007,
+          "scenario": "ordinary",
+          "divergence": "2034-07-10T12:04:00+00:00",
+          "shift": "2034-07-10T12:00:00+00:00",
+          "crossings": [],
+          "alerts": [],
+          "false_episodes": 0,
+          "matches": []
+        },
+        {
+          "seed": 873007,
+          "scenario": "shift",
+          "divergence": "2034-07-10T12:04:00+00:00",
+          "shift": "2034-07-10T12:00:00+00:00",
+          "crossings": [
+            "2034-07-10T17:59:00+00:00",
+            "2034-07-11T08:37:00+00:00",
+            "2034-07-12T17:18:00+00:00",
+            "2034-07-13T19:18:00+00:00",
+            "2034-07-14T09:49:00+00:00",
+            "2034-07-15T07:54:00+00:00"
+          ],
+          "alerts": [
+            "2034-07-10T14:15:00+00:00",
+            "2034-07-13T06:00:00+00:00",
+            "2034-07-13T19:00:00+00:00"
+          ],
+          "false_episodes": 0,
+          "matches": [
+            {
+              "crossing_time": "2034-07-10T17:59:00+00:00",
+              "first_alert_time": "2034-07-10T14:15:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 3.73,
+              "meets_6h": false,
+              "timely_after_divergence": false,
+              "opportunity": false
+            },
+            {
+              "crossing_time": "2034-07-11T08:37:00+00:00",
+              "first_alert_time": "2034-07-10T14:15:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 18.37,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-12T17:18:00+00:00",
+              "first_alert_time": null,
+              "first_alert_type": "NONE",
+              "lead_hours": null,
+              "meets_6h": false,
+              "timely_after_divergence": false,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-13T19:18:00+00:00",
+              "first_alert_time": "2034-07-13T06:00:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 13.3,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            }
+          ]
+        },
+        {
+          "seed": 873008,
+          "scenario": "ordinary",
+          "divergence": "2034-07-10T00:03:00+00:00",
+          "shift": "2034-07-10T00:00:00+00:00",
+          "crossings": [],
+          "alerts": [],
+          "false_episodes": 0,
+          "matches": []
+        },
+        {
+          "seed": 873008,
+          "scenario": "shift",
+          "divergence": "2034-07-10T00:03:00+00:00",
+          "shift": "2034-07-10T00:00:00+00:00",
+          "crossings": [
+            "2034-07-10T08:44:00+00:00",
+            "2034-07-11T20:45:00+00:00",
+            "2034-07-12T18:30:00+00:00",
+            "2034-07-13T08:42:00+00:00",
+            "2034-07-14T08:59:00+00:00",
+            "2034-07-14T19:01:00+00:00",
+            "2034-07-15T08:18:00+00:00",
+            "2034-07-15T18:40:00+00:00"
+          ],
+          "alerts": [
+            "2034-07-10T08:30:00+00:00",
+            "2034-07-10T17:00:00+00:00",
+            "2034-07-13T08:30:00+00:00",
+            "2034-07-13T18:15:00+00:00"
+          ],
+          "false_episodes": 0,
+          "matches": [
+            {
+              "crossing_time": "2034-07-10T08:44:00+00:00",
+              "first_alert_time": "2034-07-10T08:30:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 0.23,
+              "meets_6h": false,
+              "timely_after_divergence": false,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-11T20:45:00+00:00",
+              "first_alert_time": "2034-07-10T08:30:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 36.25,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-12T18:30:00+00:00",
+              "first_alert_time": null,
+              "first_alert_type": "NONE",
+              "lead_hours": null,
+              "meets_6h": false,
+              "timely_after_divergence": false,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-13T08:42:00+00:00",
+              "first_alert_time": "2034-07-13T08:30:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 0.2,
+              "meets_6h": false,
+              "timely_after_divergence": false,
+              "opportunity": true
+            }
+          ]
+        },
+        {
+          "seed": 873009,
+          "scenario": "ordinary",
+          "divergence": "2034-07-10T00:01:00+00:00",
+          "shift": "2034-07-10T00:00:00+00:00",
+          "crossings": [],
+          "alerts": [],
+          "false_episodes": 0,
+          "matches": []
+        },
+        {
+          "seed": 873009,
+          "scenario": "shift",
+          "divergence": "2034-07-10T00:01:00+00:00",
+          "shift": "2034-07-10T00:00:00+00:00",
+          "crossings": [
+            "2034-07-10T08:57:00+00:00",
+            "2034-07-11T07:53:00+00:00",
+            "2034-07-12T21:37:00+00:00",
+            "2034-07-13T09:07:00+00:00",
+            "2034-07-14T18:49:00+00:00",
+            "2034-07-15T08:45:00+00:00"
+          ],
+          "alerts": [
+            "2034-07-10T09:00:00+00:00",
+            "2034-07-10T17:45:00+00:00",
+            "2034-07-12T01:00:00+00:00",
+            "2034-07-12T21:00:00+00:00",
+            "2034-07-13T08:45:00+00:00",
+            "2034-07-13T18:30:00+00:00"
+          ],
+          "false_episodes": 0,
+          "matches": [
+            {
+              "crossing_time": "2034-07-10T08:57:00+00:00",
+              "first_alert_time": null,
+              "first_alert_type": "NONE",
+              "lead_hours": null,
+              "meets_6h": false,
+              "timely_after_divergence": false,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-11T07:53:00+00:00",
+              "first_alert_time": "2034-07-10T09:00:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 22.88,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-12T21:37:00+00:00",
+              "first_alert_time": "2034-07-12T01:00:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 20.62,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-13T09:07:00+00:00",
+              "first_alert_time": "2034-07-12T01:00:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 32.12,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            }
+          ]
+        },
+        {
+          "seed": 873010,
+          "scenario": "ordinary",
+          "divergence": "2034-07-10T04:09:00+00:00",
+          "shift": "2034-07-10T04:00:00+00:00",
+          "crossings": [],
+          "alerts": [
+            "2034-07-09T10:00:00+00:00"
+          ],
+          "false_episodes": 1,
+          "matches": []
+        },
+        {
+          "seed": 873010,
+          "scenario": "shift",
+          "divergence": "2034-07-10T04:09:00+00:00",
+          "shift": "2034-07-10T04:00:00+00:00",
+          "crossings": [
+            "2034-07-10T08:01:00+00:00",
+            "2034-07-11T09:35:00+00:00",
+            "2034-07-12T09:26:00+00:00",
+            "2034-07-14T07:45:00+00:00",
+            "2034-07-15T09:58:00+00:00",
+            "2034-07-15T18:24:00+00:00"
+          ],
+          "alerts": [
+            "2034-07-09T10:00:00+00:00",
+            "2034-07-10T07:30:00+00:00",
+            "2034-07-11T09:15:00+00:00",
+            "2034-07-12T09:00:00+00:00",
+            "2034-07-12T16:30:00+00:00",
+            "2034-07-13T21:30:00+00:00"
+          ],
+          "false_episodes": 0,
+          "matches": [
+            {
+              "crossing_time": "2034-07-10T08:01:00+00:00",
+              "first_alert_time": "2034-07-09T10:00:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 22.02,
+              "meets_6h": true,
+              "timely_after_divergence": false,
+              "opportunity": false
+            },
+            {
+              "crossing_time": "2034-07-11T09:35:00+00:00",
+              "first_alert_time": "2034-07-09T10:00:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 47.58,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-12T09:26:00+00:00",
+              "first_alert_time": "2034-07-11T09:15:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 24.18,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            }
+          ]
+        },
+        {
+          "seed": 873011,
+          "scenario": "ordinary",
+          "divergence": "2034-07-10T12:02:00+00:00",
+          "shift": "2034-07-10T12:00:00+00:00",
+          "crossings": [],
+          "alerts": [],
+          "false_episodes": 0,
+          "matches": []
+        },
+        {
+          "seed": 873011,
+          "scenario": "shift",
+          "divergence": "2034-07-10T12:02:00+00:00",
+          "shift": "2034-07-10T12:00:00+00:00",
+          "crossings": [
+            "2034-07-10T18:03:00+00:00",
+            "2034-07-11T22:54:00+00:00",
+            "2034-07-12T08:57:00+00:00",
+            "2034-07-13T19:55:00+00:00",
+            "2034-07-15T08:16:00+00:00"
+          ],
+          "alerts": [
+            "2034-07-10T12:45:00+00:00",
+            "2034-07-12T08:30:00+00:00",
+            "2034-07-12T17:30:00+00:00",
+            "2034-07-13T11:00:00+00:00",
+            "2034-07-13T19:30:00+00:00"
+          ],
+          "false_episodes": 0,
+          "matches": [
+            {
+              "crossing_time": "2034-07-10T18:03:00+00:00",
+              "first_alert_time": "2034-07-10T12:45:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 5.3,
+              "meets_6h": false,
+              "timely_after_divergence": false,
+              "opportunity": false
+            },
+            {
+              "crossing_time": "2034-07-11T22:54:00+00:00",
+              "first_alert_time": "2034-07-10T12:45:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 34.15,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-12T08:57:00+00:00",
+              "first_alert_time": "2034-07-10T12:45:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 44.2,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-13T19:55:00+00:00",
+              "first_alert_time": "2034-07-12T08:30:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 35.42,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            }
+          ]
+        },
+        {
+          "seed": 873012,
+          "scenario": "ordinary",
+          "divergence": "2034-07-10T00:05:00+00:00",
+          "shift": "2034-07-10T00:00:00+00:00",
+          "crossings": [],
+          "alerts": [
+            "2034-07-09T20:00:00+00:00"
+          ],
+          "false_episodes": 1,
+          "matches": []
+        },
+        {
+          "seed": 873012,
+          "scenario": "shift",
+          "divergence": "2034-07-10T00:05:00+00:00",
+          "shift": "2034-07-10T00:00:00+00:00",
+          "crossings": [
+            "2034-07-10T08:27:00+00:00",
+            "2034-07-11T08:11:00+00:00",
+            "2034-07-12T09:42:00+00:00",
+            "2034-07-13T10:24:00+00:00",
+            "2034-07-14T08:13:00+00:00",
+            "2034-07-15T09:21:00+00:00"
+          ],
+          "alerts": [
+            "2034-07-09T20:00:00+00:00",
+            "2034-07-10T15:30:00+00:00",
+            "2034-07-11T08:15:00+00:00",
+            "2034-07-13T01:15:00+00:00"
+          ],
+          "false_episodes": 0,
+          "matches": [
+            {
+              "crossing_time": "2034-07-10T08:27:00+00:00",
+              "first_alert_time": "2034-07-09T20:00:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 12.45,
+              "meets_6h": true,
+              "timely_after_divergence": false,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-11T08:11:00+00:00",
+              "first_alert_time": "2034-07-09T20:00:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 36.18,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-12T09:42:00+00:00",
+              "first_alert_time": "2034-07-10T15:30:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 42.2,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-13T10:24:00+00:00",
+              "first_alert_time": "2034-07-13T01:15:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 9.15,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            }
+          ]
+        },
+        {
+          "seed": 873013,
+          "scenario": "ordinary",
+          "divergence": "2034-07-10T00:02:00+00:00",
+          "shift": "2034-07-10T00:00:00+00:00",
+          "crossings": [],
+          "alerts": [],
+          "false_episodes": 0,
+          "matches": []
+        },
+        {
+          "seed": 873013,
+          "scenario": "shift",
+          "divergence": "2034-07-10T00:02:00+00:00",
+          "shift": "2034-07-10T00:00:00+00:00",
+          "crossings": [
+            "2034-07-10T07:10:00+00:00",
+            "2034-07-11T09:59:00+00:00",
+            "2034-07-11T17:33:00+00:00",
+            "2034-07-14T07:42:00+00:00"
+          ],
+          "alerts": [
+            "2034-07-10T05:00:00+00:00",
+            "2034-07-10T15:30:00+00:00",
+            "2034-07-11T17:15:00+00:00",
+            "2034-07-13T00:45:00+00:00",
+            "2034-07-13T22:00:00+00:00"
+          ],
+          "false_episodes": 0,
+          "matches": [
+            {
+              "crossing_time": "2034-07-10T07:10:00+00:00",
+              "first_alert_time": "2034-07-10T05:00:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 2.17,
+              "meets_6h": false,
+              "timely_after_divergence": false,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-11T09:59:00+00:00",
+              "first_alert_time": "2034-07-10T05:00:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 28.98,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-11T17:33:00+00:00",
+              "first_alert_time": "2034-07-10T05:00:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 36.55,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            }
+          ]
+        },
+        {
+          "seed": 873014,
+          "scenario": "ordinary",
+          "divergence": "2034-07-10T04:05:00+00:00",
+          "shift": "2034-07-10T04:00:00+00:00",
+          "crossings": [],
+          "alerts": [
+            "2034-07-12T17:00:00+00:00"
+          ],
+          "false_episodes": 1,
+          "matches": []
+        },
+        {
+          "seed": 873014,
+          "scenario": "shift",
+          "divergence": "2034-07-10T04:05:00+00:00",
+          "shift": "2034-07-10T04:00:00+00:00",
+          "crossings": [
+            "2034-07-10T07:56:00+00:00",
+            "2034-07-12T08:08:00+00:00",
+            "2034-07-13T07:51:00+00:00",
+            "2034-07-15T08:00:00+00:00"
+          ],
+          "alerts": [
+            "2034-07-10T08:00:00+00:00",
+            "2034-07-10T14:15:00+00:00"
+          ],
+          "false_episodes": 0,
+          "matches": [
+            {
+              "crossing_time": "2034-07-10T07:56:00+00:00",
+              "first_alert_time": null,
+              "first_alert_type": "NONE",
+              "lead_hours": null,
+              "meets_6h": false,
+              "timely_after_divergence": false,
+              "opportunity": false
+            },
+            {
+              "crossing_time": "2034-07-12T08:08:00+00:00",
+              "first_alert_time": "2034-07-10T14:15:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 41.88,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-13T07:51:00+00:00",
+              "first_alert_time": null,
+              "first_alert_type": "NONE",
+              "lead_hours": null,
+              "meets_6h": false,
+              "timely_after_divergence": false,
+              "opportunity": true
+            }
+          ]
+        },
+        {
+          "seed": 873015,
+          "scenario": "ordinary",
+          "divergence": "2034-07-10T12:03:00+00:00",
+          "shift": "2034-07-10T12:00:00+00:00",
+          "crossings": [],
+          "alerts": [
+            "2034-07-09T05:15:00+00:00"
+          ],
+          "false_episodes": 1,
+          "matches": []
+        },
+        {
+          "seed": 873015,
+          "scenario": "shift",
+          "divergence": "2034-07-10T12:03:00+00:00",
+          "shift": "2034-07-10T12:00:00+00:00",
+          "crossings": [
+            "2034-07-10T15:11:00+00:00",
+            "2034-07-11T08:56:00+00:00",
+            "2034-07-13T09:46:00+00:00",
+            "2034-07-13T19:34:00+00:00",
+            "2034-07-14T08:50:00+00:00",
+            "2034-07-15T08:39:00+00:00"
+          ],
+          "alerts": [
+            "2034-07-09T05:15:00+00:00",
+            "2034-07-10T14:00:00+00:00",
+            "2034-07-11T08:45:00+00:00",
+            "2034-07-13T08:45:00+00:00",
+            "2034-07-13T18:30:00+00:00"
+          ],
+          "false_episodes": 0,
+          "matches": [
+            {
+              "crossing_time": "2034-07-10T15:11:00+00:00",
+              "first_alert_time": "2034-07-09T05:15:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 33.93,
+              "meets_6h": true,
+              "timely_after_divergence": false,
+              "opportunity": false
+            },
+            {
+              "crossing_time": "2034-07-11T08:56:00+00:00",
+              "first_alert_time": "2034-07-10T14:00:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 18.93,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-13T09:46:00+00:00",
+              "first_alert_time": "2034-07-13T08:45:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 1.02,
+              "meets_6h": false,
+              "timely_after_divergence": false,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-13T19:34:00+00:00",
+              "first_alert_time": "2034-07-13T08:45:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 10.82,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            }
+          ]
+        }
+      ]
+    },
+    "frequency": {
+      "ordinary_days": 96,
+      "ordinary_false": 7,
+      "ordinary_crossings": 0,
+      "ordinary_rate": 0.5104166666666666,
+      "crossings": 60,
+      "timely": 49,
+      "post_change_timely": 46,
+      "first_crossings": 16,
+      "first_opportunities": 9,
+      "first_timely": 2,
+      "decisions": 96,
+      "runs": [
+        {
+          "seed": 873000,
+          "scenario": "ordinary",
+          "divergence": "2034-07-10T00:03:00+00:00",
+          "shift": "2034-07-10T00:00:00+00:00",
+          "crossings": [],
+          "alerts": [],
+          "false_episodes": 0,
+          "matches": []
+        },
+        {
+          "seed": 873000,
+          "scenario": "shift",
+          "divergence": "2034-07-10T00:03:00+00:00",
+          "shift": "2034-07-10T00:00:00+00:00",
+          "crossings": [
+            "2034-07-10T08:01:00+00:00",
+            "2034-07-12T09:16:00+00:00",
+            "2034-07-13T08:58:00+00:00",
+            "2034-07-13T20:14:00+00:00",
+            "2034-07-14T08:38:00+00:00",
+            "2034-07-15T09:01:00+00:00"
+          ],
+          "alerts": [
+            "2034-07-10T07:45:00+00:00",
+            "2034-07-11T10:15:00+00:00",
+            "2034-07-11T23:15:00+00:00",
+            "2034-07-12T08:45:00+00:00",
+            "2034-07-12T18:00:00+00:00",
+            "2034-07-13T08:00:00+00:00",
+            "2034-07-13T20:00:00+00:00"
+          ],
+          "false_episodes": 0,
+          "matches": [
+            {
+              "crossing_time": "2034-07-10T08:01:00+00:00",
+              "first_alert_time": "2034-07-10T07:45:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 0.27,
+              "meets_6h": false,
+              "timely_after_divergence": false,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-12T09:16:00+00:00",
+              "first_alert_time": "2034-07-11T10:15:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 23.02,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-13T08:58:00+00:00",
+              "first_alert_time": "2034-07-11T10:15:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 46.72,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-13T20:14:00+00:00",
+              "first_alert_time": "2034-07-11T23:15:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 44.98,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            }
+          ]
+        },
+        {
+          "seed": 873001,
+          "scenario": "ordinary",
+          "divergence": "2034-07-10T00:15:00+00:00",
+          "shift": "2034-07-10T00:00:00+00:00",
+          "crossings": [],
+          "alerts": [],
+          "false_episodes": 0,
+          "matches": []
+        },
+        {
+          "seed": 873001,
+          "scenario": "shift",
+          "divergence": "2034-07-10T00:15:00+00:00",
+          "shift": "2034-07-10T00:00:00+00:00",
+          "crossings": [
+            "2034-07-10T08:07:00+00:00",
+            "2034-07-11T08:54:00+00:00",
+            "2034-07-11T21:11:00+00:00",
+            "2034-07-12T08:58:00+00:00",
+            "2034-07-13T08:56:00+00:00",
+            "2034-07-14T20:31:00+00:00",
+            "2034-07-15T07:57:00+00:00"
+          ],
+          "alerts": [
+            "2034-07-10T07:00:00+00:00",
+            "2034-07-10T16:15:00+00:00",
+            "2034-07-11T02:00:00+00:00",
+            "2034-07-11T08:45:00+00:00",
+            "2034-07-11T20:45:00+00:00",
+            "2034-07-12T08:45:00+00:00"
+          ],
+          "false_episodes": 0,
+          "matches": [
+            {
+              "crossing_time": "2034-07-10T08:07:00+00:00",
+              "first_alert_time": "2034-07-10T07:00:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 1.12,
+              "meets_6h": false,
+              "timely_after_divergence": false,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-11T08:54:00+00:00",
+              "first_alert_time": "2034-07-10T07:00:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 25.9,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-11T21:11:00+00:00",
+              "first_alert_time": "2034-07-10T07:00:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 38.18,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-12T08:58:00+00:00",
+              "first_alert_time": "2034-07-10T16:15:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 40.72,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-13T08:56:00+00:00",
+              "first_alert_time": "2034-07-11T20:45:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 36.18,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            }
+          ]
+        },
+        {
+          "seed": 873002,
+          "scenario": "ordinary",
+          "divergence": "2034-07-10T04:33:00+00:00",
+          "shift": "2034-07-10T04:00:00+00:00",
+          "crossings": [],
+          "alerts": [],
+          "false_episodes": 0,
+          "matches": []
+        },
+        {
+          "seed": 873002,
+          "scenario": "shift",
+          "divergence": "2034-07-10T04:33:00+00:00",
+          "shift": "2034-07-10T04:00:00+00:00",
+          "crossings": [
+            "2034-07-10T08:51:00+00:00",
+            "2034-07-10T21:16:00+00:00",
+            "2034-07-11T07:58:00+00:00",
+            "2034-07-13T08:31:00+00:00",
+            "2034-07-14T08:54:00+00:00"
+          ],
+          "alerts": [
+            "2034-07-10T08:45:00+00:00",
+            "2034-07-10T18:00:00+00:00",
+            "2034-07-11T08:00:00+00:00",
+            "2034-07-12T13:15:00+00:00",
+            "2034-07-12T21:00:00+00:00",
+            "2034-07-13T14:15:00+00:00"
+          ],
+          "false_episodes": 0,
+          "matches": [
+            {
+              "crossing_time": "2034-07-10T08:51:00+00:00",
+              "first_alert_time": "2034-07-10T08:45:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 0.1,
+              "meets_6h": false,
+              "timely_after_divergence": false,
+              "opportunity": false
+            },
+            {
+              "crossing_time": "2034-07-10T21:16:00+00:00",
+              "first_alert_time": "2034-07-10T08:45:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 12.52,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-11T07:58:00+00:00",
+              "first_alert_time": "2034-07-10T08:45:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 23.22,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-13T08:31:00+00:00",
+              "first_alert_time": "2034-07-12T13:15:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 19.27,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            }
+          ]
+        },
+        {
+          "seed": 873003,
+          "scenario": "ordinary",
+          "divergence": "2034-07-10T12:05:00+00:00",
+          "shift": "2034-07-10T12:00:00+00:00",
+          "crossings": [],
+          "alerts": [
+            "2034-07-13T01:15:00+00:00"
+          ],
+          "false_episodes": 1,
+          "matches": []
+        },
+        {
+          "seed": 873003,
+          "scenario": "shift",
+          "divergence": "2034-07-10T12:05:00+00:00",
+          "shift": "2034-07-10T12:00:00+00:00",
+          "crossings": [
+            "2034-07-11T08:41:00+00:00",
+            "2034-07-12T08:30:00+00:00",
+            "2034-07-13T19:27:00+00:00",
+            "2034-07-14T19:53:00+00:00",
+            "2034-07-15T08:03:00+00:00"
+          ],
+          "alerts": [
+            "2034-07-10T13:30:00+00:00",
+            "2034-07-10T22:15:00+00:00",
+            "2034-07-11T08:30:00+00:00",
+            "2034-07-11T14:45:00+00:00",
+            "2034-07-13T01:30:00+00:00"
+          ],
+          "false_episodes": 0,
+          "matches": [
+            {
+              "crossing_time": "2034-07-11T08:41:00+00:00",
+              "first_alert_time": "2034-07-10T13:30:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 19.18,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-12T08:30:00+00:00",
+              "first_alert_time": "2034-07-10T13:30:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 43.0,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-13T19:27:00+00:00",
+              "first_alert_time": "2034-07-13T01:30:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 17.95,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            }
+          ]
+        },
+        {
+          "seed": 873004,
+          "scenario": "ordinary",
+          "divergence": "2034-07-10T00:01:00+00:00",
+          "shift": "2034-07-10T00:00:00+00:00",
+          "crossings": [],
+          "alerts": [
+            "2034-07-12T18:15:00+00:00"
+          ],
+          "false_episodes": 1,
+          "matches": []
+        },
+        {
+          "seed": 873004,
+          "scenario": "shift",
+          "divergence": "2034-07-10T00:01:00+00:00",
+          "shift": "2034-07-10T00:00:00+00:00",
+          "crossings": [
+            "2034-07-10T07:56:00+00:00",
+            "2034-07-11T09:12:00+00:00",
+            "2034-07-12T20:23:00+00:00",
+            "2034-07-13T08:34:00+00:00",
+            "2034-07-13T19:01:00+00:00",
+            "2034-07-14T09:20:00+00:00",
+            "2034-07-14T18:24:00+00:00",
+            "2034-07-15T09:57:00+00:00"
+          ],
+          "alerts": [
+            "2034-07-10T08:00:00+00:00",
+            "2034-07-10T14:00:00+00:00",
+            "2034-07-11T03:30:00+00:00",
+            "2034-07-12T01:45:00+00:00",
+            "2034-07-12T12:30:00+00:00",
+            "2034-07-12T20:00:00+00:00",
+            "2034-07-13T08:15:00+00:00",
+            "2034-07-13T19:00:00+00:00"
+          ],
+          "false_episodes": 0,
+          "matches": [
+            {
+              "crossing_time": "2034-07-10T07:56:00+00:00",
+              "first_alert_time": null,
+              "first_alert_type": "NONE",
+              "lead_hours": null,
+              "meets_6h": false,
+              "timely_after_divergence": false,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-11T09:12:00+00:00",
+              "first_alert_time": "2034-07-10T08:00:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 25.2,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-12T20:23:00+00:00",
+              "first_alert_time": "2034-07-11T03:30:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 40.88,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-13T08:34:00+00:00",
+              "first_alert_time": "2034-07-12T01:45:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 30.82,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-13T19:01:00+00:00",
+              "first_alert_time": "2034-07-12T01:45:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 41.27,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            }
+          ]
+        },
+        {
+          "seed": 873005,
+          "scenario": "ordinary",
+          "divergence": "2034-07-10T01:12:00+00:00",
+          "shift": "2034-07-10T00:00:00+00:00",
+          "crossings": [],
+          "alerts": [
+            "2034-07-10T08:45:00+00:00"
+          ],
+          "false_episodes": 1,
+          "matches": []
+        },
+        {
+          "seed": 873005,
+          "scenario": "shift",
+          "divergence": "2034-07-10T01:12:00+00:00",
+          "shift": "2034-07-10T00:00:00+00:00",
+          "crossings": [
+            "2034-07-11T09:35:00+00:00",
+            "2034-07-12T19:46:00+00:00",
+            "2034-07-13T08:05:00+00:00",
+            "2034-07-14T08:49:00+00:00",
+            "2034-07-14T17:55:00+00:00",
+            "2034-07-15T09:00:00+00:00",
+            "2034-07-15T17:59:00+00:00"
+          ],
+          "alerts": [
+            "2034-07-10T02:45:00+00:00",
+            "2034-07-10T09:00:00+00:00",
+            "2034-07-11T09:00:00+00:00",
+            "2034-07-12T14:15:00+00:00",
+            "2034-07-13T08:00:00+00:00"
+          ],
+          "false_episodes": 0,
+          "matches": [
+            {
+              "crossing_time": "2034-07-11T09:35:00+00:00",
+              "first_alert_time": "2034-07-10T02:45:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 30.83,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-12T19:46:00+00:00",
+              "first_alert_time": "2034-07-11T09:00:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 34.77,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-13T08:05:00+00:00",
+              "first_alert_time": "2034-07-11T09:00:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 47.08,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            }
+          ]
+        },
+        {
+          "seed": 873006,
+          "scenario": "ordinary",
+          "divergence": "2034-07-10T04:49:00+00:00",
+          "shift": "2034-07-10T04:00:00+00:00",
+          "crossings": [],
+          "alerts": [],
+          "false_episodes": 0,
+          "matches": []
+        },
+        {
+          "seed": 873006,
+          "scenario": "shift",
+          "divergence": "2034-07-10T04:49:00+00:00",
+          "shift": "2034-07-10T04:00:00+00:00",
+          "crossings": [
+            "2034-07-10T06:33:00+00:00",
+            "2034-07-12T08:09:00+00:00",
+            "2034-07-13T08:30:00+00:00",
+            "2034-07-14T08:22:00+00:00",
+            "2034-07-15T08:49:00+00:00"
+          ],
+          "alerts": [
+            "2034-07-10T15:45:00+00:00",
+            "2034-07-11T10:00:00+00:00",
+            "2034-07-11T20:45:00+00:00",
+            "2034-07-12T08:00:00+00:00",
+            "2034-07-12T17:45:00+00:00",
+            "2034-07-13T02:15:00+00:00",
+            "2034-07-13T08:15:00+00:00"
+          ],
+          "false_episodes": 0,
+          "matches": [
+            {
+              "crossing_time": "2034-07-10T06:33:00+00:00",
+              "first_alert_time": null,
+              "first_alert_type": "NONE",
+              "lead_hours": null,
+              "meets_6h": false,
+              "timely_after_divergence": false,
+              "opportunity": false
+            },
+            {
+              "crossing_time": "2034-07-12T08:09:00+00:00",
+              "first_alert_time": "2034-07-10T15:45:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 40.4,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-13T08:30:00+00:00",
+              "first_alert_time": "2034-07-11T10:00:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 46.5,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            }
+          ]
+        },
+        {
+          "seed": 873007,
+          "scenario": "ordinary",
+          "divergence": "2034-07-10T12:04:00+00:00",
+          "shift": "2034-07-10T12:00:00+00:00",
+          "crossings": [],
+          "alerts": [],
+          "false_episodes": 0,
+          "matches": []
+        },
+        {
+          "seed": 873007,
+          "scenario": "shift",
+          "divergence": "2034-07-10T12:04:00+00:00",
+          "shift": "2034-07-10T12:00:00+00:00",
+          "crossings": [
+            "2034-07-10T17:59:00+00:00",
+            "2034-07-11T08:37:00+00:00",
+            "2034-07-12T17:18:00+00:00",
+            "2034-07-13T19:18:00+00:00",
+            "2034-07-14T09:49:00+00:00",
+            "2034-07-15T07:54:00+00:00"
+          ],
+          "alerts": [
+            "2034-07-10T14:00:00+00:00",
+            "2034-07-11T06:45:00+00:00",
+            "2034-07-11T17:00:00+00:00",
+            "2034-07-12T11:45:00+00:00",
+            "2034-07-13T06:00:00+00:00",
+            "2034-07-13T19:00:00+00:00"
+          ],
+          "false_episodes": 0,
+          "matches": [
+            {
+              "crossing_time": "2034-07-10T17:59:00+00:00",
+              "first_alert_time": "2034-07-10T14:00:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 3.98,
+              "meets_6h": false,
+              "timely_after_divergence": false,
+              "opportunity": false
+            },
+            {
+              "crossing_time": "2034-07-11T08:37:00+00:00",
+              "first_alert_time": "2034-07-10T14:00:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 18.62,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-12T17:18:00+00:00",
+              "first_alert_time": "2034-07-11T06:45:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 34.55,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-13T19:18:00+00:00",
+              "first_alert_time": "2034-07-12T11:45:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 31.55,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            }
+          ]
+        },
+        {
+          "seed": 873008,
+          "scenario": "ordinary",
+          "divergence": "2034-07-10T00:03:00+00:00",
+          "shift": "2034-07-10T00:00:00+00:00",
+          "crossings": [],
+          "alerts": [],
+          "false_episodes": 0,
+          "matches": []
+        },
+        {
+          "seed": 873008,
+          "scenario": "shift",
+          "divergence": "2034-07-10T00:03:00+00:00",
+          "shift": "2034-07-10T00:00:00+00:00",
+          "crossings": [
+            "2034-07-10T08:44:00+00:00",
+            "2034-07-11T20:45:00+00:00",
+            "2034-07-12T18:30:00+00:00",
+            "2034-07-13T08:42:00+00:00",
+            "2034-07-14T08:59:00+00:00",
+            "2034-07-14T19:01:00+00:00",
+            "2034-07-15T08:18:00+00:00",
+            "2034-07-15T18:40:00+00:00"
+          ],
+          "alerts": [
+            "2034-07-10T07:00:00+00:00",
+            "2034-07-11T08:15:00+00:00",
+            "2034-07-11T14:15:00+00:00",
+            "2034-07-13T08:30:00+00:00",
+            "2034-07-13T18:15:00+00:00"
+          ],
+          "false_episodes": 0,
+          "matches": [
+            {
+              "crossing_time": "2034-07-10T08:44:00+00:00",
+              "first_alert_time": "2034-07-10T07:00:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 1.73,
+              "meets_6h": false,
+              "timely_after_divergence": false,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-11T20:45:00+00:00",
+              "first_alert_time": "2034-07-10T07:00:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 37.75,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-12T18:30:00+00:00",
+              "first_alert_time": "2034-07-11T08:15:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 34.25,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-13T08:42:00+00:00",
+              "first_alert_time": "2034-07-11T14:15:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 42.45,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            }
+          ]
+        },
+        {
+          "seed": 873009,
+          "scenario": "ordinary",
+          "divergence": "2034-07-10T00:01:00+00:00",
+          "shift": "2034-07-10T00:00:00+00:00",
+          "crossings": [],
+          "alerts": [],
+          "false_episodes": 0,
+          "matches": []
+        },
+        {
+          "seed": 873009,
+          "scenario": "shift",
+          "divergence": "2034-07-10T00:01:00+00:00",
+          "shift": "2034-07-10T00:00:00+00:00",
+          "crossings": [
+            "2034-07-10T08:57:00+00:00",
+            "2034-07-11T07:53:00+00:00",
+            "2034-07-12T21:37:00+00:00",
+            "2034-07-13T09:07:00+00:00",
+            "2034-07-14T18:49:00+00:00",
+            "2034-07-15T08:45:00+00:00"
+          ],
+          "alerts": [
+            "2034-07-10T07:15:00+00:00",
+            "2034-07-11T06:45:00+00:00",
+            "2034-07-11T17:00:00+00:00",
+            "2034-07-12T12:15:00+00:00",
+            "2034-07-12T21:00:00+00:00",
+            "2034-07-13T08:45:00+00:00",
+            "2034-07-13T18:30:00+00:00"
+          ],
+          "false_episodes": 0,
+          "matches": [
+            {
+              "crossing_time": "2034-07-10T08:57:00+00:00",
+              "first_alert_time": "2034-07-10T07:15:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 1.7,
+              "meets_6h": false,
+              "timely_after_divergence": false,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-11T07:53:00+00:00",
+              "first_alert_time": "2034-07-10T07:15:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 24.63,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-12T21:37:00+00:00",
+              "first_alert_time": "2034-07-11T06:45:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 38.87,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-13T09:07:00+00:00",
+              "first_alert_time": "2034-07-11T17:00:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 40.12,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            }
+          ]
+        },
+        {
+          "seed": 873010,
+          "scenario": "ordinary",
+          "divergence": "2034-07-10T04:09:00+00:00",
+          "shift": "2034-07-10T04:00:00+00:00",
+          "crossings": [],
+          "alerts": [
+            "2034-07-09T10:00:00+00:00"
+          ],
+          "false_episodes": 1,
+          "matches": []
+        },
+        {
+          "seed": 873010,
+          "scenario": "shift",
+          "divergence": "2034-07-10T04:09:00+00:00",
+          "shift": "2034-07-10T04:00:00+00:00",
+          "crossings": [
+            "2034-07-10T08:01:00+00:00",
+            "2034-07-11T09:35:00+00:00",
+            "2034-07-12T09:26:00+00:00",
+            "2034-07-14T07:45:00+00:00",
+            "2034-07-15T09:58:00+00:00",
+            "2034-07-15T18:24:00+00:00"
+          ],
+          "alerts": [
+            "2034-07-09T10:00:00+00:00",
+            "2034-07-10T07:30:00+00:00",
+            "2034-07-11T05:30:00+00:00",
+            "2034-07-12T00:30:00+00:00",
+            "2034-07-12T09:00:00+00:00",
+            "2034-07-12T16:30:00+00:00",
+            "2034-07-13T21:30:00+00:00"
+          ],
+          "false_episodes": 0,
+          "matches": [
+            {
+              "crossing_time": "2034-07-10T08:01:00+00:00",
+              "first_alert_time": "2034-07-09T10:00:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 22.02,
+              "meets_6h": true,
+              "timely_after_divergence": false,
+              "opportunity": false
+            },
+            {
+              "crossing_time": "2034-07-11T09:35:00+00:00",
+              "first_alert_time": "2034-07-09T10:00:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 47.58,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-12T09:26:00+00:00",
+              "first_alert_time": "2034-07-11T05:30:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 27.93,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            }
+          ]
+        },
+        {
+          "seed": 873011,
+          "scenario": "ordinary",
+          "divergence": "2034-07-10T12:02:00+00:00",
+          "shift": "2034-07-10T12:00:00+00:00",
+          "crossings": [],
+          "alerts": [],
+          "false_episodes": 0,
+          "matches": []
+        },
+        {
+          "seed": 873011,
+          "scenario": "shift",
+          "divergence": "2034-07-10T12:02:00+00:00",
+          "shift": "2034-07-10T12:00:00+00:00",
+          "crossings": [
+            "2034-07-10T18:03:00+00:00",
+            "2034-07-11T22:54:00+00:00",
+            "2034-07-12T08:57:00+00:00",
+            "2034-07-13T19:55:00+00:00",
+            "2034-07-15T08:16:00+00:00"
+          ],
+          "alerts": [
+            "2034-07-10T12:45:00+00:00",
+            "2034-07-11T07:30:00+00:00",
+            "2034-07-11T22:30:00+00:00",
+            "2034-07-12T08:30:00+00:00",
+            "2034-07-12T14:30:00+00:00",
+            "2034-07-13T11:00:00+00:00",
+            "2034-07-13T19:30:00+00:00"
+          ],
+          "false_episodes": 0,
+          "matches": [
+            {
+              "crossing_time": "2034-07-10T18:03:00+00:00",
+              "first_alert_time": "2034-07-10T12:45:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 5.3,
+              "meets_6h": false,
+              "timely_after_divergence": false,
+              "opportunity": false
+            },
+            {
+              "crossing_time": "2034-07-11T22:54:00+00:00",
+              "first_alert_time": "2034-07-10T12:45:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 34.15,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-12T08:57:00+00:00",
+              "first_alert_time": "2034-07-10T12:45:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 44.2,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-13T19:55:00+00:00",
+              "first_alert_time": "2034-07-11T22:30:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 45.42,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            }
+          ]
+        },
+        {
+          "seed": 873012,
+          "scenario": "ordinary",
+          "divergence": "2034-07-10T00:05:00+00:00",
+          "shift": "2034-07-10T00:00:00+00:00",
+          "crossings": [],
+          "alerts": [
+            "2034-07-09T20:00:00+00:00"
+          ],
+          "false_episodes": 1,
+          "matches": []
+        },
+        {
+          "seed": 873012,
+          "scenario": "shift",
+          "divergence": "2034-07-10T00:05:00+00:00",
+          "shift": "2034-07-10T00:00:00+00:00",
+          "crossings": [
+            "2034-07-10T08:27:00+00:00",
+            "2034-07-11T08:11:00+00:00",
+            "2034-07-12T09:42:00+00:00",
+            "2034-07-13T10:24:00+00:00",
+            "2034-07-14T08:13:00+00:00",
+            "2034-07-15T09:21:00+00:00"
+          ],
+          "alerts": [
+            "2034-07-09T20:00:00+00:00",
+            "2034-07-10T14:00:00+00:00",
+            "2034-07-11T07:45:00+00:00",
+            "2034-07-13T01:15:00+00:00"
+          ],
+          "false_episodes": 0,
+          "matches": [
+            {
+              "crossing_time": "2034-07-10T08:27:00+00:00",
+              "first_alert_time": "2034-07-09T20:00:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 12.45,
+              "meets_6h": true,
+              "timely_after_divergence": false,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-11T08:11:00+00:00",
+              "first_alert_time": "2034-07-09T20:00:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 36.18,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-12T09:42:00+00:00",
+              "first_alert_time": "2034-07-10T14:00:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 43.7,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-13T10:24:00+00:00",
+              "first_alert_time": "2034-07-13T01:15:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 9.15,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            }
+          ]
+        },
+        {
+          "seed": 873013,
+          "scenario": "ordinary",
+          "divergence": "2034-07-10T00:02:00+00:00",
+          "shift": "2034-07-10T00:00:00+00:00",
+          "crossings": [],
+          "alerts": [],
+          "false_episodes": 0,
+          "matches": []
+        },
+        {
+          "seed": 873013,
+          "scenario": "shift",
+          "divergence": "2034-07-10T00:02:00+00:00",
+          "shift": "2034-07-10T00:00:00+00:00",
+          "crossings": [
+            "2034-07-10T07:10:00+00:00",
+            "2034-07-11T09:59:00+00:00",
+            "2034-07-11T17:33:00+00:00",
+            "2034-07-14T07:42:00+00:00"
+          ],
+          "alerts": [
+            "2034-07-10T04:00:00+00:00",
+            "2034-07-10T14:30:00+00:00",
+            "2034-07-11T01:30:00+00:00",
+            "2034-07-11T09:00:00+00:00",
+            "2034-07-12T03:00:00+00:00",
+            "2034-07-13T00:45:00+00:00",
+            "2034-07-13T22:00:00+00:00"
+          ],
+          "false_episodes": 0,
+          "matches": [
+            {
+              "crossing_time": "2034-07-10T07:10:00+00:00",
+              "first_alert_time": "2034-07-10T04:00:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 3.17,
+              "meets_6h": false,
+              "timely_after_divergence": false,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-11T09:59:00+00:00",
+              "first_alert_time": "2034-07-10T04:00:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 29.98,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-11T17:33:00+00:00",
+              "first_alert_time": "2034-07-10T04:00:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 37.55,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            }
+          ]
+        },
+        {
+          "seed": 873014,
+          "scenario": "ordinary",
+          "divergence": "2034-07-10T04:05:00+00:00",
+          "shift": "2034-07-10T04:00:00+00:00",
+          "crossings": [],
+          "alerts": [
+            "2034-07-12T17:00:00+00:00"
+          ],
+          "false_episodes": 1,
+          "matches": []
+        },
+        {
+          "seed": 873014,
+          "scenario": "shift",
+          "divergence": "2034-07-10T04:05:00+00:00",
+          "shift": "2034-07-10T04:00:00+00:00",
+          "crossings": [
+            "2034-07-10T07:56:00+00:00",
+            "2034-07-12T08:08:00+00:00",
+            "2034-07-13T07:51:00+00:00",
+            "2034-07-15T08:00:00+00:00"
+          ],
+          "alerts": [
+            "2034-07-10T07:15:00+00:00",
+            "2034-07-11T05:00:00+00:00",
+            "2034-07-11T11:00:00+00:00"
+          ],
+          "false_episodes": 0,
+          "matches": [
+            {
+              "crossing_time": "2034-07-10T07:56:00+00:00",
+              "first_alert_time": "2034-07-10T07:15:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 0.68,
+              "meets_6h": false,
+              "timely_after_divergence": false,
+              "opportunity": false
+            },
+            {
+              "crossing_time": "2034-07-12T08:08:00+00:00",
+              "first_alert_time": "2034-07-11T05:00:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 27.13,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-13T07:51:00+00:00",
+              "first_alert_time": "2034-07-11T11:00:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 44.85,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            }
+          ]
+        },
+        {
+          "seed": 873015,
+          "scenario": "ordinary",
+          "divergence": "2034-07-10T12:03:00+00:00",
+          "shift": "2034-07-10T12:00:00+00:00",
+          "crossings": [],
+          "alerts": [
+            "2034-07-09T05:15:00+00:00"
+          ],
+          "false_episodes": 1,
+          "matches": []
+        },
+        {
+          "seed": 873015,
+          "scenario": "shift",
+          "divergence": "2034-07-10T12:03:00+00:00",
+          "shift": "2034-07-10T12:00:00+00:00",
+          "crossings": [
+            "2034-07-10T15:11:00+00:00",
+            "2034-07-11T08:56:00+00:00",
+            "2034-07-13T09:46:00+00:00",
+            "2034-07-13T19:34:00+00:00",
+            "2034-07-14T08:50:00+00:00",
+            "2034-07-15T08:39:00+00:00"
+          ],
+          "alerts": [
+            "2034-07-09T05:15:00+00:00",
+            "2034-07-10T14:00:00+00:00",
+            "2034-07-11T08:45:00+00:00",
+            "2034-07-12T12:00:00+00:00",
+            "2034-07-13T08:45:00+00:00",
+            "2034-07-13T18:30:00+00:00"
+          ],
+          "false_episodes": 0,
+          "matches": [
+            {
+              "crossing_time": "2034-07-10T15:11:00+00:00",
+              "first_alert_time": "2034-07-09T05:15:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 33.93,
+              "meets_6h": true,
+              "timely_after_divergence": false,
+              "opportunity": false
+            },
+            {
+              "crossing_time": "2034-07-11T08:56:00+00:00",
+              "first_alert_time": "2034-07-10T14:00:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 18.93,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-13T09:46:00+00:00",
+              "first_alert_time": "2034-07-12T12:00:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 21.77,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            },
+            {
+              "crossing_time": "2034-07-13T19:34:00+00:00",
+              "first_alert_time": "2034-07-12T12:00:00+00:00",
+              "first_alert_type": "LEVEL_LOW_PREDICTED",
+              "lead_hours": 31.57,
+              "meets_6h": true,
+              "timely_after_divergence": true,
+              "opportunity": true
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "level": {
+    "per_seed": [
+      {
+        "seed": 844000,
+        "mae_change_vs_control": -0.19688311960811156,
+        "mae_change_vs_incumbent": -0.964933650956171
+      },
+      {
+        "seed": 844001,
+        "mae_change_vs_control": -0.002756444678958303,
+        "mae_change_vs_incumbent": -1.7881008411265569
+      },
+      {
+        "seed": 844002,
+        "mae_change_vs_control": 0.03604928671743046,
+        "mae_change_vs_incumbent": -0.6074960872338426
+      },
+      {
+        "seed": 844003,
+        "mae_change_vs_control": -0.047038537121759205,
+        "mae_change_vs_incumbent": -2.5694709725500005
+      },
+      {
+        "seed": 844004,
+        "mae_change_vs_control": -0.03634986618623692,
+        "mae_change_vs_incumbent": -1.5152646801306808
+      },
+      {
+        "seed": 844005,
+        "mae_change_vs_control": 0.1393597125994308,
+        "mae_change_vs_incumbent": -1.4463639254923368
+      }
+    ],
+    "all_pass": 8,
+    "worst_weekly_abs_bias": {
+      "level_added": 4.248548391504429,
+      "refit": 4.767405164137246,
+      "incumbent": 5.263707911425974
+    }
+  },
+  "center": {
+    "per_seed": [
+      {
+        "seed": 852000,
+        "mae_change_vs_control": 0.46653377227267434,
+        "mae_change_vs_incumbent": 0.849532962428647
+      },
+      {
+        "seed": 852001,
+        "mae_change_vs_control": 0.682078181847638,
+        "mae_change_vs_incumbent": -0.48548583341902685
+      },
+      {
+        "seed": 852002,
+        "mae_change_vs_control": 0.2129648883015669,
+        "mae_change_vs_incumbent": 0.1122252223342759
+      },
+      {
+        "seed": 852003,
+        "mae_change_vs_control": 0.7273746504918979,
+        "mae_change_vs_incumbent": 1.1356962237074715
+      },
+      {
+        "seed": 852004,
+        "mae_change_vs_control": 0.18574953568396424,
+        "mae_change_vs_incumbent": -2.0896090727254766
+      },
+      {
+        "seed": 852005,
+        "mae_change_vs_control": 0.23995606035426498,
+        "mae_change_vs_incumbent": -2.2328532903864797
+      }
+    ],
+    "all_pass": 4,
+    "worst_weekly_abs_bias": {
+      "centered": 4.529190377859335,
+      "uncentered": 6.857212829084016,
+      "incumbent": 5.565766233423046
+    }
+  }
+}

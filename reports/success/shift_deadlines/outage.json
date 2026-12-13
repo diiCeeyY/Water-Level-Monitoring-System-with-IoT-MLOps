@@ -1,0 +1,425 @@
+{
+  "choice": {
+    "steps": 8,
+    "multiple": 5,
+    "confirm": 3
+  },
+  "hashes": {
+    "scripts/study_warning_history.py": "da3885d23889958e721914a864e6acfc2e6cde5e7997b2f95994da90c7b68bee",
+    "scripts/evaluate_crossing_risk_followup.py": "0276a3ea2b30b54c54a73242cce3dcacd37b092649033a8863b66d4e430e9cfe",
+    "params.yaml": "e41e924074d26eac788bbe3ad9c6b2f79931a2fb14a4d3f06a7cb56f6a969931",
+    "config/tank.yaml": "a3e7e466bb80a8f2fd259f9d17bd6ceffe3545d18a27722881aa88c25112caee",
+    "reports/success/16_development_crossing_risk_v2_protocol_20261210.json": "7060b6479222b05d8b115aafe8a3fde4b2ea50f4ef451219d026be4073374fd9",
+    "src/wlm/models/rules.py": "e3a2776714432b43f5b31f65d9eb46be149932b6db673e1e36aaa656fa6a13f2",
+    "src/wlm/features/anomaly.py": "3a7074e2ed0f8958e66f3d6f1c0206a04f4722006a52274afc064edd3271c1ef",
+    "src/wlm/data/generator.py": "0024180b9a8f7a2b58e9bdafb8bb555cde4c22db38d0b4edea92f2bab4f086f3",
+    "src/wlm/features/forecasting.py": "8bf9591c44ca39edb7273cea345a2eea76016278650b22710edbbb459e8d2486",
+    "src/wlm/training/evaluate_early_warning.py": "c5b4a474f7ca6b8c5cf253c59b0a5efa6aac1b8eab5964a10bd8b7eb92d812af",
+    "v2": "1920951638c0a99b6ff6618f0172b37999373e9618f452b2325a7c78261cff6b",
+    "study_shift_deadlines.py": "0aad30b8ed3772b8783db7f87df3088d92e46705a7fe2fd9add74d4da27264ee",
+    "prepare_shift_windows.py": "39d720754ceccc992d0601b0a3c00452a4d740d33b3bc8b108c4cbbb9ae71f09"
+  },
+  "runs": [
+    {
+      "path": "baseline",
+      "seed": 833000,
+      "scenario": "outage",
+      "shift": "2030-07-11T22:00:00Z",
+      "crossings": [
+        "2030-07-13T16:59:00+00:00"
+      ],
+      "alerts": [
+        "2030-07-11T12:45:00+00:00",
+        "2030-07-13T08:30:00+00:00"
+      ],
+      "false_episodes": 1,
+      "matches": [
+        {
+          "crossing_time": "2030-07-13T16:59:00+00:00",
+          "first_alert_time": "2030-07-13T08:30:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 8.48,
+          "meets_6h": true,
+          "opportunity": true,
+          "timely_after_onset": true
+        }
+      ]
+    },
+    {
+      "path": "candidate",
+      "seed": 833000,
+      "scenario": "outage",
+      "shift": "2030-07-11T22:00:00Z",
+      "crossings": [
+        "2030-07-13T16:59:00+00:00"
+      ],
+      "alerts": [
+        "2030-07-13T09:00:00+00:00"
+      ],
+      "false_episodes": 0,
+      "matches": [
+        {
+          "crossing_time": "2030-07-13T16:59:00+00:00",
+          "first_alert_time": "2030-07-13T09:00:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 7.98,
+          "meets_6h": true,
+          "opportunity": true,
+          "timely_after_onset": true
+        }
+      ]
+    },
+    {
+      "path": "baseline",
+      "seed": 833001,
+      "scenario": "outage",
+      "shift": "2030-07-11T22:00:00Z",
+      "crossings": [
+        "2030-07-12T10:59:00+00:00"
+      ],
+      "alerts": [
+        "2030-07-08T17:15:00+00:00",
+        "2030-07-12T07:30:00+00:00"
+      ],
+      "false_episodes": 1,
+      "matches": [
+        {
+          "crossing_time": "2030-07-12T10:59:00+00:00",
+          "first_alert_time": "2030-07-12T07:30:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 3.48,
+          "meets_6h": false,
+          "opportunity": true,
+          "timely_after_onset": false
+        }
+      ]
+    },
+    {
+      "path": "candidate",
+      "seed": 833001,
+      "scenario": "outage",
+      "shift": "2030-07-11T22:00:00Z",
+      "crossings": [
+        "2030-07-12T10:59:00+00:00"
+      ],
+      "alerts": [
+        "2030-07-08T17:45:00+00:00",
+        "2030-07-12T08:00:00+00:00"
+      ],
+      "false_episodes": 1,
+      "matches": [
+        {
+          "crossing_time": "2030-07-12T10:59:00+00:00",
+          "first_alert_time": "2030-07-12T08:00:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 2.98,
+          "meets_6h": false,
+          "opportunity": true,
+          "timely_after_onset": false
+        }
+      ]
+    },
+    {
+      "path": "baseline",
+      "seed": 833002,
+      "scenario": "outage",
+      "shift": "2030-07-11T22:00:00Z",
+      "crossings": [
+        "2030-07-13T12:47:00+00:00"
+      ],
+      "alerts": [
+        "2030-07-11T18:30:00+00:00",
+        "2030-07-13T07:45:00+00:00"
+      ],
+      "false_episodes": 0,
+      "matches": [
+        {
+          "crossing_time": "2030-07-13T12:47:00+00:00",
+          "first_alert_time": "2030-07-11T18:30:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 42.28,
+          "meets_6h": true,
+          "opportunity": true,
+          "timely_after_onset": false
+        }
+      ]
+    },
+    {
+      "path": "candidate",
+      "seed": 833002,
+      "scenario": "outage",
+      "shift": "2030-07-11T22:00:00Z",
+      "crossings": [
+        "2030-07-13T12:47:00+00:00"
+      ],
+      "alerts": [
+        "2030-07-11T23:30:00+00:00",
+        "2030-07-12T10:45:00+00:00",
+        "2030-07-12T22:45:00+00:00",
+        "2030-07-13T08:15:00+00:00"
+      ],
+      "false_episodes": 0,
+      "matches": [
+        {
+          "crossing_time": "2030-07-13T12:47:00+00:00",
+          "first_alert_time": "2030-07-11T23:30:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 37.28,
+          "meets_6h": true,
+          "opportunity": true,
+          "timely_after_onset": true
+        }
+      ]
+    },
+    {
+      "path": "baseline",
+      "seed": 833003,
+      "scenario": "outage",
+      "shift": "2030-07-11T22:00:00Z",
+      "crossings": [
+        "2030-07-12T15:17:00+00:00"
+      ],
+      "alerts": [
+        "2030-07-10T10:30:00+00:00",
+        "2030-07-11T22:45:00+00:00"
+      ],
+      "false_episodes": 1,
+      "matches": [
+        {
+          "crossing_time": "2030-07-12T15:17:00+00:00",
+          "first_alert_time": "2030-07-11T22:45:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 16.53,
+          "meets_6h": true,
+          "opportunity": true,
+          "timely_after_onset": true
+        }
+      ]
+    },
+    {
+      "path": "candidate",
+      "seed": 833003,
+      "scenario": "outage",
+      "shift": "2030-07-11T22:00:00Z",
+      "crossings": [
+        "2030-07-12T15:17:00+00:00"
+      ],
+      "alerts": [
+        "2030-07-11T23:15:00+00:00"
+      ],
+      "false_episodes": 0,
+      "matches": [
+        {
+          "crossing_time": "2030-07-12T15:17:00+00:00",
+          "first_alert_time": "2030-07-11T23:15:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 16.03,
+          "meets_6h": true,
+          "opportunity": true,
+          "timely_after_onset": true
+        }
+      ]
+    },
+    {
+      "path": "baseline",
+      "seed": 833004,
+      "scenario": "outage",
+      "shift": "2030-07-11T22:00:00Z",
+      "crossings": [
+        "2030-07-12T20:08:00+00:00"
+      ],
+      "alerts": [
+        "2030-07-10T08:15:00+00:00",
+        "2030-07-12T07:45:00+00:00"
+      ],
+      "false_episodes": 1,
+      "matches": [
+        {
+          "crossing_time": "2030-07-12T20:08:00+00:00",
+          "first_alert_time": "2030-07-12T07:45:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 12.38,
+          "meets_6h": true,
+          "opportunity": true,
+          "timely_after_onset": true
+        }
+      ]
+    },
+    {
+      "path": "candidate",
+      "seed": 833004,
+      "scenario": "outage",
+      "shift": "2030-07-11T22:00:00Z",
+      "crossings": [
+        "2030-07-12T20:08:00+00:00"
+      ],
+      "alerts": [
+        "2030-07-09T04:15:00+00:00",
+        "2030-07-10T08:45:00+00:00",
+        "2030-07-12T08:15:00+00:00"
+      ],
+      "false_episodes": 2,
+      "matches": [
+        {
+          "crossing_time": "2030-07-12T20:08:00+00:00",
+          "first_alert_time": "2030-07-12T08:15:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 11.88,
+          "meets_6h": true,
+          "opportunity": true,
+          "timely_after_onset": true
+        }
+      ]
+    },
+    {
+      "path": "baseline",
+      "seed": 833005,
+      "scenario": "outage",
+      "shift": "2030-07-11T22:00:00Z",
+      "crossings": [
+        "2030-07-12T15:12:00+00:00"
+      ],
+      "alerts": [
+        "2030-07-08T08:00:00+00:00",
+        "2030-07-10T08:15:00+00:00",
+        "2030-07-12T01:00:00+00:00"
+      ],
+      "false_episodes": 2,
+      "matches": [
+        {
+          "crossing_time": "2030-07-12T15:12:00+00:00",
+          "first_alert_time": "2030-07-12T01:00:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 14.2,
+          "meets_6h": true,
+          "opportunity": true,
+          "timely_after_onset": true
+        }
+      ]
+    },
+    {
+      "path": "candidate",
+      "seed": 833005,
+      "scenario": "outage",
+      "shift": "2030-07-11T22:00:00Z",
+      "crossings": [
+        "2030-07-12T15:12:00+00:00"
+      ],
+      "alerts": [
+        "2030-07-08T08:30:00+00:00",
+        "2030-07-12T01:00:00+00:00"
+      ],
+      "false_episodes": 1,
+      "matches": [
+        {
+          "crossing_time": "2030-07-12T15:12:00+00:00",
+          "first_alert_time": "2030-07-12T01:00:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 14.2,
+          "meets_6h": true,
+          "opportunity": true,
+          "timely_after_onset": true
+        }
+      ]
+    },
+    {
+      "path": "baseline",
+      "seed": 833006,
+      "scenario": "outage",
+      "shift": "2030-07-11T22:00:00Z",
+      "crossings": [
+        "2030-07-13T06:51:00+00:00"
+      ],
+      "alerts": [
+        "2030-07-11T01:15:00+00:00",
+        "2030-07-12T21:45:00+00:00"
+      ],
+      "false_episodes": 1,
+      "matches": [
+        {
+          "crossing_time": "2030-07-13T06:51:00+00:00",
+          "first_alert_time": "2030-07-12T21:45:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 9.1,
+          "meets_6h": true,
+          "opportunity": true,
+          "timely_after_onset": true
+        }
+      ]
+    },
+    {
+      "path": "candidate",
+      "seed": 833006,
+      "scenario": "outage",
+      "shift": "2030-07-11T22:00:00Z",
+      "crossings": [
+        "2030-07-13T06:51:00+00:00"
+      ],
+      "alerts": [
+        "2030-07-11T01:45:00+00:00",
+        "2030-07-12T22:15:00+00:00"
+      ],
+      "false_episodes": 1,
+      "matches": [
+        {
+          "crossing_time": "2030-07-13T06:51:00+00:00",
+          "first_alert_time": "2030-07-12T22:15:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 8.6,
+          "meets_6h": true,
+          "opportunity": true,
+          "timely_after_onset": true
+        }
+      ]
+    },
+    {
+      "path": "baseline",
+      "seed": 833007,
+      "scenario": "outage",
+      "shift": "2030-07-11T22:00:00Z",
+      "crossings": [
+        "2030-07-13T08:07:00+00:00"
+      ],
+      "alerts": [
+        "2030-07-09T18:45:00+00:00",
+        "2030-07-12T21:00:00+00:00"
+      ],
+      "false_episodes": 1,
+      "matches": [
+        {
+          "crossing_time": "2030-07-13T08:07:00+00:00",
+          "first_alert_time": "2030-07-12T21:00:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 11.12,
+          "meets_6h": true,
+          "opportunity": true,
+          "timely_after_onset": true
+        }
+      ]
+    },
+    {
+      "path": "candidate",
+      "seed": 833007,
+      "scenario": "outage",
+      "shift": "2030-07-11T22:00:00Z",
+      "crossings": [
+        "2030-07-13T08:07:00+00:00"
+      ],
+      "alerts": [
+        "2030-07-11T23:30:00+00:00"
+      ],
+      "false_episodes": 0,
+      "matches": [
+        {
+          "crossing_time": "2030-07-13T08:07:00+00:00",
+          "first_alert_time": "2030-07-11T23:30:00+00:00",
+          "first_alert_type": "LEVEL_LOW_PREDICTED",
+          "lead_hours": 32.62,
+          "meets_6h": true,
+          "opportunity": true,
+          "timely_after_onset": true
+        }
+      ]
+    }
+  ]
+}

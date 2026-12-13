@@ -1,0 +1,424 @@
+{
+  "evaluation": {
+    "hash": "baffb4807cd649a0fa658f1810eae8a16f943cef9d29bde1f2800ee48ebe458f",
+    "first": {
+      "early": 8,
+      "early_timely": 8,
+      "late": 4,
+      "late_timely": 2,
+      "none": 4,
+      "none_timely": 1
+    },
+    "detail": [
+      {
+        "seed": 942000,
+        "notice": "early",
+        "issue": [
+          "2041-04-09T18:00:00+00:00"
+        ],
+        "timely": true,
+        "lead": 13.28
+      },
+      {
+        "seed": 942001,
+        "notice": "early",
+        "issue": [
+          "2041-04-09T18:00:00+00:00"
+        ],
+        "timely": true,
+        "lead": 14.63
+      },
+      {
+        "seed": 942002,
+        "notice": "late",
+        "issue": [
+          "2041-04-10T05:00:00+00:00"
+        ],
+        "timely": false,
+        "lead": 2.12
+      },
+      {
+        "seed": 942003,
+        "notice": "none",
+        "issue": [],
+        "timely": true,
+        "lead": 19.38
+      },
+      {
+        "seed": 942004,
+        "notice": "early",
+        "issue": [
+          "2041-04-09T18:00:00+00:00"
+        ],
+        "timely": true,
+        "lead": 13.23
+      },
+      {
+        "seed": 942005,
+        "notice": "late",
+        "issue": [
+          "2041-04-10T01:00:00+00:00"
+        ],
+        "timely": true,
+        "lead": 6.8
+      },
+      {
+        "seed": 942006,
+        "notice": "none",
+        "issue": [],
+        "timely": false,
+        "lead": 0.13
+      },
+      {
+        "seed": 942007,
+        "notice": "early",
+        "issue": [
+          "2041-04-10T06:00:00+00:00"
+        ],
+        "timely": true,
+        "lead": 10.02
+      },
+      {
+        "seed": 942008,
+        "notice": "late",
+        "issue": [
+          "2041-04-10T01:00:00+00:00"
+        ],
+        "timely": true,
+        "lead": 6.92
+      },
+      {
+        "seed": 942009,
+        "notice": "none",
+        "issue": [],
+        "timely": false,
+        "lead": 0.32
+      },
+      {
+        "seed": 942010,
+        "notice": "early",
+        "issue": [
+          "2041-04-09T22:00:00+00:00"
+        ],
+        "timely": true,
+        "lead": 10.38
+      },
+      {
+        "seed": 942011,
+        "notice": "early",
+        "issue": [
+          "2041-04-10T06:00:00+00:00"
+        ],
+        "timely": true,
+        "lead": 11.57
+      },
+      {
+        "seed": 942012,
+        "notice": "none",
+        "issue": [],
+        "timely": false,
+        "lead": null
+      },
+      {
+        "seed": 942013,
+        "notice": "early",
+        "issue": [
+          "2041-04-09T18:00:00+00:00"
+        ],
+        "timely": true,
+        "lead": 16.07
+      },
+      {
+        "seed": 942014,
+        "notice": "early",
+        "issue": [
+          "2041-04-09T22:00:00+00:00"
+        ],
+        "timely": true,
+        "lead": 9.85
+      },
+      {
+        "seed": 942015,
+        "notice": "late",
+        "issue": [
+          "2041-04-10T13:00:00+00:00"
+        ],
+        "timely": false,
+        "lead": 4.9
+      }
+    ],
+    "failures": [
+      {
+        "seed": 942002,
+        "index": 1,
+        "mode": "late",
+        "crossing_time": "2041-04-10T07:07:00+00:00",
+        "first_alert_time": "2041-04-10T05:00:00+00:00",
+        "first_alert_type": "LEVEL_LOW_PREDICTED",
+        "lead_hours": 2.12,
+        "meets_6h": false,
+        "timely_after_divergence": false,
+        "opportunity": false
+      },
+      {
+        "seed": 942006,
+        "index": 1,
+        "mode": "none",
+        "crossing_time": "2041-04-10T08:08:00+00:00",
+        "first_alert_time": "2041-04-10T08:00:00+00:00",
+        "first_alert_type": "LEVEL_LOW_PREDICTED",
+        "lead_hours": 0.13,
+        "meets_6h": false,
+        "timely_after_divergence": false,
+        "opportunity": false
+      },
+      {
+        "seed": 942008,
+        "index": 4,
+        "mode": "late",
+        "crossing_time": "2041-04-13T19:12:00+00:00",
+        "first_alert_time": null,
+        "first_alert_type": "NONE",
+        "lead_hours": null,
+        "meets_6h": false,
+        "timely_after_divergence": false,
+        "opportunity": true
+      },
+      {
+        "seed": 942009,
+        "index": 1,
+        "mode": "none",
+        "crossing_time": "2041-04-10T07:19:00+00:00",
+        "first_alert_time": "2041-04-10T07:00:00+00:00",
+        "first_alert_type": "LEVEL_LOW_PREDICTED",
+        "lead_hours": 0.32,
+        "meets_6h": false,
+        "timely_after_divergence": false,
+        "opportunity": true
+      },
+      {
+        "seed": 942012,
+        "index": 1,
+        "mode": "none",
+        "crossing_time": "2041-04-10T07:58:00+00:00",
+        "first_alert_time": null,
+        "first_alert_type": "NONE",
+        "lead_hours": null,
+        "meets_6h": false,
+        "timely_after_divergence": false,
+        "opportunity": true
+      },
+      {
+        "seed": 942015,
+        "index": 1,
+        "mode": "late",
+        "crossing_time": "2041-04-10T17:54:00+00:00",
+        "first_alert_time": "2041-04-10T13:00:00+00:00",
+        "first_alert_type": "LEVEL_LOW_PREDICTED",
+        "lead_hours": 4.9,
+        "meets_6h": false,
+        "timely_after_divergence": false,
+        "opportunity": false
+      }
+    ]
+  },
+  "replication": {
+    "hash": "b56688ae18916fd308eb920be269a972ac2d3209636d7a4ea5d676ff6401273b",
+    "first": {
+      "early": 8,
+      "early_timely": 8,
+      "late": 4,
+      "late_timely": 3,
+      "none": 4,
+      "none_timely": 1
+    },
+    "detail": [
+      {
+        "seed": 943000,
+        "notice": "early",
+        "issue": [
+          "2041-07-09T18:00:00+00:00"
+        ],
+        "timely": true,
+        "lead": 38.75
+      },
+      {
+        "seed": 943001,
+        "notice": "early",
+        "issue": [
+          "2041-07-09T18:00:00+00:00"
+        ],
+        "timely": true,
+        "lead": 13.75
+      },
+      {
+        "seed": 943002,
+        "notice": "late",
+        "issue": [
+          "2041-07-10T05:00:00+00:00"
+        ],
+        "timely": true,
+        "lead": 16.92
+      },
+      {
+        "seed": 943003,
+        "notice": "none",
+        "issue": [],
+        "timely": true,
+        "lead": 44.43
+      },
+      {
+        "seed": 943004,
+        "notice": "early",
+        "issue": [
+          "2041-07-09T18:00:00+00:00"
+        ],
+        "timely": true,
+        "lead": 27.27
+      },
+      {
+        "seed": 943005,
+        "notice": "late",
+        "issue": [
+          "2041-07-10T01:00:00+00:00"
+        ],
+        "timely": true,
+        "lead": 7.5
+      },
+      {
+        "seed": 943006,
+        "notice": "none",
+        "issue": [],
+        "timely": false,
+        "lead": null
+      },
+      {
+        "seed": 943007,
+        "notice": "early",
+        "issue": [
+          "2041-07-10T06:00:00+00:00"
+        ],
+        "timely": true,
+        "lead": 12.58
+      },
+      {
+        "seed": 943008,
+        "notice": "late",
+        "issue": [
+          "2041-07-10T01:00:00+00:00"
+        ],
+        "timely": true,
+        "lead": 6.63
+      },
+      {
+        "seed": 943009,
+        "notice": "none",
+        "issue": [],
+        "timely": false,
+        "lead": 0.2
+      },
+      {
+        "seed": 943010,
+        "notice": "early",
+        "issue": [
+          "2041-07-09T22:00:00+00:00"
+        ],
+        "timely": true,
+        "lead": 9.03
+      },
+      {
+        "seed": 943011,
+        "notice": "early",
+        "issue": [
+          "2041-07-10T06:00:00+00:00"
+        ],
+        "timely": true,
+        "lead": 11.98
+      },
+      {
+        "seed": 943012,
+        "notice": "none",
+        "issue": [],
+        "timely": false,
+        "lead": 0.15
+      },
+      {
+        "seed": 943013,
+        "notice": "early",
+        "issue": [
+          "2041-07-09T18:00:00+00:00"
+        ],
+        "timely": true,
+        "lead": 13.42
+      },
+      {
+        "seed": 943014,
+        "notice": "early",
+        "issue": [
+          "2041-07-09T22:00:00+00:00"
+        ],
+        "timely": true,
+        "lead": 9.17
+      },
+      {
+        "seed": 943015,
+        "notice": "late",
+        "issue": [
+          "2041-07-10T13:00:00+00:00"
+        ],
+        "timely": false,
+        "lead": 5.35
+      }
+    ],
+    "failures": [
+      {
+        "seed": 943006,
+        "index": 1,
+        "mode": "none",
+        "crossing_time": "2041-07-10T06:54:00+00:00",
+        "first_alert_time": null,
+        "first_alert_type": "NONE",
+        "lead_hours": null,
+        "meets_6h": false,
+        "timely_after_divergence": false,
+        "opportunity": false
+      },
+      {
+        "seed": 943009,
+        "index": 1,
+        "mode": "none",
+        "crossing_time": "2041-07-10T07:12:00+00:00",
+        "first_alert_time": "2041-07-10T07:00:00+00:00",
+        "first_alert_type": "LEVEL_LOW_PREDICTED",
+        "lead_hours": 0.2,
+        "meets_6h": false,
+        "timely_after_divergence": false,
+        "opportunity": true
+      },
+      {
+        "seed": 943012,
+        "index": 1,
+        "mode": "none",
+        "crossing_time": "2041-07-10T08:09:00+00:00",
+        "first_alert_time": "2041-07-10T08:00:00+00:00",
+        "first_alert_type": "LEVEL_LOW_PREDICTED",
+        "lead_hours": 0.15,
+        "meets_6h": false,
+        "timely_after_divergence": false,
+        "opportunity": true
+      },
+      {
+        "seed": 943015,
+        "index": 1,
+        "mode": "late",
+        "crossing_time": "2041-07-10T18:21:00+00:00",
+        "first_alert_time": "2041-07-10T13:00:00+00:00",
+        "first_alert_type": "LEVEL_LOW_PREDICTED",
+        "lead_hours": 5.35,
+        "meets_6h": false,
+        "timely_after_divergence": false,
+        "opportunity": false
+      }
+    ]
+  }
+}
