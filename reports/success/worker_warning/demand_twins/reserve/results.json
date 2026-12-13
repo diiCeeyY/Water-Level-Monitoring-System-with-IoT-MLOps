@@ -1,0 +1,2967 @@
+{
+  "script": "de639bad3f66b145e173092cdd32834497a278b70d0aa2ba98783dff20b4af01",
+  "summary": {
+    "1_False": {
+      "35": {
+        "crossings": 0,
+        "within_six": 0,
+        "starts": 63,
+        "runtime_min": 1080,
+        "pumped_l": 43200.0
+      },
+      "50": {
+        "crossings": 0,
+        "within_six": 0,
+        "starts": 92,
+        "runtime_min": 1146,
+        "pumped_l": 45840.0
+      },
+      "65": {
+        "crossings": 0,
+        "within_six": 0,
+        "starts": 135,
+        "runtime_min": 1104,
+        "pumped_l": 44160.0
+      },
+      "80": {
+        "crossings": 0,
+        "within_six": 0,
+        "starts": 309,
+        "runtime_min": 1093,
+        "pumped_l": 43720.0
+      }
+    },
+    "1_True": {
+      "35": {
+        "crossings": 9,
+        "within_six": 0,
+        "starts": 421,
+        "runtime_min": 4563,
+        "pumped_l": 34880.0
+      },
+      "50": {
+        "crossings": 7,
+        "within_six": 0,
+        "starts": 495,
+        "runtime_min": 5120,
+        "pumped_l": 34040.0
+      },
+      "65": {
+        "crossings": 7,
+        "within_six": 0,
+        "starts": 642,
+        "runtime_min": 6270,
+        "pumped_l": 32120.0
+      },
+      "80": {
+        "crossings": 2,
+        "within_six": 0,
+        "starts": 826,
+        "runtime_min": 6632,
+        "pumped_l": 33520.0
+      }
+    },
+    "2.5_False": {
+      "35": {
+        "crossings": 0,
+        "within_six": 0,
+        "starts": 156,
+        "runtime_min": 2729,
+        "pumped_l": 109160.0
+      },
+      "50": {
+        "crossings": 0,
+        "within_six": 0,
+        "starts": 215,
+        "runtime_min": 2725,
+        "pumped_l": 109000.0
+      },
+      "65": {
+        "crossings": 0,
+        "within_six": 0,
+        "starts": 332,
+        "runtime_min": 2732,
+        "pumped_l": 109280.0
+      },
+      "80": {
+        "crossings": 0,
+        "within_six": 0,
+        "starts": 745,
+        "runtime_min": 2710,
+        "pumped_l": 108400.0
+      }
+    },
+    "2.5_True": {
+      "35": {
+        "crossings": 15,
+        "within_six": 4,
+        "starts": 598,
+        "runtime_min": 7127,
+        "pumped_l": 85160.0
+      },
+      "50": {
+        "crossings": 13,
+        "within_six": 0,
+        "starts": 673,
+        "runtime_min": 7682,
+        "pumped_l": 86160.0
+      },
+      "65": {
+        "crossings": 13,
+        "within_six": 0,
+        "starts": 775,
+        "runtime_min": 7285,
+        "pumped_l": 84680.0
+      },
+      "80": {
+        "crossings": 12,
+        "within_six": 0,
+        "starts": 1159,
+        "runtime_min": 7880,
+        "pumped_l": 85080.0
+      }
+    }
+  },
+  "runs": [
+    {
+      "seed": 1001000,
+      "factor": 1,
+      "outage": false,
+      "policies": {
+        "35": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 4,
+          "runtime_min": 68,
+          "pumped_l": 2720.0,
+          "min_level": 34.842437480059566
+        },
+        "50": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 6,
+          "runtime_min": 75,
+          "pumped_l": 3000.0,
+          "min_level": 47.40506765477983
+        },
+        "65": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 9,
+          "runtime_min": 75,
+          "pumped_l": 3000.0,
+          "min_level": 62.68394219160178
+        },
+        "80": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 20,
+          "runtime_min": 72,
+          "pumped_l": 2880.0,
+          "min_level": 76.77445982000425
+        }
+      }
+    },
+    {
+      "seed": 1001000,
+      "factor": 1,
+      "outage": true,
+      "policies": {
+        "35": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 4,
+          "runtime_min": 68,
+          "pumped_l": 2720.0,
+          "min_level": 34.502906934796854
+        },
+        "50": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 8,
+          "runtime_min": 94,
+          "pumped_l": 2560.0,
+          "min_level": 46.89577183688577
+        },
+        "65": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 32,
+          "runtime_min": 309,
+          "pumped_l": 2360.0,
+          "min_level": 34.502906934796854
+        },
+        "80": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 42,
+          "runtime_min": 302,
+          "pumped_l": 2480.0,
+          "min_level": 51.47943419793235
+        }
+      },
+      "onset": "2047-01-13T06:12:00+00:00"
+    },
+    {
+      "seed": 1001001,
+      "factor": 1,
+      "outage": false,
+      "policies": {
+        "35": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 3,
+          "runtime_min": 53,
+          "pumped_l": 2120.0,
+          "min_level": 32.97501948111466
+        },
+        "50": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 6,
+          "runtime_min": 75,
+          "pumped_l": 3000.0,
+          "min_level": 46.89577183688577
+        },
+        "65": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 8,
+          "runtime_min": 64,
+          "pumped_l": 2560.0,
+          "min_level": 63.36300328212721
+        },
+        "80": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 20,
+          "runtime_min": 68,
+          "pumped_l": 2720.0,
+          "min_level": 76.77445982000425
+        }
+      }
+    },
+    {
+      "seed": 1001001,
+      "factor": 1,
+      "outage": true,
+      "policies": {
+        "35": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 4,
+          "runtime_min": 68,
+          "pumped_l": 2720.0,
+          "min_level": 34.502906934796854
+        },
+        "50": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 12,
+          "runtime_min": 131,
+          "pumped_l": 2440.0,
+          "min_level": 43.83999692952138
+        },
+        "65": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 22,
+          "runtime_min": 206,
+          "pumped_l": 2240.0,
+          "min_level": 47.23530238214848
+        },
+        "80": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 41,
+          "runtime_min": 287,
+          "pumped_l": 2280.0,
+          "min_level": 57.42121874002978
+        }
+      },
+      "onset": "2047-01-13T06:07:00+00:00"
+    },
+    {
+      "seed": 1001002,
+      "factor": 1,
+      "outage": false,
+      "policies": {
+        "35": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 3,
+          "runtime_min": 51,
+          "pumped_l": 2040.0,
+          "min_level": 35.01220275269092
+        },
+        "50": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 6,
+          "runtime_min": 75,
+          "pumped_l": 3000.0,
+          "min_level": 46.89577183688577
+        },
+        "65": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 8,
+          "runtime_min": 64,
+          "pumped_l": 2560.0,
+          "min_level": 64.8908907358094
+        },
+        "80": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 18,
+          "runtime_min": 63,
+          "pumped_l": 2520.0,
+          "min_level": 76.77445982000425
+        }
+      }
+    },
+    {
+      "seed": 1001002,
+      "factor": 1,
+      "outage": true,
+      "policies": {
+        "35": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 13,
+          "runtime_min": 149,
+          "pumped_l": 2720.0,
+          "min_level": 24.826286394809614
+        },
+        "50": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 15,
+          "runtime_min": 163,
+          "pumped_l": 2520.0,
+          "min_level": 35.01220275269092
+        },
+        "65": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 14,
+          "runtime_min": 125,
+          "pumped_l": 2600.0,
+          "min_level": 61.32582001055095
+        },
+        "80": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 28,
+          "runtime_min": 155,
+          "pumped_l": 2680.0,
+          "min_level": 68.96525727896193
+        }
+      },
+      "onset": "2047-01-13T16:52:00+00:00"
+    },
+    {
+      "seed": 1001003,
+      "factor": 1,
+      "outage": false,
+      "policies": {
+        "35": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 4,
+          "runtime_min": 69,
+          "pumped_l": 2760.0,
+          "min_level": 34.502906934796854
+        },
+        "50": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 5,
+          "runtime_min": 63,
+          "pumped_l": 2520.0,
+          "min_level": 47.06553710951712
+        },
+        "65": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 7,
+          "runtime_min": 58,
+          "pumped_l": 2320.0,
+          "min_level": 61.66535055581366
+        },
+        "80": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 17,
+          "runtime_min": 62,
+          "pumped_l": 2480.0,
+          "min_level": 76.26516400211018
+        }
+      }
+    },
+    {
+      "seed": 1001003,
+      "factor": 1,
+      "outage": true,
+      "policies": {
+        "35": {
+          "crossings": [
+            "2047-01-13T15:20:00+00:00"
+          ],
+          "hours_after_onset": [
+            20.25
+          ],
+          "starts": 26,
+          "runtime_min": 281,
+          "pumped_l": 2040.0,
+          "min_level": 2.0777398622080394
+        },
+        "50": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 26,
+          "runtime_min": 271,
+          "pumped_l": 2040.0,
+          "min_level": 22.449572577970645
+        },
+        "65": {
+          "crossings": [
+            "2047-01-13T15:20:00+00:00"
+          ],
+          "hours_after_onset": [
+            20.25
+          ],
+          "starts": 48,
+          "runtime_min": 470,
+          "pumped_l": 1600.0,
+          "min_level": 2.0777398622080394
+        },
+        "80": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 57,
+          "runtime_min": 477,
+          "pumped_l": 1880.0,
+          "min_level": 15.658961672716442
+        }
+      },
+      "onset": "2047-01-12T19:05:00+00:00"
+    },
+    {
+      "seed": 1001004,
+      "factor": 1,
+      "outage": false,
+      "policies": {
+        "35": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 4,
+          "runtime_min": 70,
+          "pumped_l": 2800.0,
+          "min_level": 32.97501948111466
+        },
+        "50": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 6,
+          "runtime_min": 75,
+          "pumped_l": 3000.0,
+          "min_level": 48.08412874530526
+        },
+        "65": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 9,
+          "runtime_min": 73,
+          "pumped_l": 2920.0,
+          "min_level": 62.514176918970435
+        },
+        "80": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 20,
+          "runtime_min": 72,
+          "pumped_l": 2880.0,
+          "min_level": 76.26516400211018
+        }
+      }
+    },
+    {
+      "seed": 1001004,
+      "factor": 1,
+      "outage": true,
+      "policies": {
+        "35": {
+          "crossings": [
+            "2047-01-13T09:36:00+00:00"
+          ],
+          "hours_after_onset": [
+            28.8
+          ],
+          "starts": 49,
+          "runtime_min": 512,
+          "pumped_l": 2080.0,
+          "min_level": 0.0
+        },
+        "50": {
+          "crossings": [
+            "2047-01-13T09:36:00+00:00"
+          ],
+          "hours_after_onset": [
+            28.8
+          ],
+          "starts": 61,
+          "runtime_min": 618,
+          "pumped_l": 1920.0,
+          "min_level": 0.0
+        },
+        "65": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 53,
+          "runtime_min": 519,
+          "pumped_l": 1960.0,
+          "min_level": 25.335582212703677
+        },
+        "80": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 74,
+          "runtime_min": 639,
+          "pumped_l": 1960.0,
+          "min_level": 25.335582212703677
+        }
+      },
+      "onset": "2047-01-12T04:48:00+00:00"
+    },
+    {
+      "seed": 1001005,
+      "factor": 1,
+      "outage": false,
+      "policies": {
+        "35": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 4,
+          "runtime_min": 68,
+          "pumped_l": 2720.0,
+          "min_level": 34.502906934796854
+        },
+        "50": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 6,
+          "runtime_min": 73,
+          "pumped_l": 2920.0,
+          "min_level": 49.7817814716188
+        },
+        "65": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 9,
+          "runtime_min": 72,
+          "pumped_l": 2880.0,
+          "min_level": 64.55136019054669
+        },
+        "80": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 21,
+          "runtime_min": 72,
+          "pumped_l": 2880.0,
+          "min_level": 77.28375563789832
+        }
+      }
+    },
+    {
+      "seed": 1001005,
+      "factor": 1,
+      "outage": true,
+      "policies": {
+        "35": {
+          "crossings": [
+            "2047-01-13T19:19:00+00:00"
+          ],
+          "hours_after_onset": [
+            40.11666666666667
+          ],
+          "starts": 28,
+          "runtime_min": 303,
+          "pumped_l": 2120.0,
+          "min_level": 7.510228586411401
+        },
+        "50": {
+          "crossings": [
+            "2047-01-13T21:18:00+00:00"
+          ],
+          "hours_after_onset": [
+            42.1
+          ],
+          "starts": 45,
+          "runtime_min": 460,
+          "pumped_l": 2000.0,
+          "min_level": 10.905534039038502
+        },
+        "65": {
+          "crossings": [
+            "2047-01-13T18:04:00+00:00"
+          ],
+          "hours_after_onset": [
+            38.86666666666667
+          ],
+          "starts": 66,
+          "runtime_min": 650,
+          "pumped_l": 1600.0,
+          "min_level": 0.7196176811571992
+        },
+        "80": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 66,
+          "runtime_min": 567,
+          "pumped_l": 1880.0,
+          "min_level": 21.091450396919804
+        }
+      },
+      "onset": "2047-01-12T03:12:00+00:00"
+    },
+    {
+      "seed": 1001006,
+      "factor": 1,
+      "outage": false,
+      "policies": {
+        "35": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 3,
+          "runtime_min": 52,
+          "pumped_l": 2080.0,
+          "min_level": 31.956427845326523
+        },
+        "50": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 6,
+          "runtime_min": 74,
+          "pumped_l": 2960.0,
+          "min_level": 47.9143634726739
+        },
+        "65": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 9,
+          "runtime_min": 72,
+          "pumped_l": 2880.0,
+          "min_level": 63.872299100021266
+        },
+        "80": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 20,
+          "runtime_min": 69,
+          "pumped_l": 2760.0,
+          "min_level": 76.6046945473729
+        }
+      }
+    },
+    {
+      "seed": 1001006,
+      "factor": 1,
+      "outage": true,
+      "policies": {
+        "35": {
+          "crossings": [
+            "2047-01-13T01:44:00+00:00"
+          ],
+          "hours_after_onset": [
+            20.75
+          ],
+          "starts": 52,
+          "runtime_min": 534,
+          "pumped_l": 1360.0,
+          "min_level": 0.0
+        },
+        "50": {
+          "crossings": [
+            "2047-01-13T15:16:00+00:00"
+          ],
+          "hours_after_onset": [
+            34.28333333333333
+          ],
+          "starts": 50,
+          "runtime_min": 509,
+          "pumped_l": 2000.0,
+          "min_level": 7.000932768517336
+        },
+        "65": {
+          "crossings": [
+            "2047-01-13T15:16:00+00:00"
+          ],
+          "hours_after_onset": [
+            34.28333333333333
+          ],
+          "starts": 66,
+          "runtime_min": 652,
+          "pumped_l": 1680.0,
+          "min_level": 7.000932768517336
+        },
+        "80": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 71,
+          "runtime_min": 618,
+          "pumped_l": 1920.0,
+          "min_level": 27.372765484279938
+        }
+      },
+      "onset": "2047-01-12T04:59:00+00:00"
+    },
+    {
+      "seed": 1001007,
+      "factor": 1,
+      "outage": false,
+      "policies": {
+        "35": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 4,
+          "runtime_min": 70,
+          "pumped_l": 2800.0,
+          "min_level": 32.635488935851946
+        },
+        "50": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 5,
+          "runtime_min": 63,
+          "pumped_l": 2520.0,
+          "min_level": 49.61201619898745
+        },
+        "65": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 7,
+          "runtime_min": 57,
+          "pumped_l": 2280.0,
+          "min_level": 62.514176918970435
+        },
+        "80": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 17,
+          "runtime_min": 61,
+          "pumped_l": 2440.0,
+          "min_level": 76.77445982000425
+        }
+      }
+    },
+    {
+      "seed": 1001007,
+      "factor": 1,
+      "outage": true,
+      "policies": {
+        "35": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 3,
+          "runtime_min": 52,
+          "pumped_l": 2080.0,
+          "min_level": 34.163376389534136
+        },
+        "50": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 4,
+          "runtime_min": 51,
+          "pumped_l": 2040.0,
+          "min_level": 48.08412874530526
+        },
+        "65": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 13,
+          "runtime_min": 119,
+          "pumped_l": 1960.0,
+          "min_level": 53.68638274213997
+        },
+        "80": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 23,
+          "runtime_min": 131,
+          "pumped_l": 2040.0,
+          "min_level": 63.872299100021266
+        }
+      },
+      "onset": "2047-01-13T11:55:00+00:00"
+    },
+    {
+      "seed": 1001008,
+      "factor": 1,
+      "outage": false,
+      "policies": {
+        "35": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 4,
+          "runtime_min": 68,
+          "pumped_l": 2720.0,
+          "min_level": 33.993611116902784
+        },
+        "50": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 6,
+          "runtime_min": 76,
+          "pumped_l": 3040.0,
+          "min_level": 48.76318983583067
+        },
+        "65": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 8,
+          "runtime_min": 66,
+          "pumped_l": 2640.0,
+          "min_level": 60.98628946528824
+        },
+        "80": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 19,
+          "runtime_min": 67,
+          "pumped_l": 2680.0,
+          "min_level": 76.6046945473729
+        }
+      }
+    },
+    {
+      "seed": 1001008,
+      "factor": 1,
+      "outage": true,
+      "policies": {
+        "35": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 3,
+          "runtime_min": 51,
+          "pumped_l": 2040.0,
+          "min_level": 33.48431529900872
+        },
+        "50": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 4,
+          "runtime_min": 50,
+          "pumped_l": 2000.0,
+          "min_level": 46.72600656425441
+        },
+        "65": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 20,
+          "runtime_min": 188,
+          "pumped_l": 1920.0,
+          "min_level": 45.198119110572215
+        },
+        "80": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 23,
+          "runtime_min": 129,
+          "pumped_l": 2160.0,
+          "min_level": 65.56995182633483
+        }
+      },
+      "onset": "2047-01-13T08:21:00+00:00"
+    },
+    {
+      "seed": 1001009,
+      "factor": 1,
+      "outage": false,
+      "policies": {
+        "35": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 3,
+          "runtime_min": 51,
+          "pumped_l": 2040.0,
+          "min_level": 33.82384584427143
+        },
+        "50": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 6,
+          "runtime_min": 73,
+          "pumped_l": 2920.0,
+          "min_level": 49.95154674425016
+        },
+        "65": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 8,
+          "runtime_min": 64,
+          "pumped_l": 2560.0,
+          "min_level": 64.38159491791534
+        },
+        "80": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 18,
+          "runtime_min": 62,
+          "pumped_l": 2480.0,
+          "min_level": 76.77445982000425
+        }
+      }
+    },
+    {
+      "seed": 1001009,
+      "factor": 1,
+      "outage": true,
+      "policies": {
+        "35": {
+          "crossings": [
+            "2047-01-12T13:39:00+00:00"
+          ],
+          "hours_after_onset": [
+            9.733333333333333
+          ],
+          "starts": 63,
+          "runtime_min": 644,
+          "pumped_l": 1360.0,
+          "min_level": 0.0
+        },
+        "50": {
+          "crossings": [
+            "2047-01-13T09:02:00+00:00"
+          ],
+          "hours_after_onset": [
+            29.116666666666667
+          ],
+          "starts": 56,
+          "runtime_min": 568,
+          "pumped_l": 1520.0,
+          "min_level": 0.5498524085258442
+        },
+        "65": {
+          "crossings": [
+            "2047-01-13T09:04:00+00:00"
+          ],
+          "hours_after_onset": [
+            29.15
+          ],
+          "starts": 64,
+          "runtime_min": 632,
+          "pumped_l": 1280.0,
+          "min_level": 3.9451578611529445
+        },
+        "80": {
+          "crossings": [
+            "2047-01-13T19:57:00+00:00"
+          ],
+          "hours_after_onset": [
+            40.03333333333333
+          ],
+          "starts": 71,
+          "runtime_min": 644,
+          "pumped_l": 1360.0,
+          "min_level": 10.735768766407146
+        }
+      },
+      "onset": "2047-01-12T03:55:00+00:00"
+    },
+    {
+      "seed": 1001010,
+      "factor": 1,
+      "outage": false,
+      "policies": {
+        "35": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 4,
+          "runtime_min": 68,
+          "pumped_l": 2720.0,
+          "min_level": 35.01220275269092
+        },
+        "50": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 6,
+          "runtime_min": 77,
+          "pumped_l": 3080.0,
+          "min_level": 48.42365929056797
+        },
+        "65": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 8,
+          "runtime_min": 65,
+          "pumped_l": 2600.0,
+          "min_level": 62.68394219160178
+        },
+        "80": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 19,
+          "runtime_min": 67,
+          "pumped_l": 2680.0,
+          "min_level": 76.77445982000425
+        }
+      }
+    },
+    {
+      "seed": 1001010,
+      "factor": 1,
+      "outage": true,
+      "policies": {
+        "35": {
+          "crossings": [
+            "2047-01-13T16:54:00+00:00"
+          ],
+          "hours_after_onset": [
+            31.416666666666668
+          ],
+          "starts": 27,
+          "runtime_min": 291,
+          "pumped_l": 2040.0,
+          "min_level": 0.0
+        },
+        "50": {
+          "crossings": [
+            "2047-01-13T17:14:00+00:00"
+          ],
+          "hours_after_onset": [
+            31.75
+          ],
+          "starts": 46,
+          "runtime_min": 470,
+          "pumped_l": 2000.0,
+          "min_level": 0.0
+        },
+        "65": {
+          "crossings": [
+            "2047-01-13T17:14:00+00:00"
+          ],
+          "hours_after_onset": [
+            31.75
+          ],
+          "starts": 62,
+          "runtime_min": 637,
+          "pumped_l": 1960.0,
+          "min_level": 0.0
+        },
+        "80": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 60,
+          "runtime_min": 509,
+          "pumped_l": 1960.0,
+          "min_level": 18.035675489555413
+        }
+      },
+      "onset": "2047-01-12T09:29:00+00:00"
+    },
+    {
+      "seed": 1001011,
+      "factor": 1,
+      "outage": false,
+      "policies": {
+        "35": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 5,
+          "runtime_min": 85,
+          "pumped_l": 3400.0,
+          "min_level": 32.97501948111466
+        },
+        "50": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 6,
+          "runtime_min": 75,
+          "pumped_l": 3000.0,
+          "min_level": 46.72600656425441
+        },
+        "65": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 9,
+          "runtime_min": 74,
+          "pumped_l": 2960.0,
+          "min_level": 62.34441164633908
+        },
+        "80": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 20,
+          "runtime_min": 73,
+          "pumped_l": 2920.0,
+          "min_level": 76.6046945473729
+        }
+      }
+    },
+    {
+      "seed": 1001011,
+      "factor": 1,
+      "outage": true,
+      "policies": {
+        "35": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 4,
+          "runtime_min": 69,
+          "pumped_l": 2760.0,
+          "min_level": 34.67267220742821
+        },
+        "50": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 14,
+          "runtime_min": 153,
+          "pumped_l": 2520.0,
+          "min_level": 35.35173329795362
+        },
+        "65": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 18,
+          "runtime_min": 167,
+          "pumped_l": 2680.0,
+          "min_level": 48.932955108462025
+        },
+        "80": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 26,
+          "runtime_min": 129,
+          "pumped_l": 2760.0,
+          "min_level": 72.70009327685173
+        }
+      },
+      "onset": "2047-01-13T17:29:00+00:00"
+    },
+    {
+      "seed": 1001012,
+      "factor": 1,
+      "outage": false,
+      "policies": {
+        "35": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 4,
+          "runtime_min": 69,
+          "pumped_l": 2760.0,
+          "min_level": 34.842437480059566
+        },
+        "50": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 5,
+          "runtime_min": 64,
+          "pumped_l": 2560.0,
+          "min_level": 46.3864760189917
+        },
+        "65": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 9,
+          "runtime_min": 75,
+          "pumped_l": 3000.0,
+          "min_level": 62.34441164633908
+        },
+        "80": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 19,
+          "runtime_min": 69,
+          "pumped_l": 2760.0,
+          "min_level": 75.92563345684748
+        }
+      }
+    },
+    {
+      "seed": 1001012,
+      "factor": 1,
+      "outage": true,
+      "policies": {
+        "35": {
+          "crossings": [
+            "2047-01-12T20:25:00+00:00"
+          ],
+          "hours_after_onset": [
+            17.166666666666668
+          ],
+          "starts": 57,
+          "runtime_min": 584,
+          "pumped_l": 1360.0,
+          "min_level": 0.0
+        },
+        "50": {
+          "crossings": [
+            "2047-01-13T00:36:00+00:00"
+          ],
+          "hours_after_onset": [
+            21.35
+          ],
+          "starts": 59,
+          "runtime_min": 598,
+          "pumped_l": 1520.0,
+          "min_level": 0.0
+        },
+        "65": {
+          "crossings": [
+            "2047-01-13T19:27:00+00:00"
+          ],
+          "hours_after_onset": [
+            40.2
+          ],
+          "starts": 48,
+          "runtime_min": 471,
+          "pumped_l": 1680.0,
+          "min_level": 8.359054949568176
+        },
+        "80": {
+          "crossings": [
+            "2047-01-13T17:59:00+00:00"
+          ],
+          "hours_after_onset": [
+            38.733333333333334
+          ],
+          "starts": 71,
+          "runtime_min": 638,
+          "pumped_l": 1520.0,
+          "min_level": 1.5684440443139744
+        }
+      },
+      "onset": "2047-01-12T03:15:00+00:00"
+    },
+    {
+      "seed": 1001013,
+      "factor": 1,
+      "outage": false,
+      "policies": {
+        "35": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 5,
+          "runtime_min": 85,
+          "pumped_l": 3400.0,
+          "min_level": 34.502906934796854
+        },
+        "50": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 7,
+          "runtime_min": 86,
+          "pumped_l": 3440.0,
+          "min_level": 47.23530238214848
+        },
+        "65": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 11,
+          "runtime_min": 88,
+          "pumped_l": 3520.0,
+          "min_level": 64.72112546317804
+        },
+        "80": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 23,
+          "runtime_min": 85,
+          "pumped_l": 3400.0,
+          "min_level": 77.62328618316103
+        }
+      }
+    },
+    {
+      "seed": 1001013,
+      "factor": 1,
+      "outage": true,
+      "policies": {
+        "35": {
+          "crossings": [
+            "2047-01-13T15:12:00+00:00"
+          ],
+          "hours_after_onset": [
+            17.25
+          ],
+          "starts": 35,
+          "runtime_min": 378,
+          "pumped_l": 2720.0,
+          "min_level": 0.0
+        },
+        "50": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 20,
+          "runtime_min": 212,
+          "pumped_l": 2480.0,
+          "min_level": 19.56356294323761
+        },
+        "65": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 32,
+          "runtime_min": 305,
+          "pumped_l": 2600.0,
+          "min_level": 19.56356294323761
+        },
+        "80": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 53,
+          "runtime_min": 402,
+          "pumped_l": 2640.0,
+          "min_level": 29.74947930111891
+        }
+      },
+      "onset": "2047-01-12T21:57:00+00:00"
+    },
+    {
+      "seed": 1001014,
+      "factor": 1,
+      "outage": false,
+      "policies": {
+        "35": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 5,
+          "runtime_min": 85,
+          "pumped_l": 3400.0,
+          "min_level": 34.67267220742821
+        },
+        "50": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 5,
+          "runtime_min": 62,
+          "pumped_l": 2480.0,
+          "min_level": 48.25389401793661
+        },
+        "65": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 8,
+          "runtime_min": 72,
+          "pumped_l": 2880.0,
+          "min_level": 61.32582001055095
+        },
+        "80": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 19,
+          "runtime_min": 69,
+          "pumped_l": 2760.0,
+          "min_level": 77.79305145579238
+        }
+      }
+    },
+    {
+      "seed": 1001014,
+      "factor": 1,
+      "outage": true,
+      "policies": {
+        "35": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 13,
+          "runtime_min": 158,
+          "pumped_l": 2720.0,
+          "min_level": 23.12863366849606
+        },
+        "50": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 30,
+          "runtime_min": 314,
+          "pumped_l": 2560.0,
+          "min_level": 19.733328215868962
+        },
+        "65": {
+          "crossings": [
+            "2047-01-13T19:02:00+00:00"
+          ],
+          "hours_after_onset": [
+            26.566666666666666
+          ],
+          "starts": 51,
+          "runtime_min": 500,
+          "pumped_l": 2000.0,
+          "min_level": 6.15210640536056
+        },
+        "80": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 60,
+          "runtime_min": 504,
+          "pumped_l": 2160.0,
+          "min_level": 16.338022763241863
+        }
+      },
+      "onset": "2047-01-12T16:28:00+00:00"
+    },
+    {
+      "seed": 1001015,
+      "factor": 1,
+      "outage": false,
+      "policies": {
+        "35": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 4,
+          "runtime_min": 68,
+          "pumped_l": 2720.0,
+          "min_level": 33.14478475374601
+        },
+        "50": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 5,
+          "runtime_min": 60,
+          "pumped_l": 2400.0,
+          "min_level": 49.7817814716188
+        },
+        "65": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 8,
+          "runtime_min": 65,
+          "pumped_l": 2600.0,
+          "min_level": 62.17464637370772
+        },
+        "80": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 19,
+          "runtime_min": 62,
+          "pumped_l": 2480.0,
+          "min_level": 76.77445982000425
+        }
+      }
+    },
+    {
+      "seed": 1001015,
+      "factor": 1,
+      "outage": true,
+      "policies": {
+        "35": {
+          "crossings": [
+            "2047-01-13T17:52:00+00:00"
+          ],
+          "hours_after_onset": [
+            28.3
+          ],
+          "starts": 40,
+          "runtime_min": 421,
+          "pumped_l": 2040.0,
+          "min_level": 0.7196176811571992
+        },
+        "50": {
+          "crossings": [
+            "2047-01-13T19:17:00+00:00"
+          ],
+          "hours_after_onset": [
+            29.716666666666665
+          ],
+          "starts": 45,
+          "runtime_min": 458,
+          "pumped_l": 1920.0,
+          "min_level": 7.510228586411401
+        },
+        "65": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 33,
+          "runtime_min": 320,
+          "pumped_l": 2000.0,
+          "min_level": 34.67267220742821
+        },
+        "80": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 60,
+          "runtime_min": 501,
+          "pumped_l": 1840.0,
+          "min_level": 31.277366754801108
+        }
+      },
+      "onset": "2047-01-12T13:34:00+00:00"
+    },
+    {
+      "seed": 1001016,
+      "factor": 2.5,
+      "outage": false,
+      "policies": {
+        "35": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 9,
+          "runtime_min": 160,
+          "pumped_l": 6400.0,
+          "min_level": 31.61689730006382
+        },
+        "50": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 13,
+          "runtime_min": 170,
+          "pumped_l": 6800.0,
+          "min_level": 46.046945473729
+        },
+        "65": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 21,
+          "runtime_min": 171,
+          "pumped_l": 6840.0,
+          "min_level": 62.34441164633908
+        },
+        "80": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 46,
+          "runtime_min": 169,
+          "pumped_l": 6760.0,
+          "min_level": 76.26516400211018
+        }
+      }
+    },
+    {
+      "seed": 1001016,
+      "factor": 2.5,
+      "outage": true,
+      "policies": {
+        "35": {
+          "crossings": [
+            "2047-01-13T12:33:00+00:00"
+          ],
+          "hours_after_onset": [
+            18.966666666666665
+          ],
+          "starts": 34,
+          "runtime_min": 391,
+          "pumped_l": 4840.0,
+          "min_level": 0.0
+        },
+        "50": {
+          "crossings": [
+            "2047-01-13T08:15:00+00:00"
+          ],
+          "hours_after_onset": [
+            14.666666666666666
+          ],
+          "starts": 53,
+          "runtime_min": 557,
+          "pumped_l": 5080.0,
+          "min_level": 0.0
+        },
+        "65": {
+          "crossings": [
+            "2047-01-13T13:09:00+00:00"
+          ],
+          "hours_after_onset": [
+            19.566666666666666
+          ],
+          "starts": 58,
+          "runtime_min": 554,
+          "pumped_l": 4960.0,
+          "min_level": 0.0
+        },
+        "80": {
+          "crossings": [
+            "2047-01-13T13:23:00+00:00"
+          ],
+          "hours_after_onset": [
+            19.8
+          ],
+          "starts": 79,
+          "runtime_min": 570,
+          "pumped_l": 4840.0,
+          "min_level": 0.0
+        }
+      },
+      "onset": "2047-01-12T17:35:00+00:00"
+    },
+    {
+      "seed": 1001017,
+      "factor": 2.5,
+      "outage": false,
+      "policies": {
+        "35": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 9,
+          "runtime_min": 155,
+          "pumped_l": 6200.0,
+          "min_level": 34.333141662165495
+        },
+        "50": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 13,
+          "runtime_min": 163,
+          "pumped_l": 6520.0,
+          "min_level": 46.55624129162306
+        },
+        "65": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 19,
+          "runtime_min": 158,
+          "pumped_l": 6320.0,
+          "min_level": 61.66535055581366
+        },
+        "80": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 42,
+          "runtime_min": 155,
+          "pumped_l": 6200.0,
+          "min_level": 75.0768070936907
+        }
+      }
+    },
+    {
+      "seed": 1001017,
+      "factor": 2.5,
+      "outage": true,
+      "policies": {
+        "35": {
+          "crossings": [
+            "2047-01-13T20:12:00+00:00"
+          ],
+          "hours_after_onset": [
+            7.1
+          ],
+          "starts": 18,
+          "runtime_min": 239,
+          "pumped_l": 5560.0,
+          "min_level": 1.9079745895766844
+        },
+        "50": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 20,
+          "runtime_min": 230,
+          "pumped_l": 6000.0,
+          "min_level": 29.07041821059349
+        },
+        "65": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 26,
+          "runtime_min": 228,
+          "pumped_l": 5920.0,
+          "min_level": 42.6516400211019
+        },
+        "80": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 57,
+          "runtime_min": 308,
+          "pumped_l": 5920.0,
+          "min_level": 35.86102911584769
+        }
+      },
+      "onset": "2047-01-13T13:06:00+00:00"
+    },
+    {
+      "seed": 1001018,
+      "factor": 2.5,
+      "outage": false,
+      "policies": {
+        "35": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 11,
+          "runtime_min": 191,
+          "pumped_l": 7640.0,
+          "min_level": 34.67267220742821
+        },
+        "50": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 15,
+          "runtime_min": 190,
+          "pumped_l": 7600.0,
+          "min_level": 47.40506765477983
+        },
+        "65": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 24,
+          "runtime_min": 196,
+          "pumped_l": 7840.0,
+          "min_level": 61.83511582844501
+        },
+        "80": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 53,
+          "runtime_min": 193,
+          "pumped_l": 7720.0,
+          "min_level": 76.09539872947883
+        }
+      }
+    },
+    {
+      "seed": 1001018,
+      "factor": 2.5,
+      "outage": true,
+      "policies": {
+        "35": {
+          "crossings": [
+            "2047-01-13T21:09:00+00:00"
+          ],
+          "hours_after_onset": [
+            11.5
+          ],
+          "starts": 19,
+          "runtime_min": 263,
+          "pumped_l": 6920.0,
+          "min_level": 5.642810587466495
+        },
+        "50": {
+          "crossings": [
+            "2047-01-13T16:23:00+00:00"
+          ],
+          "hours_after_onset": [
+            6.733333333333333
+          ],
+          "starts": 34,
+          "runtime_min": 386,
+          "pumped_l": 6200.0,
+          "min_level": 0.0
+        },
+        "65": {
+          "crossings": [
+            "2047-01-13T21:09:00+00:00"
+          ],
+          "hours_after_onset": [
+            11.5
+          ],
+          "starts": 36,
+          "runtime_min": 333,
+          "pumped_l": 6520.0,
+          "min_level": 5.642810587466495
+        },
+        "80": {
+          "crossings": [
+            "2047-01-13T21:09:00+00:00"
+          ],
+          "hours_after_onset": [
+            11.5
+          ],
+          "starts": 64,
+          "runtime_min": 369,
+          "pumped_l": 6360.0,
+          "min_level": 5.642810587466495
+        }
+      },
+      "onset": "2047-01-13T09:39:00+00:00"
+    },
+    {
+      "seed": 1001019,
+      "factor": 2.5,
+      "outage": false,
+      "policies": {
+        "35": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 10,
+          "runtime_min": 181,
+          "pumped_l": 7240.0,
+          "min_level": 31.956427845326523
+        },
+        "50": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 14,
+          "runtime_min": 176,
+          "pumped_l": 7040.0,
+          "min_level": 47.40506765477983
+        },
+        "65": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 21,
+          "runtime_min": 173,
+          "pumped_l": 6920.0,
+          "min_level": 63.02347273686449
+        },
+        "80": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 48,
+          "runtime_min": 177,
+          "pumped_l": 7080.0,
+          "min_level": 76.26516400211018
+        }
+      }
+    },
+    {
+      "seed": 1001019,
+      "factor": 2.5,
+      "outage": true,
+      "policies": {
+        "35": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 13,
+          "runtime_min": 201,
+          "pumped_l": 6840.0,
+          "min_level": 28.561122392699424
+        },
+        "50": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 19,
+          "runtime_min": 222,
+          "pumped_l": 6480.0,
+          "min_level": 28.561122392699424
+        },
+        "65": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 29,
+          "runtime_min": 255,
+          "pumped_l": 6200.0,
+          "min_level": 28.561122392699424
+        },
+        "80": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 57,
+          "runtime_min": 277,
+          "pumped_l": 6240.0,
+          "min_level": 31.956427845326523
+        }
+      },
+      "onset": "2047-01-13T13:55:00+00:00"
+    },
+    {
+      "seed": 1001020,
+      "factor": 2.5,
+      "outage": false,
+      "policies": {
+        "35": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 9,
+          "runtime_min": 156,
+          "pumped_l": 6240.0,
+          "min_level": 31.277366754801108
+        },
+        "50": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 13,
+          "runtime_min": 167,
+          "pumped_l": 6680.0,
+          "min_level": 46.72600656425441
+        },
+        "65": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 19,
+          "runtime_min": 160,
+          "pumped_l": 6400.0,
+          "min_level": 61.83511582844501
+        },
+        "80": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 44,
+          "runtime_min": 161,
+          "pumped_l": 6440.0,
+          "min_level": 76.6046945473729
+        }
+      }
+    },
+    {
+      "seed": 1001020,
+      "factor": 2.5,
+      "outage": true,
+      "policies": {
+        "35": {
+          "crossings": [
+            "2047-01-13T14:30:00+00:00"
+          ],
+          "hours_after_onset": [
+            8.183333333333334
+          ],
+          "starts": 28,
+          "runtime_min": 336,
+          "pumped_l": 5040.0,
+          "min_level": 0.0
+        },
+        "50": {
+          "crossings": [
+            "2047-01-13T17:08:00+00:00"
+          ],
+          "hours_after_onset": [
+            10.816666666666666
+          ],
+          "starts": 34,
+          "runtime_min": 371,
+          "pumped_l": 5240.0,
+          "min_level": 0.0
+        },
+        "65": {
+          "crossings": [
+            "2047-01-13T17:13:00+00:00"
+          ],
+          "hours_after_onset": [
+            10.9
+          ],
+          "starts": 42,
+          "runtime_min": 392,
+          "pumped_l": 5280.0,
+          "min_level": 0.0
+        },
+        "80": {
+          "crossings": [
+            "2047-01-13T20:23:00+00:00"
+          ],
+          "hours_after_onset": [
+            14.066666666666666
+          ],
+          "starts": 60,
+          "runtime_min": 393,
+          "pumped_l": 5320.0,
+          "min_level": 0.0
+        }
+      },
+      "onset": "2047-01-13T06:19:00+00:00"
+    },
+    {
+      "seed": 1001021,
+      "factor": 2.5,
+      "outage": false,
+      "policies": {
+        "35": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 11,
+          "runtime_min": 194,
+          "pumped_l": 7760.0,
+          "min_level": 32.295958390589234
+        },
+        "50": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 15,
+          "runtime_min": 189,
+          "pumped_l": 7560.0,
+          "min_level": 49.442250926356095
+        },
+        "65": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 22,
+          "runtime_min": 185,
+          "pumped_l": 7400.0,
+          "min_level": 61.1560547379196
+        },
+        "80": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 53,
+          "runtime_min": 189,
+          "pumped_l": 7560.0,
+          "min_level": 75.92563345684748
+        }
+      }
+    },
+    {
+      "seed": 1001021,
+      "factor": 2.5,
+      "outage": true,
+      "policies": {
+        "35": {
+          "crossings": [
+            "2047-01-12T20:34:00+00:00"
+          ],
+          "hours_after_onset": [
+            3.0833333333333335
+          ],
+          "starts": 51,
+          "runtime_min": 562,
+          "pumped_l": 4880.0,
+          "min_level": 0.0
+        },
+        "50": {
+          "crossings": [
+            "2047-01-13T07:09:00+00:00"
+          ],
+          "hours_after_onset": [
+            13.666666666666666
+          ],
+          "starts": 51,
+          "runtime_min": 538,
+          "pumped_l": 5520.0,
+          "min_level": 0.0
+        },
+        "65": {
+          "crossings": [
+            "2047-01-13T06:31:00+00:00"
+          ],
+          "hours_after_onset": [
+            13.033333333333333
+          ],
+          "starts": 59,
+          "runtime_min": 564,
+          "pumped_l": 4960.0,
+          "min_level": 0.0
+        },
+        "80": {
+          "crossings": [
+            "2047-01-13T06:53:00+00:00"
+          ],
+          "hours_after_onset": [
+            13.4
+          ],
+          "starts": 80,
+          "runtime_min": 583,
+          "pumped_l": 4920.0,
+          "min_level": 0.0
+        }
+      },
+      "onset": "2047-01-12T17:29:00+00:00"
+    },
+    {
+      "seed": 1001022,
+      "factor": 2.5,
+      "outage": false,
+      "policies": {
+        "35": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 10,
+          "runtime_min": 175,
+          "pumped_l": 7000.0,
+          "min_level": 31.61689730006382
+        },
+        "50": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 13,
+          "runtime_min": 162,
+          "pumped_l": 6480.0,
+          "min_level": 47.06553710951712
+        },
+        "65": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 21,
+          "runtime_min": 170,
+          "pumped_l": 6800.0,
+          "min_level": 62.34441164633908
+        },
+        "80": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 47,
+          "runtime_min": 168,
+          "pumped_l": 6720.0,
+          "min_level": 75.58610291158477
+        }
+      }
+    },
+    {
+      "seed": 1001022,
+      "factor": 2.5,
+      "outage": true,
+      "policies": {
+        "35": {
+          "crossings": [
+            "2047-01-12T09:41:00+00:00"
+          ],
+          "hours_after_onset": [
+            7.083333333333333
+          ],
+          "starts": 67,
+          "runtime_min": 714,
+          "pumped_l": 4160.0,
+          "min_level": 0.0
+        },
+        "50": {
+          "crossings": [
+            "2047-01-12T08:40:00+00:00"
+          ],
+          "hours_after_onset": [
+            6.066666666666666
+          ],
+          "starts": 71,
+          "runtime_min": 730,
+          "pumped_l": 4000.0,
+          "min_level": 0.0
+        },
+        "65": {
+          "crossings": [
+            "2047-01-12T13:33:00+00:00"
+          ],
+          "hours_after_onset": [
+            10.95
+          ],
+          "starts": 75,
+          "runtime_min": 725,
+          "pumped_l": 3880.0,
+          "min_level": 0.0
+        },
+        "80": {
+          "crossings": [
+            "2047-01-12T17:20:00+00:00"
+          ],
+          "hours_after_onset": [
+            14.733333333333333
+          ],
+          "starts": 91,
+          "runtime_min": 730,
+          "pumped_l": 4000.0,
+          "min_level": 0.0
+        }
+      },
+      "onset": "2047-01-12T02:36:00+00:00"
+    },
+    {
+      "seed": 1001023,
+      "factor": 2.5,
+      "outage": false,
+      "policies": {
+        "35": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 9,
+          "runtime_min": 155,
+          "pumped_l": 6200.0,
+          "min_level": 34.67267220742821
+        },
+        "50": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 12,
+          "runtime_min": 154,
+          "pumped_l": 6160.0,
+          "min_level": 46.3864760189917
+        },
+        "65": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 19,
+          "runtime_min": 154,
+          "pumped_l": 6160.0,
+          "min_level": 61.495585283182294
+        },
+        "80": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 43,
+          "runtime_min": 154,
+          "pumped_l": 6160.0,
+          "min_level": 76.9442250926356
+        }
+      }
+    },
+    {
+      "seed": 1001023,
+      "factor": 2.5,
+      "outage": true,
+      "policies": {
+        "35": {
+          "crossings": [
+            "2047-01-12T22:32:00+00:00"
+          ],
+          "hours_after_onset": [
+            11.516666666666667
+          ],
+          "starts": 48,
+          "runtime_min": 533,
+          "pumped_l": 4520.0,
+          "min_level": 0.0
+        },
+        "50": {
+          "crossings": [
+            "2047-01-12T21:23:00+00:00"
+          ],
+          "hours_after_onset": [
+            10.366666666666667
+          ],
+          "starts": 54,
+          "runtime_min": 562,
+          "pumped_l": 4080.0,
+          "min_level": 0.0
+        },
+        "65": {
+          "crossings": [
+            "2047-01-12T22:32:00+00:00"
+          ],
+          "hours_after_onset": [
+            11.516666666666667
+          ],
+          "starts": 62,
+          "runtime_min": 587,
+          "pumped_l": 4200.0,
+          "min_level": 0.0
+        },
+        "80": {
+          "crossings": [
+            "2047-01-12T22:32:00+00:00"
+          ],
+          "hours_after_onset": [
+            11.516666666666667
+          ],
+          "starts": 83,
+          "runtime_min": 662,
+          "pumped_l": 4080.0,
+          "min_level": 0.0
+        }
+      },
+      "onset": "2047-01-12T11:01:00+00:00"
+    },
+    {
+      "seed": 1001024,
+      "factor": 2.5,
+      "outage": false,
+      "policies": {
+        "35": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 10,
+          "runtime_min": 172,
+          "pumped_l": 6880.0,
+          "min_level": 31.277366754801108
+        },
+        "50": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 14,
+          "runtime_min": 179,
+          "pumped_l": 7160.0,
+          "min_level": 47.23530238214848
+        },
+        "65": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 21,
+          "runtime_min": 175,
+          "pumped_l": 7000.0,
+          "min_level": 60.98628946528824
+        },
+        "80": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 47,
+          "runtime_min": 174,
+          "pumped_l": 6960.0,
+          "min_level": 75.41633763895341
+        }
+      }
+    },
+    {
+      "seed": 1001024,
+      "factor": 2.5,
+      "outage": true,
+      "policies": {
+        "35": {
+          "crossings": [
+            "2047-01-13T17:46:00+00:00"
+          ],
+          "hours_after_onset": [
+            9.45
+          ],
+          "starts": 27,
+          "runtime_min": 345,
+          "pumped_l": 7000.0,
+          "min_level": 0.0
+        },
+        "50": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 25,
+          "runtime_min": 765,
+          "pumped_l": 7080.0,
+          "min_level": 17.6961449442927
+        },
+        "65": {
+          "crossings": [
+            "2047-01-13T21:19:00+00:00"
+          ],
+          "hours_after_onset": [
+            13.0
+          ],
+          "starts": 42,
+          "runtime_min": 384,
+          "pumped_l": 6960.0,
+          "min_level": 7.510228586411401
+        },
+        "80": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 69,
+          "runtime_min": 394,
+          "pumped_l": 6960.0,
+          "min_level": 21.091450396919804
+        }
+      },
+      "onset": "2047-01-13T08:19:00+00:00"
+    },
+    {
+      "seed": 1001025,
+      "factor": 2.5,
+      "outage": false,
+      "policies": {
+        "35": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 10,
+          "runtime_min": 175,
+          "pumped_l": 7000.0,
+          "min_level": 32.295958390589234
+        },
+        "50": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 15,
+          "runtime_min": 191,
+          "pumped_l": 7640.0,
+          "min_level": 46.21671074636035
+        },
+        "65": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 23,
+          "runtime_min": 186,
+          "pumped_l": 7440.0,
+          "min_level": 61.495585283182294
+        },
+        "80": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 50,
+          "runtime_min": 182,
+          "pumped_l": 7280.0,
+          "min_level": 75.92563345684748
+        }
+      }
+    },
+    {
+      "seed": 1001025,
+      "factor": 2.5,
+      "outage": true,
+      "policies": {
+        "35": {
+          "crossings": [
+            "2047-01-12T10:53:00+00:00"
+          ],
+          "hours_after_onset": [
+            5.65
+          ],
+          "starts": 69,
+          "runtime_min": 732,
+          "pumped_l": 4800.0,
+          "min_level": 0.0
+        },
+        "50": {
+          "crossings": [
+            "2047-01-12T18:58:00+00:00"
+          ],
+          "hours_after_onset": [
+            13.733333333333333
+          ],
+          "starts": 70,
+          "runtime_min": 730,
+          "pumped_l": 5200.0,
+          "min_level": 0.0
+        },
+        "65": {
+          "crossings": [
+            "2047-01-12T20:43:00+00:00"
+          ],
+          "hours_after_onset": [
+            15.483333333333333
+          ],
+          "starts": 75,
+          "runtime_min": 727,
+          "pumped_l": 5080.0,
+          "min_level": 0.0
+        },
+        "80": {
+          "crossings": [
+            "2047-01-12T20:54:00+00:00"
+          ],
+          "hours_after_onset": [
+            15.666666666666666
+          ],
+          "starts": 97,
+          "runtime_min": 750,
+          "pumped_l": 5040.0,
+          "min_level": 0.0
+        }
+      },
+      "onset": "2047-01-12T05:14:00+00:00"
+    },
+    {
+      "seed": 1001026,
+      "factor": 2.5,
+      "outage": false,
+      "policies": {
+        "35": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 9,
+          "runtime_min": 157,
+          "pumped_l": 6280.0,
+          "min_level": 30.937836209538393
+        },
+        "50": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 12,
+          "runtime_min": 151,
+          "pumped_l": 6040.0,
+          "min_level": 46.55624129162306
+        },
+        "65": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 19,
+          "runtime_min": 155,
+          "pumped_l": 6200.0,
+          "min_level": 61.83511582844501
+        },
+        "80": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 41,
+          "runtime_min": 150,
+          "pumped_l": 6000.0,
+          "min_level": 76.26516400211018
+        }
+      }
+    },
+    {
+      "seed": 1001026,
+      "factor": 2.5,
+      "outage": true,
+      "policies": {
+        "35": {
+          "crossings": [
+            "2047-01-13T08:20:00+00:00"
+          ],
+          "hours_after_onset": [
+            10.833333333333334
+          ],
+          "starts": 40,
+          "runtime_min": 696,
+          "pumped_l": 4320.0,
+          "min_level": 0.0
+        },
+        "50": {
+          "crossings": [
+            "2047-01-13T18:13:00+00:00"
+          ],
+          "hours_after_onset": [
+            20.716666666666665
+          ],
+          "starts": 35,
+          "runtime_min": 376,
+          "pumped_l": 4640.0,
+          "min_level": 0.0
+        },
+        "65": {
+          "crossings": [
+            "2047-01-13T20:28:00+00:00"
+          ],
+          "hours_after_onset": [
+            22.966666666666665
+          ],
+          "starts": 40,
+          "runtime_min": 373,
+          "pumped_l": 4520.0,
+          "min_level": 0.0
+        },
+        "80": {
+          "crossings": [
+            "2047-01-13T20:28:00+00:00"
+          ],
+          "hours_after_onset": [
+            22.966666666666665
+          ],
+          "starts": 68,
+          "runtime_min": 485,
+          "pumped_l": 4600.0,
+          "min_level": 0.0
+        }
+      },
+      "onset": "2047-01-12T21:30:00+00:00"
+    },
+    {
+      "seed": 1001027,
+      "factor": 2.5,
+      "outage": false,
+      "policies": {
+        "35": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 10,
+          "runtime_min": 178,
+          "pumped_l": 7120.0,
+          "min_level": 32.295958390589234
+        },
+        "50": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 14,
+          "runtime_min": 176,
+          "pumped_l": 7040.0,
+          "min_level": 48.08412874530526
+        },
+        "65": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 22,
+          "runtime_min": 182,
+          "pumped_l": 7280.0,
+          "min_level": 60.816524192656885
+        },
+        "80": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 49,
+          "runtime_min": 179,
+          "pumped_l": 7160.0,
+          "min_level": 76.26516400211018
+        }
+      }
+    },
+    {
+      "seed": 1001027,
+      "factor": 2.5,
+      "outage": true,
+      "policies": {
+        "35": {
+          "crossings": [
+            "2047-01-13T20:50:00+00:00"
+          ],
+          "hours_after_onset": [
+            5.533333333333333
+          ],
+          "starts": 19,
+          "runtime_min": 254,
+          "pumped_l": 6160.0,
+          "min_level": 1.5684440443139744
+        },
+        "50": {
+          "crossings": [
+            "2047-01-13T21:26:00+00:00"
+          ],
+          "hours_after_onset": [
+            6.133333333333334
+          ],
+          "starts": 25,
+          "runtime_min": 286,
+          "pumped_l": 6240.0,
+          "min_level": 4.963749496941075
+        },
+        "65": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 30,
+          "runtime_min": 268,
+          "pumped_l": 6320.0,
+          "min_level": 25.335582212703677
+        },
+        "80": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 55,
+          "runtime_min": 279,
+          "pumped_l": 6360.0,
+          "min_level": 35.52149857058498
+        }
+      },
+      "onset": "2047-01-13T15:18:00+00:00"
+    },
+    {
+      "seed": 1001028,
+      "factor": 2.5,
+      "outage": false,
+      "policies": {
+        "35": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 9,
+          "runtime_min": 157,
+          "pumped_l": 6280.0,
+          "min_level": 31.10760148216975
+        },
+        "50": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 12,
+          "runtime_min": 152,
+          "pumped_l": 6080.0,
+          "min_level": 49.102720381093384
+        },
+        "65": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 20,
+          "runtime_min": 162,
+          "pumped_l": 6480.0,
+          "min_level": 60.646758920025526
+        },
+        "80": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 43,
+          "runtime_min": 156,
+          "pumped_l": 6240.0,
+          "min_level": 75.75586818421613
+        }
+      }
+    },
+    {
+      "seed": 1001028,
+      "factor": 2.5,
+      "outage": true,
+      "policies": {
+        "35": {
+          "crossings": [
+            "2047-01-13T21:16:00+00:00"
+          ],
+          "hours_after_onset": [
+            14.366666666666667
+          ],
+          "starts": 20,
+          "runtime_min": 266,
+          "pumped_l": 6280.0,
+          "min_level": 0.38008713589448906
+        },
+        "50": {
+          "crossings": [
+            "2047-01-13T16:09:00+00:00"
+          ],
+          "hours_after_onset": [
+            9.25
+          ],
+          "starts": 37,
+          "runtime_min": 401,
+          "pumped_l": 5680.0,
+          "min_level": 0.0
+        },
+        "65": {
+          "crossings": [
+            "2047-01-13T18:16:00+00:00"
+          ],
+          "hours_after_onset": [
+            11.366666666666667
+          ],
+          "starts": 43,
+          "runtime_min": 397,
+          "pumped_l": 5520.0,
+          "min_level": 0.0
+        },
+        "80": {
+          "crossings": [
+            "2047-01-13T21:16:00+00:00"
+          ],
+          "hours_after_onset": [
+            14.366666666666667
+          ],
+          "starts": 66,
+          "runtime_min": 402,
+          "pumped_l": 5720.0,
+          "min_level": 0.38008713589448906
+        }
+      },
+      "onset": "2047-01-13T06:54:00+00:00"
+    },
+    {
+      "seed": 1001029,
+      "factor": 2.5,
+      "outage": false,
+      "policies": {
+        "35": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 10,
+          "runtime_min": 174,
+          "pumped_l": 6960.0,
+          "min_level": 32.465723663220594
+        },
+        "50": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 13,
+          "runtime_min": 166,
+          "pumped_l": 6640.0,
+          "min_level": 47.57483292741119
+        },
+        "65": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 19,
+          "runtime_min": 159,
+          "pumped_l": 6360.0,
+          "min_level": 61.66535055581366
+        },
+        "80": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 45,
+          "runtime_min": 158,
+          "pumped_l": 6320.0,
+          "min_level": 76.6046945473729
+        }
+      }
+    },
+    {
+      "seed": 1001029,
+      "factor": 2.5,
+      "outage": true,
+      "policies": {
+        "35": {
+          "crossings": [
+            "2047-01-13T10:31:00+00:00"
+          ],
+          "hours_after_onset": [
+            4.483333333333333
+          ],
+          "starts": 32,
+          "runtime_min": 371,
+          "pumped_l": 4840.0,
+          "min_level": 0.0
+        },
+        "50": {
+          "crossings": [
+            "2047-01-13T17:13:00+00:00"
+          ],
+          "hours_after_onset": [
+            11.183333333333334
+          ],
+          "starts": 35,
+          "runtime_min": 377,
+          "pumped_l": 5080.0,
+          "min_level": 0.0
+        },
+        "65": {
+          "crossings": [
+            "2047-01-13T17:52:00+00:00"
+          ],
+          "hours_after_onset": [
+            11.833333333333334
+          ],
+          "starts": 41,
+          "runtime_min": 382,
+          "pumped_l": 4880.0,
+          "min_level": 0.0
+        },
+        "80": {
+          "crossings": [
+            "2047-01-13T20:46:00+00:00"
+          ],
+          "hours_after_onset": [
+            14.733333333333333
+          ],
+          "starts": 61,
+          "runtime_min": 379,
+          "pumped_l": 5160.0,
+          "min_level": 0.0
+        }
+      },
+      "onset": "2047-01-13T06:02:00+00:00"
+    },
+    {
+      "seed": 1001030,
+      "factor": 2.5,
+      "outage": false,
+      "policies": {
+        "35": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 9,
+          "runtime_min": 154,
+          "pumped_l": 6160.0,
+          "min_level": 32.465723663220594
+        },
+        "50": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 11,
+          "runtime_min": 140,
+          "pumped_l": 5600.0,
+          "min_level": 46.72600656425441
+        },
+        "65": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 18,
+          "runtime_min": 146,
+          "pumped_l": 5840.0,
+          "min_level": 61.495585283182294
+        },
+        "80": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 41,
+          "runtime_min": 146,
+          "pumped_l": 5840.0,
+          "min_level": 77.28375563789832
+        }
+      }
+    },
+    {
+      "seed": 1001030,
+      "factor": 2.5,
+      "outage": true,
+      "policies": {
+        "35": {
+          "crossings": [
+            "2047-01-13T07:28:00+00:00"
+          ],
+          "hours_after_onset": [
+            9.416666666666666
+          ],
+          "starts": 44,
+          "runtime_min": 481,
+          "pumped_l": 4080.0,
+          "min_level": 0.0
+        },
+        "50": {
+          "crossings": [
+            "2047-01-13T19:30:00+00:00"
+          ],
+          "hours_after_onset": [
+            21.45
+          ],
+          "starts": 31,
+          "runtime_min": 333,
+          "pumped_l": 4520.0,
+          "min_level": 0.0
+        },
+        "65": {
+          "crossings": [
+            "2047-01-13T17:03:00+00:00"
+          ],
+          "hours_after_onset": [
+            19.0
+          ],
+          "starts": 40,
+          "runtime_min": 378,
+          "pumped_l": 4320.0,
+          "min_level": 0.0
+        },
+        "80": {
+          "crossings": [
+            "2047-01-13T18:11:00+00:00"
+          ],
+          "hours_after_onset": [
+            20.133333333333333
+          ],
+          "starts": 69,
+          "runtime_min": 490,
+          "pumped_l": 4400.0,
+          "min_level": 0.0
+        }
+      },
+      "onset": "2047-01-12T22:03:00+00:00"
+    },
+    {
+      "seed": 1001031,
+      "factor": 2.5,
+      "outage": false,
+      "policies": {
+        "35": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 11,
+          "runtime_min": 195,
+          "pumped_l": 7800.0,
+          "min_level": 31.10760148216975
+        },
+        "50": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 16,
+          "runtime_min": 199,
+          "pumped_l": 7960.0,
+          "min_level": 45.87718020109764
+        },
+        "65": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 24,
+          "runtime_min": 200,
+          "pumped_l": 8000.0,
+          "min_level": 61.32582001055095
+        },
+        "80": {
+          "crossings": [],
+          "hours_after_onset": [],
+          "starts": 53,
+          "runtime_min": 199,
+          "pumped_l": 7960.0,
+          "min_level": 75.75586818421613
+        }
+      }
+    },
+    {
+      "seed": 1001031,
+      "factor": 2.5,
+      "outage": true,
+      "policies": {
+        "35": {
+          "crossings": [
+            "2047-01-12T10:01:00+00:00"
+          ],
+          "hours_after_onset": [
+            10.633333333333333
+          ],
+          "starts": 69,
+          "runtime_min": 743,
+          "pumped_l": 4920.0,
+          "min_level": 0.0
+        },
+        "50": {
+          "crossings": [
+            "2047-01-12T15:31:00+00:00"
+          ],
+          "hours_after_onset": [
+            16.133333333333333
+          ],
+          "starts": 79,
+          "runtime_min": 818,
+          "pumped_l": 5120.0,
+          "min_level": 0.0
+        },
+        "65": {
+          "crossings": [
+            "2047-01-12T20:08:00+00:00"
+          ],
+          "hours_after_onset": [
+            20.75
+          ],
+          "starts": 77,
+          "runtime_min": 738,
+          "pumped_l": 5160.0,
+          "min_level": 0.0
+        },
+        "80": {
+          "crossings": [
+            "2047-01-12T21:34:00+00:00"
+          ],
+          "hours_after_onset": [
+            22.183333333333334
+          ],
+          "starts": 103,
+          "runtime_min": 809,
+          "pumped_l": 5160.0,
+          "min_level": 0.0
+        }
+      },
+      "onset": "2047-01-11T23:23:00+00:00"
+    }
+  ]
+}
