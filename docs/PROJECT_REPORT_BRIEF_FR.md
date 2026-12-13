@@ -669,6 +669,8 @@ Dans la [comparaison avec des témoins appariés](../reports/success/worker_warn
 
 Dans une [étude distincte du délai de réparation](../reports/success/worker_warning/demand_twins/restoration/README.md), attendre une estimation simulée réduit les faux épisodes de 21 à 11, mais les décisions à temps passent de 20/22 à 18/22 par rapport au signal amont immédiat. Deux échéances précèdent la coupure de 14 et 188 minutes. Deux autres sont manquées à cause de 15 minutes d
 
+Le [test de dimensionnement de la réserve](../reports/success/worker_warning/demand_twins/reserve/sizing/README.md) ramène les franchissements à six heures de 6/36 à 2/36 en forte demande avec un seuil de mise en marche de 50 %. Les deux franchissements restants sont évités à 35 %. Les démarrages en régime sain et forte demande passent de 129 à 173. Le seuil actuel de 35 % est conservé. Le bilan figé des alertes reste à 26/35 et la réception Telegram reste à vérifier.
+
 ### Préavis de consommation planifiée
 
 Un calendrier simulé de forte demande porte le nombre de décisions prises
