@@ -217,6 +217,36 @@ Replay one day of historical data at 720x speed (about two minutes):
 docker compose --profile tools run --rm replay --file /app/data/raw/historical_90d.parquet --from 2026-08-10 --days 1 --speed 720
 ```
 
+### Isolated full-speed replay
+
+The shared Node-RED ingress retains its 24-hour future-timestamp limit. For a multi-week accelerated run, use `docker-compose.replay.yml`: it creates a separate `wlm-replay` project, enables a 576-hour allowance only in that project's Node-RED, disables Telegram dispatch, and uses alternate host ports. Do not relax the normal stack's guard. Use fresh replay volumes and select the replay dates in Grafana at http://127.0.0.1:13000.
+
+Use the disposable local demonstration stack with the historical dataset generated above. Stop that stack before copying its `wlm_pgdata`, `wlm_mlflow-artifacts`, and `wlm_nodered-data` volumes into the corresponding `wlm-replay_*` volumes. The database and MLflow artifacts must be copied together; the Node-RED volume carries encrypted flow credentials, while the overlay bind-mounts the current repository flow file. Keep the same `NODERED_CREDENTIAL_SECRET` from `.env`; do not display or copy `.env` into the repository.
+
+```powershell
+$env:POSTGRES_HOST_PORT = '5544'
+$env:MQTT_HOST_PORT = '1884'
+$env:NODERED_HOST_PORT = '1881'
+$env:MLFLOW_HOST_PORT = '15000'
+$env:API_HOST_PORT = '18000'
+$env:GRAFANA_HOST_PORT = '13000'
+
+docker compose stop
+
+docker volume create wlm-replay_pgdata
+docker volume create wlm-replay_mlflow-artifacts
+docker volume create wlm-replay_nodered-data
+docker run --rm --user 0:0 --entrypoint /bin/sh -v wlm_pgdata:/source:ro -v wlm-replay_pgdata:/target timescale/timescaledb:2.17.2-pg17 -c 'cp -a /source/. /target/'
+docker run --rm --user 0:0 --entrypoint /bin/sh -v wlm_mlflow-artifacts:/source:ro -v wlm-replay_mlflow-artifacts:/target timescale/timescaledb:2.17.2-pg17 -c 'cp -a /source/. /target/'
+docker run --rm --user 0:0 --entrypoint /bin/sh -v wlm_nodered-data:/source:ro -v wlm-replay_nodered-data:/target timescale/timescaledb:2.17.2-pg17 -c 'cp -a /source/. /target/'
+
+docker compose -f docker-compose.yml -f docker-compose.replay.yml up -d timescaledb mosquitto nodered mlflow
+docker compose -f docker-compose.yml -f docker-compose.replay.yml up -d api worker grafana
+docker compose -f docker-compose.yml -f docker-compose.replay.yml --profile tools run --rm replay --file /app/data/raw/historical_90d.parquet --from 2026-09-07 --days 21 --speed 1440
+```
+
+The isolated registry may need a reference-bearing model bundle if its champion predates `reference_features.parquet`; any fixture alias setup belongs only in the cloned MLflow database. The isolated run intentionally suppresses Telegram delivery and does not enable automatic promotion or API reload.
+
 ## 6. TimescaleDB checks
 
 Run SQL inside the database container. This uses the database username and
@@ -459,7 +489,4 @@ are confirmed and one predicted-low test alert is explicitly authorized.
 ## 12. Helpful links in the repository
 
 - [Phase 1 Wokwi command sheet](../iot/wokwi/COMMANDS.md)
-- [Phase 2 Docker walkthrough](./PHASE2-DOCKER.md)
-- [Implementation roadmap](./ROADMAP.md)
-- [Project guide](../PROJECT_GUIDE.md)
 - [OpenAPI document](./openapi.json)

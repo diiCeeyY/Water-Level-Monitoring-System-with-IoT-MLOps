@@ -67,7 +67,7 @@ normal-regime bias fails at both horizons and production alerts missed one of
 two critical crossings. Overall acceptance is **FAIL**; false alarms were
 0.47/week. See the [replacement report](reports/success/sealed_evaluation_replacement_20261210.json),
 [original failed-attempt report](reports/success/sealed_evaluation.json), and
-[frozen replacement policy](docs/SEALED_EVALUATION_REPLACEMENT.md).
+[independent sealed result](reports/success/sealed_evaluation_independent_20261212.json).
 
 ---
 
@@ -167,7 +167,7 @@ python -m uvicorn wlm.serving.app:app --host 127.0.0.1 --port 8000 --reload
 ├── config/              # Tank geometry (tank.yaml) and alert configurations
 ├── data/                # Raw and processed datasets (DVC-tracked)
 ├── docker-compose.yml   # Infrastructure orchestration (Mosquitto, Node-RED, TimescaleDB, Grafana, MLflow)
-├── docs/                # Architecture roadmap, Docker guides, and OpenAPI schemas
+├── docs/                # Run commands and OpenAPI schema
 ├── dvc.yaml             # Reproducible DVC pipeline stages
 ├── infra/               # Service configurations (Mosquitto, Node-RED, TimescaleDB, MLflow)
 ├── iot/                 # Wokwi firmware sketch, diagram, and config
@@ -189,7 +189,6 @@ python -m uvicorn wlm.serving.app:app --host 127.0.0.1 --port 8000 --reload
 
 ## 📚 Documentation Links
 
-* [Implementation Roadmap](docs/ROADMAP.md)
-* [Comprehensive Project Guide](PROJECT_GUIDE.md)
+* [Validation summary](reports/success_criteria.md)
 * [Project command reference (Windows PowerShell)](docs/PROJECT_COMMANDS.md)
 * [OpenAPI Specification](docs/openapi.json)

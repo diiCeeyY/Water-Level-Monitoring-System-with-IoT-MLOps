@@ -20,5 +20,4 @@ Statuses are evidence-based: **PASS** meets the stated threshold, **PARTIAL** ha
 | 10 | **PARTIAL** | All five alert types were persisted by the API and worker during the isolated test. Receiving-client evidence is pending. | See reports/development/alert_path.json. Live verification requires Telegram message IDs, receiver timestamps, and screenshots. |
 
 Each result applies to the run and conditions described in its evidence.
-- [Twenty-issue review and phase Definitions of Done](development/README.md)
-- [Earlier validation and experiments](success_criteria_notes.md)
+- [Detailed development results](development/README.md)
