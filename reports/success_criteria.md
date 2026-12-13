@@ -86,6 +86,8 @@ change, live delivery test or sealed re-evaluation was performed.
 
 The [paired cadence study](success/worker_warning/cadence/README.md) found 21/23 timely decisions at both 15 and 5 minutes on fresh simulated outages. The median gain was 10 minutes. One late case exceeded the profile ETA cutoff and the other lacked a no-flow diagnosis at the deadline. Each schedule produced zero false episodes in 144 ordinary days and one in an outage without a crossing. No policy change.
 
+The [demand and matched healthy-control study](success/worker_warning/demand_twins/README.md) selected a pump-confirmed policy on calibration. It warned on time for 14/15 ordinary and 2/16 high-demand outage crossings. All 15 late cases had identical healthy and outage telemetry through the deadline. A separate hypothetical upstream switch gave 23/23 timely decisions on long outages but 17 false episodes on 24 short interruptions. This input is unavailable on the device. No promotion or change to the frozen benchmark.
+
 ### Criterion 5 — synthetic planned-use notices
 
 The [paired usage-notice experiment](success/usage_notice/README.md) raised

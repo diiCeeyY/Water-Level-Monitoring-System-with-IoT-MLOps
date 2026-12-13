@@ -665,6 +665,8 @@ hors production. Voir [les vérifications](../reports/success/worker_warning/REA
 
 Dans [la comparaison des fréquences de contrôle](../reports/success/worker_warning/cadence/README.md), les deux cadences (5 et 15 minutes) donnent 21/23 décisions à temps sur de nouvelles coupures simulées. Le gain médian de 10 minutes ne suffit pas pour les deux retards. Dans un cas, le délai estimé dépasse 24 h. Dans l
 
+Dans la [comparaison avec des témoins appariés](../reports/success/worker_warning/demand_twins/README.md), la règle sélectionnée en calibration conserve la confirmation de panne. Elle avertit à temps pour 14/15 franchissements en demande ordinaire et 2/16 à demande multipliée par 2,5. Dans les 15 retards, les mesures du témoin sain et du réservoir en panne restent identiques à la limite des six heures. Dans un autre essai, un signal amont idéal simulé donne 23/23 décisions à temps sur coupures longues, mais 17 faux épisodes sur 24 coupures courtes. Ce signal est absent du matériel actuel. Aucun déploiement.
+
 ### Préavis de consommation planifiée
 
 Un calendrier simulé de forte demande porte le nombre de décisions prises

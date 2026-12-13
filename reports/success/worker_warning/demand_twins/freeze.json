@@ -1,0 +1,37 @@
+{
+  "selected": 0,
+  "hashes": {
+    "scripts/study_demand_twins.py": "94271ffae670d37d4d5cdeccf9bd64c882bba292af898f6d5b8654d940454001",
+    "scripts/check_outage_fallback.py": "9ed59ec09c71fed3abe606bcf0581e7392a888739e45bdb451f403bc5b9ed84a",
+    "scripts/evaluate_crossing_risk_followup.py": "0276a3ea2b30b54c54a73242cce3dcacd37b092649033a8863b66d4e430e9cfe",
+    "src/wlm/data/generator.py": "0024180b9a8f7a2b58e9bdafb8bb555cde4c22db38d0b4edea92f2bab4f086f3",
+    "params.yaml": "e41e924074d26eac788bbe3ad9c6b2f79931a2fb14a4d3f06a7cb56f6a969931",
+    "config/tank.yaml": "a3e7e466bb80a8f2fd259f9d17bd6ceffe3545d18a27722881aa88c25112caee",
+    "models/serving_cache/wlm-forecast-6h/model.joblib": "6b1935b9dd945c33ec4a51d0a6fbbbd7d6f9bfa4040020d5bc3b4d8c562874bd",
+    "models/serving_cache/wlm-forecast-6h/profile.json": "003a5c6adbe8895ba04b96084323d19b733848d4f8f255312e5187c968ab1d07",
+    "models/serving_cache/wlm-forecast-6h/feature_list.json": "b0f53798648b56989a59c0be7fd3ab2cf4813b011c325160538004b91508f335",
+    "models/serving_cache/wlm-forecast-24h/model.joblib": "d32e40694fda215bc281765ecbfcd5e68f557924834dd68a07e4dccbb2d5c5a0",
+    "models/serving_cache/wlm-forecast-24h/profile.json": "003a5c6adbe8895ba04b96084323d19b733848d4f8f255312e5187c968ab1d07",
+    "models/serving_cache/wlm-forecast-24h/feature_list.json": "b0f53798648b56989a59c0be7fd3ab2cf4813b011c325160538004b91508f335"
+  },
+  "stages": {
+    "calibration": [
+      "2044-01-01",
+      971000,
+      8,
+      1.0
+    ],
+    "evaluation": [
+      "2044-04-01",
+      972000,
+      16,
+      1.0
+    ],
+    "heavy": [
+      "2044-07-01",
+      973000,
+      16,
+      2.5
+    ]
+  }
+}
