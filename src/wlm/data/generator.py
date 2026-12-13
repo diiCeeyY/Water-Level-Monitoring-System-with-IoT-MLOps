@@ -142,6 +142,7 @@ def generate_dataset_with_water_balance(
     *,
     consumption_override: np.ndarray | None = None,
     stop_after_step: int | None = None,
+    pump_start_schedule: np.ndarray | None = None,
 ) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
     """Return generated data plus the simulator's per-step physical water balance."""
     measurements, events, water_balance = _generate_dataset(
@@ -150,6 +151,7 @@ def generate_dataset_with_water_balance(
         record_water_balance=True,
         consumption_override=consumption_override,
         stop_after_step=stop_after_step,
+        pump_start_schedule=pump_start_schedule,
     )
     if water_balance is None:
         raise RuntimeError("water-balance recording was requested but no trace was produced")
@@ -163,6 +165,7 @@ def _generate_dataset(
     record_water_balance: bool,
     consumption_override: np.ndarray | None = None,
     stop_after_step: int | None = None,
+    pump_start_schedule: np.ndarray | None = None,
 ) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame | None]:
     seed = int(params["seed"])
     days = int(params["days"])
@@ -172,6 +175,15 @@ def _generate_dataset(
     start = _utc_datetime(str(params["start_time"]))
     steps_per_day = 86400 // interval_seconds
     steps = days * steps_per_day
+    if pump_start_schedule is not None:
+        pump_start_schedule = np.asarray(pump_start_schedule, dtype=float)
+        if (
+            pump_start_schedule.shape != (steps,)
+            or not np.isfinite(pump_start_schedule).all()
+            or (pump_start_schedule < 0).any()
+            or (pump_start_schedule >= tank.pump_off_at_or_above_pct).any()
+        ):
+            raise ValueError("pump_start_schedule must contain one valid threshold per step")
     steps_to_run = steps
     if stop_after_step is not None:
         if (
@@ -297,7 +309,11 @@ def _generate_dataset(
                     lockout_until = step + int(
                         np.ceil(tank.retry_after_dry_run_minutes * 60 / interval_seconds)
                     )
-            elif not lockout_until and measured_level <= tank.pump_on_at_or_below_pct:
+            elif not lockout_until and measured_level <= (
+                tank.pump_on_at_or_below_pct
+                if pump_start_schedule is None
+                else pump_start_schedule[step]
+            ):
                 pump_on = True
                 pump_started_step = step
                 pump_start_level = measured_level
