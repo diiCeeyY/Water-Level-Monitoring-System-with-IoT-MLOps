@@ -11,8 +11,13 @@ import pandas as pd
 from sqlalchemy import create_engine, text
 from sqlalchemy.engine import URL, Engine
 
-from wlm.alerts.engine import dispatch_pending_alerts
-from wlm.alerts.service import process_device_offline_alert, process_forecast_alerts
+from wlm.alerts.engine import dispatch_pending_alerts, persist_alert_transitions
+from wlm.alerts.rules import AlertPolicy, recurring_warning
+from wlm.alerts.service import (
+    process_device_offline_alert,
+    process_forecast_alerts,
+    process_sensor_fault,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -80,7 +85,15 @@ def predict_job() -> int:
             {"device_id": device_id},
         ).scalar_one_or_none()
         last_forecast_time = connection.execute(
-            text("SELECT max(made_at) FROM forecasts WHERE device_id = :device_id"),
+            text("""SELECT max(tick) FROM (
+                SELECT max(made_at) AS tick FROM forecasts WHERE device_id = :device_id
+                UNION ALL
+                SELECT max(time) AS tick FROM monitoring_metrics WHERE device_id = :device_id
+                    AND metric = 'forecast_warmup'
+                UNION ALL
+                SELECT max(time) AS tick FROM anomaly_scores WHERE device_id = :device_id
+                    AND features->>'forecast_refused' = 'true'
+                ) AS processed"""),
             {"device_id": device_id},
         ).scalar_one_or_none()
         last_tick_has_autonomy = (
@@ -91,8 +104,11 @@ def predict_job() -> int:
                     SELECT EXISTS (
                         SELECT 1 FROM monitoring_metrics
                         WHERE device_id = :device_id
-                          AND metric = 'autonomy_rate_h'
+                          AND metric IN ('autonomy_rate_h', 'forecast_warmup')
                           AND time = :time
+                    ) OR EXISTS (
+                        SELECT 1 FROM anomaly_scores WHERE device_id = :device_id AND time = :time
+                          AND features->>'forecast_refused' = 'true'
                     )
                     """
                 ),
@@ -117,15 +133,47 @@ def predict_job() -> int:
         for as_of in due_times:
             request = {"device_id": device_id, "as_of": as_of.isoformat()}
             forecast_response = client.post("/v1/forecast", json=request)
-            forecast_response.raise_for_status()
-            forecast = forecast_response.json()
+            detail = (
+                forecast_response.json().get("detail")
+                if forecast_response.status_code == 409
+                else None
+            )
+            if isinstance(detail, dict) and detail.get("reason") == "insufficient_history":
+                # An observed, repeated drawdown is actionable during the last
+                # warm-up day. Never store it as a pair of model predictions.
+                risk = detail.get("recurring_low") is True
+                with engine.begin() as connection:
+                    if risk:
+                        persist_alert_transitions(
+                            connection,
+                            device_id=device_id,
+                            candidates=[recurring_warning(device_id)],
+                            rearmed_types=set(),
+                            policy=AlertPolicy.load(),
+                            event_time=as_of.to_pydatetime(),
+                            forecast_issue_time=as_of.to_pydatetime(),
+                        )
+                    connection.execute(
+                        text("""
+                        INSERT INTO monitoring_metrics(time,device_id,metric,value)
+                        VALUES (:tick,:device,'forecast_warmup',:risk)
+                        ON CONFLICT (device_id,metric,time) DO NOTHING
+                    """),
+                        {"tick": as_of.to_pydatetime(), "device": device_id, "risk": float(risk)},
+                    )
+                processed += 1
+                continue
+            refused = isinstance(detail, dict) and detail.get("reason") == "sensor_fault"
+            if not refused:
+                forecast_response.raise_for_status()
+            forecast = None if refused else forecast_response.json()
 
             anomaly_response = client.post("/v1/anomaly", json=request)
             anomaly_response.raise_for_status()
             anomaly = anomaly_response.json()
 
             with engine.begin() as connection:
-                for item in forecast["forecasts"]:
+                for item in forecast["forecasts"] if forecast else ():
                     connection.execute(
                         text(
                             """
@@ -182,61 +230,68 @@ def predict_job() -> int:
                         "is_anomaly": anomaly["is_anomaly"],
                         "diagnosis": anomaly["diagnosis"],
                         "features": json.dumps(
-                            {**anomaly["features"], "threshold": anomaly["threshold"]}
+                            {
+                                **anomaly["features"],
+                                "threshold": anomaly["threshold"],
+                                "forecast_refused": refused,
+                            }
                         ),
                         "model_version": anomaly["version"],
                     },
                 )
 
-                autonomy = forecast["autonomy"]
-                autonomy_details = json.dumps(
-                    {
-                        "level_now_pct": forecast["level_now_pct"],
-                        "critical_pct": autonomy["critical_pct"],
-                    }
-                )
-                for metric, value in (
-                    ("autonomy_rate_h", autonomy["rate_h"]),
-                    ("autonomy_profile_h", autonomy["profile_h"]),
-                    ("autonomy_forecast_eta_h", autonomy["forecast_eta_h"]),
-                ):
-                    if value is None:
-                        continue
-                    connection.execute(
-                        text(
-                            """
-                            INSERT INTO monitoring_metrics (
-                                time, device_id, metric, value, model_version, details
-                            )
-                            VALUES (
-                                :time, :device_id, :metric, :value, :model_version,
-                                CAST(:details AS JSONB)
-                            )
-                            ON CONFLICT (device_id, metric, time)
-                            DO UPDATE SET
-                                value = EXCLUDED.value,
-                                model_version = EXCLUDED.model_version,
-                                details = EXCLUDED.details
-                            """
-                        ),
+                if forecast:
+                    autonomy = forecast["autonomy"]
+                    autonomy_details = json.dumps(
                         {
-                            "time": forecast["as_of"],
-                            "device_id": device_id,
-                            "metric": metric,
-                            "value": value,
-                            "model_version": forecast["forecasts"][0]["version"],
-                            "details": autonomy_details,
-                        },
+                            "level_now_pct": forecast["level_now_pct"],
+                            "critical_pct": autonomy["critical_pct"],
+                        }
                     )
+                    for metric, value in (
+                        ("autonomy_rate_h", autonomy["rate_h"]),
+                        ("autonomy_profile_h", autonomy["profile_h"]),
+                        ("autonomy_forecast_eta_h", autonomy["forecast_eta_h"]),
+                    ):
+                        if value is None:
+                            continue
+                        connection.execute(
+                            text(
+                                """
+                                INSERT INTO monitoring_metrics (
+                                    time, device_id, metric, value, model_version, details
+                                )
+                                VALUES (
+                                    :time, :device_id, :metric, :value, :model_version,
+                                    CAST(:details AS JSONB)
+                                )
+                                ON CONFLICT (device_id, metric, time)
+                                DO UPDATE SET
+                                    value = EXCLUDED.value,
+                                    model_version = EXCLUDED.model_version,
+                                    details = EXCLUDED.details
+                                """
+                            ),
+                            {
+                                "time": forecast["as_of"],
+                                "device_id": device_id,
+                                "metric": metric,
+                                "value": value,
+                                "model_version": forecast["forecasts"][0]["version"],
+                                "details": autonomy_details,
+                            },
+                        )
 
-                # The forecast and autonomy rows serve as the worker checkpoint.
-                # Commit them only if the alert decision also succeeds.
-                process_forecast_alerts(
-                    connection,
-                    device_id=device_id,
-                    as_of=as_of.to_pydatetime(),
-                    forecast=forecast,
-                )
+                # Commit inference rows and their alert decision together.
+                if refused:
+                    process_sensor_fault(connection, device_id, as_of.to_pydatetime(), anomaly)
+                else:
+                    process_forecast_alerts(
+                        connection,
+                        device_id=device_id,
+                        as_of=as_of.to_pydatetime(),
+                        forecast=forecast,
+                    )
             processed += 1
 
     logger.info("Stored %d forecast/anomaly sets for %s", processed, device_id)

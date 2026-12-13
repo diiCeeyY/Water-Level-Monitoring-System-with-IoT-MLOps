@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import logging
-from datetime import datetime, timezone
+from datetime import datetime
 from pathlib import Path
 
 import pandas as pd
@@ -73,14 +73,13 @@ def fetch_recent_telemetry(
 ) -> pd.DataFrame:
     """Fetch raw telemetry for device_id up to as_of (default 8 days window).
 
-    Attempts TimescaleDB first; falls back to parquet file if DB is empty or unreachable.
+    Attempts TimescaleDB first; falls back to parquet file if DB is unreachable.
     """
     s = settings or get_settings()
-    target_time = as_of or datetime.now(timezone.utc)
-    if target_time.tzinfo is None:
-        target_time = target_time.replace(tzinfo=timezone.utc)
-
-    start_time = target_time - pd.Timedelta(days=days)
+    target_time = pd.to_datetime(as_of, utc=True) if as_of else None
+    start_time = (
+        target_time.floor("15min") - pd.Timedelta(days=days) if target_time is not None else None
+    )
 
     # 1. Attempt TimescaleDB query
     try:
@@ -89,7 +88,8 @@ def fetch_recent_telemetry(
         engine = create_engine(s.database_url, connect_args={"connect_timeout": 2})
         query = text(
             """
-            SELECT time AS ts, device_id, distance_cm, level_pct, volume_l, pump_on, sensor_ok, rssi
+            SELECT time AS ts, device_id, distance_cm, level_pct, volume_l,
+                   pump_on, sensor_ok, rssi, source
             FROM measurements
             WHERE device_id = :device_id
               AND time >= :start_time
@@ -98,6 +98,15 @@ def fetch_recent_telemetry(
             """
         )
         with engine.connect() as conn:
+            if target_time is None:
+                latest = conn.execute(
+                    text("SELECT max(time) FROM measurements WHERE device_id=:id"),
+                    {"id": device_id},
+                ).scalar_one()
+                if latest is None:
+                    return pd.DataFrame()
+                target_time = pd.to_datetime(latest, utc=True).floor("15min")
+                start_time = target_time - pd.Timedelta(days=days)
             df = pd.read_sql(
                 query,
                 conn,
@@ -107,9 +116,8 @@ def fetch_recent_telemetry(
                     "target_time": target_time,
                 },
             )
-        if not df.empty:
-            df["ts"] = pd.to_datetime(df["ts"], utc=True)
-            return df
+        df["ts"] = pd.to_datetime(df["ts"], utc=True)
+        return df
     except Exception as exc:
         logger.debug("Could not fetch telemetry from DB: %s; trying parquet fallback", exc)
 
@@ -119,6 +127,9 @@ def fetch_recent_telemetry(
         raw = pd.read_parquet(fallback_path)
         raw["ts"] = pd.to_datetime(raw["ts"], utc=True)
         dev_mask = raw["device_id"] == device_id
+        if target_time is None:
+            target_time = raw.loc[dev_mask, "ts"].max().floor("15min")
+            start_time = target_time - pd.Timedelta(days=days)
         time_mask = raw["ts"].le(target_time) & raw["ts"].ge(start_time)
         sub = raw[dev_mask & time_mask].sort_values("ts").reset_index(drop=True)
         # An empty window must stay empty. Substituting the file's latest

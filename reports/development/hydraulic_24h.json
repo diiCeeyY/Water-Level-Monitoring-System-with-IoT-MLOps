@@ -1,0 +1,302 @@
+{
+  "canonical_validation": {
+    "incumbent": {
+      "rows": 1324,
+      "model_mae_pp": 16.600912817890773,
+      "baseline_mae_pp": {
+        "persistence": 27.23557401812689,
+        "seasonal_naive": 27.23557401812689
+      },
+      "best_baseline": "persistence",
+      "best_baseline_mae_pp": 27.23557401812689,
+      "mae_beats_best_naive": true,
+      "low_level_rows": 278,
+      "low_level_model_mae_pp": 16.475931873418244,
+      "low_level_baseline_mae_pp": {
+        "persistence": 45.025000000000006,
+        "seasonal_naive": 45.025000000000006
+      },
+      "best_low_level_baseline": "persistence",
+      "best_low_level_baseline_mae_pp": 45.025000000000006,
+      "low_level_mae_not_worse_than_best_naive": true,
+      "normal_rows": 991,
+      "normal_bias_pp": -2.718296929521656,
+      "normal_bias_limit_pp": 3.0,
+      "normal_bias_passed": true,
+      "outage_rows": 333,
+      "outage_bias_pp": 14.092324137153387,
+      "outage_model_mae_pp": 20.232716778654623,
+      "pooled_bias_pp": 1.5097520245590001,
+      "pooled_bias_within_old_2pp_gate": true
+    },
+    "pure_hydraulic": {
+      "rows": 1324,
+      "model_mae_pp": 21.915617382268216,
+      "baseline_mae_pp": {
+        "persistence": 27.23557401812689,
+        "seasonal_naive": 27.23557401812689
+      },
+      "best_baseline": "persistence",
+      "best_baseline_mae_pp": 27.23557401812689,
+      "mae_beats_best_naive": true,
+      "low_level_rows": 278,
+      "low_level_model_mae_pp": 18.714298314361614,
+      "low_level_baseline_mae_pp": {
+        "persistence": 45.025000000000006,
+        "seasonal_naive": 45.025000000000006
+      },
+      "best_low_level_baseline": "persistence",
+      "best_low_level_baseline_mae_pp": 45.025000000000006,
+      "low_level_mae_not_worse_than_best_naive": true,
+      "normal_rows": 991,
+      "normal_bias_pp": -6.798042540578565,
+      "normal_bias_limit_pp": 3.0,
+      "normal_bias_passed": false,
+      "outage_rows": 333,
+      "outage_bias_pp": 19.349429525406027,
+      "outage_model_mae_pp": 24.631441128676922,
+      "pooled_bias_pp": -0.2216768321398406,
+      "pooled_bias_within_old_2pp_gate": true
+    }
+  },
+  "canonical_test": {
+    "incumbent": {
+      "rows": 1332,
+      "model_mae_pp": 19.852130164627496,
+      "baseline_mae_pp": {
+        "persistence": 26.5490990990991,
+        "seasonal_naive": 26.5490990990991
+      },
+      "best_baseline": "persistence",
+      "best_baseline_mae_pp": 26.5490990990991,
+      "mae_beats_best_naive": true,
+      "low_level_rows": 220,
+      "low_level_model_mae_pp": 17.658852127186503,
+      "low_level_baseline_mae_pp": {
+        "persistence": 45.20136363636363,
+        "seasonal_naive": 45.20136363636363
+      },
+      "best_low_level_baseline": "persistence",
+      "best_low_level_baseline_mae_pp": 45.20136363636363,
+      "low_level_mae_not_worse_than_best_naive": true,
+      "normal_rows": 1007,
+      "normal_bias_pp": -3.7610678456758637,
+      "normal_bias_limit_pp": 3.0,
+      "normal_bias_passed": false,
+      "outage_rows": 325,
+      "outage_bias_pp": 16.580038659473914,
+      "outage_model_mae_pp": 28.831599030617017,
+      "pooled_bias_pp": 1.2020399727728428,
+      "pooled_bias_within_old_2pp_gate": true
+    },
+    "pure_hydraulic": {
+      "rows": 1332,
+      "model_mae_pp": 21.039876655014822,
+      "baseline_mae_pp": {
+        "persistence": 26.5490990990991,
+        "seasonal_naive": 26.5490990990991
+      },
+      "best_baseline": "persistence",
+      "best_baseline_mae_pp": 26.5490990990991,
+      "mae_beats_best_naive": true,
+      "low_level_rows": 220,
+      "low_level_model_mae_pp": 18.89678760419105,
+      "low_level_baseline_mae_pp": {
+        "persistence": 45.20136363636363,
+        "seasonal_naive": 45.20136363636363
+      },
+      "best_low_level_baseline": "persistence",
+      "best_low_level_baseline_mae_pp": 45.20136363636363,
+      "low_level_mae_not_worse_than_best_naive": true,
+      "normal_rows": 1007,
+      "normal_bias_pp": -5.492160287266715,
+      "normal_bias_limit_pp": 3.0,
+      "normal_bias_passed": false,
+      "outage_rows": 325,
+      "outage_bias_pp": 16.341958395350023,
+      "outage_model_mae_pp": 28.910410844474644,
+      "pooled_bias_pp": -0.16476646455617508,
+      "pooled_bias_within_old_2pp_gate": true
+    }
+  },
+  "20270231": {
+    "incumbent": {
+      "rows": 1342,
+      "model_mae_pp": 19.511279946036517,
+      "baseline_mae_pp": {
+        "persistence": 26.721646795827123,
+        "seasonal_naive": 26.721646795827123
+      },
+      "best_baseline": "persistence",
+      "best_baseline_mae_pp": 26.721646795827123,
+      "mae_beats_best_naive": true,
+      "low_level_rows": 269,
+      "low_level_model_mae_pp": 16.470314054181284,
+      "low_level_baseline_mae_pp": {
+        "persistence": 38.34256505576208,
+        "seasonal_naive": 38.34256505576208
+      },
+      "best_low_level_baseline": "persistence",
+      "best_low_level_baseline_mae_pp": 38.34256505576208,
+      "low_level_mae_not_worse_than_best_naive": true,
+      "normal_rows": 1015,
+      "normal_bias_pp": 0.22507095702362162,
+      "normal_bias_limit_pp": 3.0,
+      "normal_bias_passed": true,
+      "outage_rows": 327,
+      "outage_bias_pp": 14.492574446635063,
+      "outage_model_mae_pp": 26.939862179350218,
+      "pooled_bias_pp": 3.701578886310463,
+      "pooled_bias_within_old_2pp_gate": false
+    },
+    "pure_hydraulic": {
+      "rows": 1342,
+      "model_mae_pp": 20.666113765320887,
+      "baseline_mae_pp": {
+        "persistence": 26.721646795827123,
+        "seasonal_naive": 26.721646795827123
+      },
+      "best_baseline": "persistence",
+      "best_baseline_mae_pp": 26.721646795827123,
+      "mae_beats_best_naive": true,
+      "low_level_rows": 269,
+      "low_level_model_mae_pp": 17.926019122107114,
+      "low_level_baseline_mae_pp": {
+        "persistence": 38.34256505576208,
+        "seasonal_naive": 38.34256505576208
+      },
+      "best_low_level_baseline": "persistence",
+      "best_low_level_baseline_mae_pp": 38.34256505576208,
+      "low_level_mae_not_worse_than_best_naive": true,
+      "normal_rows": 1015,
+      "normal_bias_pp": -0.24220774711872245,
+      "normal_bias_limit_pp": 3.0,
+      "normal_bias_passed": true,
+      "outage_rows": 327,
+      "outage_bias_pp": 18.596434436370437,
+      "outage_model_mae_pp": 25.905496162599256,
+      "pooled_bias_pp": 4.348132039767235,
+      "pooled_bias_within_old_2pp_gate": false
+    }
+  },
+  "20270232": {
+    "incumbent": {
+      "rows": 1328,
+      "model_mae_pp": 17.237671611956618,
+      "baseline_mae_pp": {
+        "persistence": 25.86890060240964,
+        "seasonal_naive": 25.86890060240964
+      },
+      "best_baseline": "persistence",
+      "best_baseline_mae_pp": 25.86890060240964,
+      "mae_beats_best_naive": true,
+      "low_level_rows": 223,
+      "low_level_model_mae_pp": 16.290407222892632,
+      "low_level_baseline_mae_pp": {
+        "persistence": 46.649327354260095,
+        "seasonal_naive": 46.649327354260095
+      },
+      "best_low_level_baseline": "persistence",
+      "best_low_level_baseline_mae_pp": 46.649327354260095,
+      "low_level_mae_not_worse_than_best_naive": true,
+      "normal_rows": 1033,
+      "normal_bias_pp": -4.67252833735898,
+      "normal_bias_limit_pp": 3.0,
+      "normal_bias_passed": false,
+      "outage_rows": 295,
+      "outage_bias_pp": 14.52656603459328,
+      "outage_model_mae_pp": 24.13016773282674,
+      "pooled_bias_pp": -0.40766927130030833,
+      "pooled_bias_within_old_2pp_gate": true
+    },
+    "pure_hydraulic": {
+      "rows": 1328,
+      "model_mae_pp": 19.192860124238045,
+      "baseline_mae_pp": {
+        "persistence": 25.86890060240964,
+        "seasonal_naive": 25.86890060240964
+      },
+      "best_baseline": "persistence",
+      "best_baseline_mae_pp": 25.86890060240964,
+      "mae_beats_best_naive": true,
+      "low_level_rows": 223,
+      "low_level_model_mae_pp": 16.208845908365213,
+      "low_level_baseline_mae_pp": {
+        "persistence": 46.649327354260095,
+        "seasonal_naive": 46.649327354260095
+      },
+      "best_low_level_baseline": "persistence",
+      "best_low_level_baseline_mae_pp": 46.649327354260095,
+      "low_level_mae_not_worse_than_best_naive": true,
+      "normal_rows": 1033,
+      "normal_bias_pp": -6.162680360193234,
+      "normal_bias_limit_pp": 3.0,
+      "normal_bias_passed": false,
+      "outage_rows": 295,
+      "outage_bias_pp": 17.178947078615437,
+      "outage_model_mae_pp": 28.525107790689212,
+      "pooled_bias_pp": -0.9776049878675119,
+      "pooled_bias_within_old_2pp_gate": true
+    }
+  },
+  "20270233": {
+    "incumbent": {
+      "rows": 1343,
+      "model_mae_pp": 21.16327290210125,
+      "baseline_mae_pp": {
+        "persistence": 27.203834698436335,
+        "seasonal_naive": 27.203834698436335
+      },
+      "best_baseline": "persistence",
+      "best_baseline_mae_pp": 27.203834698436335,
+      "mae_beats_best_naive": true,
+      "low_level_rows": 266,
+      "low_level_model_mae_pp": 26.816496068175518,
+      "low_level_baseline_mae_pp": {
+        "persistence": 44.16015037593984,
+        "seasonal_naive": 44.16015037593984
+      },
+      "best_low_level_baseline": "persistence",
+      "best_low_level_baseline_mae_pp": 44.16015037593984,
+      "low_level_mae_not_worse_than_best_naive": true,
+      "normal_rows": 978,
+      "normal_bias_pp": -7.399314029593932,
+      "normal_bias_limit_pp": 3.0,
+      "normal_bias_passed": false,
+      "outage_rows": 365,
+      "outage_bias_pp": 24.92957855720385,
+      "outage_model_mae_pp": 28.71677728328084,
+      "pooled_bias_pp": 1.3870193986869257,
+      "pooled_bias_within_old_2pp_gate": true
+    },
+    "pure_hydraulic": {
+      "rows": 1343,
+      "model_mae_pp": 22.435047142422473,
+      "baseline_mae_pp": {
+        "persistence": 27.203834698436335,
+        "seasonal_naive": 27.203834698436335
+      },
+      "best_baseline": "persistence",
+      "best_baseline_mae_pp": 27.203834698436335,
+      "mae_beats_best_naive": true,
+      "low_level_rows": 266,
+      "low_level_model_mae_pp": 28.35752416207442,
+      "low_level_baseline_mae_pp": {
+        "persistence": 44.16015037593984,
+        "seasonal_naive": 44.16015037593984
+      },
+      "best_low_level_baseline": "persistence",
+      "best_low_level_baseline_mae_pp": 44.16015037593984,
+      "low_level_mae_not_worse_than_best_naive": true,
+      "normal_rows": 978,
+      "normal_bias_pp": -6.418443294873824,
+      "normal_bias_limit_pp": 3.0,
+      "normal_bias_passed": false,
+      "outage_rows": 365,
+      "outage_bias_pp": 25.457648176287353,
+      "outage_model_mae_pp": 28.736340066147317,
+      "pooled_bias_pp": 2.2448280282638002,
+      "pooled_bias_within_old_2pp_gate": false
+    }
+  }
+}

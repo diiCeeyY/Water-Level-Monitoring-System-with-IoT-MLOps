@@ -1,0 +1,242 @@
+[
+  {
+    "time": "2026-09-30T00:00:00+00:00",
+    "mae": {
+      "sample_count": 73,
+      "mae_pp": null
+    },
+    "reason": "insufficient_mae_samples",
+    "should_retrain": false
+  },
+  {
+    "time": "2026-10-01T00:00:00+00:00",
+    "mae": {
+      "sample_count": 169,
+      "mae_pp": 16.591663040631442
+    },
+    "reason": "performance_healthy",
+    "should_retrain": false
+  },
+  {
+    "time": "2026-10-02T00:00:00+00:00",
+    "mae": {
+      "sample_count": 192,
+      "mae_pp": 12.59783260221267
+    },
+    "reason": "performance_healthy",
+    "should_retrain": false
+  },
+  {
+    "time": "2026-10-03T00:00:00+00:00",
+    "mae": {
+      "sample_count": 192,
+      "mae_pp": 14.627897571576781
+    },
+    "reason": "performance_healthy",
+    "should_retrain": false
+  },
+  {
+    "time": "2026-10-04T00:00:00+00:00",
+    "mae": {
+      "sample_count": 192,
+      "mae_pp": 18.09577355379602
+    },
+    "reason": "awaiting_consecutive_checks",
+    "should_retrain": false
+  },
+  {
+    "time": "2026-10-05T00:00:00+00:00",
+    "mae": {
+      "sample_count": 192,
+      "mae_pp": 18.849380667035344
+    },
+    "reason": "performance_degradation_triggered",
+    "should_retrain": true,
+    "decisions": [
+      {
+        "horizon": "6h",
+        "event_id": 1,
+        "challenger_version": "2",
+        "gate_passed": false,
+        "promoted": false,
+        "champion_mae": 18.849380667035344,
+        "challenger_mae": 20.19372828275866,
+        "snapshot_sha256": "a527589defdbcc396d7e4aef705a5d19c21ad2023eb8ef4cc57abaae57f68e5a",
+        "mlflow_run_id": "7c3e13a53a5e4581b5004100cc84096e",
+        "gate_reasons": [
+          "Condition B failed: challenger MAE (20.19) > 0.95 * champion MAE (18.85) = 17.91"
+        ]
+      },
+      {
+        "horizon": "24h",
+        "event_id": 2,
+        "challenger_version": "2",
+        "gate_passed": true,
+        "promoted": false,
+        "champion_mae": 17.545944491739743,
+        "challenger_mae": 15.967040124365122,
+        "snapshot_sha256": "a527589defdbcc396d7e4aef705a5d19c21ad2023eb8ef4cc57abaae57f68e5a",
+        "mlflow_run_id": "5faeae08e4714c238ecdbb20853fc60d",
+        "gate_reasons": [
+          "All forecast gate conditions passed."
+        ]
+      }
+    ]
+  },
+  {
+    "time": "2026-10-06T00:00:00+00:00",
+    "mae": {
+      "sample_count": 192,
+      "mae_pp": 19.455233505841917
+    },
+    "reason": "performance_degradation_triggered",
+    "should_retrain": true,
+    "decisions": [
+      {
+        "horizon": "6h",
+        "event_id": 3,
+        "challenger_version": "3",
+        "gate_passed": false,
+        "promoted": false,
+        "champion_mae": 19.455233505841917,
+        "challenger_mae": 20.340856707756842,
+        "snapshot_sha256": "66c970db36e077f9d7d04a69de3bcce7a7947cf46733a9851c864c5260a0c6be",
+        "mlflow_run_id": "dadc1d20aa054748befc4178cb0af18b",
+        "gate_reasons": [
+          "Condition B failed: challenger MAE (20.34) > 0.95 * champion MAE (19.46) = 18.48"
+        ]
+      },
+      {
+        "horizon": "24h",
+        "event_id": 4,
+        "challenger_version": "3",
+        "gate_passed": false,
+        "promoted": false,
+        "champion_mae": 19.612871290831844,
+        "challenger_mae": 18.391165803592013,
+        "snapshot_sha256": "66c970db36e077f9d7d04a69de3bcce7a7947cf46733a9851c864c5260a0c6be",
+        "mlflow_run_id": "6ba0b090c6224c69b181ddc1ff8939df",
+        "gate_reasons": [
+          "Condition C3 failed: low-level MAE (17.48) > persistence low-level MAE (13.77)"
+        ]
+      }
+    ]
+  },
+  {
+    "time": "2026-10-07T00:00:00+00:00",
+    "mae": {
+      "sample_count": 192,
+      "mae_pp": 16.2897874859597
+    },
+    "reason": "performance_healthy",
+    "should_retrain": false
+  },
+  {
+    "time": "2026-10-08T00:00:00+00:00",
+    "mae": {
+      "sample_count": 192,
+      "mae_pp": 14.740400076009536
+    },
+    "reason": "performance_healthy",
+    "should_retrain": false
+  },
+  {
+    "time": "2026-10-09T00:00:00+00:00",
+    "mae": {
+      "sample_count": 192,
+      "mae_pp": 15.221100183347211
+    },
+    "reason": "performance_healthy",
+    "should_retrain": false
+  },
+  {
+    "time": "2026-10-10T00:00:00+00:00",
+    "mae": {
+      "sample_count": 192,
+      "mae_pp": 15.09228950255541
+    },
+    "reason": "performance_healthy",
+    "should_retrain": false
+  },
+  {
+    "time": "2026-10-11T00:00:00+00:00",
+    "mae": {
+      "sample_count": 192,
+      "mae_pp": 16.201015548653064
+    },
+    "reason": "performance_healthy",
+    "should_retrain": false
+  },
+  {
+    "time": "2026-10-12T00:00:00+00:00",
+    "mae": {
+      "sample_count": 192,
+      "mae_pp": 17.5049208499819
+    },
+    "reason": "performance_healthy",
+    "should_retrain": false
+  },
+  {
+    "time": "2026-10-13T00:00:00+00:00",
+    "mae": {
+      "sample_count": 192,
+      "mae_pp": 18.971532537405377
+    },
+    "reason": "awaiting_consecutive_checks",
+    "should_retrain": false
+  },
+  {
+    "time": "2026-10-14T00:00:00+00:00",
+    "mae": {
+      "sample_count": 192,
+      "mae_pp": 17.393847734632615
+    },
+    "reason": "performance_healthy",
+    "should_retrain": false
+  },
+  {
+    "time": "2026-10-15T00:00:00+00:00",
+    "mae": {
+      "sample_count": 192,
+      "mae_pp": 15.737837331219097
+    },
+    "reason": "performance_healthy",
+    "should_retrain": false
+  },
+  {
+    "time": "2026-10-16T00:00:00+00:00",
+    "mae": {
+      "sample_count": 192,
+      "mae_pp": 15.407910579726604
+    },
+    "reason": "performance_healthy",
+    "should_retrain": false
+  },
+  {
+    "time": "2026-10-17T00:00:00+00:00",
+    "mae": {
+      "sample_count": 192,
+      "mae_pp": 16.328319852258314
+    },
+    "reason": "performance_healthy",
+    "should_retrain": false
+  },
+  {
+    "time": "2026-10-18T00:00:00+00:00",
+    "mae": {
+      "sample_count": 192,
+      "mae_pp": 18.555743306247408
+    },
+    "reason": "awaiting_consecutive_checks",
+    "should_retrain": false
+  },
+  {
+    "time": "2026-10-19T00:00:00+00:00",
+    "mae": {
+      "sample_count": 192,
+      "mae_pp": 16.33122408031073
+    },
+    "reason": "performance_healthy",
+    "should_retrain": false
+  }
+]

@@ -47,7 +47,7 @@ generator:
       event_type: supply_outage
       split_counts: [3, 2, 2]
       duration_hours: [14, 40]
-      critical_duration_hours: [50, 50]
+      critical_duration_hours: [40, 40]
     consumption_surge:
       event_type: consumption_surge
       split_counts: [2, 1, 1]
@@ -56,7 +56,7 @@ generator:
 
 split:
   names: [train, validation, test]
-  days: [63, 14, 13]
+  days: [60, 15, 15]
 
 monitoring:
   drift_share_warn: 0.5

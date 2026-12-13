@@ -13,6 +13,20 @@ thresholds:
   pump_no_flow_confirmation_steps: 2
   leak_confirmation_steps: 2
   sensor_spikes_per_hour: 5
+  sensor_spike_cm: 25
+  spike_neighbor_cm: 12
+  frozen_std_cm: 0.02
+  blocked_std_cm: 0.10
+  blocked_level_pct: 90
+  leak_floor_lph: 2
+  night_flow_lph: 5
+  # Noise of a 0.3 cm distance reading in the configured cylindrical tank.
+  meter_noise_l: 2.36
+  steady_drain_log_ratio: 12
+  burst_log_ratio: 12
+  burst_min_lph: 40
+  burst_mean_lph: 75
+  surge_mean_lph: 180
 
 cooldowns_hours:
   LEVEL_WARNING: 3

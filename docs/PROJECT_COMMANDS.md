@@ -74,6 +74,24 @@ not resolve from the host.
 
 ## 3. Environment and Docker Compose
 
+From Bash on Linux, initialize credentials before starting Compose:
+
+```bash
+python scripts/setup_local.py --env-only
+python scripts/setup_local.py
+docker compose config --quiet
+docker compose up -d --build --wait
+docker compose ps
+```
+
+The setup command preserves existing credentials. On the project machine
+with the dedicated rootless Docker daemon, run `./scripts/rootless-compose ps`
+to start the daemon and inspect the stack. Point the setup command at that
+daemon with `DOCKER_HOST="unix://$XDG_RUNTIME_DIR/wlm-docker/docker.sock"`
+and use `./scripts/rootless-compose` for the Compose commands above.
+`TELEGRAM_ENABLED=false ./scripts/rootless-compose up -d --wait` keeps
+notification dispatch disabled for a local demo.
+
 Create `.env` from the example only if it does not exist. Edit local passwords
 and settings in `.env`; do not put their values in this file:
 

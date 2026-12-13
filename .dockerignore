@@ -2,7 +2,10 @@
 .env.*
 .git
 .dvc
-.venv
+.venv*
+infra/mosquitto/passwd
+infra/mosquitto/conf.d/bridge.conf
+**/flows_cred.json*
 __pycache__
 .pytest_cache
 .ruff_cache
@@ -11,3 +14,5 @@ data
 models
 reports
 tests
+
+mlflow.db

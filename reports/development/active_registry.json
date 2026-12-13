@@ -1,0 +1,57 @@
+{
+  "checked_utc": "2026-12-13T13:04:31.604697+00:00",
+  "models": [
+    {
+      "model": "wlm-forecast-6h",
+      "version": "1",
+      "horizon_h": 6,
+      "feature_set_hash": "110624efa505b8ee",
+      "loaded_at": "2026-12-13T13:03:55.596418Z",
+      "champion": "1",
+      "matches": true,
+      "reference": {
+        "valid": true,
+        "training_window": {
+          "first_origin": "2026-07-08T00:00:00+00:00",
+          "reference_rows": 5332,
+          "last_origin": "2026-09-15T17:45:00+00:00",
+          "rows": 6643
+        },
+        "sha256": "4465b856c44929f4ba49a433e7a8b1933aac3e97b1b69e5368dea0d04a11af97"
+      }
+    },
+    {
+      "model": "wlm-forecast-24h",
+      "version": "2",
+      "horizon_h": 24,
+      "feature_set_hash": "110624efa505b8ee",
+      "loaded_at": "2026-12-13T13:03:55.596418Z",
+      "champion": "2",
+      "matches": true,
+      "reference": {
+        "valid": true,
+        "training_window": {
+          "first_origin": "2026-07-08T00:00:00+00:00",
+          "reference_rows": 5260,
+          "last_origin": "2026-09-14T23:45:00+00:00",
+          "rows": 6499
+        },
+        "sha256": "dbe515c09e4e2a315d44161c6fa2851c540ee9182aa54050efb7fcd150abedc0"
+      }
+    },
+    {
+      "model": "wlm-anomaly-iforest",
+      "version": "1",
+      "horizon_h": null,
+      "feature_set_hash": "iforest_16f",
+      "loaded_at": "2026-12-13T13:03:55.596418Z",
+      "champion": "1",
+      "matches": true
+    }
+  ],
+  "running": [],
+  "finished_by_horizon": {
+    "24h": 82,
+    "6h": 41
+  }
+}

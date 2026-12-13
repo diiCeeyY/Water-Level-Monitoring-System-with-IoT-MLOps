@@ -1,0 +1,42 @@
+{
+  "scope": "Paired synthetic development evaluation of blocked-sensor diagnosis windows; no sealed data used",
+  "start": "2027-04-01T00:00:00Z",
+  "warmup_days": 3,
+  "evaluation_days_per_seed": 14,
+  "tail_days": 1,
+  "grid_minutes": 15,
+  "event_grace_minutes": 30,
+  "event_seeds": [782001, 782002, 782003, 782004],
+  "control_seeds": [782101, 782102, 782103, 782104],
+  "comparison": "Same generated scenarios and diagnosis rules; 15m raw distance standard deviation compared with the legacy 30m predicate. Existing level, pump-idle, sensor-priority, and alert thresholds were unchanged.",
+  "summary": {
+    "15m": {
+      "events_detected": 20,
+      "events": 20,
+      "within_60_minutes": 19,
+      "median_delay_minutes": 21.5,
+      "max_delay_minutes": 69.0,
+      "event_delays_minutes": [20.0, 17.0, 15.0, 60.0, 18.0, 18.0, 24.0, 16.0, 69.0, 22.0, 17.0, 17.0, 16.0, 21.0, 24.0, 24.0, 22.0, 26.0, 26.0, 26.0],
+      "control_blocked_bins": 0,
+      "control_blocked_episodes": 0
+    },
+    "30m": {
+      "events_detected": 20,
+      "events": 20,
+      "within_60_minutes": 19,
+      "median_delay_minutes": 36.5,
+      "max_delay_minutes": 69.0,
+      "event_delays_minutes": [35.0, 32.0, 30.0, 60.0, 33.0, 33.0, 39.0, 31.0, 69.0, 37.0, 32.0, 32.0, 31.0, 36.0, 39.0, 39.0, 37.0, 41.0, 41.0, 41.0],
+      "control_blocked_bins": 0,
+      "control_blocked_episodes": 0
+    },
+    "event_free_controls": {
+      "scenarios": 4,
+      "days_per_scenario": 14,
+      "healthy_high_level_and_idle_bins": 176,
+      "15m_blocked_bins": 0,
+      "30m_blocked_bins": 0
+    }
+  },
+  "interpretation": "The shorter window improves median diagnosis time by 15 minutes without increasing blocked-sensor alarms in these controls. One event is diagnosed after 60 minutes because the pump-activity guard delays classification. This is development evidence only; it does not resolve the separate overall anomaly false-alarm target or establish live/hardware performance."
+}

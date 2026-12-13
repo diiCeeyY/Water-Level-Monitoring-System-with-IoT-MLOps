@@ -1,0 +1,60 @@
+{
+  "6h": {
+    "rows": 1398,
+    "model_mae_pp": 11.394367609104462,
+    "baseline_mae_pp": {
+      "persistence": 15.883905579399142,
+      "seasonal_naive": 26.53333333333333
+    },
+    "best_baseline": "persistence",
+    "best_baseline_mae_pp": 15.883905579399142,
+    "mae_beats_best_naive": true,
+    "low_level_rows": 226,
+    "low_level_model_mae_pp": 19.485222231420305,
+    "low_level_baseline_mae_pp": {
+      "persistence": 29.217035398230088,
+      "seasonal_naive": 30.6570796460177
+    },
+    "best_low_level_baseline": "persistence",
+    "best_low_level_baseline_mae_pp": 29.217035398230088,
+    "low_level_mae_not_worse_than_best_naive": true,
+    "normal_rows": 1073,
+    "normal_bias_pp": -0.09362559214072019,
+    "normal_bias_limit_pp": 2.0,
+    "normal_bias_passed": true,
+    "outage_rows": 325,
+    "outage_bias_pp": -0.7691422614535404,
+    "outage_model_mae_pp": 18.846031126495177,
+    "pooled_bias_pp": -0.2506663056791082,
+    "pooled_bias_within_old_2pp_gate": true
+  },
+  "24h": {
+    "rows": 1332,
+    "model_mae_pp": 19.852130164627496,
+    "baseline_mae_pp": {
+      "persistence": 26.5490990990991,
+      "seasonal_naive": 26.5490990990991
+    },
+    "best_baseline": "persistence",
+    "best_baseline_mae_pp": 26.5490990990991,
+    "mae_beats_best_naive": true,
+    "low_level_rows": 220,
+    "low_level_model_mae_pp": 17.658852127186503,
+    "low_level_baseline_mae_pp": {
+      "persistence": 45.20136363636363,
+      "seasonal_naive": 45.20136363636363
+    },
+    "best_low_level_baseline": "persistence",
+    "best_low_level_baseline_mae_pp": 45.20136363636363,
+    "low_level_mae_not_worse_than_best_naive": true,
+    "normal_rows": 1007,
+    "normal_bias_pp": -3.7610678456758637,
+    "normal_bias_limit_pp": 3.0,
+    "normal_bias_passed": false,
+    "outage_rows": 325,
+    "outage_bias_pp": 16.580038659473914,
+    "outage_model_mae_pp": 28.831599030617017,
+    "pooled_bias_pp": 1.2020399727728428,
+    "pooled_bias_within_old_2pp_gate": true
+  }
+}

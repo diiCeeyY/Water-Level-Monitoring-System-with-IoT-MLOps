@@ -1,0 +1,47 @@
+{
+  "seed": 20261250,
+  "measurements": 129161,
+  "events": 48,
+  "forecast": {
+    "6h": {
+      "selected_model": "lgbm_l1",
+      "blend_weight": 0.3,
+      "validation_normal_bias_pp": -1.9179652598,
+      "validation_pooled_bias_pp": -0.4795810769,
+      "validation_mae_pp": 12.1995411176,
+      "validation_low_level_mae_pp": 31.8526692629,
+      "validation_low_level_baseline_mae_pp": 35.8515384615,
+      "test_mae_pp": 15.1881112315,
+      "test_low_level_mae_pp": 31.6128586397,
+      "test_persistence_low_level_mae_pp": 28.0592592593
+    },
+    "24h": {
+      "diagnostic_candidate": "lgbm_l1",
+      "qualified_for_selection": false,
+      "validation_normal_bias_pp": -6.0275420813,
+      "validation_pooled_bias_pp": 0.399222572,
+      "validation_mae_pp": 16.5491077602,
+      "validation_low_level_mae_pp": 13.3728240317,
+      "validation_low_level_baseline_mae_pp": 47.808988764,
+      "test_mae_pp": 22.3085867957,
+      "test_low_level_mae_pp": 24.9882901846,
+      "test_persistence_low_level_mae_pp": 48.8807324841,
+      "failure": "normal-regime validation bias exceeds the configured +/-3 pp limit"
+    }
+  },
+  "anomaly": {
+    "calibrated_threshold": 0.7105928164,
+    "validation": {
+      "event_recall": 1.0,
+      "false_alarms_per_week": 0.0,
+      "total_events": 10
+    },
+    "test": {
+      "event_recall": 1.0,
+      "false_alarms_total": 3,
+      "false_alarms_per_week": 1.4009728978,
+      "total_events": 11
+    }
+  },
+  "caveat": "Generated synthetic development data only. The 24h diagnostic result predates fail-closed selection; it is recorded to show why no candidate should be selected. Anomaly test results are fresh-seed evidence but the configured steady-drain rule was tuned using an earlier development test split."
+}

@@ -54,7 +54,7 @@ The current project setup does not provide a terminal command to launch Wokwi. R
 firmware in the Wokwi simulator UI:
 
 1. Open the saved Wokwi project (or open this folder using the Wokwi VS Code extension).
-2. Ensure the project has the latest `sketch.ino`, `diagram.json`, `libraries.txt`, and
+2. Ensure the project has the latest `sketch.ino`, `controller.h`, `diagram.json`, `libraries.txt`, and
    generated `config.h`. The HC-SR04 must be wired **D5 → TRIG**, **D18 → ECHO**,
    **VIN → VCC**, and **GND → GND**.
 3. Start the simulation with Wokwi's play button. Keep it running while checking telemetry.
@@ -126,3 +126,20 @@ docker compose ps mosquitto nodered
 Keep Wokwi running after SNTP sync. A valid live message should update `device_status` to
 online and be stored in `measurements`; the worker resolves an active `DEVICE_OFFLINE`
 alert on its next watchdog check. Use only synthetic readings with the public broker.
+
+## Measure 30-minute ingestion latency
+
+Keep Wokwi and the MQTT bridge running while capturing the 30-minute window.
+The ESP32 refreshes UTC via SNTP every minute. Its MQTT client identifier
+includes the topic namespace, so sessions on separate project prefixes can
+run concurrently.
+
+```bash
+python tools/measure_wokwi_latency.py --output reports/development/wokwi_30min.json
+```
+
+The tool queries Wokwi readings for `tank-01` over a 30-minute window and
+checks sequence continuity, at least 342 of 360 readings, and a median
+`ingested_at - time` strictly below two seconds. It uses the local database
+settings from `.env`. For an isolated stack, use `--port`. To verify a
+completed capture again, pass its UTC start time with `--start`.

@@ -27,6 +27,21 @@ def compute_feature_set_hash(feature_cols: list[str]) -> str:
     return hashlib.sha256(content.encode("utf-8")).hexdigest()[:16]
 
 
+def blend_forecast(
+    predictions: np.ndarray,
+    level: np.ndarray,
+    weight: float,
+) -> np.ndarray:
+    """Apply the same bounded calibration in validation, retraining and serving."""
+    if not 0 <= weight <= 1:
+        raise ValueError("Persistence blend weight must be between zero and one.")
+    model = np.asarray(predictions, dtype=float)
+    if weight:
+        # A dropout must not turn a finite model prediction into NaN.
+        model = np.where(np.isfinite(level), (1 - weight) * model + weight * level, model)
+    return np.clip(model, 0.0, 100.0)
+
+
 @dataclass
 class ForecastBundle:
     """Self-contained bundle for a forecasting model (6h or 24h)."""
@@ -62,7 +77,7 @@ class ForecastBundle:
                     f"for the {self.horizon} forecast"
                 )
             persistence = features_df[blend_feature].to_numpy(dtype=float)
-            preds = (1.0 - blend_weight) * preds + blend_weight * persistence
+            return blend_forecast(preds, persistence, blend_weight)
         return np.clip(preds, 0.0, 100.0)
 
     def save(self, bundle_dir: str | Path) -> Path:
@@ -77,17 +92,33 @@ class ForecastBundle:
         )
 
         self.profile.to_json(path / "profile.json", orient="records", indent=2)
+        extra = dict(self.metadata or {})
         if self.reference_features is not None:
             if self.reference_features.empty or self.reference_features.columns.has_duplicates:
                 raise ValueError("reference_features must be non-empty with unique columns.")
             self.reference_features.to_parquet(path / "reference_features.parquet", index=False)
+            schema = list(self.reference_features.columns)
+            extra["reference_manifest"] = {
+                **extra.get("reference_manifest", {}),
+                "sha256": hashlib.sha256(
+                    (path / "reference_features.parquet").read_bytes()
+                ).hexdigest(),
+                "rows": len(self.reference_features),
+                "feature_schema": schema,
+                "feature_schema_sha256": hashlib.sha256(
+                    json.dumps(schema, separators=(",", ":")).encode()
+                ).hexdigest(),
+            }
+        else:
+            extra.pop("reference_manifest", None)
+            (path / "reference_features.parquet").unlink(missing_ok=True)
 
         meta = {
             "model_name": self.model_name,
             "horizon": self.horizon,
             "version": self.version,
             "feature_set_hash": self.feature_set_hash,
-            "extra": self.metadata or {},
+            "extra": extra,
         }
         (path / "metadata.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
         logger.info("Saved forecast bundle to %s", path)
@@ -100,7 +131,6 @@ class ForecastBundle:
         if not path.exists():
             raise FileNotFoundError(f"Bundle directory {path} does not exist")
 
-        model = joblib.load(path / "model.joblib")
         feature_cols = json.loads((path / "feature_list.json").read_text(encoding="utf-8"))
         profile_data = json.loads((path / "profile.json").read_text(encoding="utf-8"))
         profile = pd.DataFrame(profile_data)
@@ -115,8 +145,26 @@ class ForecastBundle:
         else:
             meta = {}
 
+        if meta.get(
+            "feature_set_hash", compute_feature_set_hash(feature_cols)
+        ) != compute_feature_set_hash(feature_cols):
+            raise ValueError("Forecast feature list does not match bundle metadata.")
+        manifest = meta.get("extra", {}).get("reference_manifest")
+        if manifest is not None:
+            if not isinstance(manifest, dict) or reference_features is None:
+                raise ValueError("Missing forecast reference features or invalid manifest.")
+            schema = list(reference_features.columns)
+            if (
+                hashlib.sha256(reference_features_path.read_bytes()).hexdigest()
+                != manifest.get("sha256")
+                or len(reference_features) != manifest.get("rows")
+                or schema != manifest.get("feature_schema")
+                or hashlib.sha256(json.dumps(schema, separators=(",", ":")).encode()).hexdigest()
+                != manifest.get("feature_schema_sha256")
+            ):
+                raise ValueError("Forecast reference data does not match the manifest.")
         return cls(
-            model=model,
+            model=joblib.load(path / "model.joblib"),
             horizon=meta.get("horizon", "6h"),
             feature_cols=feature_cols,
             profile=profile,
@@ -140,11 +188,11 @@ class AnomalyBundle:
     def score_step(self, anomaly_features_df: pd.DataFrame) -> dict[str, Any]:
         """Compute anomaly score and is_anomaly flag for input features."""
         scores = self.detector.score(anomaly_features_df)
-        preds = self.detector.predict(anomaly_features_df, apply_persistence=False)
-        score = float(scores[0]) if len(scores) > 0 else 0.0
-        is_anom = bool(preds[0]) if len(preds) > 0 else False
-
+        if not len(scores):
+            raise ValueError("Anomaly inference requires a completed observation.")
         threshold = getattr(self.detector, "threshold", 0.5)
+        score = float(scores[-1])
+        is_anom = bool(np.count_nonzero(scores[-3:] >= threshold) >= 2)
         return {
             "anomaly_score": round(score, 4),
             "threshold": round(float(threshold), 4),

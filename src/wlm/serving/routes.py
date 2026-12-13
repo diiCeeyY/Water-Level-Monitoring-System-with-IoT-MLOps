@@ -21,7 +21,7 @@ from wlm.serving.schemas import (
     ReadyResponse,
     ReloadResponse,
 )
-from wlm.serving.service import InferenceService
+from wlm.serving.service import HistoryRequired, InferenceService, SensorFault
 
 logger = logging.getLogger(__name__)
 
@@ -116,6 +116,22 @@ def post_forecast(
     service = InferenceService(registry, settings)
     try:
         return service.generate_forecast(req.device_id, as_of=req.as_of)
+    except HistoryRequired as exc:
+        raise HTTPException(
+            status_code=409,
+            detail={
+                "reason": "insufficient_history",
+                "message": str(exc),
+                "recurring_low": exc.risk,
+            },
+        ) from exc
+    except SensorFault as exc:
+        raise HTTPException(
+            status_code=409,
+            detail={"reason": "sensor_fault", "data_quality": exc.quality.model_dump()},
+        ) from exc
+    except LookupError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
     except ValueError as exc:
         raise HTTPException(
             status_code=status.HTTP_409_CONFLICT,
@@ -139,6 +155,8 @@ def post_anomaly(
     service = InferenceService(registry, settings)
     try:
         return service.generate_anomaly(req.device_id, as_of=req.as_of)
+    except LookupError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
     except ValueError as exc:
         raise HTTPException(
             status_code=status.HTTP_409_CONFLICT,

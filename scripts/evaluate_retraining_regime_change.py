@@ -400,6 +400,44 @@ def run_experiment(
     )
 
     trigger_config = RetrainPolicyConfig.from_params(params)
+    # Retain the 21-day trigger experiment byte for byte. A late trigger may
+    # require more observations to mature the full 14-day comparison.
+    followup_days = 0
+    candidate = {"status": "not_run_no_trigger"}
+    if trigger_at is not None:
+        extra = trigger_at + pd.Timedelta(days=16) - scenario_end
+        followup_days = max(0, math.ceil(extra / pd.Timedelta(days=1)))
+        if followup_days:
+            extended = dict(
+                params,
+                generator=dict(
+                    params["generator"],
+                    days=params["generator"]["days"] + SCENARIO_DAYS,
+                    seed=GENERATOR_SEED + 1,
+                ),
+            )
+            followup = build_regime_change_dataset(
+                measurements,
+                extended,
+                days=followup_days,
+                consumption_multiplier=CONSUMPTION_MULTIPLIER,
+                morning_shift_hours=MORNING_SHIFT_HOURS,
+                evening_peak_multiplier=EVENING_PEAK_MULTIPLIER,
+                night_usage_share=NIGHT_USAGE_SHARE,
+            )
+            grid = resample_to_grid(followup)
+        try:
+            candidate = _train_and_evaluate_candidate(
+                grid=grid,
+                incumbents=incumbents,
+                params=params,
+                trigger_at=trigger_at,
+                scenario_end=scenario_end + pd.Timedelta(days=followup_days),
+            )
+        except ValueError as exc:
+            if "No forecast candidate satisfies" not in str(exc):
+                raise
+            candidate = {"status": "rejected_on_validation", "reason": str(exc)}
     report: dict[str, Any] = {
         "experiment": "fresh_development_regime_change_retraining_check",
         "generated_at_utc": datetime.now(timezone.utc),
@@ -440,17 +478,9 @@ def run_experiment(
             "daily_checks": timeline,
         },
         "24h_maturation": maturation,
-        "candidate": (
-            _train_and_evaluate_candidate(
-                grid=grid,
-                incumbents=incumbents,
-                params=params,
-                trigger_at=trigger_at,
-                scenario_end=scenario_end,
-            )
-            if trigger_at is not None
-            else {"status": "not_run_no_trigger"}
-        ),
+        "candidate": candidate,
+        "evaluation_only_followup_days": followup_days,
+        "followup_seed": GENERATOR_SEED + 2 if followup_days else None,
         "isolation": {
             "worker_subprocess_executed": False,
             "mlflow_accessed": False,

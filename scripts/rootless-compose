@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# A project-specific Linux Docker engine. Leave the user's default context alone.
+set -euo pipefail
+umask 077
+cd "$(dirname "$0")/.."
+: "${XDG_RUNTIME_DIR:?Log in to a user session with systemd first}"
+runtime="$XDG_RUNTIME_DIR/wlm-docker"
+storage="$HOME/.local/share/wlm-local"
+extras="$storage/docker-rootless-extras"
+export DOCKER_HOST="unix://$runtime/docker.sock"
+unset DOCKER_CONTEXT
+
+if ! docker info >/dev/null 2>&1; then
+    mkdir -p "$runtime" "$storage"
+    if ! systemctl --user is-active --quiet wlm-docker; then
+        if [[ ! -x "$extras/dockerd-rootless.sh" ]]; then
+            echo "Install Docker rootless extras alongside dockerd. See README.md." >&2
+            exit 1
+        fi
+        systemd-run --user --unit=wlm-docker --property=Delegate=yes --property=KillMode=mixed \
+          --setenv="PATH=$extras:/usr/local/bin:/usr/bin:/bin" \
+          --setenv="DOCKERD_ROOTLESS_ROOTLESSKIT_STATE_DIR=$runtime/state" \
+          --setenv=DOCKERD_ROOTLESS_ROOTLESSKIT_NET=gvisor-tap-vsock \
+          --setenv=DOCKERD_ROOTLESS_ROOTLESSKIT_MTU=1500 \
+          "$extras/dockerd-rootless.sh" --host="$DOCKER_HOST" --data-root="$storage/data" \
+          --exec-root="$runtime/exec" --pidfile="$runtime/dockerd.pid" \
+          --storage-driver=overlay2 --feature containerd-snapshotter=false
+    fi
+    for ((i=0; i<60; i++)); do
+        if docker info >/dev/null 2>&1; then break; fi
+        sleep 0.5
+    done
+    docker info >/dev/null
+fi
+exec docker compose "$@"

@@ -1,0 +1,10 @@
+{
+  "seed": 20261256,
+  "started": "2026-09-19T16:31:00+00:00",
+  "deadline": "2026-09-19T22:31:00+00:00",
+  "rate_lph": 4.144583843864064,
+  "peak_steady_log_ratio": 11.19890109337664,
+  "pump_active_quarter_hours": 0,
+  "first_rule_diagnosis": "2026-09-19T22:45:00+00:00",
+  "required_log_ratio": 12
+}

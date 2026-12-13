@@ -3,6 +3,7 @@ from __future__ import annotations
 import logging
 import os
 from collections.abc import Mapping
+from datetime import datetime, timezone
 from pathlib import Path
 
 import yaml
@@ -14,8 +15,14 @@ from wlm.worker.monitor import monitor_job
 logger = logging.getLogger(__name__)
 
 
+def _watchdog_heartbeat() -> None:
+    watchdog_job()
+    Path("/tmp/wlm-watchdog").touch()
+
+
 def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
+    logging.getLogger("apscheduler.executors.default").setLevel(logging.WARNING)
     logging.getLogger("httpx").setLevel(logging.WARNING)
     clock_mode = os.environ.get("CLOCK_MODE", "data")
     if clock_mode != "data":
@@ -43,8 +50,9 @@ def main() -> None:
         coalesce=True,
     )
     scheduler.add_job(
-        watchdog_job,
+        _watchdog_heartbeat,
         "interval",
+        next_run_time=datetime.now(timezone.utc),
         seconds=60,
         id="watchdog",
         max_instances=1,

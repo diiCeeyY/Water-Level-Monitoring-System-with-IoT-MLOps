@@ -1,0 +1,101 @@
+{
+  "scope": "Synthetic telemetry through the real local API, worker and alerts table. Telegram disabled.",
+  "checks": [
+    {
+      "case": "critical",
+      "expected": "LEVEL_CRITICAL",
+      "ticks": 1,
+      "diagnoses": [
+        "normal"
+      ],
+      "alerts": [
+        {
+          "id": 9,
+          "data_time": "2026-12-13T12:45:00+00:00",
+          "category": "LEVEL_CRITICAL",
+          "notified": false
+        },
+        {
+          "id": 10,
+          "data_time": "2026-12-13T12:45:00+00:00",
+          "category": "AUTONOMY_LOW",
+          "notified": false
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "drawdown",
+      "expected": "LEVEL_LOW_PREDICTED",
+      "ticks": 1,
+      "diagnoses": [],
+      "alerts": [
+        {
+          "id": 11,
+          "data_time": "2026-12-13T12:45:00+00:00",
+          "category": "LEVEL_LOW_PREDICTED",
+          "notified": false
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "leak",
+      "expected": "ANOMALY_LEAK",
+      "ticks": 2,
+      "diagnoses": [
+        "leak_suspected",
+        "leak_suspected"
+      ],
+      "alerts": [
+        {
+          "id": 12,
+          "data_time": "2026-12-13T12:45:00+00:00",
+          "category": "ANOMALY_LEAK",
+          "notified": false
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "frozen",
+      "expected": "SENSOR_FROZEN",
+      "ticks": 1,
+      "diagnoses": [
+        "sensor_frozen"
+      ],
+      "alerts": [
+        {
+          "id": 13,
+          "data_time": "2026-12-13T12:45:00+00:00",
+          "category": "SENSOR_FROZEN",
+          "notified": false
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "no-flow",
+      "expected": "PUMP_NO_FLOW",
+      "ticks": 1,
+      "diagnoses": [
+        "pump_no_flow"
+      ],
+      "alerts": [
+        {
+          "id": 14,
+          "data_time": "2026-12-13T12:45:00+00:00",
+          "category": "LEVEL_LOW_PREDICTED",
+          "notified": false
+        },
+        {
+          "id": 15,
+          "data_time": "2026-12-13T12:45:00+00:00",
+          "category": "PUMP_NO_FLOW",
+          "notified": false
+        }
+      ],
+      "passed": true
+    }
+  ]
+}

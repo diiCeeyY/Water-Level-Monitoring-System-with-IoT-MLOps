@@ -1,0 +1,21 @@
+{
+  "historical_90d_sha256": "34815b7ddd38dd5e0f7a5683870afa6535102128e6b65bad3d91aaec6c787e35",
+  "events_90d_sha256": "eb152a3bb277d83d572bb47d1c17682b641656f5d422f187c537336094de12a2",
+  "max_abs_daily_balance_error_l": 7.416067759891121e-11,
+  "demand_l_per_day": 455.53644241062585,
+  "unmet_or_spilled_l": 302.59826772308816,
+  "refills": 65,
+  "load_0": [
+    129172,
+    48
+  ],
+  "load_1": [
+    0,
+    0
+  ],
+  "published": 1436,
+  "stored": 1436,
+  "replay_speed": 1440,
+  "elapsed_seconds": 60.025347941998916,
+  "utc": "2026-12-12T14:03:35.777371+00:00"
+}

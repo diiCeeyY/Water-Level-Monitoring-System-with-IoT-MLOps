@@ -1,0 +1,39 @@
+{
+  "captured_at_utc": "2026-12-13T13:04:31.604697+00:00",
+  "mlflow": {
+    "forecast_experiment": {
+      "by_horizon": {
+        "6h": {
+          "finished": 41,
+          "running": 0
+        },
+        "24h": {
+          "finished": 82,
+          "running": 0
+        }
+      }
+    },
+    "registered_models": [
+      {
+        "name": "wlm-forecast-6h",
+        "champion_version": "1"
+      },
+      {
+        "name": "wlm-forecast-24h",
+        "champion_version": "2"
+      },
+      {
+        "name": "wlm-anomaly-iforest",
+        "champion_version": "1"
+      }
+    ]
+  },
+  "dvc": {
+    "status_clean": true,
+    "status_exit_code": 0,
+    "changed_stages": [],
+    "dag_printed": true,
+    "dag_exit_code": 0,
+    "dag": "                                           +----------+                                      \n                                        ***| generate |****                                  \n                                ********  *+----------+    ********                          \n                        ********        **             **          *******                   \n                ********             ***                 **               *******            \n            ****                   **                      **                    ********    \n+----------+            +---------------+            +----------------+                  ****\n| validate |            | train_anomaly |            | train_forecast |                  **  \n+----------+            +---------------+            +----------------+               ***    \n                                                                    ***            ***       \n                                                                       **        **          \n                                                                         **    **            \n                                                                    +---------------+        \n                                                                    | early_warning |        \n                                                                    +---------------+        \n"
+  }
+}

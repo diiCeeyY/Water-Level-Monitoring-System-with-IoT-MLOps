@@ -29,6 +29,7 @@ def evaluate_forecast_gate(
     feature_hash_match: bool = True,
     smoke_test_passed: bool = True,
     max_abs_bias: float = 2.0,
+    max_abs_normal_bias: float | None = None,
     min_relative_improvement: float = 0.05,
 ) -> GateDecision:
     """Evaluate absolute baseline, champion, bias, compatibility, and smoke-test checks."""
@@ -61,6 +62,31 @@ def evaluate_forecast_gate(
 
     if c_bias > max_abs_bias:
         reasons.append(f"Condition C failed: |bias| ({c_bias:.2f}) > {max_abs_bias:.2f} pp")
+    normal_bias = challenger_metrics.get("normal_bias")
+    if normal_bias is not None:
+        normal_limit = max_abs_normal_bias if max_abs_normal_bias is not None else max_abs_bias
+        if not math.isfinite(normal_bias):
+            reasons.append("Normal-regime bias is missing or invalid.")
+        elif abs(normal_bias) > normal_limit:
+            reasons.append(
+                f"Condition C2 failed: |normal-regime bias| ({abs(normal_bias):.2f}) "
+                f"> {normal_limit:.2f} pp"
+            )
+    low_mae = challenger_metrics.get("mae_low")
+    persistence_low_mae = persistence_metrics.get("mae_low")
+    if low_mae is not None or persistence_low_mae is not None:
+        if (
+            low_mae is None
+            or persistence_low_mae is None
+            or not math.isfinite(low_mae)
+            or not math.isfinite(persistence_low_mae)
+        ):
+            reasons.append("Low-level challenger and persistence MAE must both be finite.")
+        elif low_mae > persistence_low_mae:
+            reasons.append(
+                f"Condition C3 failed: low-level MAE ({low_mae:.2f}) "
+                f"> persistence low-level MAE ({persistence_low_mae:.2f})"
+            )
     if not feature_hash_match:
         reasons.append("Condition D failed: feature schema hash is incompatible.")
     if not smoke_test_passed:
@@ -75,6 +101,9 @@ def evaluate_forecast_gate(
         metrics_summary={
             "challenger_mae": c_mae,
             "challenger_bias": c_bias,
+            "challenger_normal_bias": normal_bias,
+            "challenger_low_level_mae": low_mae,
+            "persistence_low_level_mae": persistence_low_mae,
             "persistence_mae": p_mae,
             "champion_mae": champ_mae,
             "feature_hash_match": feature_hash_match,
@@ -223,6 +252,7 @@ def _forecast_decision(
     metrics = {
         "mae": _required_metric(run, f"{split}_mae"),
         "bias": _required_metric(run, f"{split}_bias"),
+        "normal_bias": _required_metric(run, f"{split}_normal_bias"),
     }
     comparison_path = client.download_artifacts(version.run_id, f"comparison_{horizon}.csv")
     comparison = pd.read_csv(comparison_path, index_col="model")
@@ -231,6 +261,16 @@ def _forecast_decision(
     persistence_mae = float(comparison.loc["persistence", f"{split}_mae"])
     if not math.isfinite(persistence_mae):
         raise ValueError("Persistence baseline MAE is missing or non-finite.")
+    candidate_name = run.data.params.get("best_model", "lgbm_l1")
+    blended_name = f"{candidate_name}_blend"
+    candidate_row = blended_name if blended_name in comparison.index else candidate_name
+    if candidate_row not in comparison.index:
+        raise ValueError(f"Candidate comparison artifact is missing model '{candidate_row}'.")
+    metrics["mae_low"] = float(comparison.loc[candidate_row, f"{split}_mae_low"])
+    persistence_low = float(comparison.loc["persistence", f"{split}_mae_low"])
+    if not math.isfinite(metrics["mae_low"]) or not math.isfinite(persistence_low):
+        raise ValueError("Low-level candidate and persistence MAE must be finite.")
+    persistence_metrics = {"mae": persistence_mae, "mae_low": persistence_low}
 
     champion_metrics = None
     try:
@@ -256,7 +296,7 @@ def _forecast_decision(
 
     smoke_passed = False
     try:
-        sample = features.loc[:, bundle.feature_cols].tail(10)
+        sample = features.tail(10)
         predictions = bundle.predict(sample)
         smoke_passed = len(predictions) == len(sample) and bool(pd.notna(predictions).all())
     except Exception as exc:
@@ -264,10 +304,11 @@ def _forecast_decision(
 
     return evaluate_forecast_gate(
         metrics,
-        {"mae": persistence_mae},
+        persistence_metrics,
         champion_metrics=champion_metrics,
         feature_hash_match=feature_hash_match,
         smoke_test_passed=smoke_passed,
+        max_abs_normal_bias={"6h": 2.0, "24h": 3.0}[horizon],
     )
 
 

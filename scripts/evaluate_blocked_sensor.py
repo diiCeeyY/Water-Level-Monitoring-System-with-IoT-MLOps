@@ -37,7 +37,9 @@ def evaluate_seed(seed, bundle):
     times = features["time"]
     if_flags = bundle.detector.predict(features)
     # Reproduce the original hourly benchmark after the rule change.
-    diagnoses = diagnose_dataframe(features.drop(columns=["dist_std_30m", "frozen_30m"]), if_flags)
+    diagnoses = diagnose_dataframe(
+        features.drop(columns=["dist_std_15m", "dist_std_30m", "frozen_30m"]), if_flags
+    )
     hybrid = diagnoses.ne("normal") | if_flags
     start = pd.Timestamp(START) + pd.Timedelta(days=3)
     stop = start + pd.Timedelta(days=14)

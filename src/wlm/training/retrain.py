@@ -382,7 +382,11 @@ def _score_model(
         predictions,
         test["level"].to_numpy(dtype=float),
     )
-    return {"mae": float(metrics["mae"]), "bias": float(metrics["bias"])}
+    return {
+        "mae": float(metrics["mae"]),
+        "bias": float(metrics["bias"]),
+        "mae_low": float(metrics["mae_low"]),
+    }
 
 
 def _reload_api(
@@ -708,6 +712,7 @@ def run_retraining(
                     reference_features=trained["reference_features"],
                     metadata={
                         "feature_set_hash": compute_feature_set_hash(trained["feature_cols"]),
+                        "training_window": trained.get("training_window"),
                         "bias_blend_weight": trained["bias_blend_weight"],
                         "bias_blend_feature": "level",
                         "snapshot_sha256": snapshot.sha256,
@@ -768,7 +773,10 @@ def run_retraining(
 
             decision: GateDecision = evaluate_forecast_gate(
                 candidate_metrics,
-                {"mae": persistence_mae},
+                {
+                    "mae": persistence_mae,
+                    "mae_low": float(persistence_metrics["mae_low"]),
+                },
                 champion_metrics=champion_metrics,
                 feature_hash_match=(
                     challenger_bundle.feature_cols == trained["feature_cols"]

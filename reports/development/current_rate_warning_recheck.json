@@ -1,0 +1,152 @@
+{
+  "generated_at": "2026-12-12",
+  "purpose": "Compare the existing forecast warning policy with a supplemental current-consumption autonomy warning.",
+  "sealed_holdout_used": false,
+  "candidate_rule": {
+    "trigger": "Current-rate autonomy <= 6 hours while measured level <= 35%.",
+    "rearm": "Existing profile autonomy and level recovery conditions, plus current-rate autonomy > 6 hours.",
+    "alert_type": "AUTONOMY_LOW"
+  },
+  "results": [
+    {
+      "scenario": "Historical development replay, test split",
+      "baseline": {
+        "critical_crossings": 1,
+        "crossings_with_at_least_6h_lead": 1,
+        "minimum_lead_hours": 11.15,
+        "false_alarms_per_week": 0.93,
+        "early_warning_alerts": 8
+      },
+      "candidate": {
+        "critical_crossings": 1,
+        "crossings_with_at_least_6h_lead": 1,
+        "minimum_lead_hours": 11.15,
+        "false_alarms_per_week": 0.93,
+        "early_warning_alerts": 8
+      }
+    },
+    {
+      "scenario": "Heavy-demand stress, seed 20261222",
+      "baseline": {
+        "critical_crossings": 35,
+        "crossings_with_at_least_6h_lead": 35,
+        "minimum_lead_hours": 8.92,
+        "false_alarms_per_week": 0.0,
+        "early_warning_alerts": 97
+      },
+      "candidate": {
+        "critical_crossings": 35,
+        "crossings_with_at_least_6h_lead": 35,
+        "minimum_lead_hours": 8.92,
+        "false_alarms_per_week": 0.0,
+        "early_warning_alerts": 97
+      }
+    },
+    {
+      "scenario": "Fresh heavy-demand stress, seed 20261258",
+      "baseline": {
+        "critical_crossings": 36,
+        "crossings_with_at_least_6h_lead": 35,
+        "minimum_lead_hours": 0.0,
+        "false_alarms_per_week": 0.0,
+        "early_warning_alerts": 97
+      },
+      "candidate": {
+        "critical_crossings": 36,
+        "crossings_with_at_least_6h_lead": 35,
+        "minimum_lead_hours": 0.2,
+        "false_alarms_per_week": 0.0,
+        "early_warning_alerts": 97
+      }
+    },
+    {
+      "scenario": "Fresh heavy-demand stress, seed 20261259",
+      "baseline": {
+        "critical_crossings": 37,
+        "crossings_with_at_least_6h_lead": 36,
+        "minimum_lead_hours": 0.47,
+        "false_alarms_per_week": 0.0,
+        "early_warning_alerts": 112
+      },
+      "candidate": {
+        "critical_crossings": 37,
+        "crossings_with_at_least_6h_lead": 36,
+        "minimum_lead_hours": 0.72,
+        "false_alarms_per_week": 0.0,
+        "early_warning_alerts": 112
+      }
+    }
+  ],
+  "threshold_sweep": {
+    "purpose": "Test whether a broader current-rate trigger can recover late heavy-demand warnings without creating excessive alerts in ordinary historical operation.",
+    "sealed_holdout_used": false,
+    "level_threshold_pct": 90,
+    "results": [
+      {
+        "autonomy_threshold_hours": 12,
+        "historical_false_alarms_per_week": 8.87,
+        "seed_20261258": {"timely_crossings": 35, "total_crossings": 36, "minimum_lead_hours": 1.95, "false_alarms_per_week": 0.0},
+        "seed_20261259": {"timely_crossings": 36, "total_crossings": 37, "minimum_lead_hours": 2.47, "false_alarms_per_week": 0.0}
+      },
+      {
+        "autonomy_threshold_hours": 24,
+        "historical_false_alarms_per_week": 9.8,
+        "seed_20261258": {"timely_crossings": 35, "total_crossings": 36, "minimum_lead_hours": 3.2, "false_alarms_per_week": 0.0},
+        "seed_20261259": {"timely_crossings": 36, "total_crossings": 37, "minimum_lead_hours": 2.72, "false_alarms_per_week": 0.0}
+      },
+      {
+        "autonomy_threshold_hours": 36,
+        "historical_false_alarms_per_week": 8.4,
+        "seed_20261258": {"timely_crossings": 35, "total_crossings": 36, "minimum_lead_hours": 4.45, "false_alarms_per_week": 0.0},
+        "seed_20261259": {"timely_crossings": 36, "total_crossings": 37, "minimum_lead_hours": 2.72, "false_alarms_per_week": 0.0}
+      },
+      {
+        "autonomy_threshold_hours": 48,
+        "historical_false_alarms_per_week": 9.8,
+        "seed_20261258": {"timely_crossings": 35, "total_crossings": 36, "minimum_lead_hours": 4.7, "false_alarms_per_week": 0.0},
+        "seed_20261259": {"timely_crossings": 36, "total_crossings": 37, "minimum_lead_hours": 2.72, "false_alarms_per_week": 0.0}
+      }
+    ],
+    "decision": "Rejected: broad triggers raise historical false alarms above the 1/week budget and still fail the 6-hour target on one crossing per stress seed."
+  },
+  "missed_crossing_trace": {
+    "purpose": "Identify whether a causal signal exists six hours before the two remaining fresh stress-seed crossings.",
+    "sealed_holdout_used": false,
+    "seed_20261258": {
+      "crossing_time_utc": "2026-07-08T07:12:00Z",
+      "six_hours_before": {
+        "time_utc": "2026-07-08T01:15:00Z",
+        "level_pct": 88.7,
+        "forecast_6h_pct": 77.6,
+        "forecast_24h_pct": 72.8,
+        "diagnosis": "normal"
+      },
+      "first_observed_sharp_drawdown_utc": "2026-07-08T05:15:00Z",
+      "drawdown_onset_to_crossing_hours": 1.95,
+      "first_warning_lead_hours": 0.2
+    },
+    "seed_20261259": {
+      "crossing_time_utc": "2026-07-08T07:43:00Z",
+      "six_hours_before": {
+        "time_utc": "2026-07-08T01:45:00Z",
+        "level_pct": 55.0,
+        "forecast_6h_pct": 41.7,
+        "forecast_24h_pct": 62.0,
+        "diagnosis": "normal"
+      },
+      "first_observed_sharp_drawdown_utc": "2026-07-08T05:00:00Z",
+      "drawdown_onset_to_crossing_hours": 2.72,
+      "first_warning_lead_hours": 0.72
+    },
+    "conclusion": "Neither trace contains an observed sharp-drawdown diagnosis six hours before the critical crossing. The sudden demand signal begins less than three hours before crossing, while forecasts remain above the critical threshold. A guaranteed six-hour warning for these unannounced events requires a predictive exogenous signal or a higher false-alarm tolerance; threshold broadening alone was tested and rejected."
+  },
+  "conclusion": "The configured rule is a conservative fallback and passed local regression tests. The broader threshold sweep did not produce an acceptable policy: it increased historical false alarms substantially while leaving one late crossing in each fresh stress seed below the 6-hour target. Overall warning acceptance remains unresolved.",
+  "regression_validation": {
+    "python_3_11_unit_and_contract_tests": "272 passed",
+    "python_3_12_unit_and_contract_tests": "272 passed",
+    "python_3_13_unit_and_contract_tests": "272 passed",
+    "ruff_check_and_format": "passed",
+    "stack_ingestion_test": "1 passed",
+    "three_seed_anomaly_recheck": "See anomaly_recovery_recheck.json; unchanged by this alert-only experiment"
+  }
+}

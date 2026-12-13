@@ -37,14 +37,24 @@ services:
 
   mosquitto:
     image: eclipse-mosquitto:2.0.22
+    # Keep bind mounts read-only. The stock entrypoint recursively changes ownership.
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        umask 077
+        cp /run/wlm-passwd /mosquitto/config/passwd
+        cp /run/wlm-acl /mosquitto/config/aclfile
+        chmod 600 /mosquitto/config/passwd /mosquitto/config/aclfile
+        chown mosquitto:mosquitto /mosquitto/config/passwd /mosquitto/config/aclfile /mosquitto/data
+        exec mosquitto -c /mosquitto/config/mosquitto.conf
     restart: unless-stopped
     environment:
       MQTT_PASS_HEALTHCHECK: ${MQTT_PASS_HEALTHCHECK:?Set MQTT_PASS_HEALTHCHECK in .env}
     volumes:
-      - ./infra/mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf
-      - ./infra/mosquitto/passwd:/mosquitto/config/passwd
-      - ./infra/mosquitto/aclfile:/mosquitto/config/aclfile
-      - ./infra/mosquitto/conf.d:/mosquitto/config/conf.d
+      - ./infra/mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - ./infra/mosquitto/passwd:/run/wlm-passwd:ro
+      - ./infra/mosquitto/aclfile:/run/wlm-acl:ro
+      - ./infra/mosquitto/conf.d:/mosquitto/config/conf.d:ro
       - ./schemas/examples:/examples:ro
       - mosquitto-data:/mosquitto/data
     ports:
@@ -72,12 +82,16 @@ services:
     environment:
       NODE_RED_CREDENTIAL_SECRET: ${NODERED_CREDENTIAL_SECRET:?Set NODERED_CREDENTIAL_SECRET in .env}
       MQTT_TOPIC_PREFIX: ${MQTT_TOPIC_PREFIX:?Set MQTT_TOPIC_PREFIX in .env}
+      POSTGRES_DB: ${POSTGRES_DB:?Set POSTGRES_DB in .env}
+      MQTT_USER_NODERED: ${MQTT_USER_NODERED:-nodered}
+      MQTT_PASS_NODERED: ${MQTT_PASS_NODERED:?Set MQTT_PASS_NODERED in .env}
       MQTT_TELEMETRY_TOPIC: ${MQTT_TOPIC_PREFIX:?Set MQTT_TOPIC_PREFIX in .env}/+/telemetry
       MQTT_STATUS_TOPIC: ${MQTT_TOPIC_PREFIX:?Set MQTT_TOPIC_PREFIX in .env}/+/status
       DB_USER_INGEST: wlm_ingest
       DB_PASS_INGEST: ${DB_PASS_INGEST:?Set DB_PASS_INGEST in .env}
     volumes:
       - nodered-data:/data
+      - ./config/tank.yaml:/etc/wlm/tank.yaml:ro
       - ./infra/nodered/settings.js:/data/settings.js:ro
     ports:
       - "127.0.0.1:${NODERED_HOST_PORT:-1880}:1880"
@@ -122,6 +136,11 @@ services:
     depends_on:
       timescaledb:
         condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/api/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 8
     mem_limit: 384m
     networks:
       - wlm-net
@@ -287,7 +306,7 @@ services:
       API_ADMIN_TOKEN: ${API_ADMIN_TOKEN:?Set API_ADMIN_TOKEN in .env}
       DEVICE_ID: ${DEVICE_ID:-tank-01}
       CLOCK_MODE: ${CLOCK_MODE:-data}
-      PREDICT_POLL_SECONDS: "5"
+      PREDICT_POLL_SECONDS: ${PREDICT_POLL_SECONDS:-1}
       RETRAIN_TIMEOUT_SECONDS: "1800"
       PARAMS_PATH: /app/params.yaml
       TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
@@ -300,6 +319,18 @@ services:
         condition: service_healthy
       api:
         condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - >-
+          import os, time;
+          exit(int(time.time() - os.stat('/tmp/wlm-watchdog').st_mtime > 135))
+      start_period: 80s
+      interval: 30s
+      timeout: 5s
+      retries: 2
     mem_limit: 768m
     networks:
       - wlm-net

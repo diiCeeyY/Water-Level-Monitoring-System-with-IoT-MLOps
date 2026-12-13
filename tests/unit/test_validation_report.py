@@ -344,3 +344,113 @@ def test_criterion_4_uses_final_sealed_mae_instead_of_development_test_csvs(tmp_
     assert "6h: LightGBM 10.30 pp vs persistence 14.38 pp" in criterion.measurement
     assert "24h: LightGBM 19.71 pp vs persistence 27.81 pp" in criterion.measurement
     assert "normal bias -5.90 pp (±3 pp gate FAIL)" in criterion.measurement
+
+
+def test_communications_require_original_strict_latency_limit(tmp_path):
+    for median, count, expected in (
+        (1.999, 342, "PASS"),
+        (2.0, 360, "FAIL"),
+        (2.385, 360, "FAIL"),
+        (0.5, 341, "FAIL"),
+        (-0.1, 360, "FAIL"),
+    ):
+        _write_json(
+            tmp_path,
+            "reports/success/01_comms.json",
+            {
+                "window": {"duration_seconds": 1800},
+                "received_unique_sequence_numbers": count,
+                "expected_messages": 360,
+                "latency_seconds": {"median": median},
+                "sequence": {"continuous": True},
+            },
+        )
+        assert evaluate_criteria(tmp_path)[0].status == expected
+
+
+def test_anomaly_success_requires_deadlines_diagnosis_and_false_alarm_budget(tmp_path):
+    delays = dict(
+        sensor_blocked=[60],
+        sensor_spike=[5],
+        sensor_dropout=[15],
+        sensor_frozen=[40],
+        slow=[360],
+        burst=[45],
+    )
+    evidence = dict(
+        event_recall_by_type=dict(leak=1, sensor_frozen=1, sensor_blocked=1),
+        diagnosis_accuracy=0.8,
+        false_alarms_per_week=1,
+        first_detection_minutes=delays,
+    )
+    for changes, expected in (
+        ({}, "PASS"),
+        ({"diagnosis_accuracy": 0.79}, "FAIL"),
+        ({"false_alarms_per_week": 1.001}, "FAIL"),
+        ({"first_detection_minutes": None}, "PARTIAL"),
+        ({"first_detection_minutes": dict(delays, slow=[361])}, "FAIL"),
+        ({"first_detection_minutes": dict(delays, sensor_frozen=[None])}, "FAIL"),
+    ):
+        _write_json(tmp_path, "reports/anomaly_evaluation.json", {"test": evidence | changes})
+        assert evaluate_criteria(tmp_path)[5].status == expected
+
+
+def test_retraining_requires_both_served_versions_and_measured_recovery(tmp_path):
+    folder = "reports/development"
+    promoted_at = "2026-10-17T00:00:00+00:00"
+    _write_json(
+        tmp_path,
+        f"{folder}/sustained_shift_gates.json",
+        {
+            "checks": [
+                {
+                    "time": promoted_at,
+                    "reason": "performance_degradation_triggered",
+                    "decisions": [
+                        {
+                            "horizon": f"{h}h",
+                            "gate_passed": True,
+                            "promoted": True,
+                            "challenger_version": "12",
+                        }
+                        for h in (6, 24)
+                    ],
+                }
+            ]
+        },
+    )
+    _write_json(
+        tmp_path,
+        f"{folder}/post_promotion.json",
+        {
+            "promoted_at": promoted_at,
+            "forecasts_from_api": {
+                "forecasts": [{"horizon_h": h, "version": "12"} for h in (6, 24)]
+            },
+            "by_horizon": {f"{h}h": {"original_reference_pp": 10.0} for h in (6, 24)},
+        },
+    )
+    for short_samples, error, version, expected in (
+        (96, 12.0, "12", "PASS"),
+        (96, 12.01, "12", "NOT VERIFIED"),
+        (95, 11.0, "12", "NOT VERIFIED"),
+        (96, 11.0, "11", "NOT VERIFIED"),
+    ):
+        _write_json(
+            tmp_path,
+            f"{folder}/post_promotion_worker.json",
+            {
+                "drift_share": 0.75,
+                "last_evaluation_at": "2026-10-27T00:00:00+00:00",
+                "persisted_metrics": [
+                    {
+                        "horizon_h": 6,
+                        "sample_count": short_samples,
+                        "model_version": version,
+                        "mae": error,
+                    },
+                    {"horizon_h": 24, "sample_count": 192, "model_version": "12", "mae": 10.0},
+                ],
+            },
+        )
+        assert evaluate_criteria(tmp_path)[8].status == expected

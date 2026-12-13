@@ -5,9 +5,9 @@ every part of the pipeline uses the same, deterministic cuts.
 
 Split definition (PROJECT_GUIDE §12.3):
   Warm-up  : days 1-7   (needed for 7-day lag, excluded from targets)
-  Train    : days 8-70   (63 days)
-  Validation: days 71-84 (14 days)
-  Test     : days 85-90+ (13 days)
+  Train    : days 8-60   (53 usable days)
+  Validation: days 61-75 (15 days)
+  Test     : days 76-90 (15 days)
 
 The generator starts at ``generator.start_time``; we derive boundaries from
 that plus the cumulative day counts in ``params.yaml``.
@@ -42,13 +42,17 @@ def load_split_boundaries(params_path: str | Path = "params.yaml") -> SplitBound
     params = yaml.safe_load(Path(params_path).read_text())
 
     gen = params["generator"]
-    start = pd.Timestamp(gen["start_time"], tz="UTC")
+    start = pd.to_datetime(gen["start_time"], utc=True)
 
-    split_days: list[int] = params["split"]["days"]  # [63, 14, 13]
+    split_days: list[int] = params["split"]["days"]
+    if len(split_days) != 3 or min(split_days) <= 0 or split_days[0] <= WARMUP_DAYS:
+        raise ValueError("Expected three positive splits with training time after warm-up.")
+    if sum(split_days) != gen["days"]:
+        raise ValueError("split.days must sum to generator.days, including warm-up.")
 
     warmup_end = start + pd.Timedelta(days=WARMUP_DAYS)
     train_start = warmup_end
-    val_start = train_start + pd.Timedelta(days=split_days[0])
+    val_start = start + pd.Timedelta(days=split_days[0])
     test_start = val_start + pd.Timedelta(days=split_days[1])
     dataset_end = test_start + pd.Timedelta(days=split_days[2])
 

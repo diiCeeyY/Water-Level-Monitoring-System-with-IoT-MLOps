@@ -2,8 +2,11 @@
 
 from __future__ import annotations
 
+import hashlib
+
 import numpy as np
 import pandas as pd
+import pytest
 from sklearn.linear_model import Ridge
 
 from wlm.models.anomaly import AnomalyDetector
@@ -45,6 +48,19 @@ def test_forecast_bundle_save_load_predict(tmp_path):
     assert loaded.feature_cols == feature_cols
     assert loaded.feature_set_hash == bundle.feature_set_hash
     pd.testing.assert_frame_equal(loaded.reference_features, bundle.reference_features)
+
+    manifest = loaded.metadata["reference_manifest"]
+    reference = save_dir / "reference_features.parquet"
+    assert manifest["sha256"] == hashlib.sha256(reference.read_bytes()).hexdigest()
+    assert manifest["rows"] == 2
+    assert manifest["feature_schema"] == ["level", "pump_frac_6h"]
+    loaded.reference_features.assign(level=0).to_parquet(reference, index=False)
+    with pytest.raises(ValueError, match="reference data"):
+        ForecastBundle.load(save_dir)
+    loaded.reference_features = None
+    loaded.save(save_dir)
+    assert not reference.exists()
+    assert "reference_manifest" not in ForecastBundle.load(save_dir).metadata
 
     # Predict on test features
     test_df = pd.DataFrame([{"level": 25.0, "pump_frac_now": 1.5}])
@@ -174,6 +190,29 @@ def test_forecast_gate_conditions():
     missing_metrics = evaluate_forecast_gate({"mae": 9.0}, p_metrics)
     assert not missing_metrics.promoted
     assert any("finite" in reason for reason in missing_metrics.reasons)
+
+
+def test_forecast_gate_rejects_normal_bias_and_low_level_regressions():
+    persistence = {"mae": 15.0, "mae_low": 20.0}
+    champion = {"mae": 10.0}
+
+    bad_normal_bias = evaluate_forecast_gate(
+        {"mae": 8.0, "bias": 0.1, "normal_bias": -3.1, "mae_low": 18.0},
+        persistence,
+        champion,
+        max_abs_normal_bias=2.0,
+    )
+    assert not bad_normal_bias.promoted
+    assert any("Condition C2" in reason for reason in bad_normal_bias.reasons)
+
+    bad_low_level = evaluate_forecast_gate(
+        {"mae": 8.0, "bias": 0.1, "normal_bias": 0.5, "mae_low": 20.1},
+        persistence,
+        champion,
+        max_abs_normal_bias=2.0,
+    )
+    assert not bad_low_level.promoted
+    assert any("Condition C3" in reason for reason in bad_low_level.reasons)
 
 
 def test_anomaly_gate_conditions():

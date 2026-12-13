@@ -28,27 +28,30 @@ class TestLoadSplitBoundaries:
         expected = b.start + pd.Timedelta(days=WARMUP_DAYS)
         assert b.train_start == expected
 
-    def test_val_start_is_63_days_after_train_start(self):
-        """params.yaml split.days = [63, 14, 13]"""
+    def test_val_start_is_60_days_after_dataset_start(self):
+        """params.yaml split.days = [60, 15, 15]"""
         b = load_split_boundaries("params.yaml")
-        assert b.val_start == b.train_start + pd.Timedelta(days=63)
+        assert b.val_start == b.start + pd.Timedelta(days=60)
 
-    def test_test_start_is_14_days_after_val_start(self):
+    def test_test_start_is_15_days_after_val_start(self):
         b = load_split_boundaries("params.yaml")
-        assert b.test_start == b.val_start + pd.Timedelta(days=14)
+        assert b.test_start == b.val_start + pd.Timedelta(days=15)
 
-    def test_end_is_13_days_after_test_start(self):
+    def test_end_is_15_days_after_test_start(self):
         b = load_split_boundaries("params.yaml")
-        assert b.end == b.test_start + pd.Timedelta(days=13)
+        assert b.end == b.test_start + pd.Timedelta(days=15)
 
     def test_boundaries_are_monotonically_increasing(self):
         b = load_split_boundaries("params.yaml")
         assert b.start < b.train_start < b.val_start < b.test_start < b.end
 
-    def test_total_span_is_90_days_plus_warmup(self):
+    def test_total_span_is_90_days_including_warmup(self):
         b = load_split_boundaries("params.yaml")
         total = (b.end - b.start).days
-        assert total == WARMUP_DAYS + 63 + 14 + 13  # 97
+        assert total == 90
+        assert b.val_start == pd.Timestamp("2026-08-30T00:00Z")
+        assert b.test_start == pd.Timestamp("2026-09-14T00:00Z")
+        assert b.end == pd.Timestamp("2026-09-29T00:00Z")
 
 
 # ---------------------------------------------------------------------------

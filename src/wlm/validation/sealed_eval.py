@@ -17,10 +17,17 @@ import pandas as pd
 import yaml
 
 from wlm.alerts.engine import plan_transitions
-from wlm.alerts.rules import AlertPolicy, AlertSignal, evaluate_alerts, rearmed_alert_types
+from wlm.alerts.rules import (
+    AlertPolicy,
+    AlertSignal,
+    evaluate_alerts,
+    rearmed_alert_types,
+    recurring_warning,
+)
 from wlm.features.anomaly import build_anomaly_features
 from wlm.features.forecasting import build_forecasting_features
 from wlm.features.grid import resample_to_grid
+from wlm.features.recurrence import recurring_low
 from wlm.models.autonomy import compute_all_autonomy
 from wlm.models.baselines import PersistenceBaseline, SeasonalNaiveBaseline
 from wlm.models.bundle import AnomalyBundle, ForecastBundle
@@ -194,6 +201,7 @@ def replay_production_alerts(
     *,
     test_start: pd.Timestamp,
     test_end: pd.Timestamp,
+    development: bool = False,
 ) -> dict[str, Any]:
     """Replay serving alert rules and the production transition planner in memory."""
     policy = AlertPolicy.load()
@@ -216,8 +224,29 @@ def replay_production_alerts(
     safe = frame["pred_6h"].gt(policy.thresholds["level_critical_pct"]) & frame["pred_24h"].gt(
         policy.thresholds["level_critical_pct"]
     )
-    safe_values = safe.tolist()
-    time_values = times.astype("int64").to_numpy()
+    recurrence = (
+        recurring_low(raw, times, policy.thresholds["level_critical_pct"])
+        if development
+        else np.zeros(len(times), dtype=bool)
+    )
+    safe_values = (safe & ~recurrence).tolist()
+    diagnostic_rows = anomaly_features.reset_index(drop=True)
+    if development:
+        # The serving API uses the preceding six hours, including rows from
+        # the unscored warm-up. Compute it before filtering the decision rows.
+        if "outflow_median" not in frame:
+            frame["outflow_median"] = frame.outflow_lph.rolling(24, min_periods=1).median()
+        raw_ts = pd.to_datetime(raw.ts, utc=True)
+        first_reading = raw_ts.min()
+        ready_at = first_reading.floor("15min") + pd.Timedelta(days=8)
+        safe_values = (safe & ~recurrence & times.ge(ready_at)).tolist()
+        valid = (
+            raw.loc[raw.sensor_ok & raw.level_pct.notna()]
+            .set_index(raw_ts[raw.sensor_ok & raw.level_pct.notna()])
+            .sort_index()
+        )
+        measurements = valid.reindex(times, method="ffill")
+    time_values = times.to_numpy(dtype="datetime64[ns]").astype("int64")
     spike_prefix = np.concatenate(
         ([0], np.cumsum(np.fromiter((item == "sensor_spike" for item in diagnoses), dtype=int)))
     )
@@ -236,6 +265,16 @@ def replay_production_alerts(
         diagnosis = diagnoses[index]
         valid_frac = float(row.get("valid_frac", 1.0))
         low_confidence = valid_frac < 0.8 or diagnosis.startswith("sensor_")
+        if development:
+            health = diagnostic_rows.iloc[index]
+            valid_frac = 1 - float(health.invalid_frac_1h)
+            low_confidence = valid_frac < 0.8 or diagnosis.startswith("sensor_")
+            if valid_frac < 0.5 or diagnosis.startswith("sensor_") or not np.isfinite(level):
+                # The API would return a sensor refusal here. The worker only
+                # evaluates sensor alerts, none of which qualify as warnings.
+                safe_values[index] = False
+                continue
+            outflow = float(row.outflow_median)
         autonomy = compute_all_autonomy(
             level_now=level,
             volume_l_now=volume,
@@ -261,9 +300,12 @@ def replay_production_alerts(
         first_level, last_level, pump_seen = pump_stats.get(now, (level, level, False))
         signal = AlertSignal(
             device_id=str(row["device_id"]),
-            level_pct=level,
-            volume_l=volume,
+            level_pct=float(measurements.iloc[index].level_pct) if development else level,
+            volume_l=float(measurements.iloc[index].volume_l) if development else volume,
+            recurring_low=bool(recurrence[index]),
+            failed_pump_attempts=int(health.failed_pump_attempts) if development else None,
             autonomy_profile_h=autonomy.a2_profile_hours,
+            autonomy_current_rate_h=autonomy.a1_current_rate_hours,
             forecast_eta_h=autonomy.a3_forecast_eta_hours,
             forecast_6h_pct=f6,
             forecast_24h_pct=f24,
@@ -277,10 +319,22 @@ def replay_production_alerts(
             ),
             safe_forecast_streak=safe_streak,
             refill_recovered=pump_seen and last_level - first_level >= 5.0,
-            sensor_spikes_1h=diagnostics_1h[index],
+            sensor_spikes_1h=int(health.spikes_1h) if development else diagnostics_1h[index],
         )
         candidates = evaluate_alerts(signal, policy)
         rearmed = rearmed_alert_types(signal, policy)
+        if development and now < ready_at:
+            # The API refuses both horizon predictions. Only an independent
+            # direct risk warning is available after one week of observations.
+            if (
+                now < first_reading + pd.Timedelta(days=7)
+                or not recurrence[index]
+                or low_confidence
+                or signal.level_pct <= policy.thresholds["level_critical_pct"]
+            ):
+                continue
+            candidates = [recurring_warning(signal.device_id)]
+            rearmed = set()
         plan = plan_transitions(
             candidates,
             active_alerts,
@@ -351,7 +405,7 @@ def replay_production_alerts(
         if not any(
             crossing - pd.Timedelta(hours=48)
             <= pd.Timestamp(alert["time"])
-            <= crossing + pd.Timedelta(hours=12)
+            <= crossing + pd.Timedelta(hours=0 if development else 12)
             for crossing in crossings
         )
     ]
@@ -367,12 +421,16 @@ def replay_production_alerts(
     )
     weeks = (test_end - test_start).total_seconds() / (7 * 24 * 3600)
     passed = bool(lead_results) and all(row["meets_6h_target"] for row in lead_results)
+    count = len(false_alerts) if development else false_episodes
+    if development:
+        passed = passed and count / weeks <= 1.0
     return {
+        **({"false_alerts": len(false_alerts), "decisions": test_alerts} if development else {}),
         "status": "NOT VERIFIED" if not lead_results else ("PASS" if passed else "FAIL"),
         "critical_crossings": lead_results,
         "early_warning_alerts_in_test": len(test_alerts),
         "false_alarm_episodes_in_test": false_episodes,
-        "false_alarms_per_week": round(false_episodes / weeks, 2),
+        "false_alarms_per_week": round(count / weeks, 4 if development else 2),
         "alert_types": sorted({row["alert_type"] for row in test_alerts}),
     }
 

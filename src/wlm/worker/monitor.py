@@ -79,32 +79,7 @@ def _load_served_model(version: str) -> tuple[ForecastBundle, float, str]:
     bundle_dir = Path(bundle_path)
     bundle = ForecastBundle.load(bundle_dir)
     bundle.version = str(version)
-    reference_manifest = (bundle.metadata or {}).get("reference_manifest")
-    if reference_manifest is not None:
-        if not isinstance(reference_manifest, Mapping):
-            raise ValueError("Bundle reference_manifest must be a mapping.")
-        reference_path = bundle_dir / "reference_features.parquet"
-        expected_hash = reference_manifest.get("sha256")
-        if (
-            bundle.reference_features is None
-            or not isinstance(expected_hash, str)
-            or _sha256_file(reference_path) != expected_hash
-        ):
-            raise ValueError("Bundle reference features do not match their manifest hash.")
-        expected_rows = reference_manifest.get("rows")
-        if expected_rows != len(bundle.reference_features):
-            raise ValueError("Bundle reference feature row count does not match its manifest.")
-        expected_schema = reference_manifest.get("feature_schema")
-        if expected_schema != list(bundle.reference_features.columns):
-            raise ValueError("Bundle reference feature schema does not match its manifest.")
-        expected_schema_hash = reference_manifest.get("feature_schema_sha256")
-        actual_schema_hash = hashlib.sha256(
-            json.dumps(list(bundle.reference_features.columns), separators=(",", ":")).encode(
-                "utf-8"
-            )
-        ).hexdigest()
-        if expected_schema_hash != actual_schema_hash:
-            raise ValueError("Bundle reference feature schema hash does not match its manifest.")
+    # ForecastBundle.load validates the reference manifest for both API and worker.
     return bundle, float(reference_mae), _sha256_file(bundle_dir / "model.joblib")
 
 

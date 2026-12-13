@@ -9,6 +9,7 @@ Evaluates anomaly detectors and diagnosis rules against ground truth events:
 
 from __future__ import annotations
 
+import json
 from typing import TypedDict
 
 import numpy as np
@@ -37,9 +38,12 @@ EVENT_TYPE_TO_DIAGNOSIS = {
 
 
 class AnomalyEvaluationReport(TypedDict):
+    first_detection_minutes: dict[str, list[float | None]]
     event_recall_by_type: dict[str, float]
     overall_event_recall: float
     mean_delay_minutes_by_type: dict[str, float]
+    diagnosis_delays_minutes: dict[str, list[float | None]]
+    false_episodes_by_diagnosis: dict[str, int]
     false_alarms_total: int
     false_alarms_per_week: float
     diagnosis_accuracy: float
@@ -80,12 +84,14 @@ def evaluate_anomalies(
     ev_start = pd.to_datetime(events_df["start_time"], utc=True)
     ev_end = pd.to_datetime(events_df["end_time"], utc=True)
 
-    relevant_events = events_df.loc[ev_end.ge(t_min) & ev_start.le(t_max)].copy()
+    relevant_events = events_df.loc[ev_end.gt(t_min) & ev_start.le(t_max)].copy()
 
     # Build mask of all event intervals (including grace period) to count false alarms
     in_event_mask = np.zeros(len(df), dtype=bool)
     event_recalls: dict[str, list[bool]] = {}
     event_delays: dict[str, list[float]] = {}
+    delays: dict[str, list[float | None]] = {}
+    first_delays: dict[str, list[float | None]] = {}
     correct_diagnoses = 0
     total_detected = 0
 
@@ -105,6 +111,20 @@ def evaluate_anomalies(
 
         event_recalls.setdefault(etype, []).append(detected)
 
+        expected = EVENT_TYPE_TO_DIAGNOSIS.get(etype)
+        matching = event_dets.loc[event_dets.diagnosis.eq(expected), "time"]
+        label = etype
+        if etype == "leak":
+            params = event.get("params", {})
+            if isinstance(params, str):
+                params = json.loads(params)
+            if isinstance(params, dict):
+                label = params.get("subtype", etype)
+        delay = None if matching.empty else (matching.min() - e_start).total_seconds() / 60
+        delays.setdefault(label, []).append(delay)
+        first_delays.setdefault(label, []).append(
+            (event_dets.time.min() - e_start).total_seconds() / 60 if detected else None
+        )
         if detected:
             total_detected += 1
             first_t = event_dets["time"].min()
@@ -119,13 +139,17 @@ def evaluate_anomalies(
                 if matching_diags.any():
                     correct_diagnoses += 1
 
-    # False alarms: detections when no event is happening
+    # False alarms: count actionable alarm episodes, not each 15-minute flagged bin.
     fa_mask = df["detected"] & (~in_event_mask)
-    # Also ignore non-actionable spikes as false alarms
-    fa_detections = df.loc[
-        fa_mask & ~df["diagnosis"].isin([DIAGNOSIS_SENSOR_SPIKE, DIAGNOSIS_NORMAL])
-    ]
-    total_fa = len(fa_detections)
+    actionable = fa_mask & ~df["diagnosis"].isin([DIAGNOSIS_SENSOR_SPIKE, DIAGNOSIS_NORMAL])
+    if diagnoses is None:
+        actionable = fa_mask
+    starts = actionable & (
+        ~actionable.shift(fill_value=False) | df.time.diff().gt(pd.Timedelta(minutes=15))
+    )
+    diagnosis_starts = starts | (actionable & df.diagnosis.ne(df.diagnosis.shift()))
+    episodes = df.loc[diagnosis_starts, "diagnosis"].value_counts().to_dict()
+    total_fa = int(diagnosis_starts.sum())
 
     total_span_days = max(1.0, (t_max - t_min).total_seconds() / 86400.0)
     fa_per_week = float(total_fa / (total_span_days / 7.0))
@@ -146,7 +170,7 @@ def evaluate_anomalies(
     # Point-level stats
     # Point ground truth is in_event_mask
     tp = int((df["detected"] & in_event_mask).sum())
-    fp = int(total_fa)
+    fp = int(fa_mask.sum())
     fn = int(((~df["detected"]) & in_event_mask).sum())
 
     prec = float(tp / (tp + fp)) if (tp + fp) > 0 else 0.0
@@ -154,9 +178,12 @@ def evaluate_anomalies(
     f1 = float(2 * prec * rec / (prec + rec)) if (prec + rec) > 0 else 0.0
 
     return AnomalyEvaluationReport(
+        first_detection_minutes=first_delays,
         event_recall_by_type=recall_by_type,
         overall_event_recall=overall_recall,
         mean_delay_minutes_by_type=mean_delay_by_type,
+        diagnosis_delays_minutes=delays,
+        false_episodes_by_diagnosis=episodes,
         false_alarms_total=total_fa,
         false_alarms_per_week=fa_per_week,
         diagnosis_accuracy=diag_acc,

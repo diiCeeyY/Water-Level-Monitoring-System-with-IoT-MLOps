@@ -251,3 +251,38 @@ class TestLGBMTraining:
 
         for col in ("val_mae", "val_rmse", "val_skill", "test_mae", "test_rmse"):
             assert col in result["comparison"].columns, f"Missing column: {col}"
+
+
+def test_forecast_selection_calibrates_normal_bias_without_harming_low_levels():
+    from wlm.training.train_forecast import select_forecast
+
+    actual = np.r_[np.full(80, 50.0), 20.0]
+    level = np.r_[np.full(80, 50.0), 12.0]
+    predictions = {"candidate": np.r_[np.full(80, 40.0), 60.0]}
+
+    name, weight = select_forecast(
+        predictions,
+        actual,
+        level,
+        baseline_mae=15.0,
+        normal_mask=np.r_[np.ones(80, dtype=bool), False],
+        low_level_baseline_mae=1.0,
+    )
+
+    assert name == "candidate"
+    assert weight == 0.85
+
+
+def test_forecast_selection_rejects_candidates_that_miss_validation_constraints():
+    from wlm.training.train_forecast import select_forecast
+
+    with pytest.raises(ValueError, match="No forecast candidate satisfies"):
+        select_forecast(
+            {"candidate": np.full(20, 40.0)},
+            np.full(20, 50.0),
+            np.full(20, 50.0),
+            baseline_mae=15.0,
+            normal_mask=np.ones(20, dtype=bool),
+            max_bias=0.1,
+            max_abs_pooled_bias=0.1,
+        )

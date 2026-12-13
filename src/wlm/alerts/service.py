@@ -51,6 +51,39 @@ def process_forecast_alerts(
     return len(alert_ids)
 
 
+def process_sensor_fault(
+    engine: Engine | Connection, device_id: str, as_of: datetime, anomaly: dict
+) -> None:
+    """Deliver sensor alarms even when no trustworthy forecast can be issued."""
+    policy = _policy()
+    diagnosis = anomaly["diagnosis"]
+    if not diagnosis.startswith("sensor_"):
+        diagnosis = "sensor_invalid"
+    signal = AlertSignal(
+        device_id=device_id,
+        level_pct=float("nan"),
+        volume_l=float("nan"),
+        autonomy_profile_h=float("inf"),
+        forecast_eta_h=None,
+        forecast_6h_pct=float("nan"),
+        forecast_24h_pct=float("nan"),
+        low_confidence=True,
+        diagnoses=(diagnosis,),
+        sensor_spikes_1h=int(anomaly["features"].get("spikes_1h", 0)),
+    )
+    candidates = [a for a in evaluate_alerts(signal, policy) if a.alert_type.startswith("SENSOR_")]
+    persist_alert_transitions(
+        engine,
+        device_id=device_id,
+        candidates=candidates,
+        rearmed_types=set(),
+        policy=policy,
+        event_time=as_of,
+        decision_time=datetime.now(timezone.utc),
+        forecast_issue_time=None,
+    )
+
+
 def process_device_offline_alert(
     engine: Engine,
     *,
@@ -111,7 +144,7 @@ def _load_signal(
             connection.execute(
                 text(
                     """
-                SELECT time, diagnosis FROM anomaly_scores
+                SELECT time, diagnosis, features FROM anomaly_scores
                 WHERE device_id = :device_id
                   AND time <= :as_of
                   AND time >= :history_start
@@ -209,11 +242,13 @@ def _load_signal(
         for row in history
         if row["diagnosis"] == "sensor_spike" and row["time"] >= as_of - timedelta(hours=1)
     )
+    features = (history[0].get("features") or {}) if history and history[0]["time"] == as_of else {}
     return AlertSignal(
         device_id=device_id,
         level_pct=level,
         volume_l=volume,
         autonomy_profile_h=float(autonomy["profile_h"]),
+        autonomy_current_rate_h=float(autonomy["rate_h"]),
         forecast_eta_h=(
             float(autonomy["forecast_eta_h"]) if autonomy["forecast_eta_h"] is not None else None
         ),
@@ -221,11 +256,13 @@ def _load_signal(
         forecast_24h_pct=forecasts_by_horizon[24],
         low_confidence=bool(data_quality["low_confidence"]),
         diagnoses=diagnoses,
+        failed_pump_attempts=features.get("failed_pump_attempts"),
+        recurring_low=autonomy.get("recurring_low", False),
         normal_streak_hours=normal_streak,
         healthy_sensor_streak_hours=healthy_sensor_streak,
         safe_forecast_streak=safe_forecast_streak,
         refill_recovered=refill_recovered,
-        sensor_spikes_1h=spikes_1h,
+        sensor_spikes_1h=int(features.get("spikes_1h", spikes_1h)),
     )
 
 

@@ -6,8 +6,9 @@
 #include <esp_sntp.h>
 #include <math.h>
 #include <time.h>
+#include <sys/time.h>
 
-#include "config.h"
+#include "controller.h"
 
 constexpr uint8_t TRIG_PIN = 5;
 constexpr uint8_t ECHO_PIN = 18;
@@ -16,6 +17,7 @@ constexpr bool SIMULATE_NOISE = false;
 constexpr uint32_t PUBLISH_INTERVAL_MS = 5000;
 constexpr uint32_t WIFI_RETRY_INTERVAL_MS = 10000;
 constexpr uint32_t MQTT_RETRY_INTERVAL_MS = 5000;
+constexpr uint32_t NTP_SYNC_INTERVAL_MS = 60000;
 constexpr uint8_t PING_COUNT = 5;
 constexpr uint32_t ECHO_TIMEOUT_US = 30000;
 constexpr char WIFI_SSID[] = "Wokwi-GUEST";
@@ -30,11 +32,7 @@ uint32_t sequenceNumber = 0;
 uint32_t lastPublishAt = 0;
 uint32_t lastWifiAttemptAt = 0;
 uint32_t lastMqttAttemptAt = 0;
-uint32_t pumpStartedAt = 0;
-uint32_t dryRunLockoutStartedAt = 0;
-float pumpStartLevelPct = 0;
-bool pumpOn = false;
-bool dryRunLockout = false;
+PumpController pump;
 bool wifiAttempted = false;
 bool mqttAttempted = false;
 bool ntpConfigured = false;
@@ -51,7 +49,11 @@ bool getUtcTimestamp(char* output, size_t outputSize) {
     return false;
   }
 
-  const time_t now = time(nullptr);
+  struct timeval clockNow;
+  if (outputSize < 25 || gettimeofday(&clockNow, nullptr) != 0) {
+    return false;
+  }
+  const time_t now = clockNow.tv_sec;
   if (now < 1577836800) {
     return false;
   }
@@ -60,11 +62,14 @@ bool getUtcTimestamp(char* output, size_t outputSize) {
   if (gmtime_r(&now, &timeInfo) == nullptr) {
     return false;
   }
-  return strftime(output, outputSize, "%Y-%m-%dT%H:%M:%SZ", &timeInfo) > 0;
+  if (strftime(output, outputSize, "%Y-%m-%dT%H:%M:%S", &timeInfo) != 19) {
+    return false;
+  }
+  return snprintf(output + 19, outputSize - 19, ".%03ldZ",
+                  static_cast<long>(clockNow.tv_usec / 1000)) == 5;
 }
 
 void setPump(bool enabled) {
-  pumpOn = enabled;
   const bool relayPinHigh = RELAY_ACTIVE_LOW ? !enabled : enabled;
   digitalWrite(RELAY_PIN, relayPinHigh ? HIGH : LOW);
 }
@@ -106,52 +111,18 @@ bool readMedianDistance(float* distanceCm) {
   return true;
 }
 
-float distanceToLevelPct(float distanceCm) {
-  const float waterHeightCm =
-      constrain(SENSOR_DISTANCE_EMPTY_CM - distanceCm, 0.0f, TANK_HEIGHT_CM);
-  return waterHeightCm / TANK_HEIGHT_CM * 100.0f;
-}
-
-float levelPctToVolumeL(float levelPct) {
-  const float waterHeightCm = constrain(levelPct, 0.0f, 100.0f) * TANK_HEIGHT_CM / 100.0f;
-  const float radiusCm = TANK_DIAMETER_CM / 2.0f;
-  return PI * radiusCm * radiusCm * waterHeightCm / 1000.0f;
-}
-
 float roundedToTenth(float value) {
   return roundf(value * 10.0f) / 10.0f;
 }
 
 void updatePump(bool sensorOk, float levelPct) {
-  const uint32_t now = millis();
-  if (!sensorOk) {
-    setPump(false);
-    return;
-  }
-
-  if (dryRunLockout && now - dryRunLockoutStartedAt >= PUMP_RETRY_DELAY_MS) {
-    dryRunLockout = false;
-  }
-
-  if (pumpOn) {
-    if (levelPct >= PUMP_OFF_AT_OR_ABOVE_PCT) {
-      setPump(false);
-      Serial.println("Pump stopped: upper hysteresis threshold reached.");
-      return;
-    }
-    if (now - pumpStartedAt >= PUMP_DRY_RUN_TIMEOUT_MS &&
-        levelPct < pumpStartLevelPct + PUMP_DRY_RUN_MIN_RISE_PCT) {
-      setPump(false);
-      dryRunLockout = true;
-      dryRunLockoutStartedAt = now;
-      Serial.println("Pump dry-run protection tripped; retry is delayed.");
-      return;
-    }
-  } else if (!dryRunLockout && levelPct <= PUMP_ON_AT_OR_BELOW_PCT) {
-    setPump(true);
-    pumpStartedAt = now;
-    pumpStartLevelPct = levelPct;
-    Serial.println("Pump started: lower hysteresis threshold reached.");
+  const bool wasOn = pump.on;
+  const bool wasLocked = pump.locked;
+  setPump(pump.update(millis(), sensorOk, levelPct));
+  if (pump.locked && !wasLocked) {
+    Serial.println("Pump dry-run protection tripped; retry is delayed.");
+  } else if (pump.on != wasOn) {
+    Serial.println(pump.on ? "Pump started." : "Pump stopped.");
   }
 }
 
@@ -184,13 +155,21 @@ void connectMqttIfNeeded() {
   lastMqttAttemptAt = now;
   mqttAttempted = true;
 
-  char clientId[48];
-  snprintf(clientId, sizeof(clientId), "%s-%08lx", DEVICE_ID,
+  // Wokwi copies can share the same ESP32 MAC. Include the public topic
+  // namespace so test and demo sessions can use the same broker concurrently.
+  uint32_t prefixHash = 2166136261u;
+  for (const char* ch = MQTT_TOPIC_PREFIX; *ch != '\0'; ++ch) {
+    prefixHash = (prefixHash ^ static_cast<uint8_t>(*ch)) * 16777619u;
+  }
+  char clientId[32];
+  snprintf(clientId, sizeof(clientId), "wlm-%08lx-%08lx",
+           static_cast<unsigned long>(prefixHash),
            static_cast<unsigned long>(ESP.getEfuseMac() & 0xffffffff));
   char offlinePayload[64];
   snprintf(offlinePayload, sizeof(offlinePayload),
            "{\"device_id\":\"%s\",\"online\":false}", DEVICE_ID);
   if (mqttClient.connect(clientId, statusTopic.c_str(), 0, true, offlinePayload)) {
+    wifiClient.setNoDelay(true);
     Serial.printf("Connected to MQTT broker %s:%u\n", MQTT_HOST, MQTT_PORT);
     publishStatus(true);
   } else {
@@ -204,6 +183,8 @@ void connectWifiIfNeeded() {
       ntpConfigured = true;
       Serial.printf("WiFi connected; starting UTC sync (IP %s).\n",
                     WiFi.localIP().toString().c_str());
+      // Wokwi's simulated clock can drift from the host between syncs.
+      esp_sntp_set_sync_interval(NTP_SYNC_INTERVAL_MS);
       configTime(0, 0, "time.google.com", "time.cloudflare.com", "pool.ntp.org");
     }
     return;
@@ -242,7 +223,7 @@ void publishMeasurement(bool sensorOk, float distanceCm, float levelPct, float v
     document["level_pct"] = nullptr;
     document["volume_l"] = nullptr;
   }
-  document["pump_on"] = pumpOn;
+  document["pump_on"] = pump.on;
   document["sensor_ok"] = sensorOk;
   document["rssi"] = WiFi.RSSI();
   document["source"] = "wokwi";
@@ -274,6 +255,7 @@ void setup() {
   } else {
     sntp_set_time_sync_notification_cb(onNtpTimeSync);
     WiFi.mode(WIFI_STA);
+    WiFi.setSleep(false);
   }
 }
 
@@ -308,7 +290,7 @@ void loop() {
   updatePump(sensorOk, levelPct);
   if (sensorOk) {
     Serial.printf("distance=%.1f cm level=%.1f%% volume=%.1f L pump=%s\n",
-                  distanceCm, levelPct, volumeL, pumpOn ? "ON" : "OFF");
+                  distanceCm, levelPct, volumeL, pump.on ? "ON" : "OFF");
   } else {
     Serial.println("Sensor reading invalid; pump switched off.");
   }

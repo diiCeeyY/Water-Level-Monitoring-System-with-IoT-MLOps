@@ -8,3 +8,10 @@ updates:
     directory: /
     schedule:
       interval: weekly
+  - package-ecosystem: docker
+    directories:
+      - /docker
+      - /infra/mlflow
+      - /infra/nodered
+    schedule:
+      interval: weekly

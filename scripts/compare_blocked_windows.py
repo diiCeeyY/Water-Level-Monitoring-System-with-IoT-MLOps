@@ -16,9 +16,9 @@ from wlm.models.rules import diagnose_dataframe
 from wlm.tank import load_tank_config
 
 ROOT = Path(__file__).resolve().parents[1]
-BUNDLE = ROOT / "models/serving_cache/wlm-anomaly-iforest"
-SEEDS = range(781201, 781207)
-START = pd.Timestamp("2027-03-01", tz="UTC")
+BUNDLE = ROOT / "models/wlm-anomaly-iforest"
+SEEDS = range(782001, 782005)
+START = pd.Timestamp("2027-04-01", tz="UTC")
 EVAL_START = START + pd.Timedelta(days=3)
 STOP = EVAL_START + pd.Timedelta(days=14)
 
@@ -45,13 +45,16 @@ def evaluate(seed, control, bundle):
     )
     raw, events = generate_dataset(config, load_tank_config(ROOT / "config/tank.yaml"))
     assert len(events) == count
-    frame = build_anomaly_features(resample_to_grid(raw), raw=raw, profile=bundle.profile)
-    frame = frame.drop(columns="frozen_30m")
+    frame = build_anomaly_features(
+        resample_to_grid(raw), raw=raw, profile=bundle.profile, include_drain=False
+    )
+
     times = frame.time
     flags = bundle.detector.predict(frame)
     diagnoses = {
-        "60min": diagnose_dataframe(frame.drop(columns="dist_std_30m"), flags),
-        "30min": diagnose_dataframe(frame, flags),
+        "60min": diagnose_dataframe(frame.drop(columns=["dist_std_30m", "dist_std_15m"]), flags),
+        "30min": diagnose_dataframe(frame.drop(columns="dist_std_15m"), flags),
+        "15min": diagnose_dataframe(frame, flags),
     }
     records = []
     for event in events.itertuples():
@@ -88,7 +91,7 @@ def main():
     events = [row for seed in SEEDS for row in evaluate(seed, False, bundle)]
     controls = [evaluate(seed + 100, True, bundle) for seed in SEEDS]
     summary = {}
-    for name in ["60min", "30min"]:
+    for name in ["60min", "30min", "15min"]:
         summary[name] = {}
         for metric in ["correct_min", "any_flag_min"]:
             hits = [row[name][metric] for row in events if row[name][metric] is not None]
@@ -103,8 +106,8 @@ def main():
         }
     report = {
         "protocol": "Fresh offline synthetic stress and event-free control scenarios; same "
-        "15-minute right-edge features, cached v1 IF and threshold, priority and rules. "
-        "Only the blocked predicate uses trailing 30 vs 60 minutes of valid raw distances. "
+        "15-minute right-edge features, local IF and threshold, priority and rules. "
+        "Only the blocked predicate uses trailing 15 vs 30 vs 60 minutes of valid raw distances. "
         "Default raw interval 1 minute. Three warmup days, fourteen evaluation days, one "
         "tail day; event matching through end plus 30 minutes. Control episodes count runs "
         "of consecutive flagged grid points within each seed; no cross-seed merging.",
@@ -122,7 +125,7 @@ def main():
         "events": events,
         "controls": controls,
     }
-    dest = ROOT / "reports/success/blocked_sensor_window_comparison.json"
+    dest = ROOT / "reports/development/blocked_windows.json"
     dest.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n", encoding="utf-8")
     print(json.dumps({k: report[k] for k in ("healthy_full_idle_hours", "summary")}, indent=2))
 

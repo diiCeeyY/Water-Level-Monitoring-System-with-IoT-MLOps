@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import asyncio
 from datetime import datetime, timezone
+from unittest.mock import AsyncMock
 
 import numpy as np
 import pandas as pd
@@ -43,7 +45,7 @@ def api(monkeypatch: pytest.MonkeyPatch):
     from wlm.serving import app as app_module
     from wlm.serving import deps, routes, service
 
-    timestamps = pd.date_range("2026-07-01T00:00:00Z", periods=3 * 24 * 60, freq="min")
+    timestamps = pd.date_range("2026-07-01T00:00:00Z", periods=9 * 24 * 60 + 1, freq="min")
     levels = 70.0 - np.arange(len(timestamps)) * 0.0002
     raw = pd.DataFrame(
         {
@@ -133,6 +135,27 @@ def test_health_endpoint(api):
     assert response.json()["status"] == "ok"
 
 
+def test_model_loading_recovers_when_registry_starts_late(monkeypatch):
+    from wlm.serving import app as app_module
+
+    class DelayedRegistry:
+        is_loaded = False
+        attempts = 0
+
+        def load_champion_models(self):
+            self.attempts += 1
+            if self.attempts == 1:
+                raise ConnectionError("MLflow is starting")
+            self.is_loaded = True
+
+    registry = DelayedRegistry()
+    sleep = AsyncMock()
+    monkeypatch.setattr(app_module.asyncio, "sleep", sleep)
+    asyncio.run(app_module._retry_model_load(registry))
+    assert registry.is_loaded and registry.attempts == 2
+    assert [call.args[0] for call in sleep.await_args_list] == [2.0, 4.0]
+
+
 def test_ready_endpoint(api):
     client, _ = api
     response = client.get("/ready")
@@ -183,6 +206,42 @@ def test_inference_rejects_invalid_request(api):
     client, _ = api
     response = client.post("/v1/forecast", json={"device_id": ""})
     assert response.status_code == 422
+
+
+def test_historical_request_excludes_later_sensor_faults(api):
+    client, telemetry = api
+    raw = telemetry["raw"]
+    cutoff = raw.ts.max()
+    future = raw.tail(60).copy()
+    future["ts"] += pd.Timedelta(hours=1)
+    future["distance_cm"] = 42
+    telemetry["raw"] = pd.concat([raw, future], ignore_index=True)
+    response = client.post("/v1/forecast", json={"as_of": cutoff.isoformat()})
+    assert response.status_code == 200
+    assert pd.Timestamp(response.json()["as_of"]) == cutoff
+    assert client.post("/v1/forecast", json={}).status_code == 409
+
+
+def test_seven_days_cannot_replace_api_history(api):
+    client, telemetry = api
+    telemetry["raw"] = telemetry["raw"].tail(7 * 1440 + 1)
+    assert client.post("/v1/forecast", json={}).status_code == 409
+
+
+def test_warmup_can_warn_without_fabricating_forecast_pairs(api):
+    client, telemetry = api
+    raw = telemetry["raw"].tail(7 * 1440 + 1).copy()
+    telemetry["raw"] = raw
+    raw["pump_on"] = True
+    raw.loc[raw.ts.dt.hour.eq(8), "level_pct"] = 14
+    response = client.post("/v1/forecast", json={})
+    assert response.status_code == 409
+    detail = response.json()["detail"]
+    assert detail["reason"] == "insufficient_history"
+    assert detail["recurring_low"] is True
+    assert "forecasts" not in detail
+    raw.loc[raw.index[-60:], "sensor_ok"] = False
+    assert not client.post("/v1/forecast", json={}).json()["detail"]["recurring_low"]
 
 
 def test_admin_reload_requires_token_and_reloads(api):
@@ -250,9 +309,10 @@ def test_forecast_confidence_uses_same_sensor_diagnosis_as_anomaly(api, fault):
     payload = {"device_id": "tank-01"}
     anomaly = client.post("/v1/anomaly", json=payload)
     forecast = client.post("/v1/forecast", json=payload)
-    assert anomaly.status_code == forecast.status_code == 200
+    assert anomaly.status_code == 200
+    assert forecast.status_code == 409
     assert anomaly.json()["diagnosis"] == fault
-    quality = forecast.json()["data_quality"]
+    quality = forecast.json()["detail"]["data_quality"]
     assert quality["sensor_fault"] == fault
     assert quality["low_confidence"] is True
 
@@ -275,7 +335,6 @@ def test_explicit_as_of_excludes_future_rows_on_both_paths(api):
 def test_valid_fraction_reports_a_full_hour_and_latest_bucket_still_gates(api):
     client, telemetry = api
     raw = telemetry["raw"].iloc[1:].copy()
-    raw["ts"] += pd.Timedelta(minutes=1)
     raw.loc[raw.index[-6:], "sensor_ok"] = False
     telemetry["raw"] = raw
     result = client.post("/v1/forecast", json={"device_id": "tank-01"})
@@ -317,7 +376,18 @@ def test_forecast_sensor_confidence_controls_predicted_warning(api, monkeypatch)
         alerts = {item.alert_type for item in evaluate_alerts(signal, policy)}
         return levels, eta, "LEVEL_LOW_PREDICTED" in alerts
 
-    levels, eta, warned = check_warning()
-    assert warned
+    assert check_warning()[-1]
     raw.loc[raw.ts.between(cutoff - pd.Timedelta(minutes=29), cutoff), "distance_cm"] = 30.0
-    assert check_warning() == (levels, eta, False)
+    response = client.post("/v1/forecast", json=payload)
+    assert response.status_code == 409
+    assert response.json()["detail"]["reason"] == "sensor_fault"
+
+
+def test_sensor_fault_suppresses_optimistic_forecast(api):
+    client, telemetry = api
+    telemetry["raw"]["distance_cm"] = 42.0
+    response = client.post("/v1/forecast", json={"device_id": "tank-01"})
+    assert response.status_code == 409
+    quality = response.json()["detail"]["data_quality"]
+    assert quality["sensor_fault"] == "sensor_frozen"
+    assert quality["low_confidence"] is True

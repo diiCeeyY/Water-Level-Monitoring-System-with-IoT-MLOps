@@ -1,0 +1,35 @@
+{
+  "scope": "Development test origins with complete targets. Future actual refills used only for evaluation strata.",
+  "6h": {
+    "any_observed_pump_in_target_window": {
+      "rows": 453,
+      "mae_pp": 18.257490113338534,
+      "bias_pp": -8.557922189048847,
+      "persistence_mae_pp": 26.953200883002207,
+      "seasonal_naive_mae_pp": 27.267439293598233
+    },
+    "no_observed_pump_in_target_window": {
+      "rows": 951,
+      "mae_pp": 8.319790943622571,
+      "bias_pp": 3.4415025921139346,
+      "persistence_mae_pp": 10.713144058885385,
+      "seasonal_naive_mae_pp": 26.181428571428572
+    }
+  },
+  "24h": {
+    "any_observed_pump_in_target_window": {
+      "rows": 1053,
+      "mae_pp": 18.540931242593732,
+      "bias_pp": -1.399108302303282,
+      "persistence_mae_pp": 23.954843304843305,
+      "seasonal_naive_mae_pp": 23.954843304843305
+    },
+    "no_observed_pump_in_target_window": {
+      "rows": 279,
+      "mae_pp": 24.80084867681945,
+      "bias_pp": 11.019277010963386,
+      "persistence_mae_pp": 36.340322580645164,
+      "seasonal_naive_mae_pp": 36.340322580645164
+    }
+  }
+}

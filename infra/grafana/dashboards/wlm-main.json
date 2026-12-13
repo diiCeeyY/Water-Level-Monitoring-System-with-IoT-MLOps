@@ -296,7 +296,7 @@
           },
           "editorMode": "code",
           "format": "time_series",
-          "rawSql": "SELECT $__timeGroupAlias(time, '15m'), avg(level_pct) AS \"Level %\" FROM measurements WHERE device_id = '${device}' AND $__timeFilter(time) AND level_pct IS NOT NULL GROUP BY 1 ORDER BY 1",
+          "rawSql": "SELECT time_bucket('15 minutes', time - interval '1 microsecond') + interval '15 minutes' AS time, percentile_cont(0.5) WITHIN GROUP (ORDER BY level_pct) AS \"Level %\" FROM measurements WHERE device_id = '${device}' AND $__timeFilter(time) AND level_pct IS NOT NULL GROUP BY 1 ORDER BY 1",
           "refId": "A"
         }
       ],
@@ -431,7 +431,7 @@
           },
           "editorMode": "code",
           "format": "time_series",
-          "rawSql": "SELECT target_time AS time, pred_level_pct AS \"Forecast +6 h\" FROM forecasts WHERE device_id = '${device}' AND horizon_h = 6 AND $__timeFilter(target_time) ORDER BY target_time",
+          "rawSql": "SELECT DISTINCT ON (target_time) target_time AS time, pred_level_pct AS \"Forecast +6 h\" FROM forecasts WHERE device_id = '${device}' AND horizon_h = 6 AND $__timeFilter(target_time) ORDER BY target_time, made_at DESC",
           "refId": "B"
         },
         {
@@ -441,7 +441,7 @@
           },
           "editorMode": "code",
           "format": "time_series",
-          "rawSql": "SELECT target_time AS time, pred_level_pct AS \"Forecast +24 h\" FROM forecasts WHERE device_id = '${device}' AND horizon_h = 24 AND $__timeFilter(target_time) ORDER BY target_time",
+          "rawSql": "SELECT DISTINCT ON (target_time) target_time AS time, pred_level_pct AS \"Forecast +24 h\" FROM forecasts WHERE device_id = '${device}' AND horizon_h = 24 AND $__timeFilter(target_time) ORDER BY target_time, made_at DESC",
           "refId": "C"
         }
       ],
@@ -460,8 +460,8 @@
       },
       "gridPos": {
         "h": 8,
-        "w": 8,
-        "x": 8,
+        "w": 12,
+        "x": 0,
         "y": 33
       },
       "id": 9,
@@ -524,8 +524,8 @@
       },
       "gridPos": {
         "h": 8,
-        "w": 8,
-        "x": 16,
+        "w": 12,
+        "x": 12,
         "y": 33
       },
       "id": 10,
@@ -663,11 +663,18 @@
     ]
   },
   "time": {
-    "from": "now-180d",
-    "to": "now"
+    "from": "now-3d",
+    "to": "now+24h"
   },
   "timepicker": {
-    "refresh_intervals": ["2s", "5s", "10s", "30s", "1m", "5m", "15m", "30m", "1h", "2h", "1d"]
+    "refresh_intervals": [
+      "2s",
+      "5s",
+      "10s",
+      "30s",
+      "1m",
+      "5m"
+    ]
   },
   "timezone": "browser",
   "title": "Water Level Monitoring",

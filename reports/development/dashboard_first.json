@@ -1,0 +1,28 @@
+{
+  "scope": "Local replay, real broker, Node-RED, database, worker, FastAPI and Chromium",
+  "published_utc": "2026-12-12T20:50:52.842852+00:00",
+  "data_time": "2026-12-12T20:45:00+00:00",
+  "device": "tank-screen",
+  "database_seconds": 0.2749636210000972,
+  "first_visible_seconds": {
+    "Last message age": 0.2322987560000911,
+    "Current level": 2.336999174000084,
+    "Messages / minute": 2.3370630299996265,
+    "Level history": 2.337084338999375,
+    "Current volume": 2.4425404120001986,
+    "Pump state": 2.442552024000179,
+    "Alerts": 2.442557952000243,
+    "Forecast overlay": 2.4992070090002017,
+    "Autonomy": 2.4992097349995674,
+    "Anomaly score": 2.499212054999589
+  },
+  "screenshot_seconds": 2.736062578000201,
+  "rows": {
+    "measurements": 15,
+    "horizons": 2,
+    "anomaly": 1,
+    "autonomy": 3,
+    "critical": 1
+  },
+  "passed": true
+}

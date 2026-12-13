@@ -1,0 +1,55 @@
+{
+  "scope": "Fresh Git clone with the pending local source changes applied, generated credentials and brand-new Compose volumes",
+  "compose_exit_code": 0,
+  "time_limit_seconds": 600,
+  "fresh_git_clone": true,
+  "live_services": [
+    "api Up 18 seconds (healthy)",
+    "grafana Up 2 minutes (healthy)",
+    "mlflow Up 2 minutes (healthy)",
+    "mosquitto Up 2 minutes (healthy)",
+    "nodered Up 2 minutes (healthy)",
+    "timescaledb Up 2 minutes (healthy)",
+    "worker Up 6 seconds (healthy)"
+  ],
+  "liveness_http_status": 200,
+  "ready_http_status": 200,
+  "forecast_http_status": 200,
+  "registered_model_count": 3,
+  "forecast_valid": true,
+  "forecast": {
+    "device_id": "tank-01",
+    "as_of": "2026-12-13T13:00:00Z",
+    "level_now_pct": 53.8,
+    "forecasts": [
+      {
+        "horizon_h": 6,
+        "target_time": "2026-12-13T19:00:00Z",
+        "pred_level_pct": 56.8,
+        "model": "wlm-forecast-6h",
+        "version": "1"
+      },
+      {
+        "horizon_h": 24,
+        "target_time": "2026-12-14T13:00:00Z",
+        "pred_level_pct": 57.3,
+        "model": "wlm-forecast-24h",
+        "version": "1"
+      }
+    ],
+    "autonomy": {
+      "rate_h": 5.3,
+      "profile_h": 44.8,
+      "forecast_eta_h": null,
+      "critical_pct": 15.0,
+      "recurring_low": false
+    },
+    "data_quality": {
+      "valid_frac_1h": 1.0,
+      "sensor_fault": null,
+      "low_confidence": false
+    }
+  },
+  "image_build_succeeded": true,
+  "elapsed_seconds": 166.70421519699994
+}

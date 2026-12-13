@@ -15,7 +15,9 @@ from typing import Final
 import numpy as np
 import pandas as pd
 
+from wlm.features.drain import drain_evidence
 from wlm.features.forecasting import _outflow_lph, _validate_grid
+from wlm.features.telemetry import raw_diagnostics
 
 GRID_STEP: Final = pd.Timedelta(minutes=15)
 ANOMALY_FEATURE_COLS: Final = (
@@ -44,92 +46,16 @@ def compute_raw_window_stats(
     *,
     window: pd.Timedelta = pd.Timedelta(hours=1),
 ) -> pd.DataFrame:
-    """Compute rolling 1-hour statistics directly from raw 1-minute measurements.
+    """Compute rolling sensor and pump diagnostics directly from raw measurements.
 
     For each timestamp t in grid_times, aggregates raw readings in (t - window, t]:
       - dist_std_1h: std of distance_cm (measures physical sensor noise)
+      - dist_std_30m and dist_std_15m: shorter windows for blocked-sensor diagnosis
       - dist_nunique_1h: count of distinct distance_cm readings
       - invalid_frac_1h: proportion of readings with sensor_ok == False or missing
       - max_abs_step_1h: maximum 1-minute distance jump in cm
     """
-    frame = raw.copy()
-    frame["ts"] = pd.to_datetime(frame["ts"], utc=True, errors="raise")
-    frame = frame.sort_values("ts", kind="stable").reset_index(drop=True)
-
-    records = []
-    ts_series = frame["ts"]
-    dist_array = (
-        frame["distance_cm"].to_numpy(dtype=float)
-        if "distance_cm" in frame.columns
-        else np.full(len(frame), np.nan)
-    )
-    sensor_ok_array = (
-        frame["sensor_ok"].fillna(False).to_numpy(dtype=bool)
-        if "sensor_ok" in frame.columns
-        else np.ones(len(frame), dtype=bool)
-    )
-
-    # Compute consecutive step differences
-    step_diffs = np.abs(
-        np.diff(dist_array, prepend=dist_array[0] if len(dist_array) > 0 else np.nan)
-    )
-
-    # Rule-only statistic. Keep the trained 16-column detector schema intact.
-    minutes = ts_series.dt.floor("min").to_numpy(dtype="datetime64[m]")
-    blocked_window = pd.Timedelta(minutes=30)
-    for target_t in grid_times:
-        t_utc = pd.Timestamp(target_t)
-        if t_utc.tzinfo is None:
-            t_utc = t_utc.tz_localize("UTC")
-        else:
-            t_utc = t_utc.tz_convert("UTC")
-
-        t_start = t_utc - window
-
-        idx_start = int(ts_series.searchsorted(t_start, side="right"))
-        idx_end = int(ts_series.searchsorted(t_utc, side="right"))
-
-        if idx_end > idx_start:
-            window_dist = dist_array[idx_start:idx_end]
-            window_ok = sensor_ok_array[idx_start:idx_end]
-            window_diffs = step_diffs[idx_start:idx_end]
-
-            valid_dist = window_dist[window_ok & ~np.isnan(window_dist)]
-            std_val = float(np.std(valid_dist)) if len(valid_dist) > 1 else 0.0
-            nunique_val = len(np.unique(valid_dist)) if len(valid_dist) > 0 else 0
-            invalid_frac = 1.0 - (len(valid_dist) / max(len(window_dist), 60))
-            max_step = (
-                float(np.nanmax(window_diffs))
-                if len(window_diffs) > 0 and not np.all(np.isnan(window_diffs))
-                else 0.0
-            )
-        else:
-            std_val = 0.0
-            nunique_val = 0
-            invalid_frac = 1.0
-            max_step = 0.0
-
-        short_start = int(ts_series.searchsorted(t_utc - blocked_window, side="right"))
-        recent = dist_array[short_start:idx_end]
-        valid = sensor_ok_array[short_start:idx_end] & np.isfinite(recent)
-        recent = recent[valid]
-        # At Wokwi's 5-second cadence, counts alone overstate temporal coverage.
-        covered = len(np.unique(minutes[short_start:idx_end][valid])) >= 24
-        short_std = float(np.std(recent)) if covered else np.nan
-
-        records.append(
-            {
-                "time": t_utc,
-                "dist_std_1h": std_val,
-                "dist_std_30m": short_std,
-                "frozen_30m": covered and np.ptp(recent) == 0,
-                "dist_nunique_1h": nunique_val,
-                "invalid_frac_1h": max(0.0, min(1.0, invalid_frac)),
-                "max_abs_step_1h": max_step,
-            }
-        )
-
-    return pd.DataFrame(records)
+    return raw_diagnostics(raw, grid_times, window=window)
 
 
 def build_anomaly_features(
@@ -138,13 +64,14 @@ def build_anomaly_features(
     raw: pd.DataFrame | None = None,
     profile: pd.DataFrame | None = None,
     timezone: str = "Africa/Casablanca",
+    include_drain: bool = True,
 ) -> pd.DataFrame:
     """Build the 16 anomaly features defined in PROJECT_GUIDE §14.2.
 
     Parameters
     ----------
     grid:     Resampled 15-minute grid DataFrame.
-    raw:      Optional raw telemetry DataFrame to extract 1h noise stats.
+    raw:      Optional raw telemetry DataFrame to extract sensor and pump diagnostics.
               If omitted, synthetic noise metrics are estimated from grid.
     profile:  Consumption profile fitted on training data (local_hour x is_weekend).
     timezone: Local timezone for diurnal cycle calculations.
@@ -171,6 +98,11 @@ def build_anomaly_features(
         # Outflow rates
         rates = _outflow_lph(device)
         features["outflow_lph_1h"] = rates.rolling(window=4, min_periods=1).mean()
+        # Diagnosis-only statistics keep the fitted detector schema stable.
+        sustained = rates.rolling(window=3, min_periods=3)
+        features["min_outflow_45m"] = sustained.min()
+        features["max_outflow_45m"] = sustained.max()
+        features["mean_outflow_45m"] = sustained.mean()
         features["min_outflow_6h"] = rates.rolling(window=24, min_periods=4).min()
         features["min_outflow_24h"] = rates.rolling(window=96, min_periods=16).min()
 
@@ -211,13 +143,16 @@ def build_anomaly_features(
 
         # Raw window noise statistics
         if raw is not None:
-            raw_stats = compute_raw_window_stats(raw, device["time"])
-            features["frozen_30m"] = raw_stats["frozen_30m"].values
-            features["dist_std_30m"] = raw_stats["dist_std_30m"].values
-            features["dist_std_1h"] = raw_stats["dist_std_1h"].values
-            features["dist_nunique_1h"] = raw_stats["dist_nunique_1h"].values
-            features["invalid_frac_1h"] = raw_stats["invalid_frac_1h"].values
-            features["max_abs_step_1h"] = raw_stats["max_abs_step_1h"].values
+            readings = raw.loc[raw.device_id.eq(device_id)] if "device_id" in raw else raw
+            raw_stats = compute_raw_window_stats(readings, device["time"])
+            if include_drain:
+                (
+                    features["steady_drain_log_ratio"],
+                    features["burst_log_ratio"],
+                    features["burst_flow_lph"],
+                ) = drain_evidence(readings, device["time"])
+            for column in raw_stats.columns.drop("time"):
+                features[column] = raw_stats[column].to_numpy()
         else:
             # Fallback estimation from grid
             features["dist_std_1h"] = (

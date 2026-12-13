@@ -195,6 +195,8 @@ def _initialize(data_dir: Path, seed_end: datetime, champion_names: set[str]) ->
                 str(PARAMS_PATH),
                 "--data",
                 str(data_path),
+                "--events",
+                str(events_path),
                 "--horizon",
                 horizon,
                 "--trials",

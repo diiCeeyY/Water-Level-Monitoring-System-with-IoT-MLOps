@@ -40,13 +40,16 @@ stages:
       - reports/data_validation/refill_timing.png
 
   train_forecast:
-    cmd: python -m wlm.training.train_forecast --params params.yaml --horizon both --trials 5 --save-bundle --no-mlflow
+    cmd: python -m wlm.training.train_forecast --params params.yaml --horizon both --trials 20 --save-bundle --no-mlflow
     deps:
       - data/raw/historical_90d.parquet
       - params.yaml
       - src/wlm/models/bundle.py
       - src/wlm/features/forecasting.py
       - src/wlm/features/grid.py
+      - data/raw/events_90d.parquet
+      - config/tank.yaml
+      - src/wlm/models/refill.py
       - src/wlm/models/baselines.py
       - src/wlm/training/evaluate.py
       - src/wlm/training/split.py
@@ -68,6 +71,10 @@ stages:
       - data/raw/events_90d.parquet
       - data/raw/historical_90d.parquet
       - params.yaml
+      - config/alerts.yaml
+      - config/tank.yaml
+      - src/wlm/features/drain.py
+      - src/wlm/features/telemetry.py
       - src/wlm/features/anomaly.py
       - src/wlm/features/forecasting.py
       - src/wlm/features/grid.py
@@ -86,8 +93,22 @@ stages:
           cache: false
 
   early_warning:
-    cmd: python -m wlm.training.evaluate_early_warning --params params.yaml
+    cmd: python -m scripts.check_development --save-reports --extra-seeds 20270211 20270212 20270213 > reports/development/replay.json
     deps:
+      - models/wlm-forecast-6h
+      - models/wlm-forecast-24h
+      - config/alerts.yaml
+      - config/tank.yaml
+      - scripts/check_development.py
+      - scripts/evaluate_crossing_risk_followup.py
+      - src/wlm/validation/sealed_eval.py
+      - src/wlm/features/recurrence.py
+      - src/wlm/features/telemetry.py
+      - src/wlm/features/drain.py
+      - src/wlm/features/anomaly.py
+      - src/wlm/alerts/engine.py
+      - src/wlm/alerts/rules.py
+      - data/raw/events_90d.parquet
       - data/raw/historical_90d.parquet
       - params.yaml
       - src/wlm/features/forecasting.py
@@ -97,5 +118,9 @@ stages:
       - src/wlm/training/evaluate_early_warning.py
       - src/wlm/training/split.py
     metrics:
+      - reports/development/replay.json:
+          cache: false
+      - reports/forecast_metrics.json:
+          cache: false
       - reports/early_warning.json:
           cache: false

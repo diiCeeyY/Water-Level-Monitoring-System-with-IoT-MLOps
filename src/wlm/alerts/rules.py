@@ -70,6 +70,9 @@ class AlertSignal:
     forecast_24h_pct: float
     low_confidence: bool
     diagnoses: tuple[str, ...]
+    autonomy_current_rate_h: float | None = None
+    recurring_low: bool = False
+    failed_pump_attempts: int | None = None
     normal_streak_hours: float = 0.0
     healthy_sensor_streak_hours: float = 0.0
     safe_forecast_streak: int = 0
@@ -78,11 +81,24 @@ class AlertSignal:
     sensor_spikes_1h: int = 0
 
     def has_pump_no_flow(self, confirmation: int) -> bool:
+        if self.failed_pump_attempts is not None:
+            return confirmation > 0 and self.failed_pump_attempts >= confirmation
         return (
             confirmation > 0
             and len(self.diagnoses) >= confirmation
             and all(diagnosis == "pump_no_flow" for diagnosis in self.diagnoses[:confirmation])
         )
+
+
+def recurring_warning(device_id: str) -> AlertCandidate:
+    """Direct crossing risk has a time window, independent of the level forecasts."""
+    return AlertCandidate(
+        "LEVEL_LOW_PREDICTED",
+        "warning",
+        "Repeated critical lows and sustained pump activity suggest another crossing "
+        "in the next 6–12 hours. Check demand and supply.",
+        {"device_id": device_id, "basis": "recurring_demand", "window_hours": [6, 12]},
+    )
 
 
 def evaluate_alerts(signal: AlertSignal, policy: AlertPolicy) -> list[AlertCandidate]:
@@ -121,7 +137,7 @@ def evaluate_alerts(signal: AlertSignal, policy: AlertPolicy) -> list[AlertCandi
         )
 
     eta = signal.forecast_eta_h
-    if not signal.low_confidence and eta is not None and eta <= t["predicted_warning_hours"]:
+    if not signal.low_confidence and eta is not None and 0 < eta <= t["predicted_warning_hours"]:
         severity = "critical" if eta <= t["predicted_critical_hours"] else "warning"
         candidates.append(
             _candidate(
@@ -141,18 +157,26 @@ def evaluate_alerts(signal: AlertSignal, policy: AlertPolicy) -> list[AlertCandi
             )
         )
 
-    if signal.autonomy_profile_h <= t["autonomy_low_hours"] and (pump_no_flow or level <= warning):
+    elif signal.recurring_low and not signal.low_confidence and level > critical:
+        candidates.append(recurring_warning(signal.device_id))
+
+    profile_autonomy_low = signal.autonomy_profile_h <= t["autonomy_low_hours"] and (
+        pump_no_flow or level <= warning
+    )
+    if profile_autonomy_low:
+        message = (
+            f"No-refill autonomy is about {signal.autonomy_profile_h:.1f} h; "
+            "the pump is ineffective or the tank is already at warning level."
+        )
         candidates.append(
             _candidate(
                 "AUTONOMY_LOW",
                 "critical",
                 signal,
-                (
-                    f"No-refill autonomy is about {signal.autonomy_profile_h:.1f} h; "
-                    "the pump is ineffective or the tank is already at warning level."
-                ),
+                message,
                 {
                     "autonomy_profile_h": signal.autonomy_profile_h,
+                    "autonomy_current_rate_h": signal.autonomy_current_rate_h,
                     "pump_no_flow": pump_no_flow,
                     "level_pct": level,
                 },
@@ -165,7 +189,7 @@ def evaluate_alerts(signal: AlertSignal, policy: AlertPolicy) -> list[AlertCandi
                 "PUMP_NO_FLOW",
                 "warning",
                 signal,
-                "Pump no-flow condition persisted across consecutive inference steps.",
+                "Repeated pump operation failed to raise the water level.",
                 {"diagnosis": "pump_no_flow"},
             )
         )
@@ -237,7 +261,7 @@ def rearmed_alert_types(signal: AlertSignal, policy: AlertPolicy) -> set[str]:
         rearmed.add("LEVEL_WARNING")
     if signal.level_pct >= t["level_critical_rearm_pct"]:
         rearmed.add("LEVEL_CRITICAL")
-    if signal.safe_forecast_streak >= 2:
+    if signal.safe_forecast_streak >= 2 and not signal.recurring_low:
         rearmed.add("LEVEL_LOW_PREDICTED")
     if (
         signal.autonomy_profile_h > t["autonomy_rearm_hours"]

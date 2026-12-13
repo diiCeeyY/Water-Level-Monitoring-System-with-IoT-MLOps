@@ -68,3 +68,24 @@ def test_evaluate_anomalies_event_recall():
     assert report["detected_events"] == 1
     assert report["false_alarms_total"] == 0
     assert report["diagnosis_accuracy"] == 1.0
+
+
+def test_false_alarm_rate_counts_actionable_episodes_not_flagged_bins():
+    times = pd.date_range("2026-07-01T00:00:00Z", periods=20, freq="15min")
+    detections = np.zeros(20, dtype=bool)
+    detections[1:4] = True
+    detections[8:10] = True
+    detections[12:16] = True
+    diagnoses = ["normal"] * 20
+    diagnoses[1:4] = ["leak_suspected"] * 3
+    diagnoses[8:10] = ["unexpected_consumption"] * 2
+    diagnoses[12:16] = ["sensor_spike"] * 4
+    events = pd.DataFrame(columns=["start_time", "end_time", "event_type"])
+
+    report = evaluate_anomalies(times, detections, diagnoses, events)
+
+    assert report["false_alarms_total"] == 2
+    assert report["false_episodes_by_diagnosis"] == {
+        "leak_suspected": 1,
+        "unexpected_consumption": 1,
+    }
