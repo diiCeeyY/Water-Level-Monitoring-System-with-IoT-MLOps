@@ -1,6 +1,6 @@
 # Water Level Monitoring System with IoT and MLOps
 
-University project for monitoring a simulated water tank. An ESP32 and ultrasonic sensor measure the level in Wokwi and control a simulated pump relay. The stack charts the level, volume, and estimated autonomy, forecasts the level at 6 h and 24 h, and detects anomalies. The MLOps pipeline versions data and models, monitors drift and forecast error, and can retrain and promote a pair of forecast models.
+Project for monitoring a simulated water tank. An ESP32 and ultrasonic sensor measure the level in Wokwi and control a simulated pump relay. The stack charts the level, volume, and estimated autonomy, forecasts the level at 6 h and 24 h, and detects anomalies. The MLOps pipeline versions data and models, monitors drift and forecast error, and can retrain and promote a pair of forecast models.
 
 ## Quick start for the demo
 
