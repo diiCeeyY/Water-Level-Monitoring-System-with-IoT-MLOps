@@ -1,0 +1,556 @@
+{
+  "calibration": [
+    {
+      "seed": 991007,
+      "job": "medium",
+      "factor": 1,
+      "minutes_from_onset_to_deadline": -30.0,
+      "leads": {
+        "base": 93.0,
+        "immediate": 303.0,
+        "wait1": 258.0,
+        "wait2": 198.0,
+        "wait4": 93.0,
+        "wait6": 93.0,
+        "notice1": 288.0,
+        "notice2": 288.0,
+        "notice4": 288.0,
+        "notice6": 288.0
+      }
+    },
+    {
+      "seed": 991008,
+      "job": "long",
+      "factor": 1,
+      "minutes_from_onset_to_deadline": 1115.0,
+      "leads": {
+        "base": 895.0,
+        "immediate": 895.0,
+        "wait1": 895.0,
+        "wait2": 895.0,
+        "wait4": 895.0,
+        "wait6": 895.0,
+        "notice1": 895.0,
+        "notice2": 895.0,
+        "notice4": 895.0,
+        "notice6": 895.0
+      }
+    },
+    {
+      "seed": 991009,
+      "job": "long",
+      "factor": 1,
+      "minutes_from_onset_to_deadline": 1288.0,
+      "leads": {
+        "base": 383.0,
+        "immediate": 878.0,
+        "wait1": 878.0,
+        "wait2": 878.0,
+        "wait4": 878.0,
+        "wait6": 878.0,
+        "notice1": 878.0,
+        "notice2": 878.0,
+        "notice4": 878.0,
+        "notice6": 878.0
+      }
+    },
+    {
+      "seed": 991011,
+      "job": "long",
+      "factor": 1,
+      "minutes_from_onset_to_deadline": 1010.0,
+      "leads": {
+        "base": 716.0,
+        "immediate": 806.0,
+        "wait1": 806.0,
+        "wait2": 806.0,
+        "wait4": 806.0,
+        "wait6": 806.0,
+        "notice1": 806.0,
+        "notice2": 806.0,
+        "notice4": 806.0,
+        "notice6": 806.0
+      }
+    },
+    {
+      "seed": 991016,
+      "job": "medium",
+      "factor": 2.5,
+      "minutes_from_onset_to_deadline": -136.0,
+      "leads": {
+        "base": 184.0,
+        "immediate": 199.0,
+        "wait1": 184.0,
+        "wait2": 184.0,
+        "wait4": 184.0,
+        "wait6": 184.0,
+        "notice1": 184.0,
+        "notice2": 184.0,
+        "notice4": 184.0,
+        "notice6": 184.0
+      }
+    },
+    {
+      "seed": 991017,
+      "job": "medium",
+      "factor": 2.5,
+      "minutes_from_onset_to_deadline": 109.0,
+      "leads": {
+        "base": 109.0,
+        "immediate": 454.0,
+        "wait1": 409.0,
+        "wait2": 349.0,
+        "wait4": 229.0,
+        "wait6": 109.0,
+        "notice1": 439.0,
+        "notice2": 439.0,
+        "notice4": 439.0,
+        "notice6": 439.0
+      }
+    },
+    {
+      "seed": 991019,
+      "job": "medium",
+      "factor": 2.5,
+      "minutes_from_onset_to_deadline": 532.0,
+      "leads": {
+        "base": 138.0,
+        "immediate": 873.0,
+        "wait1": 828.0,
+        "wait2": 768.0,
+        "wait4": 648.0,
+        "wait6": 528.0,
+        "notice1": 858.0,
+        "notice2": 858.0,
+        "notice4": 858.0,
+        "notice6": 858.0
+      }
+    },
+    {
+      "seed": 991020,
+      "job": "long",
+      "factor": 2.5,
+      "minutes_from_onset_to_deadline": 319.0,
+      "leads": {
+        "base": 203.0,
+        "immediate": 653.0,
+        "wait1": 608.0,
+        "wait2": 548.0,
+        "wait4": 428.0,
+        "wait6": 308.0,
+        "notice1": 638.0,
+        "notice2": 638.0,
+        "notice4": 638.0,
+        "notice6": 638.0
+      }
+    },
+    {
+      "seed": 991021,
+      "job": "long",
+      "factor": 2.5,
+      "minutes_from_onset_to_deadline": 827.0,
+      "leads": {
+        "base": 69.0,
+        "immediate": 1164.0,
+        "wait1": 1119.0,
+        "wait2": 1059.0,
+        "wait4": 939.0,
+        "wait6": 819.0,
+        "notice1": 1149.0,
+        "notice2": 1149.0,
+        "notice4": 1149.0,
+        "notice6": 1149.0
+      }
+    },
+    {
+      "seed": 991022,
+      "job": "long",
+      "factor": 2.5,
+      "minutes_from_onset_to_deadline": -106.0,
+      "leads": {
+        "base": 197.0,
+        "immediate": 227.0,
+        "wait1": 197.0,
+        "wait2": 197.0,
+        "wait4": 197.0,
+        "wait6": 197.0,
+        "notice1": 212.0,
+        "notice2": 212.0,
+        "notice4": 212.0,
+        "notice6": 212.0
+      }
+    },
+    {
+      "seed": 991023,
+      "job": "long",
+      "factor": 2.5,
+      "minutes_from_onset_to_deadline": 564.0,
+      "leads": {
+        "base": 466.0,
+        "immediate": 901.0,
+        "wait1": 856.0,
+        "wait2": 796.0,
+        "wait4": 676.0,
+        "wait6": 556.0,
+        "notice1": 886.0,
+        "notice2": 886.0,
+        "notice4": 886.0,
+        "notice6": 886.0
+      }
+    }
+  ],
+  "evaluation": [
+    {
+      "seed": 992010,
+      "job": "medium",
+      "factor": 1,
+      "minutes_from_onset_to_deadline": 479.0,
+      "leads": {
+        "base": 474.0,
+        "immediate": 819.0,
+        "wait1": 774.0,
+        "notice4": 804.0,
+        "delayed4": 594.0,
+        "low4": 594.0,
+        "high4": 804.0,
+        "absent4": 594.0
+      }
+    },
+    {
+      "seed": 992016,
+      "job": "long",
+      "factor": 1,
+      "minutes_from_onset_to_deadline": 1700.0,
+      "leads": {
+        "base": 599.0,
+        "immediate": 1124.0,
+        "wait1": 1124.0,
+        "notice4": 1124.0,
+        "delayed4": 1124.0,
+        "low4": 1124.0,
+        "high4": 1124.0,
+        "absent4": 1124.0
+      }
+    },
+    {
+      "seed": 992017,
+      "job": "long",
+      "factor": 1,
+      "minutes_from_onset_to_deadline": 897.0,
+      "leads": {
+        "base": 264.0,
+        "immediate": 999.0,
+        "wait1": 999.0,
+        "notice4": 999.0,
+        "delayed4": 999.0,
+        "low4": 999.0,
+        "high4": 999.0,
+        "absent4": 999.0
+      }
+    },
+    {
+      "seed": 992020,
+      "job": "long",
+      "factor": 1,
+      "minutes_from_onset_to_deadline": 1469.0,
+      "leads": {
+        "base": 827.0,
+        "immediate": 1802.0,
+        "wait1": 1757.0,
+        "notice4": 1787.0,
+        "delayed4": 1577.0,
+        "low4": 1577.0,
+        "high4": 1787.0,
+        "absent4": 1577.0
+      }
+    },
+    {
+      "seed": 992022,
+      "job": "long",
+      "factor": 1,
+      "minutes_from_onset_to_deadline": 1041.0,
+      "leads": {
+        "base": 691.0,
+        "immediate": 1381.0,
+        "wait1": 1336.0,
+        "notice4": 1366.0,
+        "delayed4": 1156.0,
+        "low4": 1156.0,
+        "high4": 1366.0,
+        "absent4": 1156.0
+      }
+    },
+    {
+      "seed": 992023,
+      "job": "long",
+      "factor": 1,
+      "minutes_from_onset_to_deadline": 236.0,
+      "leads": {
+        "base": 494.0,
+        "immediate": 569.0,
+        "wait1": 524.0,
+        "notice4": 554.0,
+        "delayed4": 494.0,
+        "low4": 494.0,
+        "high4": 554.0,
+        "absent4": 494.0
+      }
+    },
+    {
+      "seed": 992032,
+      "job": "medium",
+      "factor": 2.5,
+      "minutes_from_onset_to_deadline": 64.0,
+      "leads": {
+        "base": 140.0,
+        "immediate": 395.0,
+        "wait1": 350.0,
+        "notice4": 380.0,
+        "delayed4": 155.0,
+        "low4": 155.0,
+        "high4": 380.0,
+        "absent4": 155.0
+      }
+    },
+    {
+      "seed": 992033,
+      "job": "medium",
+      "factor": 2.5,
+      "minutes_from_onset_to_deadline": 20.0,
+      "leads": {
+        "base": 120.0,
+        "immediate": 360.0,
+        "wait1": 315.0,
+        "notice4": 345.0,
+        "delayed4": 135.0,
+        "low4": 135.0,
+        "high4": 345.0,
+        "absent4": 135.0
+      }
+    },
+    {
+      "seed": 992034,
+      "job": "medium",
+      "factor": 2.5,
+      "minutes_from_onset_to_deadline": -14.0,
+      "leads": {
+        "base": 217.0,
+        "immediate": 322.0,
+        "wait1": 277.0,
+        "notice4": 307.0,
+        "delayed4": 217.0,
+        "low4": 217.0,
+        "high4": 307.0,
+        "absent4": 217.0
+      }
+    },
+    {
+      "seed": 992035,
+      "job": "medium",
+      "factor": 2.5,
+      "minutes_from_onset_to_deadline": 171.0,
+      "leads": {
+        "base": 280.0,
+        "immediate": 505.0,
+        "wait1": 460.0,
+        "notice4": 490.0,
+        "delayed4": 280.0,
+        "low4": 280.0,
+        "high4": 490.0,
+        "absent4": 280.0
+      }
+    },
+    {
+      "seed": 992036,
+      "job": "medium",
+      "factor": 2.5,
+      "minutes_from_onset_to_deadline": 366.0,
+      "leads": {
+        "base": 90.0,
+        "immediate": 705.0,
+        "wait1": 660.0,
+        "notice4": 690.0,
+        "delayed4": 480.0,
+        "low4": 480.0,
+        "high4": 690.0,
+        "absent4": 480.0
+      }
+    },
+    {
+      "seed": 992037,
+      "job": "medium",
+      "factor": 2.5,
+      "minutes_from_onset_to_deadline": 305.0,
+      "leads": {
+        "base": 122.0,
+        "immediate": 647.0,
+        "wait1": 602.0,
+        "notice4": 632.0,
+        "delayed4": 422.0,
+        "low4": 422.0,
+        "high4": 632.0,
+        "absent4": 422.0
+      }
+    },
+    {
+      "seed": 992038,
+      "job": "medium",
+      "factor": 2.5,
+      "minutes_from_onset_to_deadline": 135.0,
+      "leads": {
+        "base": 180.0,
+        "immediate": 465.0,
+        "wait1": 435.0,
+        "notice4": 465.0,
+        "delayed4": 255.0,
+        "low4": 255.0,
+        "high4": 465.0,
+        "absent4": 255.0
+      }
+    },
+    {
+      "seed": 992039,
+      "job": "medium",
+      "factor": 2.5,
+      "minutes_from_onset_to_deadline": -188.0,
+      "leads": {
+        "base": 145.0,
+        "immediate": 145.0,
+        "wait1": 145.0,
+        "notice4": 145.0,
+        "delayed4": 145.0,
+        "low4": 145.0,
+        "high4": 145.0,
+        "absent4": 145.0
+      }
+    },
+    {
+      "seed": 992040,
+      "job": "long",
+      "factor": 2.5,
+      "minutes_from_onset_to_deadline": 378.0,
+      "leads": {
+        "base": 188.0,
+        "immediate": 713.0,
+        "wait1": 668.0,
+        "notice4": 698.0,
+        "delayed4": 488.0,
+        "low4": 488.0,
+        "high4": 698.0,
+        "absent4": 488.0
+      }
+    },
+    {
+      "seed": 992041,
+      "job": "long",
+      "factor": 2.5,
+      "minutes_from_onset_to_deadline": 309.0,
+      "leads": {
+        "base": 507.0,
+        "immediate": 642.0,
+        "wait1": 597.0,
+        "notice4": 627.0,
+        "delayed4": 507.0,
+        "low4": 507.0,
+        "high4": 627.0,
+        "absent4": 507.0
+      }
+    },
+    {
+      "seed": 992042,
+      "job": "long",
+      "factor": 2.5,
+      "minutes_from_onset_to_deadline": 168.0,
+      "leads": {
+        "base": 157.0,
+        "immediate": 502.0,
+        "wait1": 457.0,
+        "notice4": 487.0,
+        "delayed4": 277.0,
+        "low4": 277.0,
+        "high4": 487.0,
+        "absent4": 277.0
+      }
+    },
+    {
+      "seed": 992043,
+      "job": "long",
+      "factor": 2.5,
+      "minutes_from_onset_to_deadline": 36.0,
+      "leads": {
+        "base": 234.0,
+        "immediate": 369.0,
+        "wait1": 324.0,
+        "notice4": 354.0,
+        "delayed4": 234.0,
+        "low4": 234.0,
+        "high4": 354.0,
+        "absent4": 234.0
+      }
+    },
+    {
+      "seed": 992044,
+      "job": "long",
+      "factor": 2.5,
+      "minutes_from_onset_to_deadline": 54.0,
+      "leads": {
+        "base": 236.0,
+        "immediate": 386.0,
+        "wait1": 341.0,
+        "notice4": 371.0,
+        "delayed4": 236.0,
+        "low4": 236.0,
+        "high4": 371.0,
+        "absent4": 236.0
+      }
+    },
+    {
+      "seed": 992045,
+      "job": "long",
+      "factor": 2.5,
+      "minutes_from_onset_to_deadline": 75.0,
+      "leads": {
+        "base": 102.0,
+        "immediate": 417.0,
+        "wait1": 372.0,
+        "notice4": 402.0,
+        "delayed4": 192.0,
+        "low4": 192.0,
+        "high4": 402.0,
+        "absent4": 192.0
+      }
+    },
+    {
+      "seed": 992046,
+      "job": "long",
+      "factor": 2.5,
+      "minutes_from_onset_to_deadline": 808.0,
+      "leads": {
+        "base": 232.0,
+        "immediate": 1147.0,
+        "wait1": 1102.0,
+        "notice4": 1132.0,
+        "delayed4": 922.0,
+        "low4": 922.0,
+        "high4": 1132.0,
+        "absent4": 922.0
+      }
+    },
+    {
+      "seed": 992047,
+      "job": "long",
+      "factor": 2.5,
+      "minutes_from_onset_to_deadline": 85.0,
+      "leads": {
+        "base": 193.0,
+        "immediate": 418.0,
+        "wait1": 373.0,
+        "notice4": 403.0,
+        "delayed4": 193.0,
+        "low4": 193.0,
+        "high4": 403.0,
+        "absent4": 193.0
+      }
+    }
+  ]
+}

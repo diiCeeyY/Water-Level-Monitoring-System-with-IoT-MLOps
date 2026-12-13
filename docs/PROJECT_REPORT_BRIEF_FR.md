@@ -667,6 +667,8 @@ Dans [la comparaison des fréquences de contrôle](../reports/success/worker_war
 
 Dans la [comparaison avec des témoins appariés](../reports/success/worker_warning/demand_twins/README.md), la règle sélectionnée en calibration conserve la confirmation de panne. Elle avertit à temps pour 14/15 franchissements en demande ordinaire et 2/16 à demande multipliée par 2,5. Dans les 15 retards, les mesures du témoin sain et du réservoir en panne restent identiques à la limite des six heures. Dans un autre essai, un signal amont idéal simulé donne 23/23 décisions à temps sur coupures longues, mais 17 faux épisodes sur 24 coupures courtes. Ce signal est absent du matériel actuel. Aucun déploiement.
 
+Dans une [étude distincte du délai de réparation](../reports/success/worker_warning/demand_twins/restoration/README.md), attendre une estimation simulée réduit les faux épisodes de 21 à 11, mais les décisions à temps passent de 20/22 à 18/22 par rapport au signal amont immédiat. Deux échéances précèdent la coupure de 14 et 188 minutes. Deux autres sont manquées à cause de 15 minutes d
+
 ### Préavis de consommation planifiée
 
 Un calendrier simulé de forte demande porte le nombre de décisions prises

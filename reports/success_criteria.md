@@ -88,6 +88,8 @@ The [paired cadence study](success/worker_warning/cadence/README.md) found 21/23
 
 The [demand and matched healthy-control study](success/worker_warning/demand_twins/README.md) selected a pump-confirmed policy on calibration. It warned on time for 14/15 ordinary and 2/16 high-demand outage crossings. All 15 late cases had identical healthy and outage telemetry through the deadline. A separate hypothetical upstream switch gave 23/23 timely decisions on long outages but 17 false episodes on 24 short interruptions. This input is unavailable on the device. No promotion or change to the frozen benchmark.
 
+The [simulated repair estimate](success/worker_warning/demand_twins/restoration/README.md) reduced false episodes from 21 to 11 versus immediate switch use but also reduced timely decisions from 20/22 to 18/22. Two deadlines preceded outage onset by 14 and 188 minutes. Waiting for the estimate lost another two deadlines. The upstream status and repair estimate are hypothetical. All cases remain in the denominator.
+
 ### Criterion 5 — synthetic planned-use notices
 
 The [paired usage-notice experiment](success/usage_notice/README.md) raised

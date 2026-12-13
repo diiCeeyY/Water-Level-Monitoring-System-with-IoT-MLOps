@@ -1,0 +1,4743 @@
+{
+  "summary": {
+    "all": {
+      "base": {
+        "timely": 6,
+        "crossings": 22,
+        "missed": 0,
+        "false": 4,
+        "per_week": 0.09722222222222222
+      },
+      "immediate": {
+        "timely": 20,
+        "crossings": 22,
+        "missed": 0,
+        "false": 21,
+        "per_week": 0.5104166666666666
+      },
+      "wait1": {
+        "timely": 16,
+        "crossings": 22,
+        "missed": 0,
+        "false": 19,
+        "per_week": 0.4618055555555556
+      },
+      "notice4": {
+        "timely": 18,
+        "crossings": 22,
+        "missed": 0,
+        "false": 11,
+        "per_week": 0.2673611111111111
+      },
+      "delayed4": {
+        "timely": 11,
+        "crossings": 22,
+        "missed": 0,
+        "false": 10,
+        "per_week": 0.24305555555555555
+      },
+      "low4": {
+        "timely": 11,
+        "crossings": 22,
+        "missed": 0,
+        "false": 10,
+        "per_week": 0.24305555555555555
+      },
+      "high4": {
+        "timely": 18,
+        "crossings": 22,
+        "missed": 0,
+        "false": 21,
+        "per_week": 0.5104166666666666
+      },
+      "absent4": {
+        "timely": 11,
+        "crossings": 22,
+        "missed": 0,
+        "false": 10,
+        "per_week": 0.24305555555555555
+      }
+    },
+    "ordinary": {
+      "base": {
+        "timely": 5,
+        "crossings": 6,
+        "missed": 0,
+        "false": 4,
+        "per_week": 0.19444444444444445
+      },
+      "immediate": {
+        "timely": 6,
+        "crossings": 6,
+        "missed": 0,
+        "false": 13,
+        "per_week": 0.6319444444444444
+      },
+      "wait1": {
+        "timely": 6,
+        "crossings": 6,
+        "missed": 0,
+        "false": 13,
+        "per_week": 0.6319444444444444
+      },
+      "notice4": {
+        "timely": 6,
+        "crossings": 6,
+        "missed": 0,
+        "false": 11,
+        "per_week": 0.5347222222222222
+      },
+      "delayed4": {
+        "timely": 6,
+        "crossings": 6,
+        "missed": 0,
+        "false": 10,
+        "per_week": 0.4861111111111111
+      },
+      "low4": {
+        "timely": 6,
+        "crossings": 6,
+        "missed": 0,
+        "false": 10,
+        "per_week": 0.4861111111111111
+      },
+      "high4": {
+        "timely": 6,
+        "crossings": 6,
+        "missed": 0,
+        "false": 13,
+        "per_week": 0.6319444444444444
+      },
+      "absent4": {
+        "timely": 6,
+        "crossings": 6,
+        "missed": 0,
+        "false": 10,
+        "per_week": 0.4861111111111111
+      }
+    },
+    "heavy": {
+      "base": {
+        "timely": 1,
+        "crossings": 16,
+        "missed": 0,
+        "false": 0,
+        "per_week": 0.0
+      },
+      "immediate": {
+        "timely": 14,
+        "crossings": 16,
+        "missed": 0,
+        "false": 8,
+        "per_week": 0.3888888888888889
+      },
+      "wait1": {
+        "timely": 10,
+        "crossings": 16,
+        "missed": 0,
+        "false": 6,
+        "per_week": 0.2916666666666667
+      },
+      "notice4": {
+        "timely": 12,
+        "crossings": 16,
+        "missed": 0,
+        "false": 0,
+        "per_week": 0.0
+      },
+      "delayed4": {
+        "timely": 5,
+        "crossings": 16,
+        "missed": 0,
+        "false": 0,
+        "per_week": 0.0
+      },
+      "low4": {
+        "timely": 5,
+        "crossings": 16,
+        "missed": 0,
+        "false": 0,
+        "per_week": 0.0
+      },
+      "high4": {
+        "timely": 12,
+        "crossings": 16,
+        "missed": 0,
+        "false": 8,
+        "per_week": 0.3888888888888889
+      },
+      "absent4": {
+        "timely": 5,
+        "crossings": 16,
+        "missed": 0,
+        "false": 0,
+        "per_week": 0.0
+      }
+    },
+    "short": {
+      "base": {
+        "timely": 0,
+        "crossings": 0,
+        "missed": 0,
+        "false": 1,
+        "per_week": 0.07291666666666667
+      },
+      "immediate": {
+        "timely": 0,
+        "crossings": 0,
+        "missed": 0,
+        "false": 11,
+        "per_week": 0.8020833333333334
+      },
+      "wait1": {
+        "timely": 0,
+        "crossings": 0,
+        "missed": 0,
+        "false": 9,
+        "per_week": 0.65625
+      },
+      "notice4": {
+        "timely": 0,
+        "crossings": 0,
+        "missed": 0,
+        "false": 1,
+        "per_week": 0.07291666666666667
+      },
+      "delayed4": {
+        "timely": 0,
+        "crossings": 0,
+        "missed": 0,
+        "false": 1,
+        "per_week": 0.07291666666666667
+      },
+      "low4": {
+        "timely": 0,
+        "crossings": 0,
+        "missed": 0,
+        "false": 1,
+        "per_week": 0.07291666666666667
+      },
+      "high4": {
+        "timely": 0,
+        "crossings": 0,
+        "missed": 0,
+        "false": 11,
+        "per_week": 0.8020833333333334
+      },
+      "absent4": {
+        "timely": 0,
+        "crossings": 0,
+        "missed": 0,
+        "false": 1,
+        "per_week": 0.07291666666666667
+      }
+    },
+    "medium": {
+      "base": {
+        "timely": 1,
+        "crossings": 9,
+        "missed": 0,
+        "false": 2,
+        "per_week": 0.14583333333333334
+      },
+      "immediate": {
+        "timely": 7,
+        "crossings": 9,
+        "missed": 0,
+        "false": 6,
+        "per_week": 0.4375
+      },
+      "wait1": {
+        "timely": 5,
+        "crossings": 9,
+        "missed": 0,
+        "false": 6,
+        "per_week": 0.4375
+      },
+      "notice4": {
+        "timely": 6,
+        "crossings": 9,
+        "missed": 0,
+        "false": 6,
+        "per_week": 0.4375
+      },
+      "delayed4": {
+        "timely": 3,
+        "crossings": 9,
+        "missed": 0,
+        "false": 5,
+        "per_week": 0.3645833333333333
+      },
+      "low4": {
+        "timely": 3,
+        "crossings": 9,
+        "missed": 0,
+        "false": 5,
+        "per_week": 0.3645833333333333
+      },
+      "high4": {
+        "timely": 6,
+        "crossings": 9,
+        "missed": 0,
+        "false": 6,
+        "per_week": 0.4375
+      },
+      "absent4": {
+        "timely": 3,
+        "crossings": 9,
+        "missed": 0,
+        "false": 5,
+        "per_week": 0.3645833333333333
+      }
+    },
+    "long": {
+      "base": {
+        "timely": 5,
+        "crossings": 13,
+        "missed": 0,
+        "false": 1,
+        "per_week": 0.07291666666666667
+      },
+      "immediate": {
+        "timely": 13,
+        "crossings": 13,
+        "missed": 0,
+        "false": 4,
+        "per_week": 0.2916666666666667
+      },
+      "wait1": {
+        "timely": 11,
+        "crossings": 13,
+        "missed": 0,
+        "false": 4,
+        "per_week": 0.2916666666666667
+      },
+      "notice4": {
+        "timely": 12,
+        "crossings": 13,
+        "missed": 0,
+        "false": 4,
+        "per_week": 0.2916666666666667
+      },
+      "delayed4": {
+        "timely": 8,
+        "crossings": 13,
+        "missed": 0,
+        "false": 4,
+        "per_week": 0.2916666666666667
+      },
+      "low4": {
+        "timely": 8,
+        "crossings": 13,
+        "missed": 0,
+        "false": 4,
+        "per_week": 0.2916666666666667
+      },
+      "high4": {
+        "timely": 12,
+        "crossings": 13,
+        "missed": 0,
+        "false": 4,
+        "per_week": 0.2916666666666667
+      },
+      "absent4": {
+        "timely": 8,
+        "crossings": 13,
+        "missed": 0,
+        "false": 4,
+        "per_week": 0.2916666666666667
+      }
+    }
+  },
+  "runs": [
+    {
+      "seed": 992000,
+      "job": "short",
+      "multiplier": 1,
+      "onset": "2046-07-13T20:23:00+00:00",
+      "end": "2046-07-14T00:00:00+00:00",
+      "crossings": [],
+      "targets": [],
+      "policies": {
+        "base": {
+          "times": [],
+          "leads": [],
+          "false": 0
+        },
+        "immediate": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        },
+        "wait1": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        },
+        "notice4": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        },
+        "delayed4": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        },
+        "low4": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        },
+        "high4": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        },
+        "absent4": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        }
+      }
+    },
+    {
+      "seed": 992001,
+      "job": "short",
+      "multiplier": 1,
+      "onset": "2046-07-13T22:57:00+00:00",
+      "end": "2046-07-14T00:00:00+00:00",
+      "crossings": [],
+      "targets": [],
+      "policies": {
+        "base": {
+          "times": [],
+          "leads": [],
+          "false": 0
+        },
+        "immediate": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        },
+        "wait1": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        },
+        "notice4": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        },
+        "delayed4": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        },
+        "low4": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        },
+        "high4": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        },
+        "absent4": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        }
+      }
+    },
+    {
+      "seed": 992002,
+      "job": "short",
+      "multiplier": 1,
+      "onset": "2046-07-13T22:29:00+00:00",
+      "end": "2046-07-14T00:00:00+00:00",
+      "crossings": [],
+      "targets": [],
+      "policies": {
+        "base": {
+          "times": [],
+          "leads": [],
+          "false": 0
+        },
+        "immediate": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        },
+        "wait1": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        },
+        "notice4": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        },
+        "delayed4": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        },
+        "low4": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        },
+        "high4": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        },
+        "absent4": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        }
+      }
+    },
+    {
+      "seed": 992003,
+      "job": "short",
+      "multiplier": 1,
+      "onset": "2046-07-13T20:02:00+00:00",
+      "end": "2046-07-14T00:00:00+00:00",
+      "crossings": [],
+      "targets": [],
+      "policies": {
+        "base": {
+          "times": [],
+          "leads": [],
+          "false": 0
+        },
+        "immediate": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        },
+        "wait1": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        },
+        "notice4": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        },
+        "delayed4": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        },
+        "low4": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        },
+        "high4": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        },
+        "absent4": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        }
+      }
+    },
+    {
+      "seed": 992004,
+      "job": "short",
+      "multiplier": 1,
+      "onset": "2046-07-13T21:11:00+00:00",
+      "end": "2046-07-14T00:00:00+00:00",
+      "crossings": [],
+      "targets": [],
+      "policies": {
+        "base": {
+          "times": [
+            "2046-07-13T22:15:00+00:00"
+          ],
+          "leads": [],
+          "false": 1
+        },
+        "immediate": {
+          "times": [
+            "2046-07-13T21:30:00+00:00",
+            "2046-07-13T22:15:00+00:00"
+          ],
+          "leads": [],
+          "false": 1,
+          "extra": [
+            "2046-07-13T21:30:00+00:00"
+          ]
+        },
+        "wait1": {
+          "times": [
+            "2046-07-13T22:15:00+00:00",
+            "2046-07-13T22:15:00+00:00"
+          ],
+          "leads": [],
+          "false": 1,
+          "extra": [
+            "2046-07-13T22:15:00+00:00"
+          ]
+        },
+        "notice4": {
+          "times": [
+            "2046-07-13T22:15:00+00:00"
+          ],
+          "leads": [],
+          "false": 1,
+          "extra": []
+        },
+        "delayed4": {
+          "times": [
+            "2046-07-13T22:15:00+00:00"
+          ],
+          "leads": [],
+          "false": 1,
+          "extra": []
+        },
+        "low4": {
+          "times": [
+            "2046-07-13T22:15:00+00:00"
+          ],
+          "leads": [],
+          "false": 1,
+          "extra": []
+        },
+        "high4": {
+          "times": [
+            "2046-07-13T21:45:00+00:00",
+            "2046-07-13T22:15:00+00:00"
+          ],
+          "leads": [],
+          "false": 1,
+          "extra": [
+            "2046-07-13T21:45:00+00:00"
+          ]
+        },
+        "absent4": {
+          "times": [
+            "2046-07-13T22:15:00+00:00"
+          ],
+          "leads": [],
+          "false": 1,
+          "extra": []
+        }
+      }
+    },
+    {
+      "seed": 992005,
+      "job": "short",
+      "multiplier": 1,
+      "onset": "2046-07-13T21:22:00+00:00",
+      "end": "2046-07-14T00:00:00+00:00",
+      "crossings": [],
+      "targets": [],
+      "policies": {
+        "base": {
+          "times": [],
+          "leads": [],
+          "false": 0
+        },
+        "immediate": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        },
+        "wait1": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        },
+        "notice4": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        },
+        "delayed4": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        },
+        "low4": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        },
+        "high4": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        },
+        "absent4": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        }
+      }
+    },
+    {
+      "seed": 992006,
+      "job": "short",
+      "multiplier": 1,
+      "onset": "2046-07-13T21:58:00+00:00",
+      "end": "2046-07-14T00:00:00+00:00",
+      "crossings": [],
+      "targets": [],
+      "policies": {
+        "base": {
+          "times": [],
+          "leads": [],
+          "false": 0
+        },
+        "immediate": {
+          "times": [
+            "2046-07-13T22:45:00+00:00"
+          ],
+          "leads": [],
+          "false": 1,
+          "extra": [
+            "2046-07-13T22:45:00+00:00"
+          ]
+        },
+        "wait1": {
+          "times": [
+            "2046-07-13T23:00:00+00:00"
+          ],
+          "leads": [],
+          "false": 1,
+          "extra": [
+            "2046-07-13T23:00:00+00:00"
+          ]
+        },
+        "notice4": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        },
+        "delayed4": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        },
+        "low4": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        },
+        "high4": {
+          "times": [
+            "2046-07-13T22:45:00+00:00"
+          ],
+          "leads": [],
+          "false": 1,
+          "extra": [
+            "2046-07-13T22:45:00+00:00"
+          ]
+        },
+        "absent4": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        }
+      }
+    },
+    {
+      "seed": 992007,
+      "job": "short",
+      "multiplier": 1,
+      "onset": "2046-07-13T20:40:00+00:00",
+      "end": "2046-07-14T00:00:00+00:00",
+      "crossings": [],
+      "targets": [],
+      "policies": {
+        "base": {
+          "times": [],
+          "leads": [],
+          "false": 0
+        },
+        "immediate": {
+          "times": [
+            "2046-07-13T21:00:00+00:00"
+          ],
+          "leads": [],
+          "false": 1,
+          "extra": [
+            "2046-07-13T21:00:00+00:00"
+          ]
+        },
+        "wait1": {
+          "times": [
+            "2046-07-13T21:45:00+00:00"
+          ],
+          "leads": [],
+          "false": 1,
+          "extra": [
+            "2046-07-13T21:45:00+00:00"
+          ]
+        },
+        "notice4": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        },
+        "delayed4": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        },
+        "low4": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        },
+        "high4": {
+          "times": [
+            "2046-07-13T21:15:00+00:00"
+          ],
+          "leads": [],
+          "false": 1,
+          "extra": [
+            "2046-07-13T21:15:00+00:00"
+          ]
+        },
+        "absent4": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        }
+      }
+    },
+    {
+      "seed": 992008,
+      "job": "medium",
+      "multiplier": 1,
+      "onset": "2046-07-13T14:13:00+00:00",
+      "end": "2046-07-14T00:00:00+00:00",
+      "crossings": [],
+      "targets": [],
+      "policies": {
+        "base": {
+          "times": [],
+          "leads": [],
+          "false": 0
+        },
+        "immediate": {
+          "times": [
+            "2046-07-13T18:00:00+00:00"
+          ],
+          "leads": [],
+          "false": 1,
+          "extra": [
+            "2046-07-13T18:00:00+00:00"
+          ]
+        },
+        "wait1": {
+          "times": [
+            "2046-07-13T18:00:00+00:00"
+          ],
+          "leads": [],
+          "false": 1,
+          "extra": [
+            "2046-07-13T18:00:00+00:00"
+          ]
+        },
+        "notice4": {
+          "times": [
+            "2046-07-13T18:00:00+00:00"
+          ],
+          "leads": [],
+          "false": 1,
+          "extra": [
+            "2046-07-13T18:00:00+00:00"
+          ]
+        },
+        "delayed4": {
+          "times": [
+            "2046-07-13T18:15:00+00:00"
+          ],
+          "leads": [],
+          "false": 1,
+          "extra": [
+            "2046-07-13T18:15:00+00:00"
+          ]
+        },
+        "low4": {
+          "times": [
+            "2046-07-13T18:15:00+00:00"
+          ],
+          "leads": [],
+          "false": 1,
+          "extra": [
+            "2046-07-13T18:15:00+00:00"
+          ]
+        },
+        "high4": {
+          "times": [
+            "2046-07-13T18:00:00+00:00"
+          ],
+          "leads": [],
+          "false": 1,
+          "extra": [
+            "2046-07-13T18:00:00+00:00"
+          ]
+        },
+        "absent4": {
+          "times": [
+            "2046-07-13T18:15:00+00:00"
+          ],
+          "leads": [],
+          "false": 1,
+          "extra": [
+            "2046-07-13T18:15:00+00:00"
+          ]
+        }
+      }
+    },
+    {
+      "seed": 992009,
+      "job": "medium",
+      "multiplier": 1,
+      "onset": "2046-07-13T14:02:00+00:00",
+      "end": "2046-07-14T00:00:00+00:00",
+      "crossings": [],
+      "targets": [],
+      "policies": {
+        "base": {
+          "times": [],
+          "leads": [],
+          "false": 0
+        },
+        "immediate": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        },
+        "wait1": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        },
+        "notice4": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        },
+        "delayed4": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        },
+        "low4": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        },
+        "high4": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        },
+        "absent4": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        }
+      }
+    },
+    {
+      "seed": 992010,
+      "job": "medium",
+      "multiplier": 1,
+      "onset": "2046-07-13T06:55:00+00:00",
+      "end": "2046-07-14T00:00:00+00:00",
+      "crossings": [
+        "2046-07-13T20:54:00+00:00"
+      ],
+      "targets": [
+        "2046-07-13T20:54:00+00:00"
+      ],
+      "policies": {
+        "base": {
+          "times": [
+            "2046-07-13T13:00:00+00:00"
+          ],
+          "leads": [
+            474.0
+          ],
+          "false": 0
+        },
+        "immediate": {
+          "times": [
+            "2046-07-13T07:15:00+00:00",
+            "2046-07-13T13:00:00+00:00"
+          ],
+          "leads": [
+            819.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-13T07:15:00+00:00"
+          ]
+        },
+        "wait1": {
+          "times": [
+            "2046-07-13T08:00:00+00:00",
+            "2046-07-13T13:00:00+00:00"
+          ],
+          "leads": [
+            774.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-13T08:00:00+00:00"
+          ]
+        },
+        "notice4": {
+          "times": [
+            "2046-07-13T07:30:00+00:00",
+            "2046-07-13T13:00:00+00:00"
+          ],
+          "leads": [
+            804.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-13T07:30:00+00:00"
+          ]
+        },
+        "delayed4": {
+          "times": [
+            "2046-07-13T11:00:00+00:00",
+            "2046-07-13T13:00:00+00:00"
+          ],
+          "leads": [
+            594.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-13T11:00:00+00:00"
+          ]
+        },
+        "low4": {
+          "times": [
+            "2046-07-13T11:00:00+00:00",
+            "2046-07-13T13:00:00+00:00"
+          ],
+          "leads": [
+            594.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-13T11:00:00+00:00"
+          ]
+        },
+        "high4": {
+          "times": [
+            "2046-07-13T07:30:00+00:00",
+            "2046-07-13T13:00:00+00:00"
+          ],
+          "leads": [
+            804.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-13T07:30:00+00:00"
+          ]
+        },
+        "absent4": {
+          "times": [
+            "2046-07-13T11:00:00+00:00",
+            "2046-07-13T13:00:00+00:00"
+          ],
+          "leads": [
+            594.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-13T11:00:00+00:00"
+          ]
+        }
+      }
+    },
+    {
+      "seed": 992011,
+      "job": "medium",
+      "multiplier": 1,
+      "onset": "2046-07-13T07:28:00+00:00",
+      "end": "2046-07-14T00:00:00+00:00",
+      "crossings": [],
+      "targets": [],
+      "policies": {
+        "base": {
+          "times": [
+            "2046-07-13T18:30:00+00:00"
+          ],
+          "leads": [],
+          "false": 1
+        },
+        "immediate": {
+          "times": [
+            "2046-07-13T07:45:00+00:00",
+            "2046-07-13T18:30:00+00:00"
+          ],
+          "leads": [],
+          "false": 2,
+          "extra": [
+            "2046-07-13T07:45:00+00:00"
+          ]
+        },
+        "wait1": {
+          "times": [
+            "2046-07-13T08:30:00+00:00",
+            "2046-07-13T18:30:00+00:00"
+          ],
+          "leads": [],
+          "false": 2,
+          "extra": [
+            "2046-07-13T08:30:00+00:00"
+          ]
+        },
+        "notice4": {
+          "times": [
+            "2046-07-13T08:00:00+00:00",
+            "2046-07-13T18:30:00+00:00"
+          ],
+          "leads": [],
+          "false": 2,
+          "extra": [
+            "2046-07-13T08:00:00+00:00"
+          ]
+        },
+        "delayed4": {
+          "times": [
+            "2046-07-13T11:30:00+00:00",
+            "2046-07-13T18:30:00+00:00"
+          ],
+          "leads": [],
+          "false": 2,
+          "extra": [
+            "2046-07-13T11:30:00+00:00"
+          ]
+        },
+        "low4": {
+          "times": [
+            "2046-07-13T11:30:00+00:00",
+            "2046-07-13T18:30:00+00:00"
+          ],
+          "leads": [],
+          "false": 2,
+          "extra": [
+            "2046-07-13T11:30:00+00:00"
+          ]
+        },
+        "high4": {
+          "times": [
+            "2046-07-13T08:00:00+00:00",
+            "2046-07-13T18:30:00+00:00"
+          ],
+          "leads": [],
+          "false": 2,
+          "extra": [
+            "2046-07-13T08:00:00+00:00"
+          ]
+        },
+        "absent4": {
+          "times": [
+            "2046-07-13T11:30:00+00:00",
+            "2046-07-13T18:30:00+00:00"
+          ],
+          "leads": [],
+          "false": 2,
+          "extra": [
+            "2046-07-13T11:30:00+00:00"
+          ]
+        }
+      }
+    },
+    {
+      "seed": 992012,
+      "job": "medium",
+      "multiplier": 1,
+      "onset": "2046-07-13T13:13:00+00:00",
+      "end": "2046-07-14T00:00:00+00:00",
+      "crossings": [],
+      "targets": [],
+      "policies": {
+        "base": {
+          "times": [],
+          "leads": [],
+          "false": 0
+        },
+        "immediate": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        },
+        "wait1": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        },
+        "notice4": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        },
+        "delayed4": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        },
+        "low4": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        },
+        "high4": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        },
+        "absent4": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        }
+      }
+    },
+    {
+      "seed": 992013,
+      "job": "medium",
+      "multiplier": 1,
+      "onset": "2046-07-13T12:29:00+00:00",
+      "end": "2046-07-14T00:00:00+00:00",
+      "crossings": [],
+      "targets": [],
+      "policies": {
+        "base": {
+          "times": [],
+          "leads": [],
+          "false": 0
+        },
+        "immediate": {
+          "times": [
+            "2046-07-13T18:00:00+00:00"
+          ],
+          "leads": [],
+          "false": 1,
+          "extra": [
+            "2046-07-13T18:00:00+00:00"
+          ]
+        },
+        "wait1": {
+          "times": [
+            "2046-07-13T18:00:00+00:00"
+          ],
+          "leads": [],
+          "false": 1,
+          "extra": [
+            "2046-07-13T18:00:00+00:00"
+          ]
+        },
+        "notice4": {
+          "times": [
+            "2046-07-13T18:00:00+00:00"
+          ],
+          "leads": [],
+          "false": 1,
+          "extra": [
+            "2046-07-13T18:00:00+00:00"
+          ]
+        },
+        "delayed4": {
+          "times": [
+            "2046-07-13T18:00:00+00:00"
+          ],
+          "leads": [],
+          "false": 1,
+          "extra": [
+            "2046-07-13T18:00:00+00:00"
+          ]
+        },
+        "low4": {
+          "times": [
+            "2046-07-13T18:00:00+00:00"
+          ],
+          "leads": [],
+          "false": 1,
+          "extra": [
+            "2046-07-13T18:00:00+00:00"
+          ]
+        },
+        "high4": {
+          "times": [
+            "2046-07-13T18:00:00+00:00"
+          ],
+          "leads": [],
+          "false": 1,
+          "extra": [
+            "2046-07-13T18:00:00+00:00"
+          ]
+        },
+        "absent4": {
+          "times": [
+            "2046-07-13T18:00:00+00:00"
+          ],
+          "leads": [],
+          "false": 1,
+          "extra": [
+            "2046-07-13T18:00:00+00:00"
+          ]
+        }
+      }
+    },
+    {
+      "seed": 992014,
+      "job": "medium",
+      "multiplier": 1,
+      "onset": "2046-07-13T14:59:00+00:00",
+      "end": "2046-07-14T00:00:00+00:00",
+      "crossings": [],
+      "targets": [],
+      "policies": {
+        "base": {
+          "times": [],
+          "leads": [],
+          "false": 0
+        },
+        "immediate": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        },
+        "wait1": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        },
+        "notice4": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        },
+        "delayed4": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        },
+        "low4": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        },
+        "high4": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        },
+        "absent4": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        }
+      }
+    },
+    {
+      "seed": 992015,
+      "job": "medium",
+      "multiplier": 1,
+      "onset": "2046-07-13T06:50:00+00:00",
+      "end": "2046-07-14T00:00:00+00:00",
+      "crossings": [],
+      "targets": [],
+      "policies": {
+        "base": {
+          "times": [
+            "2046-07-13T15:15:00+00:00"
+          ],
+          "leads": [],
+          "false": 1
+        },
+        "immediate": {
+          "times": [
+            "2046-07-13T07:15:00+00:00",
+            "2046-07-13T15:15:00+00:00"
+          ],
+          "leads": [],
+          "false": 2,
+          "extra": [
+            "2046-07-13T07:15:00+00:00"
+          ]
+        },
+        "wait1": {
+          "times": [
+            "2046-07-13T08:00:00+00:00",
+            "2046-07-13T15:15:00+00:00"
+          ],
+          "leads": [],
+          "false": 2,
+          "extra": [
+            "2046-07-13T08:00:00+00:00"
+          ]
+        },
+        "notice4": {
+          "times": [
+            "2046-07-13T07:30:00+00:00",
+            "2046-07-13T15:15:00+00:00"
+          ],
+          "leads": [],
+          "false": 2,
+          "extra": [
+            "2046-07-13T07:30:00+00:00"
+          ]
+        },
+        "delayed4": {
+          "times": [
+            "2046-07-13T11:00:00+00:00",
+            "2046-07-13T15:15:00+00:00"
+          ],
+          "leads": [],
+          "false": 1,
+          "extra": [
+            "2046-07-13T11:00:00+00:00"
+          ]
+        },
+        "low4": {
+          "times": [
+            "2046-07-13T11:00:00+00:00",
+            "2046-07-13T15:15:00+00:00"
+          ],
+          "leads": [],
+          "false": 1,
+          "extra": [
+            "2046-07-13T11:00:00+00:00"
+          ]
+        },
+        "high4": {
+          "times": [
+            "2046-07-13T07:30:00+00:00",
+            "2046-07-13T15:15:00+00:00"
+          ],
+          "leads": [],
+          "false": 2,
+          "extra": [
+            "2046-07-13T07:30:00+00:00"
+          ]
+        },
+        "absent4": {
+          "times": [
+            "2046-07-13T11:00:00+00:00",
+            "2046-07-13T15:15:00+00:00"
+          ],
+          "leads": [],
+          "false": 1,
+          "extra": [
+            "2046-07-13T11:00:00+00:00"
+          ]
+        }
+      }
+    },
+    {
+      "seed": 992016,
+      "job": "long",
+      "multiplier": 1,
+      "onset": "2046-07-11T20:54:00+00:00",
+      "end": "2046-07-14T00:00:00+00:00",
+      "crossings": [
+        "2046-07-13T07:14:00+00:00"
+      ],
+      "targets": [
+        "2046-07-13T07:14:00+00:00"
+      ],
+      "policies": {
+        "base": {
+          "times": [
+            "2046-07-12T21:15:00+00:00"
+          ],
+          "leads": [
+            599.0
+          ],
+          "false": 0
+        },
+        "immediate": {
+          "times": [
+            "2046-07-12T12:30:00+00:00",
+            "2046-07-12T21:15:00+00:00"
+          ],
+          "leads": [
+            1124.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-12T12:30:00+00:00"
+          ]
+        },
+        "wait1": {
+          "times": [
+            "2046-07-12T12:30:00+00:00",
+            "2046-07-12T21:15:00+00:00"
+          ],
+          "leads": [
+            1124.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-12T12:30:00+00:00"
+          ]
+        },
+        "notice4": {
+          "times": [
+            "2046-07-12T12:30:00+00:00",
+            "2046-07-12T21:15:00+00:00"
+          ],
+          "leads": [
+            1124.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-12T12:30:00+00:00"
+          ]
+        },
+        "delayed4": {
+          "times": [
+            "2046-07-12T12:30:00+00:00",
+            "2046-07-12T21:15:00+00:00"
+          ],
+          "leads": [
+            1124.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-12T12:30:00+00:00"
+          ]
+        },
+        "low4": {
+          "times": [
+            "2046-07-12T12:30:00+00:00",
+            "2046-07-12T21:15:00+00:00"
+          ],
+          "leads": [
+            1124.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-12T12:30:00+00:00"
+          ]
+        },
+        "high4": {
+          "times": [
+            "2046-07-12T12:30:00+00:00",
+            "2046-07-12T21:15:00+00:00"
+          ],
+          "leads": [
+            1124.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-12T12:30:00+00:00"
+          ]
+        },
+        "absent4": {
+          "times": [
+            "2046-07-12T12:30:00+00:00",
+            "2046-07-12T21:15:00+00:00"
+          ],
+          "leads": [
+            1124.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-12T12:30:00+00:00"
+          ]
+        }
+      }
+    },
+    {
+      "seed": 992017,
+      "job": "long",
+      "multiplier": 1,
+      "onset": "2046-07-11T21:57:00+00:00",
+      "end": "2046-07-14T00:00:00+00:00",
+      "crossings": [
+        "2046-07-12T18:54:00+00:00"
+      ],
+      "targets": [
+        "2046-07-12T18:54:00+00:00"
+      ],
+      "policies": {
+        "base": {
+          "times": [
+            "2046-07-12T14:30:00+00:00"
+          ],
+          "leads": [
+            264.0
+          ],
+          "false": 0
+        },
+        "immediate": {
+          "times": [
+            "2046-07-12T02:15:00+00:00",
+            "2046-07-12T14:30:00+00:00"
+          ],
+          "leads": [
+            999.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-12T02:15:00+00:00"
+          ]
+        },
+        "wait1": {
+          "times": [
+            "2046-07-12T02:15:00+00:00",
+            "2046-07-12T14:30:00+00:00"
+          ],
+          "leads": [
+            999.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-12T02:15:00+00:00"
+          ]
+        },
+        "notice4": {
+          "times": [
+            "2046-07-12T02:15:00+00:00",
+            "2046-07-12T14:30:00+00:00"
+          ],
+          "leads": [
+            999.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-12T02:15:00+00:00"
+          ]
+        },
+        "delayed4": {
+          "times": [
+            "2046-07-12T02:15:00+00:00",
+            "2046-07-12T14:30:00+00:00"
+          ],
+          "leads": [
+            999.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-12T02:15:00+00:00"
+          ]
+        },
+        "low4": {
+          "times": [
+            "2046-07-12T02:15:00+00:00",
+            "2046-07-12T14:30:00+00:00"
+          ],
+          "leads": [
+            999.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-12T02:15:00+00:00"
+          ]
+        },
+        "high4": {
+          "times": [
+            "2046-07-12T02:15:00+00:00",
+            "2046-07-12T14:30:00+00:00"
+          ],
+          "leads": [
+            999.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-12T02:15:00+00:00"
+          ]
+        },
+        "absent4": {
+          "times": [
+            "2046-07-12T02:15:00+00:00",
+            "2046-07-12T14:30:00+00:00"
+          ],
+          "leads": [
+            999.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-12T02:15:00+00:00"
+          ]
+        }
+      }
+    },
+    {
+      "seed": 992018,
+      "job": "long",
+      "multiplier": 1,
+      "onset": "2046-07-12T16:30:00+00:00",
+      "end": "2046-07-14T00:00:00+00:00",
+      "crossings": [],
+      "targets": [],
+      "policies": {
+        "base": {
+          "times": [
+            "2046-07-13T20:00:00+00:00"
+          ],
+          "leads": [],
+          "false": 1
+        },
+        "immediate": {
+          "times": [
+            "2046-07-13T09:15:00+00:00",
+            "2046-07-13T20:00:00+00:00"
+          ],
+          "leads": [],
+          "false": 2,
+          "extra": [
+            "2046-07-13T09:15:00+00:00"
+          ]
+        },
+        "wait1": {
+          "times": [
+            "2046-07-13T09:15:00+00:00",
+            "2046-07-13T20:00:00+00:00"
+          ],
+          "leads": [],
+          "false": 2,
+          "extra": [
+            "2046-07-13T09:15:00+00:00"
+          ]
+        },
+        "notice4": {
+          "times": [
+            "2046-07-13T09:15:00+00:00",
+            "2046-07-13T20:00:00+00:00"
+          ],
+          "leads": [],
+          "false": 2,
+          "extra": [
+            "2046-07-13T09:15:00+00:00"
+          ]
+        },
+        "delayed4": {
+          "times": [
+            "2046-07-13T09:15:00+00:00",
+            "2046-07-13T20:00:00+00:00"
+          ],
+          "leads": [],
+          "false": 2,
+          "extra": [
+            "2046-07-13T09:15:00+00:00"
+          ]
+        },
+        "low4": {
+          "times": [
+            "2046-07-13T09:15:00+00:00",
+            "2046-07-13T20:00:00+00:00"
+          ],
+          "leads": [],
+          "false": 2,
+          "extra": [
+            "2046-07-13T09:15:00+00:00"
+          ]
+        },
+        "high4": {
+          "times": [
+            "2046-07-13T09:15:00+00:00",
+            "2046-07-13T20:00:00+00:00"
+          ],
+          "leads": [],
+          "false": 2,
+          "extra": [
+            "2046-07-13T09:15:00+00:00"
+          ]
+        },
+        "absent4": {
+          "times": [
+            "2046-07-13T09:15:00+00:00",
+            "2046-07-13T20:00:00+00:00"
+          ],
+          "leads": [],
+          "false": 2,
+          "extra": [
+            "2046-07-13T09:15:00+00:00"
+          ]
+        }
+      }
+    },
+    {
+      "seed": 992019,
+      "job": "long",
+      "multiplier": 1,
+      "onset": "2046-07-12T19:16:00+00:00",
+      "end": "2046-07-14T00:00:00+00:00",
+      "crossings": [],
+      "targets": [],
+      "policies": {
+        "base": {
+          "times": [],
+          "leads": [],
+          "false": 0
+        },
+        "immediate": {
+          "times": [
+            "2046-07-13T16:30:00+00:00"
+          ],
+          "leads": [],
+          "false": 1,
+          "extra": [
+            "2046-07-13T16:30:00+00:00"
+          ]
+        },
+        "wait1": {
+          "times": [
+            "2046-07-13T16:30:00+00:00"
+          ],
+          "leads": [],
+          "false": 1,
+          "extra": [
+            "2046-07-13T16:30:00+00:00"
+          ]
+        },
+        "notice4": {
+          "times": [
+            "2046-07-13T16:30:00+00:00"
+          ],
+          "leads": [],
+          "false": 1,
+          "extra": [
+            "2046-07-13T16:30:00+00:00"
+          ]
+        },
+        "delayed4": {
+          "times": [
+            "2046-07-13T16:30:00+00:00"
+          ],
+          "leads": [],
+          "false": 1,
+          "extra": [
+            "2046-07-13T16:30:00+00:00"
+          ]
+        },
+        "low4": {
+          "times": [
+            "2046-07-13T16:30:00+00:00"
+          ],
+          "leads": [],
+          "false": 1,
+          "extra": [
+            "2046-07-13T16:30:00+00:00"
+          ]
+        },
+        "high4": {
+          "times": [
+            "2046-07-13T16:30:00+00:00"
+          ],
+          "leads": [],
+          "false": 1,
+          "extra": [
+            "2046-07-13T16:30:00+00:00"
+          ]
+        },
+        "absent4": {
+          "times": [
+            "2046-07-13T16:30:00+00:00"
+          ],
+          "leads": [],
+          "false": 1,
+          "extra": [
+            "2046-07-13T16:30:00+00:00"
+          ]
+        }
+      }
+    },
+    {
+      "seed": 992020,
+      "job": "long",
+      "multiplier": 1,
+      "onset": "2046-07-12T01:18:00+00:00",
+      "end": "2046-07-14T00:00:00+00:00",
+      "crossings": [
+        "2046-07-13T07:47:00+00:00"
+      ],
+      "targets": [
+        "2046-07-13T07:47:00+00:00"
+      ],
+      "policies": {
+        "base": {
+          "times": [
+            "2046-07-12T18:00:00+00:00"
+          ],
+          "leads": [
+            827.0
+          ],
+          "false": 0
+        },
+        "immediate": {
+          "times": [
+            "2046-07-12T01:45:00+00:00",
+            "2046-07-12T18:00:00+00:00"
+          ],
+          "leads": [
+            1802.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-12T01:45:00+00:00"
+          ]
+        },
+        "wait1": {
+          "times": [
+            "2046-07-12T02:30:00+00:00",
+            "2046-07-12T18:00:00+00:00"
+          ],
+          "leads": [
+            1757.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-12T02:30:00+00:00"
+          ]
+        },
+        "notice4": {
+          "times": [
+            "2046-07-12T02:00:00+00:00",
+            "2046-07-12T18:00:00+00:00"
+          ],
+          "leads": [
+            1787.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-12T02:00:00+00:00"
+          ]
+        },
+        "delayed4": {
+          "times": [
+            "2046-07-12T05:30:00+00:00",
+            "2046-07-12T18:00:00+00:00"
+          ],
+          "leads": [
+            1577.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-12T05:30:00+00:00"
+          ]
+        },
+        "low4": {
+          "times": [
+            "2046-07-12T05:30:00+00:00",
+            "2046-07-12T18:00:00+00:00"
+          ],
+          "leads": [
+            1577.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-12T05:30:00+00:00"
+          ]
+        },
+        "high4": {
+          "times": [
+            "2046-07-12T02:00:00+00:00",
+            "2046-07-12T18:00:00+00:00"
+          ],
+          "leads": [
+            1787.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-12T02:00:00+00:00"
+          ]
+        },
+        "absent4": {
+          "times": [
+            "2046-07-12T05:30:00+00:00",
+            "2046-07-12T18:00:00+00:00"
+          ],
+          "leads": [
+            1577.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-12T05:30:00+00:00"
+          ]
+        }
+      }
+    },
+    {
+      "seed": 992021,
+      "job": "long",
+      "multiplier": 1,
+      "onset": "2046-07-12T09:28:00+00:00",
+      "end": "2046-07-14T00:00:00+00:00",
+      "crossings": [],
+      "targets": [],
+      "policies": {
+        "base": {
+          "times": [],
+          "leads": [],
+          "false": 0
+        },
+        "immediate": {
+          "times": [
+            "2046-07-13T21:45:00+00:00"
+          ],
+          "leads": [],
+          "false": 1,
+          "extra": [
+            "2046-07-13T21:45:00+00:00"
+          ]
+        },
+        "wait1": {
+          "times": [
+            "2046-07-13T21:45:00+00:00"
+          ],
+          "leads": [],
+          "false": 1,
+          "extra": [
+            "2046-07-13T21:45:00+00:00"
+          ]
+        },
+        "notice4": {
+          "times": [
+            "2046-07-13T21:45:00+00:00"
+          ],
+          "leads": [],
+          "false": 1,
+          "extra": [
+            "2046-07-13T21:45:00+00:00"
+          ]
+        },
+        "delayed4": {
+          "times": [
+            "2046-07-13T21:45:00+00:00"
+          ],
+          "leads": [],
+          "false": 1,
+          "extra": [
+            "2046-07-13T21:45:00+00:00"
+          ]
+        },
+        "low4": {
+          "times": [
+            "2046-07-13T21:45:00+00:00"
+          ],
+          "leads": [],
+          "false": 1,
+          "extra": [
+            "2046-07-13T21:45:00+00:00"
+          ]
+        },
+        "high4": {
+          "times": [
+            "2046-07-13T21:45:00+00:00"
+          ],
+          "leads": [],
+          "false": 1,
+          "extra": [
+            "2046-07-13T21:45:00+00:00"
+          ]
+        },
+        "absent4": {
+          "times": [
+            "2046-07-13T21:45:00+00:00"
+          ],
+          "leads": [],
+          "false": 1,
+          "extra": [
+            "2046-07-13T21:45:00+00:00"
+          ]
+        }
+      }
+    },
+    {
+      "seed": 992022,
+      "job": "long",
+      "multiplier": 1,
+      "onset": "2046-07-11T21:25:00+00:00",
+      "end": "2046-07-14T00:00:00+00:00",
+      "crossings": [
+        "2046-07-12T20:46:00+00:00"
+      ],
+      "targets": [
+        "2046-07-12T20:46:00+00:00"
+      ],
+      "policies": {
+        "base": {
+          "times": [
+            "2046-07-12T09:15:00+00:00"
+          ],
+          "leads": [
+            691.0
+          ],
+          "false": 0
+        },
+        "immediate": {
+          "times": [
+            "2046-07-11T21:45:00+00:00",
+            "2046-07-12T09:15:00+00:00"
+          ],
+          "leads": [
+            1381.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-11T21:45:00+00:00"
+          ]
+        },
+        "wait1": {
+          "times": [
+            "2046-07-11T22:30:00+00:00",
+            "2046-07-12T09:15:00+00:00"
+          ],
+          "leads": [
+            1336.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-11T22:30:00+00:00"
+          ]
+        },
+        "notice4": {
+          "times": [
+            "2046-07-11T22:00:00+00:00",
+            "2046-07-12T09:15:00+00:00"
+          ],
+          "leads": [
+            1366.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-11T22:00:00+00:00"
+          ]
+        },
+        "delayed4": {
+          "times": [
+            "2046-07-12T01:30:00+00:00",
+            "2046-07-12T09:15:00+00:00"
+          ],
+          "leads": [
+            1156.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-12T01:30:00+00:00"
+          ]
+        },
+        "low4": {
+          "times": [
+            "2046-07-12T01:30:00+00:00",
+            "2046-07-12T09:15:00+00:00"
+          ],
+          "leads": [
+            1156.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-12T01:30:00+00:00"
+          ]
+        },
+        "high4": {
+          "times": [
+            "2046-07-11T22:00:00+00:00",
+            "2046-07-12T09:15:00+00:00"
+          ],
+          "leads": [
+            1366.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-11T22:00:00+00:00"
+          ]
+        },
+        "absent4": {
+          "times": [
+            "2046-07-12T01:30:00+00:00",
+            "2046-07-12T09:15:00+00:00"
+          ],
+          "leads": [
+            1156.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-12T01:30:00+00:00"
+          ]
+        }
+      }
+    },
+    {
+      "seed": 992023,
+      "job": "long",
+      "multiplier": 1,
+      "onset": "2046-07-12T08:03:00+00:00",
+      "end": "2046-07-14T00:00:00+00:00",
+      "crossings": [
+        "2046-07-12T17:59:00+00:00"
+      ],
+      "targets": [
+        "2046-07-12T17:59:00+00:00"
+      ],
+      "policies": {
+        "base": {
+          "times": [
+            "2046-07-12T09:45:00+00:00"
+          ],
+          "leads": [
+            494.0
+          ],
+          "false": 0
+        },
+        "immediate": {
+          "times": [
+            "2046-07-12T08:30:00+00:00",
+            "2046-07-12T09:45:00+00:00"
+          ],
+          "leads": [
+            569.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-12T08:30:00+00:00"
+          ]
+        },
+        "wait1": {
+          "times": [
+            "2046-07-12T09:15:00+00:00",
+            "2046-07-12T09:45:00+00:00"
+          ],
+          "leads": [
+            524.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-12T09:15:00+00:00"
+          ]
+        },
+        "notice4": {
+          "times": [
+            "2046-07-12T08:45:00+00:00",
+            "2046-07-12T09:45:00+00:00"
+          ],
+          "leads": [
+            554.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-12T08:45:00+00:00"
+          ]
+        },
+        "delayed4": {
+          "times": [
+            "2046-07-12T09:45:00+00:00",
+            "2046-07-12T12:15:00+00:00"
+          ],
+          "leads": [
+            494.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-12T12:15:00+00:00"
+          ]
+        },
+        "low4": {
+          "times": [
+            "2046-07-12T09:45:00+00:00",
+            "2046-07-12T12:15:00+00:00"
+          ],
+          "leads": [
+            494.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-12T12:15:00+00:00"
+          ]
+        },
+        "high4": {
+          "times": [
+            "2046-07-12T08:45:00+00:00",
+            "2046-07-12T09:45:00+00:00"
+          ],
+          "leads": [
+            554.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-12T08:45:00+00:00"
+          ]
+        },
+        "absent4": {
+          "times": [
+            "2046-07-12T09:45:00+00:00",
+            "2046-07-12T12:15:00+00:00"
+          ],
+          "leads": [
+            494.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-12T12:15:00+00:00"
+          ]
+        }
+      }
+    },
+    {
+      "seed": 992024,
+      "job": "short",
+      "multiplier": 2.5,
+      "onset": "2046-07-13T21:42:00+00:00",
+      "end": "2046-07-14T00:00:00+00:00",
+      "crossings": [],
+      "targets": [],
+      "policies": {
+        "base": {
+          "times": [],
+          "leads": [],
+          "false": 0
+        },
+        "immediate": {
+          "times": [
+            "2046-07-13T22:00:00+00:00"
+          ],
+          "leads": [],
+          "false": 1,
+          "extra": [
+            "2046-07-13T22:00:00+00:00"
+          ]
+        },
+        "wait1": {
+          "times": [
+            "2046-07-13T22:45:00+00:00"
+          ],
+          "leads": [],
+          "false": 1,
+          "extra": [
+            "2046-07-13T22:45:00+00:00"
+          ]
+        },
+        "notice4": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        },
+        "delayed4": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        },
+        "low4": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        },
+        "high4": {
+          "times": [
+            "2046-07-13T22:15:00+00:00"
+          ],
+          "leads": [],
+          "false": 1,
+          "extra": [
+            "2046-07-13T22:15:00+00:00"
+          ]
+        },
+        "absent4": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        }
+      }
+    },
+    {
+      "seed": 992025,
+      "job": "short",
+      "multiplier": 2.5,
+      "onset": "2046-07-13T22:57:00+00:00",
+      "end": "2046-07-14T00:00:00+00:00",
+      "crossings": [],
+      "targets": [],
+      "policies": {
+        "base": {
+          "times": [],
+          "leads": [],
+          "false": 0
+        },
+        "immediate": {
+          "times": [
+            "2046-07-13T23:15:00+00:00"
+          ],
+          "leads": [],
+          "false": 1,
+          "extra": [
+            "2046-07-13T23:15:00+00:00"
+          ]
+        },
+        "wait1": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        },
+        "notice4": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        },
+        "delayed4": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        },
+        "low4": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        },
+        "high4": {
+          "times": [
+            "2046-07-13T23:30:00+00:00"
+          ],
+          "leads": [],
+          "false": 1,
+          "extra": [
+            "2046-07-13T23:30:00+00:00"
+          ]
+        },
+        "absent4": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        }
+      }
+    },
+    {
+      "seed": 992026,
+      "job": "short",
+      "multiplier": 2.5,
+      "onset": "2046-07-13T20:02:00+00:00",
+      "end": "2046-07-14T00:00:00+00:00",
+      "crossings": [],
+      "targets": [],
+      "policies": {
+        "base": {
+          "times": [],
+          "leads": [],
+          "false": 0
+        },
+        "immediate": {
+          "times": [
+            "2046-07-13T20:30:00+00:00"
+          ],
+          "leads": [],
+          "false": 1,
+          "extra": [
+            "2046-07-13T20:30:00+00:00"
+          ]
+        },
+        "wait1": {
+          "times": [
+            "2046-07-13T21:15:00+00:00"
+          ],
+          "leads": [],
+          "false": 1,
+          "extra": [
+            "2046-07-13T21:15:00+00:00"
+          ]
+        },
+        "notice4": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        },
+        "delayed4": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        },
+        "low4": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        },
+        "high4": {
+          "times": [
+            "2046-07-13T20:45:00+00:00"
+          ],
+          "leads": [],
+          "false": 1,
+          "extra": [
+            "2046-07-13T20:45:00+00:00"
+          ]
+        },
+        "absent4": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        }
+      }
+    },
+    {
+      "seed": 992027,
+      "job": "short",
+      "multiplier": 2.5,
+      "onset": "2046-07-13T21:25:00+00:00",
+      "end": "2046-07-14T00:00:00+00:00",
+      "crossings": [],
+      "targets": [],
+      "policies": {
+        "base": {
+          "times": [],
+          "leads": [],
+          "false": 0
+        },
+        "immediate": {
+          "times": [
+            "2046-07-13T21:45:00+00:00"
+          ],
+          "leads": [],
+          "false": 1,
+          "extra": [
+            "2046-07-13T21:45:00+00:00"
+          ]
+        },
+        "wait1": {
+          "times": [
+            "2046-07-13T22:30:00+00:00"
+          ],
+          "leads": [],
+          "false": 1,
+          "extra": [
+            "2046-07-13T22:30:00+00:00"
+          ]
+        },
+        "notice4": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        },
+        "delayed4": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        },
+        "low4": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        },
+        "high4": {
+          "times": [
+            "2046-07-13T22:00:00+00:00"
+          ],
+          "leads": [],
+          "false": 1,
+          "extra": [
+            "2046-07-13T22:00:00+00:00"
+          ]
+        },
+        "absent4": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        }
+      }
+    },
+    {
+      "seed": 992028,
+      "job": "short",
+      "multiplier": 2.5,
+      "onset": "2046-07-13T20:18:00+00:00",
+      "end": "2046-07-14T00:00:00+00:00",
+      "crossings": [],
+      "targets": [],
+      "policies": {
+        "base": {
+          "times": [],
+          "leads": [],
+          "false": 0
+        },
+        "immediate": {
+          "times": [
+            "2046-07-13T20:45:00+00:00"
+          ],
+          "leads": [],
+          "false": 1,
+          "extra": [
+            "2046-07-13T20:45:00+00:00"
+          ]
+        },
+        "wait1": {
+          "times": [
+            "2046-07-13T21:30:00+00:00"
+          ],
+          "leads": [],
+          "false": 1,
+          "extra": [
+            "2046-07-13T21:30:00+00:00"
+          ]
+        },
+        "notice4": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        },
+        "delayed4": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        },
+        "low4": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        },
+        "high4": {
+          "times": [
+            "2046-07-13T21:00:00+00:00"
+          ],
+          "leads": [],
+          "false": 1,
+          "extra": [
+            "2046-07-13T21:00:00+00:00"
+          ]
+        },
+        "absent4": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        }
+      }
+    },
+    {
+      "seed": 992029,
+      "job": "short",
+      "multiplier": 2.5,
+      "onset": "2046-07-13T21:43:00+00:00",
+      "end": "2046-07-14T00:00:00+00:00",
+      "crossings": [],
+      "targets": [],
+      "policies": {
+        "base": {
+          "times": [],
+          "leads": [],
+          "false": 0
+        },
+        "immediate": {
+          "times": [
+            "2046-07-13T22:00:00+00:00"
+          ],
+          "leads": [],
+          "false": 1,
+          "extra": [
+            "2046-07-13T22:00:00+00:00"
+          ]
+        },
+        "wait1": {
+          "times": [
+            "2046-07-13T22:45:00+00:00"
+          ],
+          "leads": [],
+          "false": 1,
+          "extra": [
+            "2046-07-13T22:45:00+00:00"
+          ]
+        },
+        "notice4": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        },
+        "delayed4": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        },
+        "low4": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        },
+        "high4": {
+          "times": [
+            "2046-07-13T22:15:00+00:00"
+          ],
+          "leads": [],
+          "false": 1,
+          "extra": [
+            "2046-07-13T22:15:00+00:00"
+          ]
+        },
+        "absent4": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        }
+      }
+    },
+    {
+      "seed": 992030,
+      "job": "short",
+      "multiplier": 2.5,
+      "onset": "2046-07-13T20:16:00+00:00",
+      "end": "2046-07-14T00:00:00+00:00",
+      "crossings": [],
+      "targets": [],
+      "policies": {
+        "base": {
+          "times": [],
+          "leads": [],
+          "false": 0
+        },
+        "immediate": {
+          "times": [
+            "2046-07-13T20:45:00+00:00"
+          ],
+          "leads": [],
+          "false": 1,
+          "extra": [
+            "2046-07-13T20:45:00+00:00"
+          ]
+        },
+        "wait1": {
+          "times": [
+            "2046-07-13T21:30:00+00:00"
+          ],
+          "leads": [],
+          "false": 1,
+          "extra": [
+            "2046-07-13T21:30:00+00:00"
+          ]
+        },
+        "notice4": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        },
+        "delayed4": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        },
+        "low4": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        },
+        "high4": {
+          "times": [
+            "2046-07-13T21:00:00+00:00"
+          ],
+          "leads": [],
+          "false": 1,
+          "extra": [
+            "2046-07-13T21:00:00+00:00"
+          ]
+        },
+        "absent4": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        }
+      }
+    },
+    {
+      "seed": 992031,
+      "job": "short",
+      "multiplier": 2.5,
+      "onset": "2046-07-13T22:51:00+00:00",
+      "end": "2046-07-14T00:00:00+00:00",
+      "crossings": [],
+      "targets": [],
+      "policies": {
+        "base": {
+          "times": [],
+          "leads": [],
+          "false": 0
+        },
+        "immediate": {
+          "times": [
+            "2046-07-13T23:15:00+00:00"
+          ],
+          "leads": [],
+          "false": 1,
+          "extra": [
+            "2046-07-13T23:15:00+00:00"
+          ]
+        },
+        "wait1": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        },
+        "notice4": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        },
+        "delayed4": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        },
+        "low4": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        },
+        "high4": {
+          "times": [
+            "2046-07-13T23:30:00+00:00"
+          ],
+          "leads": [],
+          "false": 1,
+          "extra": [
+            "2046-07-13T23:30:00+00:00"
+          ]
+        },
+        "absent4": {
+          "times": [],
+          "leads": [],
+          "false": 0,
+          "extra": []
+        }
+      }
+    },
+    {
+      "seed": 992032,
+      "job": "medium",
+      "multiplier": 2.5,
+      "onset": "2046-07-13T13:16:00+00:00",
+      "end": "2046-07-14T00:00:00+00:00",
+      "crossings": [
+        "2046-07-13T20:20:00+00:00"
+      ],
+      "targets": [
+        "2046-07-13T20:20:00+00:00"
+      ],
+      "policies": {
+        "base": {
+          "times": [
+            "2046-07-13T18:00:00+00:00"
+          ],
+          "leads": [
+            140.0
+          ],
+          "false": 0
+        },
+        "immediate": {
+          "times": [
+            "2046-07-13T13:45:00+00:00",
+            "2046-07-13T18:00:00+00:00"
+          ],
+          "leads": [
+            395.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-13T13:45:00+00:00"
+          ]
+        },
+        "wait1": {
+          "times": [
+            "2046-07-13T14:30:00+00:00",
+            "2046-07-13T18:00:00+00:00"
+          ],
+          "leads": [
+            350.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-13T14:30:00+00:00"
+          ]
+        },
+        "notice4": {
+          "times": [
+            "2046-07-13T14:00:00+00:00",
+            "2046-07-13T18:00:00+00:00"
+          ],
+          "leads": [
+            380.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-13T14:00:00+00:00"
+          ]
+        },
+        "delayed4": {
+          "times": [
+            "2046-07-13T17:45:00+00:00",
+            "2046-07-13T18:00:00+00:00"
+          ],
+          "leads": [
+            155.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-13T17:45:00+00:00"
+          ]
+        },
+        "low4": {
+          "times": [
+            "2046-07-13T17:45:00+00:00",
+            "2046-07-13T18:00:00+00:00"
+          ],
+          "leads": [
+            155.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-13T17:45:00+00:00"
+          ]
+        },
+        "high4": {
+          "times": [
+            "2046-07-13T14:00:00+00:00",
+            "2046-07-13T18:00:00+00:00"
+          ],
+          "leads": [
+            380.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-13T14:00:00+00:00"
+          ]
+        },
+        "absent4": {
+          "times": [
+            "2046-07-13T17:45:00+00:00",
+            "2046-07-13T18:00:00+00:00"
+          ],
+          "leads": [
+            155.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-13T17:45:00+00:00"
+          ]
+        }
+      }
+    },
+    {
+      "seed": 992033,
+      "job": "medium",
+      "multiplier": 2.5,
+      "onset": "2046-07-13T12:10:00+00:00",
+      "end": "2046-07-14T00:00:00+00:00",
+      "crossings": [
+        "2046-07-13T18:30:00+00:00"
+      ],
+      "targets": [
+        "2046-07-13T18:30:00+00:00"
+      ],
+      "policies": {
+        "base": {
+          "times": [
+            "2046-07-13T16:30:00+00:00"
+          ],
+          "leads": [
+            120.0
+          ],
+          "false": 0
+        },
+        "immediate": {
+          "times": [
+            "2046-07-13T12:30:00+00:00",
+            "2046-07-13T16:30:00+00:00"
+          ],
+          "leads": [
+            360.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-13T12:30:00+00:00"
+          ]
+        },
+        "wait1": {
+          "times": [
+            "2046-07-13T13:15:00+00:00",
+            "2046-07-13T16:30:00+00:00"
+          ],
+          "leads": [
+            315.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-13T13:15:00+00:00"
+          ]
+        },
+        "notice4": {
+          "times": [
+            "2046-07-13T12:45:00+00:00",
+            "2046-07-13T16:30:00+00:00"
+          ],
+          "leads": [
+            345.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-13T12:45:00+00:00"
+          ]
+        },
+        "delayed4": {
+          "times": [
+            "2046-07-13T16:15:00+00:00",
+            "2046-07-13T16:30:00+00:00"
+          ],
+          "leads": [
+            135.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-13T16:15:00+00:00"
+          ]
+        },
+        "low4": {
+          "times": [
+            "2046-07-13T16:15:00+00:00",
+            "2046-07-13T16:30:00+00:00"
+          ],
+          "leads": [
+            135.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-13T16:15:00+00:00"
+          ]
+        },
+        "high4": {
+          "times": [
+            "2046-07-13T12:45:00+00:00",
+            "2046-07-13T16:30:00+00:00"
+          ],
+          "leads": [
+            345.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-13T12:45:00+00:00"
+          ]
+        },
+        "absent4": {
+          "times": [
+            "2046-07-13T16:15:00+00:00",
+            "2046-07-13T16:30:00+00:00"
+          ],
+          "leads": [
+            135.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-13T16:15:00+00:00"
+          ]
+        }
+      }
+    },
+    {
+      "seed": 992034,
+      "job": "medium",
+      "multiplier": 2.5,
+      "onset": "2046-07-13T08:21:00+00:00",
+      "end": "2046-07-14T00:00:00+00:00",
+      "crossings": [
+        "2046-07-13T14:07:00+00:00"
+      ],
+      "targets": [
+        "2046-07-13T14:07:00+00:00"
+      ],
+      "policies": {
+        "base": {
+          "times": [
+            "2046-07-13T10:30:00+00:00"
+          ],
+          "leads": [
+            217.0
+          ],
+          "false": 0
+        },
+        "immediate": {
+          "times": [
+            "2046-07-13T08:45:00+00:00",
+            "2046-07-13T10:30:00+00:00"
+          ],
+          "leads": [
+            322.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-13T08:45:00+00:00"
+          ]
+        },
+        "wait1": {
+          "times": [
+            "2046-07-13T09:30:00+00:00",
+            "2046-07-13T10:30:00+00:00"
+          ],
+          "leads": [
+            277.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-13T09:30:00+00:00"
+          ]
+        },
+        "notice4": {
+          "times": [
+            "2046-07-13T09:00:00+00:00",
+            "2046-07-13T10:30:00+00:00"
+          ],
+          "leads": [
+            307.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-13T09:00:00+00:00"
+          ]
+        },
+        "delayed4": {
+          "times": [
+            "2046-07-13T10:30:00+00:00",
+            "2046-07-13T12:30:00+00:00"
+          ],
+          "leads": [
+            217.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-13T12:30:00+00:00"
+          ]
+        },
+        "low4": {
+          "times": [
+            "2046-07-13T10:30:00+00:00",
+            "2046-07-13T12:30:00+00:00"
+          ],
+          "leads": [
+            217.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-13T12:30:00+00:00"
+          ]
+        },
+        "high4": {
+          "times": [
+            "2046-07-13T09:00:00+00:00",
+            "2046-07-13T10:30:00+00:00"
+          ],
+          "leads": [
+            307.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-13T09:00:00+00:00"
+          ]
+        },
+        "absent4": {
+          "times": [
+            "2046-07-13T10:30:00+00:00",
+            "2046-07-13T12:30:00+00:00"
+          ],
+          "leads": [
+            217.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-13T12:30:00+00:00"
+          ]
+        }
+      }
+    },
+    {
+      "seed": 992035,
+      "job": "medium",
+      "multiplier": 2.5,
+      "onset": "2046-07-13T09:34:00+00:00",
+      "end": "2046-07-14T00:00:00+00:00",
+      "crossings": [
+        "2046-07-13T18:25:00+00:00"
+      ],
+      "targets": [
+        "2046-07-13T18:25:00+00:00"
+      ],
+      "policies": {
+        "base": {
+          "times": [
+            "2046-07-13T13:45:00+00:00"
+          ],
+          "leads": [
+            280.0
+          ],
+          "false": 0
+        },
+        "immediate": {
+          "times": [
+            "2046-07-13T10:00:00+00:00",
+            "2046-07-13T13:45:00+00:00"
+          ],
+          "leads": [
+            505.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-13T10:00:00+00:00"
+          ]
+        },
+        "wait1": {
+          "times": [
+            "2046-07-13T10:45:00+00:00",
+            "2046-07-13T13:45:00+00:00"
+          ],
+          "leads": [
+            460.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-13T10:45:00+00:00"
+          ]
+        },
+        "notice4": {
+          "times": [
+            "2046-07-13T10:15:00+00:00",
+            "2046-07-13T13:45:00+00:00"
+          ],
+          "leads": [
+            490.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-13T10:15:00+00:00"
+          ]
+        },
+        "delayed4": {
+          "times": [
+            "2046-07-13T13:45:00+00:00",
+            "2046-07-13T13:45:00+00:00"
+          ],
+          "leads": [
+            280.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-13T13:45:00+00:00"
+          ]
+        },
+        "low4": {
+          "times": [
+            "2046-07-13T13:45:00+00:00",
+            "2046-07-13T13:45:00+00:00"
+          ],
+          "leads": [
+            280.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-13T13:45:00+00:00"
+          ]
+        },
+        "high4": {
+          "times": [
+            "2046-07-13T10:15:00+00:00",
+            "2046-07-13T13:45:00+00:00"
+          ],
+          "leads": [
+            490.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-13T10:15:00+00:00"
+          ]
+        },
+        "absent4": {
+          "times": [
+            "2046-07-13T13:45:00+00:00",
+            "2046-07-13T13:45:00+00:00"
+          ],
+          "leads": [
+            280.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-13T13:45:00+00:00"
+          ]
+        }
+      }
+    },
+    {
+      "seed": 992036,
+      "job": "medium",
+      "multiplier": 2.5,
+      "onset": "2046-07-13T07:54:00+00:00",
+      "end": "2046-07-14T00:00:00+00:00",
+      "crossings": [
+        "2046-07-13T20:00:00+00:00"
+      ],
+      "targets": [
+        "2046-07-13T20:00:00+00:00"
+      ],
+      "policies": {
+        "base": {
+          "times": [
+            "2046-07-13T18:30:00+00:00"
+          ],
+          "leads": [
+            90.0
+          ],
+          "false": 0
+        },
+        "immediate": {
+          "times": [
+            "2046-07-13T08:15:00+00:00",
+            "2046-07-13T18:30:00+00:00"
+          ],
+          "leads": [
+            705.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-13T08:15:00+00:00"
+          ]
+        },
+        "wait1": {
+          "times": [
+            "2046-07-13T09:00:00+00:00",
+            "2046-07-13T18:30:00+00:00"
+          ],
+          "leads": [
+            660.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-13T09:00:00+00:00"
+          ]
+        },
+        "notice4": {
+          "times": [
+            "2046-07-13T08:30:00+00:00",
+            "2046-07-13T18:30:00+00:00"
+          ],
+          "leads": [
+            690.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-13T08:30:00+00:00"
+          ]
+        },
+        "delayed4": {
+          "times": [
+            "2046-07-13T12:00:00+00:00",
+            "2046-07-13T18:30:00+00:00"
+          ],
+          "leads": [
+            480.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-13T12:00:00+00:00"
+          ]
+        },
+        "low4": {
+          "times": [
+            "2046-07-13T12:00:00+00:00",
+            "2046-07-13T18:30:00+00:00"
+          ],
+          "leads": [
+            480.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-13T12:00:00+00:00"
+          ]
+        },
+        "high4": {
+          "times": [
+            "2046-07-13T08:30:00+00:00",
+            "2046-07-13T18:30:00+00:00"
+          ],
+          "leads": [
+            690.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-13T08:30:00+00:00"
+          ]
+        },
+        "absent4": {
+          "times": [
+            "2046-07-13T12:00:00+00:00",
+            "2046-07-13T18:30:00+00:00"
+          ],
+          "leads": [
+            480.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-13T12:00:00+00:00"
+          ]
+        }
+      }
+    },
+    {
+      "seed": 992037,
+      "job": "medium",
+      "multiplier": 2.5,
+      "onset": "2046-07-13T10:57:00+00:00",
+      "end": "2046-07-14T00:00:00+00:00",
+      "crossings": [
+        "2046-07-13T22:02:00+00:00"
+      ],
+      "targets": [
+        "2046-07-13T22:02:00+00:00"
+      ],
+      "policies": {
+        "base": {
+          "times": [
+            "2046-07-13T20:00:00+00:00"
+          ],
+          "leads": [
+            122.0
+          ],
+          "false": 0
+        },
+        "immediate": {
+          "times": [
+            "2046-07-13T11:15:00+00:00",
+            "2046-07-13T20:00:00+00:00"
+          ],
+          "leads": [
+            647.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-13T11:15:00+00:00"
+          ]
+        },
+        "wait1": {
+          "times": [
+            "2046-07-13T12:00:00+00:00",
+            "2046-07-13T20:00:00+00:00"
+          ],
+          "leads": [
+            602.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-13T12:00:00+00:00"
+          ]
+        },
+        "notice4": {
+          "times": [
+            "2046-07-13T11:30:00+00:00",
+            "2046-07-13T20:00:00+00:00"
+          ],
+          "leads": [
+            632.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-13T11:30:00+00:00"
+          ]
+        },
+        "delayed4": {
+          "times": [
+            "2046-07-13T15:00:00+00:00",
+            "2046-07-13T20:00:00+00:00"
+          ],
+          "leads": [
+            422.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-13T15:00:00+00:00"
+          ]
+        },
+        "low4": {
+          "times": [
+            "2046-07-13T15:00:00+00:00",
+            "2046-07-13T20:00:00+00:00"
+          ],
+          "leads": [
+            422.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-13T15:00:00+00:00"
+          ]
+        },
+        "high4": {
+          "times": [
+            "2046-07-13T11:30:00+00:00",
+            "2046-07-13T20:00:00+00:00"
+          ],
+          "leads": [
+            632.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-13T11:30:00+00:00"
+          ]
+        },
+        "absent4": {
+          "times": [
+            "2046-07-13T15:00:00+00:00",
+            "2046-07-13T20:00:00+00:00"
+          ],
+          "leads": [
+            422.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-13T15:00:00+00:00"
+          ]
+        }
+      }
+    },
+    {
+      "seed": 992038,
+      "job": "medium",
+      "multiplier": 2.5,
+      "onset": "2046-07-13T15:00:00+00:00",
+      "end": "2046-07-14T00:00:00+00:00",
+      "crossings": [
+        "2046-07-13T23:15:00+00:00"
+      ],
+      "targets": [
+        "2046-07-13T23:15:00+00:00"
+      ],
+      "policies": {
+        "base": {
+          "times": [
+            "2046-07-13T20:15:00+00:00"
+          ],
+          "leads": [
+            180.0
+          ],
+          "false": 0
+        },
+        "immediate": {
+          "times": [
+            "2046-07-13T15:30:00+00:00",
+            "2046-07-13T20:15:00+00:00"
+          ],
+          "leads": [
+            465.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-13T15:30:00+00:00"
+          ]
+        },
+        "wait1": {
+          "times": [
+            "2046-07-13T16:00:00+00:00",
+            "2046-07-13T20:15:00+00:00"
+          ],
+          "leads": [
+            435.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-13T16:00:00+00:00"
+          ]
+        },
+        "notice4": {
+          "times": [
+            "2046-07-13T15:30:00+00:00",
+            "2046-07-13T20:15:00+00:00"
+          ],
+          "leads": [
+            465.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-13T15:30:00+00:00"
+          ]
+        },
+        "delayed4": {
+          "times": [
+            "2046-07-13T19:00:00+00:00",
+            "2046-07-13T20:15:00+00:00"
+          ],
+          "leads": [
+            255.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-13T19:00:00+00:00"
+          ]
+        },
+        "low4": {
+          "times": [
+            "2046-07-13T19:00:00+00:00",
+            "2046-07-13T20:15:00+00:00"
+          ],
+          "leads": [
+            255.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-13T19:00:00+00:00"
+          ]
+        },
+        "high4": {
+          "times": [
+            "2046-07-13T15:30:00+00:00",
+            "2046-07-13T20:15:00+00:00"
+          ],
+          "leads": [
+            465.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-13T15:30:00+00:00"
+          ]
+        },
+        "absent4": {
+          "times": [
+            "2046-07-13T19:00:00+00:00",
+            "2046-07-13T20:15:00+00:00"
+          ],
+          "leads": [
+            255.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-13T19:00:00+00:00"
+          ]
+        }
+      }
+    },
+    {
+      "seed": 992039,
+      "job": "medium",
+      "multiplier": 2.5,
+      "onset": "2046-07-13T15:33:00+00:00",
+      "end": "2046-07-14T00:00:00+00:00",
+      "crossings": [
+        "2046-07-13T18:25:00+00:00"
+      ],
+      "targets": [
+        "2046-07-13T18:25:00+00:00"
+      ],
+      "policies": {
+        "base": {
+          "times": [
+            "2046-07-13T16:00:00+00:00"
+          ],
+          "leads": [
+            145.0
+          ],
+          "false": 0
+        },
+        "immediate": {
+          "times": [
+            "2046-07-13T16:00:00+00:00",
+            "2046-07-13T16:00:00+00:00"
+          ],
+          "leads": [
+            145.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-13T16:00:00+00:00"
+          ]
+        },
+        "wait1": {
+          "times": [
+            "2046-07-13T16:00:00+00:00",
+            "2046-07-13T16:45:00+00:00"
+          ],
+          "leads": [
+            145.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-13T16:45:00+00:00"
+          ]
+        },
+        "notice4": {
+          "times": [
+            "2046-07-13T16:00:00+00:00",
+            "2046-07-13T16:15:00+00:00"
+          ],
+          "leads": [
+            145.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-13T16:15:00+00:00"
+          ]
+        },
+        "delayed4": {
+          "times": [
+            "2046-07-13T16:00:00+00:00"
+          ],
+          "leads": [
+            145.0
+          ],
+          "false": 0,
+          "extra": []
+        },
+        "low4": {
+          "times": [
+            "2046-07-13T16:00:00+00:00"
+          ],
+          "leads": [
+            145.0
+          ],
+          "false": 0,
+          "extra": []
+        },
+        "high4": {
+          "times": [
+            "2046-07-13T16:00:00+00:00",
+            "2046-07-13T16:15:00+00:00"
+          ],
+          "leads": [
+            145.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-13T16:15:00+00:00"
+          ]
+        },
+        "absent4": {
+          "times": [
+            "2046-07-13T16:00:00+00:00"
+          ],
+          "leads": [
+            145.0
+          ],
+          "false": 0,
+          "extra": []
+        }
+      }
+    },
+    {
+      "seed": 992040,
+      "job": "long",
+      "multiplier": 2.5,
+      "onset": "2046-07-12T06:50:00+00:00",
+      "end": "2046-07-14T00:00:00+00:00",
+      "crossings": [
+        "2046-07-12T19:08:00+00:00"
+      ],
+      "targets": [
+        "2046-07-12T19:08:00+00:00"
+      ],
+      "policies": {
+        "base": {
+          "times": [
+            "2046-07-12T16:00:00+00:00"
+          ],
+          "leads": [
+            188.0
+          ],
+          "false": 0
+        },
+        "immediate": {
+          "times": [
+            "2046-07-12T07:15:00+00:00",
+            "2046-07-12T16:00:00+00:00"
+          ],
+          "leads": [
+            713.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-12T07:15:00+00:00"
+          ]
+        },
+        "wait1": {
+          "times": [
+            "2046-07-12T08:00:00+00:00",
+            "2046-07-12T16:00:00+00:00"
+          ],
+          "leads": [
+            668.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-12T08:00:00+00:00"
+          ]
+        },
+        "notice4": {
+          "times": [
+            "2046-07-12T07:30:00+00:00",
+            "2046-07-12T16:00:00+00:00"
+          ],
+          "leads": [
+            698.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-12T07:30:00+00:00"
+          ]
+        },
+        "delayed4": {
+          "times": [
+            "2046-07-12T11:00:00+00:00",
+            "2046-07-12T16:00:00+00:00"
+          ],
+          "leads": [
+            488.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-12T11:00:00+00:00"
+          ]
+        },
+        "low4": {
+          "times": [
+            "2046-07-12T11:00:00+00:00",
+            "2046-07-12T16:00:00+00:00"
+          ],
+          "leads": [
+            488.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-12T11:00:00+00:00"
+          ]
+        },
+        "high4": {
+          "times": [
+            "2046-07-12T07:30:00+00:00",
+            "2046-07-12T16:00:00+00:00"
+          ],
+          "leads": [
+            698.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-12T07:30:00+00:00"
+          ]
+        },
+        "absent4": {
+          "times": [
+            "2046-07-12T11:00:00+00:00",
+            "2046-07-12T16:00:00+00:00"
+          ],
+          "leads": [
+            488.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-12T11:00:00+00:00"
+          ]
+        }
+      }
+    },
+    {
+      "seed": 992041,
+      "job": "long",
+      "multiplier": 2.5,
+      "onset": "2046-07-11T20:33:00+00:00",
+      "end": "2046-07-14T00:00:00+00:00",
+      "crossings": [
+        "2046-07-12T07:42:00+00:00"
+      ],
+      "targets": [
+        "2046-07-12T07:42:00+00:00"
+      ],
+      "policies": {
+        "base": {
+          "times": [
+            "2046-07-11T23:15:00+00:00"
+          ],
+          "leads": [
+            507.0
+          ],
+          "false": 0
+        },
+        "immediate": {
+          "times": [
+            "2046-07-11T21:00:00+00:00",
+            "2046-07-11T23:15:00+00:00"
+          ],
+          "leads": [
+            642.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-11T21:00:00+00:00"
+          ]
+        },
+        "wait1": {
+          "times": [
+            "2046-07-11T21:45:00+00:00",
+            "2046-07-11T23:15:00+00:00"
+          ],
+          "leads": [
+            597.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-11T21:45:00+00:00"
+          ]
+        },
+        "notice4": {
+          "times": [
+            "2046-07-11T21:15:00+00:00",
+            "2046-07-11T23:15:00+00:00"
+          ],
+          "leads": [
+            627.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-11T21:15:00+00:00"
+          ]
+        },
+        "delayed4": {
+          "times": [
+            "2046-07-11T23:15:00+00:00",
+            "2046-07-12T00:45:00+00:00"
+          ],
+          "leads": [
+            507.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-12T00:45:00+00:00"
+          ]
+        },
+        "low4": {
+          "times": [
+            "2046-07-11T23:15:00+00:00",
+            "2046-07-12T00:45:00+00:00"
+          ],
+          "leads": [
+            507.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-12T00:45:00+00:00"
+          ]
+        },
+        "high4": {
+          "times": [
+            "2046-07-11T21:15:00+00:00",
+            "2046-07-11T23:15:00+00:00"
+          ],
+          "leads": [
+            627.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-11T21:15:00+00:00"
+          ]
+        },
+        "absent4": {
+          "times": [
+            "2046-07-11T23:15:00+00:00",
+            "2046-07-12T00:45:00+00:00"
+          ],
+          "leads": [
+            507.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-12T00:45:00+00:00"
+          ]
+        }
+      }
+    },
+    {
+      "seed": 992042,
+      "job": "long",
+      "multiplier": 2.5,
+      "onset": "2046-07-12T12:04:00+00:00",
+      "end": "2046-07-14T00:00:00+00:00",
+      "crossings": [
+        "2046-07-12T20:52:00+00:00"
+      ],
+      "targets": [
+        "2046-07-12T20:52:00+00:00"
+      ],
+      "policies": {
+        "base": {
+          "times": [
+            "2046-07-12T18:15:00+00:00"
+          ],
+          "leads": [
+            157.0
+          ],
+          "false": 0
+        },
+        "immediate": {
+          "times": [
+            "2046-07-12T12:30:00+00:00",
+            "2046-07-12T18:15:00+00:00"
+          ],
+          "leads": [
+            502.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-12T12:30:00+00:00"
+          ]
+        },
+        "wait1": {
+          "times": [
+            "2046-07-12T13:15:00+00:00",
+            "2046-07-12T18:15:00+00:00"
+          ],
+          "leads": [
+            457.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-12T13:15:00+00:00"
+          ]
+        },
+        "notice4": {
+          "times": [
+            "2046-07-12T12:45:00+00:00",
+            "2046-07-12T18:15:00+00:00"
+          ],
+          "leads": [
+            487.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-12T12:45:00+00:00"
+          ]
+        },
+        "delayed4": {
+          "times": [
+            "2046-07-12T16:15:00+00:00",
+            "2046-07-12T18:15:00+00:00"
+          ],
+          "leads": [
+            277.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-12T16:15:00+00:00"
+          ]
+        },
+        "low4": {
+          "times": [
+            "2046-07-12T16:15:00+00:00",
+            "2046-07-12T18:15:00+00:00"
+          ],
+          "leads": [
+            277.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-12T16:15:00+00:00"
+          ]
+        },
+        "high4": {
+          "times": [
+            "2046-07-12T12:45:00+00:00",
+            "2046-07-12T18:15:00+00:00"
+          ],
+          "leads": [
+            487.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-12T12:45:00+00:00"
+          ]
+        },
+        "absent4": {
+          "times": [
+            "2046-07-12T16:15:00+00:00",
+            "2046-07-12T18:15:00+00:00"
+          ],
+          "leads": [
+            277.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-12T16:15:00+00:00"
+          ]
+        }
+      }
+    },
+    {
+      "seed": 992043,
+      "job": "long",
+      "multiplier": 2.5,
+      "onset": "2046-07-12T17:18:00+00:00",
+      "end": "2046-07-14T00:00:00+00:00",
+      "crossings": [
+        "2046-07-12T23:54:00+00:00"
+      ],
+      "targets": [
+        "2046-07-12T23:54:00+00:00"
+      ],
+      "policies": {
+        "base": {
+          "times": [
+            "2046-07-12T20:00:00+00:00"
+          ],
+          "leads": [
+            234.0
+          ],
+          "false": 0
+        },
+        "immediate": {
+          "times": [
+            "2046-07-12T17:45:00+00:00",
+            "2046-07-12T20:00:00+00:00"
+          ],
+          "leads": [
+            369.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-12T17:45:00+00:00"
+          ]
+        },
+        "wait1": {
+          "times": [
+            "2046-07-12T18:30:00+00:00",
+            "2046-07-12T20:00:00+00:00"
+          ],
+          "leads": [
+            324.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-12T18:30:00+00:00"
+          ]
+        },
+        "notice4": {
+          "times": [
+            "2046-07-12T18:00:00+00:00",
+            "2046-07-12T20:00:00+00:00"
+          ],
+          "leads": [
+            354.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-12T18:00:00+00:00"
+          ]
+        },
+        "delayed4": {
+          "times": [
+            "2046-07-12T20:00:00+00:00",
+            "2046-07-12T21:30:00+00:00"
+          ],
+          "leads": [
+            234.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-12T21:30:00+00:00"
+          ]
+        },
+        "low4": {
+          "times": [
+            "2046-07-12T20:00:00+00:00",
+            "2046-07-12T21:30:00+00:00"
+          ],
+          "leads": [
+            234.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-12T21:30:00+00:00"
+          ]
+        },
+        "high4": {
+          "times": [
+            "2046-07-12T18:00:00+00:00",
+            "2046-07-12T20:00:00+00:00"
+          ],
+          "leads": [
+            354.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-12T18:00:00+00:00"
+          ]
+        },
+        "absent4": {
+          "times": [
+            "2046-07-12T20:00:00+00:00",
+            "2046-07-12T21:30:00+00:00"
+          ],
+          "leads": [
+            234.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-12T21:30:00+00:00"
+          ]
+        }
+      }
+    },
+    {
+      "seed": 992044,
+      "job": "long",
+      "multiplier": 2.5,
+      "onset": "2046-07-12T11:47:00+00:00",
+      "end": "2046-07-14T00:00:00+00:00",
+      "crossings": [
+        "2046-07-12T18:41:00+00:00"
+      ],
+      "targets": [
+        "2046-07-12T18:41:00+00:00"
+      ],
+      "policies": {
+        "base": {
+          "times": [
+            "2046-07-12T14:45:00+00:00"
+          ],
+          "leads": [
+            236.0
+          ],
+          "false": 0
+        },
+        "immediate": {
+          "times": [
+            "2046-07-12T12:15:00+00:00",
+            "2046-07-12T14:45:00+00:00"
+          ],
+          "leads": [
+            386.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-12T12:15:00+00:00"
+          ]
+        },
+        "wait1": {
+          "times": [
+            "2046-07-12T13:00:00+00:00",
+            "2046-07-12T14:45:00+00:00"
+          ],
+          "leads": [
+            341.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-12T13:00:00+00:00"
+          ]
+        },
+        "notice4": {
+          "times": [
+            "2046-07-12T12:30:00+00:00",
+            "2046-07-12T14:45:00+00:00"
+          ],
+          "leads": [
+            371.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-12T12:30:00+00:00"
+          ]
+        },
+        "delayed4": {
+          "times": [
+            "2046-07-12T14:45:00+00:00",
+            "2046-07-12T16:00:00+00:00"
+          ],
+          "leads": [
+            236.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-12T16:00:00+00:00"
+          ]
+        },
+        "low4": {
+          "times": [
+            "2046-07-12T14:45:00+00:00",
+            "2046-07-12T16:00:00+00:00"
+          ],
+          "leads": [
+            236.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-12T16:00:00+00:00"
+          ]
+        },
+        "high4": {
+          "times": [
+            "2046-07-12T12:30:00+00:00",
+            "2046-07-12T14:45:00+00:00"
+          ],
+          "leads": [
+            371.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-12T12:30:00+00:00"
+          ]
+        },
+        "absent4": {
+          "times": [
+            "2046-07-12T14:45:00+00:00",
+            "2046-07-12T16:00:00+00:00"
+          ],
+          "leads": [
+            236.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-12T16:00:00+00:00"
+          ]
+        }
+      }
+    },
+    {
+      "seed": 992045,
+      "job": "long",
+      "multiplier": 2.5,
+      "onset": "2046-07-12T02:42:00+00:00",
+      "end": "2046-07-14T00:00:00+00:00",
+      "crossings": [
+        "2046-07-12T09:57:00+00:00"
+      ],
+      "targets": [
+        "2046-07-12T09:57:00+00:00"
+      ],
+      "policies": {
+        "base": {
+          "times": [
+            "2046-07-12T08:15:00+00:00"
+          ],
+          "leads": [
+            102.0
+          ],
+          "false": 0
+        },
+        "immediate": {
+          "times": [
+            "2046-07-12T03:00:00+00:00",
+            "2046-07-12T08:15:00+00:00"
+          ],
+          "leads": [
+            417.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-12T03:00:00+00:00"
+          ]
+        },
+        "wait1": {
+          "times": [
+            "2046-07-12T03:45:00+00:00",
+            "2046-07-12T08:15:00+00:00"
+          ],
+          "leads": [
+            372.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-12T03:45:00+00:00"
+          ]
+        },
+        "notice4": {
+          "times": [
+            "2046-07-12T03:15:00+00:00",
+            "2046-07-12T08:15:00+00:00"
+          ],
+          "leads": [
+            402.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-12T03:15:00+00:00"
+          ]
+        },
+        "delayed4": {
+          "times": [
+            "2046-07-12T06:45:00+00:00",
+            "2046-07-12T08:15:00+00:00"
+          ],
+          "leads": [
+            192.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-12T06:45:00+00:00"
+          ]
+        },
+        "low4": {
+          "times": [
+            "2046-07-12T06:45:00+00:00",
+            "2046-07-12T08:15:00+00:00"
+          ],
+          "leads": [
+            192.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-12T06:45:00+00:00"
+          ]
+        },
+        "high4": {
+          "times": [
+            "2046-07-12T03:15:00+00:00",
+            "2046-07-12T08:15:00+00:00"
+          ],
+          "leads": [
+            402.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-12T03:15:00+00:00"
+          ]
+        },
+        "absent4": {
+          "times": [
+            "2046-07-12T06:45:00+00:00",
+            "2046-07-12T08:15:00+00:00"
+          ],
+          "leads": [
+            192.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-12T06:45:00+00:00"
+          ]
+        }
+      }
+    },
+    {
+      "seed": 992046,
+      "job": "long",
+      "multiplier": 2.5,
+      "onset": "2046-07-12T04:09:00+00:00",
+      "end": "2046-07-14T00:00:00+00:00",
+      "crossings": [
+        "2046-07-12T23:37:00+00:00"
+      ],
+      "targets": [
+        "2046-07-12T23:37:00+00:00"
+      ],
+      "policies": {
+        "base": {
+          "times": [
+            "2046-07-12T19:45:00+00:00"
+          ],
+          "leads": [
+            232.0
+          ],
+          "false": 0
+        },
+        "immediate": {
+          "times": [
+            "2046-07-12T04:30:00+00:00",
+            "2046-07-12T19:45:00+00:00"
+          ],
+          "leads": [
+            1147.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-12T04:30:00+00:00"
+          ]
+        },
+        "wait1": {
+          "times": [
+            "2046-07-12T05:15:00+00:00",
+            "2046-07-12T19:45:00+00:00"
+          ],
+          "leads": [
+            1102.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-12T05:15:00+00:00"
+          ]
+        },
+        "notice4": {
+          "times": [
+            "2046-07-12T04:45:00+00:00",
+            "2046-07-12T19:45:00+00:00"
+          ],
+          "leads": [
+            1132.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-12T04:45:00+00:00"
+          ]
+        },
+        "delayed4": {
+          "times": [
+            "2046-07-12T08:15:00+00:00",
+            "2046-07-12T19:45:00+00:00"
+          ],
+          "leads": [
+            922.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-12T08:15:00+00:00"
+          ]
+        },
+        "low4": {
+          "times": [
+            "2046-07-12T08:15:00+00:00",
+            "2046-07-12T19:45:00+00:00"
+          ],
+          "leads": [
+            922.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-12T08:15:00+00:00"
+          ]
+        },
+        "high4": {
+          "times": [
+            "2046-07-12T04:45:00+00:00",
+            "2046-07-12T19:45:00+00:00"
+          ],
+          "leads": [
+            1132.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-12T04:45:00+00:00"
+          ]
+        },
+        "absent4": {
+          "times": [
+            "2046-07-12T08:15:00+00:00",
+            "2046-07-12T19:45:00+00:00"
+          ],
+          "leads": [
+            922.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-12T08:15:00+00:00"
+          ]
+        }
+      }
+    },
+    {
+      "seed": 992047,
+      "job": "long",
+      "multiplier": 2.5,
+      "onset": "2046-07-12T16:18:00+00:00",
+      "end": "2046-07-14T00:00:00+00:00",
+      "crossings": [
+        "2046-07-12T23:43:00+00:00"
+      ],
+      "targets": [
+        "2046-07-12T23:43:00+00:00"
+      ],
+      "policies": {
+        "base": {
+          "times": [
+            "2046-07-12T20:30:00+00:00"
+          ],
+          "leads": [
+            193.0
+          ],
+          "false": 0
+        },
+        "immediate": {
+          "times": [
+            "2046-07-12T16:45:00+00:00",
+            "2046-07-12T20:30:00+00:00"
+          ],
+          "leads": [
+            418.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-12T16:45:00+00:00"
+          ]
+        },
+        "wait1": {
+          "times": [
+            "2046-07-12T17:30:00+00:00",
+            "2046-07-12T20:30:00+00:00"
+          ],
+          "leads": [
+            373.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-12T17:30:00+00:00"
+          ]
+        },
+        "notice4": {
+          "times": [
+            "2046-07-12T17:00:00+00:00",
+            "2046-07-12T20:30:00+00:00"
+          ],
+          "leads": [
+            403.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-12T17:00:00+00:00"
+          ]
+        },
+        "delayed4": {
+          "times": [
+            "2046-07-12T20:30:00+00:00",
+            "2046-07-12T20:30:00+00:00"
+          ],
+          "leads": [
+            193.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-12T20:30:00+00:00"
+          ]
+        },
+        "low4": {
+          "times": [
+            "2046-07-12T20:30:00+00:00",
+            "2046-07-12T20:30:00+00:00"
+          ],
+          "leads": [
+            193.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-12T20:30:00+00:00"
+          ]
+        },
+        "high4": {
+          "times": [
+            "2046-07-12T17:00:00+00:00",
+            "2046-07-12T20:30:00+00:00"
+          ],
+          "leads": [
+            403.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-12T17:00:00+00:00"
+          ]
+        },
+        "absent4": {
+          "times": [
+            "2046-07-12T20:30:00+00:00",
+            "2046-07-12T20:30:00+00:00"
+          ],
+          "leads": [
+            193.0
+          ],
+          "false": 0,
+          "extra": [
+            "2046-07-12T20:30:00+00:00"
+          ]
+        }
+      }
+    }
+  ]
+}
