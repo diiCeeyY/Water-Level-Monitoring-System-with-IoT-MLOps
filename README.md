@@ -25,7 +25,7 @@ Setup creates local credentials on a fresh clone. On the first start, Compose se
 | [MLflow](http://localhost:5000) | Inspect training runs and the champion aliases. |
 
 1. **Live sensor and relay.** Follow the Wokwi command sheet to configure the MQTT bridge and start the simulation. Change the distance from about 126 cm to 26 cm. Watch the level rise from roughly 26% to 93%, the relay switch off, and the new readings arrive in Grafana. [Wokwi commands](iot/wokwi/COMMANDS.md)
-2. **MLOps dashboard.** Use the isolated historical replay to populate the rolling MAE charts. Choose the replay dates in Grafana. The 24 h curve needs matured forecast targets and enough matched readings. [Isolated replay instructions](docs/PROJECT_COMMANDS.md#isolated-full-speed-replay)
+2. **MLOps dashboard.** Use the isolated historical replay to populate the rolling MAE charts. Choose the replay dates in Grafana. In **Served forecast model versions**, check the matched_48h column for each horizon. The default monitor needs 96 valid matches for the latest version in 48 hours. With one forecast every 15 minutes, the 24 h curve needs about two days from the first forecast. Loading historical readings alone does not create past forecasts. Select a range containing the replay measurements. [Isolated replay instructions](docs/PROJECT_COMMANDS.md#isolated-full-speed-replay)
 3. **Alert check.** Use the alert dry run below to preview a message. The PowerShell guide also covers configuring a private test chat. [Alert commands](docs/PROJECT_COMMANDS.md#11-phase-8-alerts-and-telegram)
 
 Use `docker compose down` to stop the demo and preserve its data volumes.
