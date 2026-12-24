@@ -138,6 +138,7 @@ def evaluate_alerts(signal: AlertSignal, policy: AlertPolicy) -> list[AlertCandi
 
     eta = signal.forecast_eta_h
     if not signal.low_confidence and eta is not None and 0 < eta <= t["predicted_warning_hours"]:
+        eta_text = "less than 0.1 h" if eta < 0.1 else f"about {eta:.1f} h"
         severity = "critical" if eta <= t["predicted_critical_hours"] else "warning"
         candidates.append(
             _candidate(
@@ -145,7 +146,7 @@ def evaluate_alerts(signal: AlertSignal, policy: AlertPolicy) -> list[AlertCandi
                 severity,
                 signal,
                 (
-                    f"Forecast reaches the critical level in about {eta:.1f} h "
+                    f"Forecast reaches the critical level in {eta_text} "
                     f"({signal.forecast_6h_pct:.1f}% at 6 h; "
                     f"{signal.forecast_24h_pct:.1f}% at 24 h)."
                 ),

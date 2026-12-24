@@ -1,6 +1,6 @@
 # Water monitoring verification
 
-The results below apply to the local working tree tested on 13 December 2026. The release scorecard groups the same evidence by the ten project criteria. [Project scorecard](../success_criteria.md)
+The original test snapshot is from 13 December 2026. The December 24 review adds the recorded Telegram receipts and hosted workflow results for the revisions cited below. The release scorecard groups the same evidence by the ten project criteria. [Project scorecard](../success_criteria.md)
 
 ## Results for the 20 issues
 
@@ -21,9 +21,9 @@ The results below apply to the local working tree tested on 13 December 2026. Th
 | 13 | Model versions | **PASS now.** The API and champion aliases agree at 6h v1, 24h v2, anomaly v1. Pre-restart versions remain unexplained. [Registry audit](active_registry.json) |
 | 14 | Grafana latency | **PASS.** A local MQTT publication arrived in SQL in 0.105 s and all eleven panels rendered in 2.478 s including screenshot capture. The test exercised the worker and API. An independent 12-publish check also met the five-second target. [Full-stack timing](dashboard.json) · [Rendered dashboard](dashboard.png) · [Independent dashboard check](../success/dashboard/README.md) |
 | 15 | Telegram receiver timing | **NOT VERIFIED.** Receiver timestamps and six hours of wall-clock lead still require a live receiving client. |
-| 16 | Telegram alert types | **PARTIAL.** All five required types were created by the real API and worker and persisted to SQL. The Telegram transport was tested with an in-memory receiver and delivery to the configured chat was deferred. [Alert decisions](alert_path.json) |
-| 17 | Hosted CI | **PASS for the branch at d92c8cf.** The most recent main run failed. Local changes were exercised by the Python matrix and integration suite. [Branch run](https://github.com/diiCeeyY/Water-Level-Monitoring-System-with-IoT-MLOps/actions/runs/49067148366) · [Main run](https://github.com/diiCeeyY/Water-Level-Monitoring-System-with-IoT-MLOps/actions/runs/47875127017) |
-| 18 | GHCR | **NOT VERIFIED.** Local API and jobs images built successfully. The branch run builds images. GHCR publishing and digest verification run on pushes to main and require a successful authenticated publish. [CI and registry audit](hosted_ci.json) |
+| 16 | Telegram alert types | All five required types persisted. Twelve individual synthetic messages reached the recipient. [Dispatch](alert_path.json) · [Receipts](telegram_receipts.json) |
+| 17 | Hosted CI | **PASS.** All eight jobs succeeded on main at 10842b3. [GitHub Actions](https://github.com/diiCeeyY/Water-Level-Monitoring-System-with-IoT-MLOps/actions/runs/49156821093) |
+| 18 | GHCR | **PASS.** The push workflow published the API and jobs images and verified both manifests by digest. [Job evidence](hosted_ci.json) |
 | 19 | Wokwi latency | **PASS.** The current firmware delivered 358/360 readings with continuous sequence numbers and a 0.441 s median over 30 minutes. The original limit is strictly below 2 s. [SQL measurements](wokwi_30min.json) · [Before and after](wokwi_latency.png) · [Simulator capture](wokwi_30min.png) |
 | 20 | Physical pump | **OUTSIDE AND UNVERIFIED.** The project scope uses the Wokwi relay and LED. The firmware compiled for ESP32 and the relay, dry-run, retry and invalid-sensor contract test passed. A claim about actual hydraulic operation requires the pump and bench test. [Relay ON in Wokwi](simulated_relay_on.png) · [Firmware test](../../tests/contract/test_firmware.py) · [Simulation guide](../../iot/wokwi/README.md) |
 
@@ -31,7 +31,7 @@ The results below apply to the local working tree tested on 13 December 2026. Th
 
 | Phase | Evidence and open requirements |
 |---|---|
-| 0 · Environment and CI | Compose accepts the generated untracked environment file. The latest local matrix passed 380 unit and contract tests on each of Python 3.11, 3.12 and 3.13. The isolated integration suite passed all nine tests. A clean clone installed the dev extras and passed its test suite. The Linux machine uses a dedicated rootless Docker daemon. Apply the documented WSL2 memory limit on Windows. Hosted CI is green on the branch snapshot. Use Python 3.11 through 3.13 for a fresh install. The host default Python 3.14 falls outside the supported versions. |
+| 0 · Environment and CI | All eight jobs succeeded on main at 10842b3. [CI evidence](hosted_ci.json) |
 | 1 · Data contract and ESP32 | The ESP32 firmware compiles, golden messages agree with ingestion validation, and live Wokwi telemetry produced 12 valid payloads in 60 seconds. The public simulator project contains the wiring and project code. [Firmware](../../iot/wokwi/README.md) · [Schema check](wokwi_schema.json) |
 | 2 · Broker, ingestion and database | The local suite verifies broker authentication and roles. The public bridge probe reached SQL in 1.339 seconds, quarantined the malformed payload, ignored the other prefix, and stored one row from a duplicated publication. [Public probe](public_bridge.json) The [30-minute capture](wokwi_30min.json) passed the original delivery and latency thresholds. |
 | 3 · Synthetic history and replay | Generated 129,172 measurements and 48 labels. Loader retried without duplicates. Stored all 1,436 messages in the prior accelerated one-day test. Verified water balance, refill timing and EDA plots. [Development data check](data_pipeline.json) |
@@ -39,9 +39,9 @@ The results below apply to the local working tree tested on 13 December 2026. Th
 | 5 · ML | Both MAEs beat naive. Canonical blocked sensor, leak recall and delay targets pass. Replays improve six-hour lead. The sealed lead miss, 24-hour bias and some additional anomaly delays still fail. |
 | 6 · MLOps registry | All three aliases match active serving versions. Both forecast models have verified reference data. At least six finished forecast runs per horizon, including trials. DVC reports the development pipeline clean. [Versioning](versioning.json) |
 | 7 · Containers and worker | Fresh clone with local changes applied and empty volumes reached readiness and returned both forecast horizons in 166.7 seconds. A new fault-free three-day replay produced all 288 pairs, and the seven default services used about 909 MiB in a point-in-time check. [Clean deployment](clean_checkout.json) · [Three-day replay](forecast_coverage.json) |
-| 8 · Alerts | Five alert types persisted from actual inference. The development warning target passed in data time. Receiver coverage and wall-clock lead remain open. [Alert decisions](alert_path.json) |
+| 8 · Alerts | The recipient confirmed twelve synthetic messages. The wall-clock lead remains open. [Receipts](telegram_receipts.json) |
 | 9 · Drift and retraining | **PASS in the isolated sustained shift.** The policy triggered, Evidently reported 0.75 drift share, the real pair passed the original gates, and FastAPI loaded both v12 models. The worker persisted final 48-hour MAE of 13.42 pp at six hours and 14.32 pp at 24 hours. Both are within 1.2× the original reference. The six-hour replay was above the recovery limit on some earlier days. [Evidently](sustained_shift_drift/drift_20261017T000000Z.json) · [Worker metrics](post_promotion_worker.json) |
-| 10 · Release and demo | Hosted branch CI, local clean start and local images verified. Full acceptance, main CI, GHCR verification and the final release tag remain open. |
+| 10 · Release and demo | Hosted CI, image publication, digest checks and clean startup passed for the recorded revisions. Full acceptance remains open. |
 
 ## Reproduce the local checks
 

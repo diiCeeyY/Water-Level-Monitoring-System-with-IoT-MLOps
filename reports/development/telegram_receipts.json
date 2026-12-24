@@ -1,0 +1,21 @@
+{
+  "test_id": "WLM-INDIV-171943",
+  "revision": "9fdf36bab5e80ba5b7a56bcc7f8694bd6466406d",
+  "scope": "Synthetic rule inputs, isolated Postgres and current dispatch",
+  "evidence": "Recipient screenshots for messages 1 through 12 in the project report.",
+  "confirmed_types": [
+    "LEVEL_CRITICAL",
+    "LEVEL_WARNING",
+    "LEVEL_LOW_PREDICTED",
+    "AUTONOMY_LOW",
+    "PUMP_NO_FLOW",
+    "ANOMALY_LEAK",
+    "ANOMALY_CONSUMPTION",
+    "SENSOR_FROZEN",
+    "SENSOR_BLOCKED",
+    "SENSOR_INVALID",
+    "SENSOR_SPIKE",
+    "DEVICE_OFFLINE"
+  ],
+  "wall_clock_lead_verified": false
+}

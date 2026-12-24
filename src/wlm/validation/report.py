@@ -1022,6 +1022,24 @@ def _criterion_10(root: Path) -> Criterion:
         if isinstance(row, dict) and row.get("passed") is True
     }
     if required.issubset(recorded):
+        receipt_path = "reports/development/telegram_receipts.json"
+        receipt = _read_json(root, receipt_path) or {}
+        types = receipt.get("confirmed_types")
+        if (
+            isinstance(types, list)
+            and all(isinstance(name, str) and name.strip() for name in types)
+            and required.issubset(types)
+            and receipt.get("test_id")
+            and receipt.get("evidence")
+        ):
+            return Criterion(
+                10,
+                "PARTIAL",
+                "The worker persisted the five required alert types. The recipient confirmed "
+                f"{len(set(types))} distinct types in a separate synthetic Telegram test.",
+                f"See {path} and {receipt_path}. Six-hour delivery lead still requires "
+                "synchronized client receipt and crossing timestamps.",
+            )
         return Criterion(
             10,
             "PARTIAL",
@@ -1085,7 +1103,7 @@ def render_report(root: Path = ROOT) -> str:
         ]
     )
     for path, label in (
-        ("reports/development/README.md", "Twenty-issue review and phase Definitions of Done"),
+        ("reports/development/README.md", "Detailed development results"),
         ("reports/success_criteria_notes.md", "Earlier validation and experiments"),
     ):
         if (root / path).is_file():

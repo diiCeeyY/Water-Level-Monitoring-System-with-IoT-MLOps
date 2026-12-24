@@ -142,3 +142,11 @@ def test_confirmed_no_flow_cannot_turn_autonomy_into_a_forecast_crossing():
     signal = replace(signal, forecast_eta_h=12)
     predicted = {a.alert_type: a for a in evaluate_alerts(signal, policy)}
     assert predicted["LEVEL_LOW_PREDICTED"].payload["eta_h"] == 12
+
+
+def test_imminent_crossing_never_displays_zero_hours():
+    signal = _signal(level_pct=15.1, forecast_eta_h=0.0397, forecast_6h_pct=0)
+    alerts = evaluate_alerts(signal, AlertPolicy.load())
+    warning = next(a for a in alerts if a.alert_type == "LEVEL_LOW_PREDICTED")
+    assert "less than 0.1 h" in warning.message
+    assert warning.payload["eta_h"] == signal.forecast_eta_h

@@ -391,3 +391,22 @@ def test_sensor_fault_suppresses_optimistic_forecast(api):
     quality = response.json()["detail"]["data_quality"]
     assert quality["sensor_fault"] == "sensor_frozen"
     assert quality["low_confidence"] is True
+
+
+@pytest.mark.parametrize("critical", [15.0, 20.0])
+def test_forecast_keeps_positive_eta_and_policy_threshold(api, monkeypatch, critical):
+    from wlm.alerts.rules import AlertPolicy
+
+    client, telemetry = api
+    policy = AlertPolicy.load()
+    policy.thresholds["level_critical_pct"] = critical
+    monkeypatch.setattr(AlertPolicy, "load", staticmethod(lambda: policy))
+    monkeypatch.setattr(_ConstantModel, "predict", lambda self, x: np.zeros(len(x)))
+    raw = telemetry["raw"]
+    raw["level_pct"] = critical + 0.1
+    raw["volume_l"] = raw.level_pct * 11.78
+    response = client.post("/v1/forecast", json={"device_id": "tank-01"})
+    assert response.status_code == 200
+    autonomy = response.json()["autonomy"]
+    assert autonomy["critical_pct"] == critical
+    assert autonomy["forecast_eta_h"] == pytest.approx(6 * 0.1 / (critical + 0.1))
