@@ -57,7 +57,9 @@ def test_current_rate_is_display_only_and_recurrent_crossings_have_no_fabricated
     signal = replace(signal, recurring_low=True, safe_forecast_streak=2)
     (warning,) = evaluate_alerts(signal, policy)
     assert warning.alert_type == "LEVEL_LOW_PREDICTED"
-    assert warning.payload["window_hours"] == [6, 12]
+    assert warning.payload["basis"] == "recurring_demand"
+    assert "window_hours" not in warning.payload
+    assert "hours" not in warning.message
     assert "eta_h" not in warning.payload
     assert "LEVEL_LOW_PREDICTED" not in rearmed_alert_types(signal, policy)
     assert not evaluate_alerts(replace(signal, low_confidence=True), policy)
@@ -142,3 +144,11 @@ def test_confirmed_no_flow_cannot_turn_autonomy_into_a_forecast_crossing():
     signal = replace(signal, forecast_eta_h=12)
     predicted = {a.alert_type: a for a in evaluate_alerts(signal, policy)}
     assert predicted["LEVEL_LOW_PREDICTED"].payload["eta_h"] == 12
+
+
+def test_imminent_crossing_never_displays_zero_hours():
+    signal = _signal(level_pct=15.1, forecast_eta_h=0.0397, forecast_6h_pct=0)
+    alerts = evaluate_alerts(signal, AlertPolicy.load())
+    warning = next(a for a in alerts if a.alert_type == "LEVEL_LOW_PREDICTED")
+    assert "less than 0.1 h" in warning.message
+    assert warning.payload["eta_h"] == signal.forecast_eta_h

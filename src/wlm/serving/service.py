@@ -171,6 +171,7 @@ class InferenceService:
 
         # 5. Compute autonomy
         rate = float(features_df.outflow_lph.tail(24).median())
+        critical = AlertPolicy.load().thresholds["level_critical_pct"]
         autonomy = compute_all_autonomy(
             level_now=level_now,
             volume_l_now=vol_now,
@@ -179,17 +180,16 @@ class InferenceService:
             f6=pred_6h,
             f24=pred_24h,
             profile=models.forecast_6h.profile,
-            critical_pct=15.0,
+            critical_pct=critical,
         )
 
         autonomy_info = AutonomyInfo(
-            recurring_low=bool(recurring_low(raw, [t_as_of], 15.0)[0]),
+            recurring_low=bool(recurring_low(raw, [t_as_of], critical)[0]),
             rate_h=round(autonomy.a1_current_rate_hours, 1),
             profile_h=round(autonomy.a2_profile_hours, 1),
-            forecast_eta_h=round(autonomy.a3_forecast_eta_hours, 1)
-            if autonomy.a3_forecast_eta_hours is not None
-            else None,
-            critical_pct=15.0,
+            # Alert decisions distinguish imminent crossings from an already critical level.
+            forecast_eta_h=autonomy.a3_forecast_eta_hours,
+            critical_pct=critical,
         )
 
         return ForecastResponse(

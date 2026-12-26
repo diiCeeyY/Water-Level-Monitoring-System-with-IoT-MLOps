@@ -454,3 +454,27 @@ def test_retraining_requires_both_served_versions_and_measured_recovery(tmp_path
             },
         )
         assert evaluate_criteria(tmp_path)[8].status == expected
+
+
+def test_receipt_evidence_only_confirms_distinct_message_types(tmp_path):
+    required = [
+        "LEVEL_CRITICAL",
+        "LEVEL_LOW_PREDICTED",
+        "ANOMALY_LEAK",
+        "SENSOR_FROZEN",
+        "PUMP_NO_FLOW",
+    ]
+    _write_json(
+        tmp_path,
+        "reports/development/alert_path.json",
+        {"checks": [{"expected": kind, "passed": True} for kind in required]},
+    )
+    path = "reports/development/telegram_receipts.json"
+    evidence = {"test_id": "demo", "evidence": "screenshots"}
+    for subset in (required[:2], [None], "LEVEL_CRITICAL"):
+        _write_json(tmp_path, path, dict(evidence, confirmed_types=subset))
+        assert "pending" in evaluate_criteria(tmp_path)[9].measurement
+    _write_json(tmp_path, path, dict(evidence, confirmed_types=required + required))
+    item = evaluate_criteria(tmp_path)[9]
+    assert item.status == "PARTIAL"
+    assert "5 distinct types" in item.measurement

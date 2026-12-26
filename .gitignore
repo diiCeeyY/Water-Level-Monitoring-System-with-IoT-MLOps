@@ -44,3 +44,22 @@ node_modules/
 .DS_Store
 Thumbs.db
 orchest/
+
+# Private working notes, source diagrams, screenshots and report exports
+/PROJECT_GUIDE.md
+/PROJECT_CONTEXT.md
+/docs/PHASE*.md
+/docs/PROJECT_REPORT_BRIEF_FR.md
+/docs/ROADMAP.md
+/docs/SEALED_EVAL*.md
+/docs/private/
+/docs/screenshots/*
+!/docs/screenshots/.gitkeep
+/outputs/
+/work/
+/reports/local/
+/reports/development/dec12_notes.md
+/reports/success_criteria_notes.md
+/reports/development/sustained_shift_drift/*.html
+/reports/success/*evidently*.html
+/reports/success/*worker_path_drift*.html

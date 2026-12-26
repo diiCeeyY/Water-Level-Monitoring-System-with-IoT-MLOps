@@ -31,7 +31,7 @@
       "fieldConfig": {
         "defaults": {
           "decimals": 2,
-          "unit": "percent"
+          "unit": "suffix: pp"
         },
         "overrides": []
       },
@@ -68,7 +68,8 @@
         }
       ],
       "title": "Rolling forecast MAE",
-      "type": "timeseries"
+      "type": "timeseries",
+      "description": "Mean absolute error in percentage points. Each horizon needs 96 valid outcomes over 48 hours by default. Missing results are left empty. Check the model table below."
     },
     {
       "datasource": {
@@ -147,12 +148,13 @@
           },
           "editorMode": "code",
           "format": "table",
-          "rawSql": "SELECT DISTINCT ON (horizon_h) horizon_h::text || 'h' AS horizon, model_name, model_version, made_at AS last_forecast_at FROM forecasts WHERE device_id = '${device}' AND $__timeFilter(made_at) ORDER BY horizon_h, made_at DESC",
+          "rawSql": "WITH clock AS (\n  SELECT max(time) AS tick FROM measurements WHERE device_id = ${device:sqlstring} AND $__timeFilter(time)\n), latest AS (\n  SELECT DISTINCT ON (horizon_h) horizon_h, model_name, model_version, made_at, tick\n  FROM forecasts CROSS JOIN clock WHERE device_id = ${device:sqlstring} AND made_at <= tick\n  ORDER BY horizon_h, made_at DESC\n)\nSELECT h.n::text || 'h' AS horizon, l.model_version, c.matches AS matched_48h,\n       l.made_at AS last_forecast_at, l.model_name\nFROM (VALUES (6),(24)) AS h(n)\nLEFT JOIN latest l ON l.horizon_h = h.n\nCROSS JOIN LATERAL (\n  SELECT count(*) AS matches FROM forecasts f\n  WHERE f.device_id = ${device:sqlstring} AND f.horizon_h = h.n AND f.model_version = l.model_version\n    AND f.target_time > l.tick - interval '48 hours' AND f.target_time <= l.tick\n    AND EXISTS (SELECT 1 FROM measurements m WHERE m.device_id = f.device_id AND m.sensor_ok\n      AND m.level_pct IS NOT NULL AND m.time > f.target_time - interval '15 minutes' AND m.time <= f.target_time)\n    AND NOT EXISTS (SELECT 1 FROM anomaly_scores a WHERE a.device_id = f.device_id\n      AND a.time > f.target_time - interval '15 minutes' AND a.time <= f.target_time\n      AND a.diagnosis IN ('sensor_invalid','sensor_frozen','sensor_blocked','sensor_spike'))\n) c ORDER BY h.n",
           "refId": "A"
         }
       ],
       "title": "Served forecast model versions",
-      "type": "table"
+      "type": "table",
+      "description": "Matched targets for the latest version at the last measurement in the selected range. The 48 h lookback may extend before the range. Default minimum is 96 matches per horizon. The chart updates on the next monitoring check."
     },
     {
       "datasource": {
@@ -233,6 +235,6 @@
   "timezone": "browser",
   "title": "Water Level MLOps",
   "uid": "wlm-mlops",
-  "version": 1,
+  "version": 2,
   "weekStart": ""
 }

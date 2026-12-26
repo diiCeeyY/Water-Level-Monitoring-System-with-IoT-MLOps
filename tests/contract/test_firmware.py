@@ -1,5 +1,6 @@
 """Compile the relay logic from the actual ESP32 sketch on a host C++ compiler."""
 
+import os
 import shutil
 import subprocess
 from pathlib import Path
@@ -9,7 +10,15 @@ import pytest
 ROOT = Path(__file__).resolve().parents[2]
 
 
-@pytest.mark.skipif(not shutil.which("g++"), reason="Host C++ compiler unavailable")
+def _host_compiler():
+    for name in ("g++", "clang++", "zig"):
+        path = shutil.which(name)
+        if path:
+            return [path, "c++"] if name == "zig" else [path]
+    return []
+
+
+@pytest.mark.skipif(not _host_compiler(), reason="Host C++ compiler unavailable")
 def test_relay_thresholds_dry_run_retry_and_sensor_fault(tmp_path):
     source = tmp_path / "check.cpp"
     source.write_text(
@@ -43,6 +52,9 @@ int main() {
 """,
         encoding="utf-8",
     )
-    exe = tmp_path / "check"
-    subprocess.run(["g++", "-std=c++17", "-I", ROOT / "iot/wokwi", source, "-o", exe], check=True)
+    exe = tmp_path / ("check.exe" if os.name == "nt" else "check")
+    subprocess.run(
+        [*_host_compiler(), "-std=c++17", "-I", ROOT / "iot/wokwi", source, "-o", exe],
+        check=True,
+    )
     subprocess.run([exe], check=True)

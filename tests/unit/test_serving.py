@@ -406,3 +406,22 @@ def test_empty_completed_bucket_is_reported_and_later_inference_recovers(api, en
     assert response.status_code == 409
     assert response.json()["detail"]["reason"] == "missing_bucket"
     assert client.post(f"/v1/{endpoint}", json={"as_of": end.isoformat()}).status_code == 200
+
+
+@pytest.mark.parametrize("critical", [15.0, 20.0])
+def test_forecast_keeps_positive_eta_and_policy_threshold(api, monkeypatch, critical):
+    from wlm.alerts.rules import AlertPolicy
+
+    client, telemetry = api
+    policy = AlertPolicy.load()
+    policy.thresholds["level_critical_pct"] = critical
+    monkeypatch.setattr(AlertPolicy, "load", staticmethod(lambda: policy))
+    monkeypatch.setattr(_ConstantModel, "predict", lambda self, x: np.zeros(len(x)))
+    raw = telemetry["raw"]
+    raw["level_pct"] = critical + 0.1
+    raw["volume_l"] = raw.level_pct * 11.78
+    response = client.post("/v1/forecast", json={"device_id": "tank-01"})
+    assert response.status_code == 200
+    autonomy = response.json()["autonomy"]
+    assert autonomy["critical_pct"] == critical
+    assert autonomy["forecast_eta_h"] == pytest.approx(6 * 0.1 / (critical + 0.1))

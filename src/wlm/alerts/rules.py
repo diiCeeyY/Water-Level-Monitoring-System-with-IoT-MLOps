@@ -91,13 +91,13 @@ class AlertSignal:
 
 
 def recurring_warning(device_id: str) -> AlertCandidate:
-    """Direct crossing risk has a time window, independent of the level forecasts."""
+    """Warn about recurring low levels without assigning a crossing time."""
     return AlertCandidate(
         "LEVEL_LOW_PREDICTED",
         "warning",
-        "Repeated critical lows and sustained pump activity suggest another crossing "
-        "in the next 6–12 hours. Check demand and supply.",
-        {"device_id": device_id, "basis": "recurring_demand", "window_hours": [6, 12]},
+        "The tank has repeatedly reached critical level while pump usage has been high. "
+        "Another low is possible. Check demand and water supply.",
+        {"device_id": device_id, "basis": "recurring_demand"},
     )
 
 
@@ -138,6 +138,7 @@ def evaluate_alerts(signal: AlertSignal, policy: AlertPolicy) -> list[AlertCandi
 
     eta = signal.forecast_eta_h
     if not signal.low_confidence and eta is not None and 0 < eta <= t["predicted_warning_hours"]:
+        eta_text = "less than 0.1 h" if eta < 0.1 else f"about {eta:.1f} h"
         severity = "critical" if eta <= t["predicted_critical_hours"] else "warning"
         candidates.append(
             _candidate(
@@ -145,7 +146,7 @@ def evaluate_alerts(signal: AlertSignal, policy: AlertPolicy) -> list[AlertCandi
                 severity,
                 signal,
                 (
-                    f"Forecast reaches the critical level in about {eta:.1f} h "
+                    f"Forecast reaches the critical level in {eta_text} "
                     f"({signal.forecast_6h_pct:.1f}% at 6 h; "
                     f"{signal.forecast_24h_pct:.1f}% at 24 h)."
                 ),

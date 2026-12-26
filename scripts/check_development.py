@@ -4,7 +4,7 @@ import argparse
 import json
 import os
 from concurrent.futures import ProcessPoolExecutor
-from dataclasses import replace
+from dataclasses import dataclass, replace
 from functools import partial
 from multiprocessing import get_context
 from pathlib import Path
@@ -23,9 +23,36 @@ from wlm.training.split import load_split_boundaries
 from wlm.validation.sealed_eval import replay_production_alerts, summarize_horizon
 
 
+@dataclass
+class _ProfileForecast:
+    """Select the horizon's own precomputed features even after warm-up slicing."""
+
+    model: ForecastBundle
+    features: pd.DataFrame
+
+    @property
+    def horizon(self):
+        return self.model.horizon
+
+    def predict(self, frame):
+        indexed = self.features.set_index("time", drop=False)
+        if not indexed.index.is_unique:
+            raise ValueError("Development replay requires one device and unique issue times.")
+        aligned = indexed.loc[frame.time]
+        return self.model.predict(aligned.reset_index(drop=True))
+
+
+def _replay_models(grid, models):
+    six, day = models
+    if six.profile.equals(day.profile):
+        return six, day
+    return six, _ProfileForecast(day, build_forecasting_features(grid, profile=day.profile))
+
+
 def replay(raw, models, start, end, events=None):
     raw["ts"] = pd.to_datetime(raw.ts, utc=True)
     grid = resample_to_grid(raw)
+    models = _replay_models(grid, models)
     frame = build_forecasting_features(grid, profile=models[0].profile)
     frame["volume_l"] = grid.volume_l
     frame["outflow_median"] = frame.outflow_lph.rolling(24, min_periods=1).median()
@@ -75,6 +102,27 @@ def replay(raw, models, start, end, events=None):
     return result
 
 
+def predicted_warning_counts(warnings):
+    """Audit in-window decisions separately from the existing broader benchmark."""
+    issued = [
+        pd.Timestamp(a["time"])
+        for a in warnings["decisions"]
+        if a["alert_type"] == "LEVEL_LOW_PREDICTED"
+    ]
+    previous = None
+    timely = fresh = 0
+    for crossing in sorted(
+        pd.Timestamp(c["crossing_time"]) for c in warnings["critical_crossings"]
+    ):
+        eligible = [
+            t for t in issued if pd.Timedelta(hours=6) <= crossing - t <= pd.Timedelta(hours=48)
+        ]
+        timely += bool(eligible)
+        fresh += any(previous is None or t > previous for t in eligible)
+        previous = crossing
+    return {"predicted_only_timely": timely, "timely_since_previous_crossing": fresh}
+
+
 def summarize_warnings(result):
     warnings = result["warnings"]
     crossings = warnings["critical_crossings"]
@@ -85,6 +133,7 @@ def summarize_warnings(result):
         "timely_crossings": sum(crossing["meets_6h_target"] for crossing in crossings),
         "minimum_lead_hours": min(leads, default=None),
         "false_alarms_per_week": warnings["false_alarms_per_week"],
+        **(predicted_warning_counts(warnings) if "decisions" in warnings else {}),
     }
 
 

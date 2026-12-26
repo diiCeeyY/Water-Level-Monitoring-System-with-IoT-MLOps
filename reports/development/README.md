@@ -1,6 +1,6 @@
 # Water monitoring verification
 
-The baseline was recorded on 13 December 2026. The 14 December follow-up covers development forecasts, anomaly detection, dashboard timing, and recorded Telegram delivery. The original thresholds are in [PROJECT_GUIDE.md](../../PROJECT_GUIDE.md). The release scorecard groups the same evidence by the ten project criteria. [Project scorecard](../success_criteria.md)
+The baseline was recorded on 13 December 2026. The 14 December follow-up covers development forecasts, anomaly detection, dashboard timing, and recorded Telegram delivery. The release scorecard groups the same evidence by the ten project criteria. [Project scorecard](../success_criteria.md)
 
 ## 24h forecast bias follow-up on 26 December
 
@@ -162,16 +162,16 @@ git diff --check
 
 | Phase | Evidence and open requirements |
 |---|---|
-| 0 · Environment and CI | Compose accepts the generated untracked environment file. The latest local matrix passed 380 unit and contract tests on each of Python 3.11, 3.12 and 3.13. The isolated integration suite passed all nine tests. A clean clone installed the dev extras and passed its test suite. The Linux machine uses a dedicated rootless Docker daemon. Apply the documented WSL2 memory limit on Windows. Hosted CI is green on the branch snapshot. Use Python 3.11 through 3.13 for a fresh install. The host default Python 3.14 falls outside the supported versions. |
+| 0 · Environment and CI | All eight jobs succeeded on main at 10842b3. [CI evidence](hosted_ci.json) |
 | 1 · Data contract and ESP32 | The ESP32 firmware compiles, golden messages agree with ingestion validation, and live Wokwi telemetry produced 12 valid payloads in 60 seconds. The public simulator project contains the wiring and project code. [Firmware](../../iot/wokwi/README.md) · [Schema check](wokwi_schema.json) |
 | 2 · Broker, ingestion and database | The local suite verifies broker authentication and roles. The public bridge probe reached SQL in 1.339 seconds, quarantined the malformed payload, ignored the other prefix, and stored one row from a duplicated publication. [Public probe](public_bridge.json) The [30-minute capture](wokwi_30min.json) passed the original delivery and latency thresholds. |
-| 3 · Synthetic history and replay | Generated 129,172 measurements and 48 labels. Loader retried without duplicates. Stored all 1,436 messages in the prior accelerated one-day test. Verified water balance, refill timing and EDA plots. [Development data check](data_pipeline.json) · [Refill plot](../data_validation/refill_timing.png) |
+| 3 · Synthetic history and replay | Generated 129,172 measurements and 48 labels. Loader retried without duplicates. Stored all 1,436 messages in the prior accelerated one-day test. Verified water balance, refill timing and EDA plots. [Development data check](data_pipeline.json) |
 | 4 · Grafana | Persisted Grafana configuration restored after container recreation. Eleven panels populated within the five-second limit. [Browser capture](dashboard.png) |
 | 5 · ML | Both MAEs beat naive. Canonical blocked sensor, leak recall and delay targets pass. Replays improve six-hour lead. Sealed warning coverage, 24-hour bias, one missing spike and a false-alarm overrun remain open. |
 | 6 · MLOps registry | All three aliases match active serving versions. Both forecast models have verified reference data. At least six finished forecast runs per horizon, including trials. DVC reports the development pipeline clean. [Versioning](versioning.json) |
 | 7 · Containers and worker | Fresh clone with local changes applied and empty volumes reached readiness and returned both forecast horizons in 166.7 seconds. A new fault-free three-day replay produced all 288 pairs, and the seven default services used about 909 MiB in a point-in-time check. [Clean deployment](clean_checkout.json) · [Three-day replay](forecast_coverage.json) |
 | 8 · Alerts | Five alert types persisted from actual inference. The development warning target passed in data time. Telegram Web showed synthetic test messages. Wall-clock lead remains open. [Alert decisions](alert_path.json) |
-| 9 · Drift and retraining | **PASS in the isolated sustained shift.** The policy triggered, Evidently reported 0.75 drift share, the real pair passed the original gates, and FastAPI loaded both v12 models. The worker persisted final 48-hour MAE of 13.42 pp at six hours and 14.32 pp at 24 hours. Both are within 1.2× the original reference. The six-hour replay was above the recovery limit on some earlier days. [Evidently](sustained_shift_drift/drift_20261017T000000Z.html) · [Worker metrics](post_promotion_worker.json) |
+| 9 · Drift and retraining | **PASS in the isolated sustained shift.** The policy triggered, Evidently reported 0.75 drift share, the real pair passed the original gates, and FastAPI loaded both v12 models. The worker persisted final 48-hour MAE of 13.42 pp at six hours and 14.32 pp at 24 hours. Both are within 1.2× the original reference. The six-hour replay was above the recovery limit on some earlier days. [Evidently](sustained_shift_drift/drift_20261017T000000Z.json) · [Worker metrics](post_promotion_worker.json) |
 | 10 · Release and demo | Main CI, GHCR publication, and the local clean start are verified. Full acceptance and the final release tag remain open. |
 
 ## Follow-up checks
@@ -250,3 +250,7 @@ python -m scripts.check_anomaly_seeds --seeds 20261121 20261255 20261256 2026125
 python -m scripts.check_refill_transfer --out /tmp/refill_transfer.json
 python scripts/check_dashboard_latency.py --output /tmp/wlm-dashboard-retest
 ```
+
+## Delivery evidence
+
+The receiving client displayed twelve distinct synthetic test alerts. Live six-hour receipt timing remains open. [Receipt evidence](telegram_receipts.json)

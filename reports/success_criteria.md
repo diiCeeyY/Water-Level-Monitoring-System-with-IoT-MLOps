@@ -1,6 +1,6 @@
 # Project success-criteria evidence
 
-Generated: `2026-12-13T13:46:44+00:00`
+Generated: `2026-12-24T13:06:22+00:00`
 
 Statuses are evidence-based: **PASS** meets the stated threshold, **PARTIAL** has some evidence but does not meet the full criterion, **FAIL** has measured evidence below threshold, and **NOT VERIFIED** means required evidence is absent.
 
@@ -17,8 +17,7 @@ Statuses are evidence-based: **PASS** meets the stated threshold, **PARTIAL** ha
 | 7 | **PASS** | Finished forecast runs: 41 (6h), 82 (24h; 0 still marked RUNNING); 3/3 required champion aliases present; DVC status clean; `dvc dag` printed. | Captured from the MLflow tracking/registry API and DVC CLI in reports/development/versioning.json. All run-count, alias, and DVC requirements are met. |
 | 8 | **PASS** | Build/start ended after 166.7s (limit 600s); Compose exit 0; `/health` 200; `/ready` 200; `/v1/forecast` 200 (valid); 3 registered models; source: fresh Git clone. | Fresh-clone build, readiness, and valid forecast measured in reports/development/clean_checkout.json. |
 | 9 | **PASS** | Isolated sustained demand change triggered retraining with 75% input drift. Both challengers passed their gates and served via FastAPI. Persisted 48-hour MAE returned to 6h 13.42 pp (limit 14.24), 24h 14.32 pp (limit 22.42). | See [paired gate decisions](development/sustained_shift_gates.json) and [worker recovery metrics](development/post_promotion_worker.json). |
-| 10 | **PARTIAL** | All five alert types were persisted by the API and worker during the isolated test. Receiving-client evidence is pending. | See reports/development/alert_path.json. Live verification requires Telegram message IDs, receiver timestamps, and screenshots. |
+| 10 | **PARTIAL** | The worker persisted the five required alert types. The recipient confirmed 12 distinct types in a separate synthetic Telegram test. | See reports/development/alert_path.json and reports/development/telegram_receipts.json. Six-hour delivery lead still requires synchronized client receipt and crossing timestamps. |
 
 Each result applies to the run and conditions described in its evidence.
-- [Twenty-issue review and phase Definitions of Done](development/README.md)
-- [Earlier validation and experiments](success_criteria_notes.md)
+- [Detailed development results](development/README.md)
