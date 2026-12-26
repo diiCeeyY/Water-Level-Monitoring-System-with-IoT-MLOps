@@ -108,3 +108,37 @@ def test_required_alerts_through_in_memory_telegram_transport():
             assert sender.send_message(message) == len(calls)
             assert calls[-1] == message
     assert len(set(calls)) == 5
+
+
+def test_pump_no_flow_uses_live_sample_spacing():
+    raw = pd.DataFrame(
+        {
+            "ts": pd.date_range("2026-01-01T00:00Z", periods=123, freq="5s"),
+            "distance_cm": 120.0,
+            "level_pct": 30.0,
+            "pump_on": True,
+            "sensor_ok": True,
+            "source": "wokwi",
+        }
+    )
+    target = raw.ts.iloc[[120]]
+    assert raw_diagnostics(raw, target).failed_pump_attempts.tolist() == [1]
+    # A 20-second gap is short for replay and too long to confirm live pump activity.
+    gapped = raw.drop(index=[40, 41, 42])
+    assert raw_diagnostics(gapped, target).failed_pump_attempts.tolist() == [0]
+    assert raw_diagnostics(
+        gapped.assign(source="replay"), target
+    ).failed_pump_attempts.tolist() == [1]
+
+
+def test_warmup_rejects_isolated_spikes_but_accepts_corroborated_troughs():
+    origin = pd.Timestamp("2026-07-08T00:00Z")
+    times = pd.date_range(origin - pd.Timedelta(days=7), origin, freq="15min")
+    raw = pd.DataFrame(dict(ts=times, level_pct=70.0, pump_on=True, sensor_ok=True))
+    troughs = (times.day >= 6) & (times.hour == 8) & (times.minute == 0)
+    raw.loc[troughs, "level_pct"] = 14
+    assert not recurring_low(raw, [origin], 15)[0]
+    raw.loc[raw.index[troughs] - 1, "level_pct"] = 15.2
+    assert recurring_low(raw, [origin], 15)[0]
+    raw.loc[raw.index[troughs] - 1, "sensor_ok"] = False
+    assert not recurring_low(raw, [origin], 15)[0]

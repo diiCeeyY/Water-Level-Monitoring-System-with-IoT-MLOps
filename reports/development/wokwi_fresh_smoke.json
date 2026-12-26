@@ -1,0 +1,22 @@
+{
+  "verified_utc": "2026-12-13T19:19:38.213775+00:00",
+  "seconds": 60,
+  "scope": "Current firmware in Wokwi to public MQTT subscriber. Isolated topic.",
+  "messages": 12,
+  "invalid": 0,
+  "sequence": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "continuous": true
+}

@@ -1,0 +1,747 @@
+{
+  "scope": "Offline comparison. One fixed rate grid evaluated against the existing grid with unchanged thresholds and deadlines.",
+  "diagnostic_seed": 20261256,
+  "fresh_seeds": [
+    20270305,
+    20270306,
+    20270307
+  ],
+  "results": {
+    "20261256": {
+      "incumbent": {
+        "first_detection_minutes": {
+          "sensor_spike": [
+            14.0,
+            13.0,
+            2.0
+          ],
+          "sensor_frozen": [
+            40.0
+          ],
+          "sensor_blocked": [
+            25.0
+          ],
+          "slow": [
+            314.0
+          ],
+          "supply_outage": [
+            168.0,
+            60.0
+          ],
+          "consumption_surge": [
+            24.0
+          ],
+          "sensor_dropout": [
+            16.0
+          ],
+          "burst": [
+            28.0
+          ]
+        },
+        "event_recall_by_type": {
+          "sensor_spike": 1.0,
+          "sensor_frozen": 1.0,
+          "sensor_blocked": 1.0,
+          "leak": 1.0,
+          "supply_outage": 1.0,
+          "consumption_surge": 1.0,
+          "sensor_dropout": 1.0
+        },
+        "overall_event_recall": 1.0,
+        "mean_delay_minutes_by_type": {
+          "sensor_spike": 9.666666666666666,
+          "sensor_frozen": 40.0,
+          "sensor_blocked": 25.0,
+          "leak": 171.0,
+          "supply_outage": 114.0,
+          "consumption_surge": 24.0,
+          "sensor_dropout": 16.0
+        },
+        "diagnosis_delays_minutes": {
+          "sensor_spike": [
+            14.0,
+            13.0,
+            2.0
+          ],
+          "sensor_frozen": [
+            40.0
+          ],
+          "sensor_blocked": [
+            25.0
+          ],
+          "slow": [
+            314.0
+          ],
+          "supply_outage": [
+            168.0,
+            60.0
+          ],
+          "consumption_surge": [
+            144.0
+          ],
+          "sensor_dropout": [
+            16.0
+          ],
+          "burst": [
+            28.0
+          ]
+        },
+        "false_episodes_by_diagnosis": {
+          "leak_suspected": 1
+        },
+        "false_alarms_total": 1,
+        "false_alarms_per_week": 0.46699096594857537,
+        "diagnosis_accuracy": 1.0,
+        "point_precision": 0.9906976744186047,
+        "point_recall": 0.8129770992366412,
+        "point_f1": 0.8930817610062892,
+        "total_events": 11,
+        "detected_events": 11
+      },
+      "finer_rate_grid": {
+        "first_detection_minutes": {
+          "sensor_spike": [
+            14.0,
+            13.0,
+            2.0
+          ],
+          "sensor_frozen": [
+            40.0
+          ],
+          "sensor_blocked": [
+            25.0
+          ],
+          "slow": [
+            314.0
+          ],
+          "supply_outage": [
+            168.0,
+            60.0
+          ],
+          "consumption_surge": [
+            24.0
+          ],
+          "sensor_dropout": [
+            16.0
+          ],
+          "burst": [
+            28.0
+          ]
+        },
+        "event_recall_by_type": {
+          "sensor_spike": 1.0,
+          "sensor_frozen": 1.0,
+          "sensor_blocked": 1.0,
+          "leak": 1.0,
+          "supply_outage": 1.0,
+          "consumption_surge": 1.0,
+          "sensor_dropout": 1.0
+        },
+        "overall_event_recall": 1.0,
+        "mean_delay_minutes_by_type": {
+          "sensor_spike": 9.666666666666666,
+          "sensor_frozen": 40.0,
+          "sensor_blocked": 25.0,
+          "leak": 171.0,
+          "supply_outage": 114.0,
+          "consumption_surge": 24.0,
+          "sensor_dropout": 16.0
+        },
+        "diagnosis_delays_minutes": {
+          "sensor_spike": [
+            14.0,
+            13.0,
+            2.0
+          ],
+          "sensor_frozen": [
+            40.0
+          ],
+          "sensor_blocked": [
+            25.0
+          ],
+          "slow": [
+            314.0
+          ],
+          "supply_outage": [
+            168.0,
+            60.0
+          ],
+          "consumption_surge": [
+            144.0
+          ],
+          "sensor_dropout": [
+            16.0
+          ],
+          "burst": [
+            28.0
+          ]
+        },
+        "false_episodes_by_diagnosis": {
+          "leak_suspected": 1
+        },
+        "false_alarms_total": 1,
+        "false_alarms_per_week": 0.46699096594857537,
+        "diagnosis_accuracy": 1.0,
+        "point_precision": 0.9907621247113164,
+        "point_recall": 0.8187022900763359,
+        "point_f1": 0.8965517241379309,
+        "total_events": 11,
+        "detected_events": 11
+      }
+    },
+    "20270305": {
+      "incumbent": {
+        "first_detection_minutes": {
+          "consumption_surge": [
+            77.0
+          ],
+          "slow": [
+            257.0
+          ],
+          "sensor_spike": [
+            11.0,
+            9.0,
+            12.0,
+            14.0
+          ],
+          "sensor_frozen": [
+            21.0
+          ],
+          "supply_outage": [
+            318.0,
+            1747.0
+          ],
+          "sensor_blocked": [
+            24.0
+          ],
+          "burst": [
+            34.0
+          ],
+          "sensor_dropout": [
+            25.0
+          ]
+        },
+        "event_recall_by_type": {
+          "consumption_surge": 1.0,
+          "leak": 1.0,
+          "sensor_spike": 1.0,
+          "sensor_frozen": 1.0,
+          "supply_outage": 1.0,
+          "sensor_blocked": 1.0,
+          "sensor_dropout": 1.0
+        },
+        "overall_event_recall": 1.0,
+        "mean_delay_minutes_by_type": {
+          "consumption_surge": 77.0,
+          "leak": 145.5,
+          "sensor_spike": 11.5,
+          "sensor_frozen": 21.0,
+          "supply_outage": 1032.5,
+          "sensor_blocked": 24.0,
+          "sensor_dropout": 25.0
+        },
+        "diagnosis_delays_minutes": {
+          "consumption_surge": [
+            null
+          ],
+          "slow": [
+            257.0
+          ],
+          "sensor_spike": [
+            11.0,
+            9.0,
+            12.0,
+            14.0
+          ],
+          "sensor_frozen": [
+            36.0
+          ],
+          "supply_outage": [
+            318.0,
+            1747.0
+          ],
+          "sensor_blocked": [
+            24.0
+          ],
+          "burst": [
+            34.0
+          ],
+          "sensor_dropout": [
+            25.0
+          ]
+        },
+        "false_episodes_by_diagnosis": {
+          "leak_suspected": 1
+        },
+        "false_alarms_total": 1,
+        "false_alarms_per_week": 0.46699096594857537,
+        "diagnosis_accuracy": 0.9166666666666666,
+        "point_precision": 0.9806201550387597,
+        "point_recall": 0.5360169491525424,
+        "point_f1": 0.6931506849315069,
+        "total_events": 12,
+        "detected_events": 12
+      },
+      "finer_rate_grid": {
+        "first_detection_minutes": {
+          "consumption_surge": [
+            77.0
+          ],
+          "slow": [
+            257.0
+          ],
+          "sensor_spike": [
+            11.0,
+            9.0,
+            12.0,
+            14.0
+          ],
+          "sensor_frozen": [
+            21.0
+          ],
+          "supply_outage": [
+            318.0,
+            1747.0
+          ],
+          "sensor_blocked": [
+            24.0
+          ],
+          "burst": [
+            34.0
+          ],
+          "sensor_dropout": [
+            25.0
+          ]
+        },
+        "event_recall_by_type": {
+          "consumption_surge": 1.0,
+          "leak": 1.0,
+          "sensor_spike": 1.0,
+          "sensor_frozen": 1.0,
+          "supply_outage": 1.0,
+          "sensor_blocked": 1.0,
+          "sensor_dropout": 1.0
+        },
+        "overall_event_recall": 1.0,
+        "mean_delay_minutes_by_type": {
+          "consumption_surge": 77.0,
+          "leak": 145.5,
+          "sensor_spike": 11.5,
+          "sensor_frozen": 21.0,
+          "supply_outage": 1032.5,
+          "sensor_blocked": 24.0,
+          "sensor_dropout": 25.0
+        },
+        "diagnosis_delays_minutes": {
+          "consumption_surge": [
+            null
+          ],
+          "slow": [
+            257.0
+          ],
+          "sensor_spike": [
+            11.0,
+            9.0,
+            12.0,
+            14.0
+          ],
+          "sensor_frozen": [
+            36.0
+          ],
+          "supply_outage": [
+            318.0,
+            1747.0
+          ],
+          "sensor_blocked": [
+            24.0
+          ],
+          "burst": [
+            34.0
+          ],
+          "sensor_dropout": [
+            25.0
+          ]
+        },
+        "false_episodes_by_diagnosis": {
+          "leak_suspected": 1
+        },
+        "false_alarms_total": 1,
+        "false_alarms_per_week": 0.46699096594857537,
+        "diagnosis_accuracy": 0.9166666666666666,
+        "point_precision": 0.9806201550387597,
+        "point_recall": 0.5360169491525424,
+        "point_f1": 0.6931506849315069,
+        "total_events": 12,
+        "detected_events": 12
+      }
+    },
+    "20270306": {
+      "incumbent": {
+        "first_detection_minutes": {
+          "sensor_spike": [
+            3.0,
+            2.0,
+            3.0,
+            3.0
+          ],
+          "sensor_dropout": [
+            26.0
+          ],
+          "burst": [
+            33.0
+          ],
+          "slow": [
+            243.0
+          ],
+          "sensor_blocked": [
+            14.0
+          ],
+          "sensor_frozen": [
+            29.0
+          ],
+          "supply_outage": [
+            1295.0,
+            null
+          ],
+          "consumption_surge": [
+            46.0
+          ]
+        },
+        "event_recall_by_type": {
+          "sensor_spike": 1.0,
+          "sensor_dropout": 1.0,
+          "leak": 1.0,
+          "sensor_blocked": 1.0,
+          "sensor_frozen": 1.0,
+          "supply_outage": 0.5,
+          "consumption_surge": 1.0
+        },
+        "overall_event_recall": 0.9166666666666666,
+        "mean_delay_minutes_by_type": {
+          "sensor_spike": 2.75,
+          "sensor_dropout": 26.0,
+          "leak": 138.0,
+          "sensor_blocked": 14.0,
+          "sensor_frozen": 29.0,
+          "supply_outage": 1295.0,
+          "consumption_surge": 46.0
+        },
+        "diagnosis_delays_minutes": {
+          "sensor_spike": [
+            3.0,
+            2.0,
+            3.0,
+            3.0
+          ],
+          "sensor_dropout": [
+            26.0
+          ],
+          "burst": [
+            33.0
+          ],
+          "slow": [
+            243.0
+          ],
+          "sensor_blocked": [
+            14.0
+          ],
+          "sensor_frozen": [
+            29.0
+          ],
+          "supply_outage": [
+            1295.0,
+            null
+          ],
+          "consumption_surge": [
+            null
+          ]
+        },
+        "false_episodes_by_diagnosis": {
+          "leak_suspected": 1
+        },
+        "false_alarms_total": 1,
+        "false_alarms_per_week": 0.46699096594857537,
+        "diagnosis_accuracy": 0.9090909090909091,
+        "point_precision": 0.9820627802690582,
+        "point_recall": 0.5104895104895105,
+        "point_f1": 0.6717791411042946,
+        "total_events": 12,
+        "detected_events": 11
+      },
+      "finer_rate_grid": {
+        "first_detection_minutes": {
+          "sensor_spike": [
+            3.0,
+            2.0,
+            3.0,
+            3.0
+          ],
+          "sensor_dropout": [
+            26.0
+          ],
+          "burst": [
+            33.0
+          ],
+          "slow": [
+            243.0
+          ],
+          "sensor_blocked": [
+            14.0
+          ],
+          "sensor_frozen": [
+            29.0
+          ],
+          "supply_outage": [
+            1295.0,
+            null
+          ],
+          "consumption_surge": [
+            46.0
+          ]
+        },
+        "event_recall_by_type": {
+          "sensor_spike": 1.0,
+          "sensor_dropout": 1.0,
+          "leak": 1.0,
+          "sensor_blocked": 1.0,
+          "sensor_frozen": 1.0,
+          "supply_outage": 0.5,
+          "consumption_surge": 1.0
+        },
+        "overall_event_recall": 0.9166666666666666,
+        "mean_delay_minutes_by_type": {
+          "sensor_spike": 2.75,
+          "sensor_dropout": 26.0,
+          "leak": 138.0,
+          "sensor_blocked": 14.0,
+          "sensor_frozen": 29.0,
+          "supply_outage": 1295.0,
+          "consumption_surge": 46.0
+        },
+        "diagnosis_delays_minutes": {
+          "sensor_spike": [
+            3.0,
+            2.0,
+            3.0,
+            3.0
+          ],
+          "sensor_dropout": [
+            26.0
+          ],
+          "burst": [
+            33.0
+          ],
+          "slow": [
+            243.0
+          ],
+          "sensor_blocked": [
+            14.0
+          ],
+          "sensor_frozen": [
+            29.0
+          ],
+          "supply_outage": [
+            1295.0,
+            null
+          ],
+          "consumption_surge": [
+            null
+          ]
+        },
+        "false_episodes_by_diagnosis": {
+          "leak_suspected": 1
+        },
+        "false_alarms_total": 1,
+        "false_alarms_per_week": 0.46699096594857537,
+        "diagnosis_accuracy": 0.9090909090909091,
+        "point_precision": 0.9820627802690582,
+        "point_recall": 0.5104895104895105,
+        "point_f1": 0.6717791411042946,
+        "total_events": 12,
+        "detected_events": 11
+      }
+    },
+    "20270307": {
+      "incumbent": {
+        "first_detection_minutes": {
+          "sensor_blocked": [
+            16.0
+          ],
+          "consumption_surge": [
+            28.0
+          ],
+          "sensor_spike": [
+            7.0,
+            11.0,
+            8.0,
+            4.0
+          ],
+          "supply_outage": [
+            668.0,
+            1495.0
+          ],
+          "sensor_dropout": [
+            18.0
+          ],
+          "sensor_frozen": [
+            42.0
+          ],
+          "slow": [
+            228.0
+          ],
+          "burst": [
+            28.0
+          ]
+        },
+        "event_recall_by_type": {
+          "sensor_blocked": 1.0,
+          "consumption_surge": 1.0,
+          "sensor_spike": 1.0,
+          "supply_outage": 1.0,
+          "sensor_dropout": 1.0,
+          "sensor_frozen": 1.0,
+          "leak": 1.0
+        },
+        "overall_event_recall": 1.0,
+        "mean_delay_minutes_by_type": {
+          "sensor_blocked": 16.0,
+          "consumption_surge": 28.0,
+          "sensor_spike": 7.5,
+          "supply_outage": 1081.5,
+          "sensor_dropout": 18.0,
+          "sensor_frozen": 42.0,
+          "leak": 128.0
+        },
+        "diagnosis_delays_minutes": {
+          "sensor_blocked": [
+            16.0
+          ],
+          "consumption_surge": [
+            28.0
+          ],
+          "sensor_spike": [
+            7.0,
+            11.0,
+            8.0,
+            4.0
+          ],
+          "supply_outage": [
+            668.0,
+            1495.0
+          ],
+          "sensor_dropout": [
+            18.0
+          ],
+          "sensor_frozen": [
+            42.0
+          ],
+          "slow": [
+            228.0
+          ],
+          "burst": [
+            28.0
+          ]
+        },
+        "false_episodes_by_diagnosis": {},
+        "false_alarms_total": 0,
+        "false_alarms_per_week": 0.0,
+        "diagnosis_accuracy": 1.0,
+        "point_precision": 0.9905956112852664,
+        "point_recall": 0.5996204933586338,
+        "point_f1": 0.7470449172576833,
+        "total_events": 12,
+        "detected_events": 12
+      },
+      "finer_rate_grid": {
+        "first_detection_minutes": {
+          "sensor_blocked": [
+            16.0
+          ],
+          "consumption_surge": [
+            28.0
+          ],
+          "sensor_spike": [
+            7.0,
+            11.0,
+            8.0,
+            4.0
+          ],
+          "supply_outage": [
+            668.0,
+            1495.0
+          ],
+          "sensor_dropout": [
+            18.0
+          ],
+          "sensor_frozen": [
+            42.0
+          ],
+          "slow": [
+            228.0
+          ],
+          "burst": [
+            28.0
+          ]
+        },
+        "event_recall_by_type": {
+          "sensor_blocked": 1.0,
+          "consumption_surge": 1.0,
+          "sensor_spike": 1.0,
+          "supply_outage": 1.0,
+          "sensor_dropout": 1.0,
+          "sensor_frozen": 1.0,
+          "leak": 1.0
+        },
+        "overall_event_recall": 1.0,
+        "mean_delay_minutes_by_type": {
+          "sensor_blocked": 16.0,
+          "consumption_surge": 28.0,
+          "sensor_spike": 7.5,
+          "supply_outage": 1081.5,
+          "sensor_dropout": 18.0,
+          "sensor_frozen": 42.0,
+          "leak": 128.0
+        },
+        "diagnosis_delays_minutes": {
+          "sensor_blocked": [
+            16.0
+          ],
+          "consumption_surge": [
+            28.0
+          ],
+          "sensor_spike": [
+            7.0,
+            11.0,
+            8.0,
+            4.0
+          ],
+          "supply_outage": [
+            668.0,
+            1495.0
+          ],
+          "sensor_dropout": [
+            18.0
+          ],
+          "sensor_frozen": [
+            42.0
+          ],
+          "slow": [
+            228.0
+          ],
+          "burst": [
+            28.0
+          ]
+        },
+        "false_episodes_by_diagnosis": {},
+        "false_alarms_total": 0,
+        "false_alarms_per_week": 0.0,
+        "diagnosis_accuracy": 1.0,
+        "point_precision": 0.9906832298136646,
+        "point_recall": 0.6053130929791272,
+        "point_f1": 0.7514723203769141,
+        "total_events": 12,
+        "detected_events": 12
+      }
+    }
+  }
+}

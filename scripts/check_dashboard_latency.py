@@ -35,8 +35,10 @@ def open_dashboard(browser, env):
 LEVELS = [31.2, 52.4, 71.6, 92.8, 67.3, 43.9, 32.1, 56.7, 75.4, 90.6, 68.1, 48.2]
 SQL = """SELECT time,device_id,seq,level_pct,volume_l,pump_on,source,ingested_at
  FROM measurements WHERE device_id='tank-01' AND time=%s AND seq=%s"""
-BUCKET = """SELECT avg(level_pct) AS mean FROM measurements WHERE device_id='tank-01'
- AND time >= time_bucket('15 minutes', %s::timestamptz)"""
+BUCKET = """SELECT percentile_cont(0.5) WITHIN GROUP (ORDER BY level_pct) AS median
+ FROM measurements WHERE device_id='tank-01'
+ AND time_bucket('15 minutes', time - interval '1 microsecond')
+ = time_bucket('15 minutes', %s::timestamptz - interval '1 microsecond')"""
 FIELDS = {
     "Level %",
     "Volume (L)",
@@ -62,7 +64,7 @@ def collect(page, latest, errors):
             return
         try:
             request = response.request.post_data_json
-            grouped = "timeGroupAlias" in request["queries"][0].get("rawSql", "")
+            grouped = "time_bucket(" in request["queries"][0].get("rawSql", "")
             for value in response.json()["results"].values():
                 if value.get("error"):
                     errors.append("Grafana query error")
@@ -81,7 +83,7 @@ def collect(page, latest, errors):
     page.on("response", on_response)
 
 
-def ready(latest, ts, level, volume, pump, mean):
+def ready(latest, ts, level, volume, pump, median):
     if not FIELDS.issubset(latest):
         return False
     stamp = int(ts.timestamp() * 1000)
@@ -91,8 +93,8 @@ def ready(latest, ts, level, volume, pump, mean):
         and latest["Actual level"] == (stamp, level)
         and latest["pump_now"] == (stamp, int(pump))
         and latest["state"] == (stamp // 60000 * 60000, "ON" if pump else "OFF")
-        and latest["history"][0] == stamp // 900000 * 900000
-        and math.isclose(latest["history"][1], mean, abs_tol=1e-6)
+        and latest["history"][0] == ((stamp + 899999) // 900000) * 900000
+        and math.isclose(latest["history"][1], median, abs_tol=1e-6)
         and latest["Messages/min"][1] > 0
         and latest["Last message age (s)"][1] < 5
     )
@@ -142,7 +144,7 @@ def run(folder, out, levels=LEVELS):
             ) as db,
             sync_playwright() as p,
         ):
-            browser = p.chromium.launch(channel="chrome", headless=True)
+            browser = p.chromium.launch(headless=True)
             page = open_dashboard(browser, env)
             latest, errors = {}, []
             collect(page, latest, errors)
@@ -202,11 +204,11 @@ def run(folder, out, levels=LEVELS):
                     and row["pump_on"] == pump
                     and row["volume_l"] == volume
                 )
-                mean = db.execute(BUCKET, (ts,)).fetchone()["mean"]
+                median = db.execute(BUCKET, (ts,)).fetchone()["median"]
                 visible = None
                 while time.perf_counter() - t0 < 8:
                     page.wait_for_timeout(25)
-                    if ready(latest, ts, level, volume, pump, mean) and rendered(
+                    if ready(latest, ts, level, volume, pump, median) and rendered(
                         page, level, volume, pump
                     ):
                         page.evaluate(
@@ -228,7 +230,7 @@ def run(folder, out, levels=LEVELS):
                         sql=row,
                         sql_observed_s=sql_sec,
                         dashboard_observed_s=visible,
-                        history_average=mean,
+                        history_median=median,
                         grafana=dict(latest),
                     )
                 )

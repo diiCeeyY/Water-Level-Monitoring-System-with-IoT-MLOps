@@ -258,9 +258,9 @@
     "false_alarms_total": 0,
     "false_alarms_per_week": 0.0,
     "diagnosis_accuracy": 1.0,
-    "point_precision": 0.9978448275862069,
-    "point_recall": 0.7279874213836478,
-    "point_f1": 0.8418181818181819,
+    "point_precision": 0.9978991596638656,
+    "point_recall": 0.7468553459119497,
+    "point_f1": 0.8543165467625898,
     "total_events": 11,
     "detected_events": 11
   },
@@ -292,7 +292,7 @@
         31.0
       ],
       "burst": [
-        45.0
+        30.0
       ]
     },
     "event_recall_by_type": {
@@ -308,7 +308,7 @@
     "mean_delay_minutes_by_type": {
       "sensor_frozen": 38.0,
       "supply_outage": 911.0,
-      "leak": 133.0,
+      "leak": 125.5,
       "sensor_spike": 9.25,
       "sensor_dropout": 26.0,
       "sensor_blocked": 24.0,
@@ -341,7 +341,7 @@
         31.0
       ],
       "burst": [
-        45.0
+        30.0
       ]
     },
     "false_episodes_by_diagnosis": {
@@ -350,9 +350,9 @@
     "false_alarms_total": 1,
     "false_alarms_per_week": 0.46699096594857537,
     "diagnosis_accuracy": 1.0,
-    "point_precision": 0.9736842105263158,
-    "point_recall": 0.6992125984251969,
-    "point_f1": 0.8139321723189735,
+    "point_precision": 0.9739130434782609,
+    "point_recall": 0.705511811023622,
+    "point_f1": 0.8182648401826483,
     "total_events": 12,
     "detected_events": 12
   }

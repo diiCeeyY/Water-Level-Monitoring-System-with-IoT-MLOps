@@ -44,6 +44,10 @@ class HistoryRequired(ValueError):
         self.risk = risk
 
 
+class MissingBucket(ValueError):
+    """No observations exist in the requested completed interval."""
+
+
 def _completed_window(raw, device_id, as_of):
     if raw.empty:
         raise LookupError(f"No telemetry for {device_id}")
@@ -72,8 +76,8 @@ def _completed_window(raw, device_id, as_of):
         raise HistoryRequired(risk)
     live = "source" in raw and raw.source.iloc[-1] == "wokwi"
     grid = resample_to_grid(raw, source_interval="5s" if live else "1min")
-    if grid.time.iloc[-1] != end:
-        raise ValueError("No measurements in the requested completed bucket.")
+    if grid.time.iloc[-1] != end or not grid.message_count.iloc[-1]:
+        raise MissingBucket("No measurements in the requested completed bucket.")
     return raw, grid
 
 

@@ -1,0 +1,92 @@
+{
+  "main_head": "2b6aa1ff2e7e1335d6d044acc96865d974419076",
+  "ci_commit": "9fdf36bab5e80ba5b7a56bcc7f8694bd6466406d",
+  "ci_status": "success",
+  "ci_url": "https://github.com/diiCeeyY/Water-Level-Monitoring-System-with-IoT-MLOps/actions/runs/49126532799",
+  "jobs": [
+    {
+      "name": "secrets-scan",
+      "result": "success",
+      "url": "https://github.com/diiCeeyY/Water-Level-Monitoring-System-with-IoT-MLOps/actions/runs/49126532799/job/151119467689",
+      "publication_steps": {}
+    },
+    {
+      "name": "lint-test (3.13)",
+      "result": "success",
+      "url": "https://github.com/diiCeeyY/Water-Level-Monitoring-System-with-IoT-MLOps/actions/runs/49126532799/job/151119467995",
+      "publication_steps": {}
+    },
+    {
+      "name": "lint-test (3.11)",
+      "result": "success",
+      "url": "https://github.com/diiCeeyY/Water-Level-Monitoring-System-with-IoT-MLOps/actions/runs/49126532799/job/151119468049",
+      "publication_steps": {}
+    },
+    {
+      "name": "lint-test (3.12)",
+      "result": "success",
+      "url": "https://github.com/diiCeeyY/Water-Level-Monitoring-System-with-IoT-MLOps/actions/runs/49126532799/job/151119468119",
+      "publication_steps": {}
+    },
+    {
+      "name": "integration",
+      "result": "success",
+      "url": "https://github.com/diiCeeyY/Water-Level-Monitoring-System-with-IoT-MLOps/actions/runs/49126532799/job/151120424093",
+      "publication_steps": {}
+    },
+    {
+      "name": "model-quality-gate",
+      "result": "success",
+      "url": "https://github.com/diiCeeyY/Water-Level-Monitoring-System-with-IoT-MLOps/actions/runs/49126532799/job/151120424114",
+      "publication_steps": {}
+    },
+    {
+      "name": "docker-build (jobs, docker/jobs.Dockerfile)",
+      "result": "success",
+      "url": "https://github.com/diiCeeyY/Water-Level-Monitoring-System-with-IoT-MLOps/actions/runs/49126532799/job/151121162105",
+      "publication_steps": {
+        "Log in to GitHub Container Registry": "success",
+        "Build container image": "success",
+        "Verify published manifest by digest": "success"
+      }
+    },
+    {
+      "name": "docker-build (api, docker/api.Dockerfile)",
+      "result": "success",
+      "url": "https://github.com/diiCeeyY/Water-Level-Monitoring-System-with-IoT-MLOps/actions/runs/49126532799/job/151121162143",
+      "publication_steps": {
+        "Log in to GitHub Container Registry": "success",
+        "Build container image": "success",
+        "Verify published manifest by digest": "success"
+      }
+    }
+  ],
+  "registry": {
+    "api": {
+      "image": "diiceeyy/water-level-monitoring-system-with-iot-mlops/api",
+      "anonymous_token_status": 200,
+      "main": {
+        "http": 200,
+        "digest": "sha256:642f5a1c670e8a9b7c207edd73209eeed0144bcc302d414d3522672a4c7c3b9e"
+      },
+      "sha-9fdf36b": {
+        "http": 404,
+        "digest": null
+      }
+    },
+    "jobs": {
+      "image": "diiceeyy/water-level-monitoring-system-with-iot-mlops/jobs",
+      "anonymous_token_status": 200,
+      "main": {
+        "http": 200,
+        "digest": "sha256:7d952849c797e589c68e32c295f8233f3b9624370c67035a1c4f6cec534dfb27"
+      },
+      "sha-9fdf36b": {
+        "http": 404,
+        "digest": null
+      }
+    }
+  },
+  "recorded_utc": "2026-12-13T18:58:06.884526+00:00",
+  "verification_scope": "The hosted main workflow verified each published build by digest. The separate anonymous probe verified the public main tags."
+}

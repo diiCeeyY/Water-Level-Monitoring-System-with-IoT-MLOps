@@ -2,7 +2,11 @@
 
 import argparse
 import json
+import os
+from concurrent.futures import ProcessPoolExecutor
 from dataclasses import replace
+from functools import partial
+from multiprocessing import get_context
 from pathlib import Path
 
 import pandas as pd
@@ -51,19 +55,20 @@ def replay(raw, models, start, end, events=None):
         # separately. The original stress test permits seven days of warm-up,
         # whereas POST /v1/forecast requires eight days.
         ready = frame.time.ge(raw.ts.min().floor("15min") + pd.Timedelta(days=8))
-        result["cold_start"] = summarize_warnings(
-            {
-                "warnings": replay_production_alerts(
-                    raw,
-                    frame.loc[ready],
-                    anomaly.loc[ready],
-                    *models,
-                    test_start=start,
-                    test_end=end,
-                    development=True,
-                )
-            }
+        cold = replay_production_alerts(
+            raw,
+            frame.loc[ready],
+            anomaly.loc[ready],
+            *models,
+            test_start=start,
+            test_end=end,
+            development=True,
         )
+        result["cold_start"] = summarize_warnings({"warnings": cold})
+        result["cold_start"]["first_eligible_issue"] = frame.time.loc[ready].min().isoformat()
+        result["cold_start"]["missed_crossings"] = [
+            row for row in cold["critical_crossings"] if not row["meets_6h_target"]
+        ]
     result["warnings"] = replay_production_alerts(
         raw, frame, anomaly, *models, test_start=start, test_end=end, development=True
     )
@@ -81,6 +86,18 @@ def summarize_warnings(result):
         "minimum_lead_hours": min(leads, default=None),
         "false_alarms_per_week": warnings["false_alarms_per_week"],
     }
+
+
+def stress_replay(seed, *, models, split):
+    if seed in (20261, 20261210, 20261211, 20261212):
+        raise ValueError("Reserved evaluation seed.")
+    params = generation_params(
+        seed, 40, [26, 7, 7], initial_level_pct=100, daily_consumption_multiplier=10
+    )
+    raw, _ = generate_dataset(
+        params, replace(load_tank_config("config/tank.yaml"), nominal_flow_lpm=3)
+    )
+    return replay(raw, models, split.train_start, split.start + pd.Timedelta(days=40))
 
 
 def main():
@@ -123,19 +140,15 @@ def main():
         Path("reports/forecast_metrics.json").write_text(
             json.dumps({h: dev[h] for h in ("6h", "24h")}, indent=2, allow_nan=False) + "\n"
         )
-    stress_results = {}
-    for seed in (20261222, 20261258, 20261259, *args.extra_seeds):
-        if seed in (20261, 20261210, 20261211, 20261212):
-            raise ValueError("Reserved evaluation seed.")
-        params = generation_params(
-            seed, 40, [26, 7, 7], initial_level_pct=100, daily_consumption_multiplier=10
-        )
-        raw, _ = generate_dataset(
-            params, replace(load_tank_config("config/tank.yaml"), nominal_flow_lpm=3)
-        )
-        stress_results[str(seed)] = replay(
-            raw, models, split.train_start, split.start + pd.Timedelta(days=40)
-        )
+    seeds = (20261222, 20261258, 20261259, *args.extra_seeds)
+    run = partial(stress_replay, models=models, split=split)
+    workers = min(len(seeds), int(os.environ.get("WLM_REPLAY_WORKERS", "1")))
+    if workers > 1:
+        # Spawn separate processes so native model threads are never forked.
+        with ProcessPoolExecutor(max_workers=workers, mp_context=get_context("spawn")) as pool:
+            stress_results = dict(zip(map(str, seeds), pool.map(run, seeds), strict=True))
+    else:
+        stress_results = {str(seed): run(seed) for seed in seeds}
     print(
         json.dumps(
             {

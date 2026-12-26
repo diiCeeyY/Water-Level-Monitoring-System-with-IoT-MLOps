@@ -290,3 +290,40 @@ def test_alert_insert_failure_does_not_skip_forecast_on_retry(db, monkeypatch):
             "LEVEL_LOW_PREDICTED",
             False,
         )
+
+
+def test_missing_telemetry_bucket_does_not_block_later_forecast(db, monkeypatch):
+    import pandas as pd
+
+    seen = []
+    gap = pd.Timestamp("2036-12-31T23:45:00Z")
+    latest = gap + pd.Timedelta(minutes=15)
+
+    def reply(request):
+        stamp = pd.Timestamp(json.loads(request.content)["as_of"])
+        seen.append((request.url.path, stamp))
+        if stamp == gap:
+            return httpx.Response(409, json={"detail": {"reason": "missing_bucket"}})
+        return inference(request)
+
+    monkeypatch.setenv("DEVICE_ID", "tank-01")
+    monkeypatch.setenv("TELEGRAM_ENABLED", "false")
+    monkeypatch.setattr(jobs, "_engine", lambda: db)
+    monkeypatch.setattr(jobs, "due_data_times", lambda *a, **kw: [gap, latest])
+    monkeypatch.setattr(
+        jobs,
+        "httpx",
+        SimpleNamespace(
+            Client=lambda **kw: httpx.Client(transport=httpx.MockTransport(reply), **kw)
+        ),
+    )
+    assert jobs.predict_job() == 1
+    assert seen == [
+        ("/v1/forecast", gap),
+        ("/v1/forecast", latest),
+        ("/v1/anomaly", latest),
+    ]
+    with db.connect() as connection:
+        assert connection.execute(
+            text("SELECT DISTINCT made_at FROM forecasts")
+        ).scalars().all() == [latest.to_pydatetime()]

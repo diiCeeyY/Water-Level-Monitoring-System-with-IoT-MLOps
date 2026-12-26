@@ -138,6 +138,11 @@ def predict_job() -> int:
                 if forecast_response.status_code == 409
                 else None
             )
+            if isinstance(detail, dict) and detail.get("reason") == "missing_bucket":
+                # A telemetry gap must not block later quarters in this batch.
+                # Leave the gap vacant and advance only after a later tick is stored.
+                logger.info("No telemetry for %s at %s", device_id, as_of)
+                continue
             if isinstance(detail, dict) and detail.get("reason") == "insufficient_history":
                 # An observed, repeated drawdown is actionable during the last
                 # warm-up day. Never store it as a pair of model predictions.

@@ -41,6 +41,7 @@ def setup(parent):
         [
             "git",
             "ls-files",
+            "config/tank.yaml",
             "infra/grafana",
             "infra/nodered",
             "infra/mosquitto",
@@ -128,13 +129,14 @@ def setup(parent):
 def seed(folder):
     import pandas as pd
     import psycopg
-    from evaluate_crossing_risk_followup import generation_params, load_forecasters
+    from evaluate_crossing_risk_followup import generation_params
 
     from wlm.data.generator import generate_dataset
     from wlm.features.anomaly import build_anomaly_features
     from wlm.features.forecasting import build_forecasting_features
     from wlm.features.grid import resample_to_grid
     from wlm.models.autonomy import compute_all_autonomy
+    from wlm.models.bundle import AnomalyBundle, ForecastBundle
     from wlm.models.rules import diagnose_dataframe
     from wlm.tank import load_tank_config
 
@@ -151,7 +153,12 @@ def seed(folder):
         cfg["start_time"] = (now - pd.Timedelta(days=11)).isoformat()
         raw, _ = generate_dataset(cfg, load_tank_config(ROOT / "config/tank.yaml"))
         grid = resample_to_grid(raw)
-        h6, h24, anom = load_forecasters()
+        models = ROOT / "models" / "serving_cache"
+        if not models.is_dir():
+            models = ROOT / "models"
+        h6 = ForecastBundle.load(models / "wlm-forecast-6h")
+        h24 = ForecastBundle.load(models / "wlm-forecast-24h")
+        anom = AnomalyBundle.load(models / "wlm-anomaly-iforest")
         f = build_forecasting_features(grid, profile=h6.profile).tail(288)
         a = build_anomaly_features(grid, raw=raw, profile=anom.profile).tail(288)
         scores = anom.detector.score(a)

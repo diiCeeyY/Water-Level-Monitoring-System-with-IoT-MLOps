@@ -125,3 +125,110 @@ def test_fast_samples_do_not_establish_half_hour_coverage():
     stats = compute_raw_window_stats(raw, [times[-1]])
     assert not stats.at[0, "frozen_30m"]
     assert pd.isna(stats.at[0, "dist_std_30m"])
+
+
+@pytest.mark.parametrize(
+    ("distances", "confirmed"),
+    [([25.9, 2.0, 26.2], True), ([25.9, 2.0, 2.0], False), ([25.9, 3.0, 26.2], False)],
+)
+def test_clipped_spike_requires_recovery(distances, confirmed):
+    ts = pd.date_range("2026-07-01", periods=3, freq="min", tz="UTC")
+    raw = pd.DataFrame(dict(ts=ts, distance_cm=distances, sensor_ok=True))
+    result = raw_diagnostics(raw, raw.ts)
+    assert result.spike_confirmed.tolist() == [False, False, confirmed]
+
+
+def test_continuous_drain_preserves_minute_history_and_ignores_future():
+    from wlm.features.drain import drain_evidence
+
+    ts = pd.date_range("2026-07-01", periods=361, freq="min", tz="UTC")
+    raw = pd.DataFrame(
+        dict(ts=ts, volume_l=700 - np.arange(len(ts)) * 4 / 60, pump_on=False, sensor_ok=True)
+    )
+    grid = raw.ts.iloc[::15]
+    steady, _, _ = drain_evidence(raw, grid)
+    assert steady[20] >= 12
+    prefix, _, _ = drain_evidence(raw.iloc[:301], grid.iloc[:21])
+    np.testing.assert_allclose(steady[:21], prefix)
+    raw["pump_on"] = True
+    assert not drain_evidence(raw, grid)[0].any()
+
+
+def test_burst_evidence_resets_after_flow_stops():
+    from wlm.features.drain import drain_evidence
+
+    ts = pd.date_range("2026-07-01", periods=91, freq="min", tz="UTC")
+    volume = 950 - 2 * np.minimum(np.arange(len(ts)), 60)
+    raw = pd.DataFrame(dict(ts=ts, volume_l=volume, pump_on=False, sensor_ok=True))
+    _, burst, flow = drain_evidence(raw, raw.ts.iloc[::15])
+    assert burst[4] >= 12
+    assert flow[4] == 120
+    assert burst[5] == 0
+    assert flow[5] == 0
+
+
+@pytest.mark.parametrize(
+    ("flow_lph", "expected"),
+    [(172.0, "leak_suspected"), (190.0, "unexpected_consumption")],
+)
+def test_burst_rate_estimate_resolves_surge_boundary(flow_lph, expected):
+    from wlm.features.drain import drain_evidence
+    from wlm.models.rules import diagnose_row
+
+    ts = pd.date_range("2026-07-01", periods=61, freq="min", tz="UTC")
+    volume = 950 - flow_lph * np.arange(len(ts)) / 60
+    raw = pd.DataFrame(dict(ts=ts, volume_l=volume, pump_on=False, sensor_ok=True))
+    _, burst, flow = drain_evidence(raw, raw.ts.iloc[::15])
+    assert burst[3] >= 12
+    assert diagnose_row({"burst_log_ratio": burst[3], "burst_flow_lph": flow[3]}) == expected
+
+
+def test_slow_loss_requires_consecutive_support_at_the_same_rate():
+    from wlm.features.drain import _recent_support
+
+    # A positive estimate at 4 L/h must not revive earlier evidence at 7 L/h.
+    scores = np.array([[-1, 16], [1, -1], [-1, 1], [-1, 2], [0, 0]])
+    assert _recent_support(scores).tolist() == [
+        [False, False],
+        [False, False],
+        [False, False],
+        [False, True],
+        [False, False],
+    ]
+
+
+def test_dropout_crossing_grid_boundary_keeps_its_completed_invalid_window():
+    from wlm.models.rules import diagnose_row
+
+    time = pd.date_range("2026-07-01", periods=76, freq="min", tz="UTC")
+    raw = pd.DataFrame(dict(ts=time, distance_cm=50 + np.arange(len(time)) / 100, sensor_ok=True))
+    raw.loc[51:72, "sensor_ok"] = False
+    ticks = time[[60, 75]]
+    result = raw_diagnostics(raw, ticks)
+    assert result.invalid_15m.tolist() == [False, True]
+    assert result.iloc[-1].invalid_frac_1h < 0.5
+    assert diagnose_row(result.iloc[-1]) == "sensor_invalid"
+    assert not raw_diagnostics(raw.drop(index=range(55, 64)), ticks).invalid_15m.any()
+    pd.testing.assert_frame_equal(result.iloc[:1], raw_diagnostics(raw.iloc[:61], ticks[:1]))
+
+
+def test_miss_audit_excludes_recovery_samples_and_keeps_scored_misses():
+    from scripts.check_anomaly_seeds import missed_observations
+
+    from wlm.training.split import load_split_boundaries
+
+    t = pd.date_range(load_split_boundaries().test_start, periods=3, freq="min")
+    events = pd.DataFrame(
+        dict(
+            event_type=["sensor_spike", "supply_outage"],
+            start_time=t[:2],
+            end_time=t[1:],
+        )
+    )
+    raw = pd.DataFrame(dict(ts=t[1:], pump_on=[False, True], sensor_ok=True, level_pct=55))
+    delays = {"sensor_spike": [None], "supply_outage": [None]}
+    audit = missed_observations(raw, events, {"first_detection_minutes": delays})
+    assert audit[0]["samples"] == 0
+    assert audit[1]["samples"] == 1
+    assert audit[1]["pump_on_samples"] == 0
+    assert delays == {"sensor_spike": [None], "supply_outage": [None]}

@@ -426,8 +426,8 @@ stages:
       size: 6667
     - path: src/wlm/features/drain.py
       hash: md5
-      md5: 61e143a396c677a0c7668aa9fa5a9d16
-      size: 4562
+      md5: a17d9793fecf35740717b045918f1fe7
+      size: 8228
     - path: src/wlm/features/forecasting.py
       hash: md5
       md5: 41fb39246dade74004da84d5ce91a80f
@@ -438,8 +438,8 @@ stages:
       size: 3429
     - path: src/wlm/features/telemetry.py
       hash: md5
-      md5: 6e7412f328a632b393a393b544f1f137
-      size: 7672
+      md5: 3cbbac039f3ef0ba0acae5d3dc760137
+      size: 8280
     - path: src/wlm/models/anomaly.py
       hash: md5
       md5: 37f74b25ebe8473c0ad9451f52d4e0cf
@@ -483,8 +483,8 @@ stages:
       nfiles: 4
     - path: reports/anomaly_evaluation.json
       hash: md5
-      md5: ebaceac4652bfef9a1cb075de90ed64f
-      size: 6912
+      md5: cd5e600d45027e0742cd35d7cf76a461
+      size: 6911
   early_warning:
     cmd: >-
       python -m scripts.check_development --save-reports --extra-seeds
@@ -522,8 +522,8 @@ stages:
       size: 1909
     - path: scripts/check_development.py
       hash: md5
-      md5: 49c58f28b1b7c1a2bd371bc7f60b94e2
-      size: 6212
+      md5: bd4d54b5d509a6b02a50fdeb144fef47
+      size: 6779
     - path: scripts/evaluate_crossing_risk_followup.py
       hash: md5
       md5: 0e2ff2aed386042606df1161cf78a54c
@@ -542,8 +542,8 @@ stages:
       size: 6667
     - path: src/wlm/features/drain.py
       hash: md5
-      md5: 61e143a396c677a0c7668aa9fa5a9d16
-      size: 4562
+      md5: a17d9793fecf35740717b045918f1fe7
+      size: 8228
     - path: src/wlm/features/forecasting.py
       hash: md5
       md5: 41fb39246dade74004da84d5ce91a80f
@@ -558,8 +558,8 @@ stages:
       size: 1549
     - path: src/wlm/features/telemetry.py
       hash: md5
-      md5: 6e7412f328a632b393a393b544f1f137
-      size: 7672
+      md5: 3cbbac039f3ef0ba0acae5d3dc760137
+      size: 8280
     - path: src/wlm/models/autonomy.py
       hash: md5
       md5: 2af1fa11409c6ec2ea8b6603f41036f7
@@ -583,13 +583,13 @@ stages:
     outs:
     - path: reports/development/replay.json
       hash: md5
-      md5: 6c49866b0ac8db720842733094bc6706
-      size: 29612
+      md5: 894f1afd54779c0fb7299831375f0a40
+      size: 29611
     - path: reports/early_warning.json
       hash: md5
       md5: 3aa1f86e997c0fecbdbac26ebdab606f
       size: 1311
     - path: reports/forecast_metrics.json
       hash: md5
-      md5: 521159489ec8a9ea4c88f81a493e5aac
-      size: 1994
+      md5: bc817cc10b0d6e5016ae469e96ae3c66
+      size: 1993

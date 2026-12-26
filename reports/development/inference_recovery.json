@@ -1,0 +1,159 @@
+{
+  "live": {
+    "forecast": {
+      "status": 409,
+      "body": {
+        "detail": {
+          "reason": "insufficient_history",
+          "message": "Insufficient telemetry. Eight days of history required.",
+          "recurring_low": false
+        }
+      }
+    },
+    "anomaly": {
+      "status": 409,
+      "body": {
+        "detail": {
+          "reason": "insufficient_history",
+          "message": "Insufficient telemetry. Eight days of history required."
+        }
+      }
+    }
+  },
+  "historical": {
+    "forecast": {
+      "status": 200,
+      "body": {
+        "device_id": "tank-01",
+        "as_of": "2026-12-12T13:45:00Z",
+        "level_now_pct": 85.3,
+        "forecasts": [
+          {
+            "horizon_h": 6,
+            "target_time": "2026-12-12T19:45:00Z",
+            "pred_level_pct": 73.5,
+            "model": "wlm-forecast-6h",
+            "version": "1"
+          },
+          {
+            "horizon_h": 24,
+            "target_time": "2026-12-13T13:45:00Z",
+            "pred_level_pct": 70.1,
+            "model": "wlm-forecast-24h",
+            "version": "2"
+          }
+        ],
+        "autonomy": {
+          "rate_h": 29.4,
+          "profile_h": 72.0,
+          "forecast_eta_h": null,
+          "critical_pct": 15.0,
+          "recurring_low": false
+        },
+        "data_quality": {
+          "valid_frac_1h": 1.0,
+          "sensor_fault": null,
+          "low_confidence": false
+        }
+      }
+    },
+    "anomaly": {
+      "status": 200,
+      "body": {
+        "device_id": "tank-01",
+        "as_of": "2026-12-12T13:45:00Z",
+        "anomaly_score": 0.4335,
+        "threshold": 0.6664,
+        "is_anomaly": false,
+        "diagnosis": "normal",
+        "features": {
+          "failed_pump_attempts": 0.0,
+          "spikes_1h": 0.0,
+          "net_rate_pph_1h": -1.8,
+          "dist_std_1h": 0.77,
+          "outflow_lph_1h": 20.4
+        },
+        "model": "wlm-anomaly-iforest",
+        "version": "1"
+      }
+    }
+  },
+  "demo": {
+    "forecast": {
+      "status": 200,
+      "body": {
+        "device_id": "tank-demo-replay",
+        "as_of": "2026-12-13T19:00:00Z",
+        "level_now_pct": 85.3,
+        "forecasts": [
+          {
+            "horizon_h": 6,
+            "target_time": "2026-12-14T01:00:00Z",
+            "pred_level_pct": 74.4,
+            "model": "wlm-forecast-6h",
+            "version": "1"
+          },
+          {
+            "horizon_h": 24,
+            "target_time": "2026-12-14T19:00:00Z",
+            "pred_level_pct": 70.1,
+            "model": "wlm-forecast-24h",
+            "version": "2"
+          }
+        ],
+        "autonomy": {
+          "rate_h": 29.4,
+          "profile_h": 72.0,
+          "forecast_eta_h": null,
+          "critical_pct": 15.0,
+          "recurring_low": false
+        },
+        "data_quality": {
+          "valid_frac_1h": 1.0,
+          "sensor_fault": null,
+          "low_confidence": false
+        }
+      }
+    },
+    "anomaly": {
+      "status": 200,
+      "body": {
+        "device_id": "tank-demo-replay",
+        "as_of": "2026-12-13T19:00:00Z",
+        "anomaly_score": 0.4716,
+        "threshold": 0.6664,
+        "is_anomaly": false,
+        "diagnosis": "normal",
+        "features": {
+          "failed_pump_attempts": 0.0,
+          "spikes_1h": 0.0,
+          "net_rate_pph_1h": -1.8,
+          "dist_std_1h": 0.77,
+          "outflow_lph_1h": 20.4
+        },
+        "model": "wlm-anomaly-iforest",
+        "version": "1"
+      }
+    }
+  },
+  "missing_quarter": {
+    "forecast": {
+      "status": 409,
+      "body": {
+        "detail": {
+          "reason": "missing_bucket",
+          "message": "No measurements in the requested completed bucket."
+        }
+      }
+    },
+    "anomaly": {
+      "status": 409,
+      "body": {
+        "detail": {
+          "reason": "missing_bucket",
+          "message": "No measurements in the requested completed bucket."
+        }
+      }
+    }
+  }
+}

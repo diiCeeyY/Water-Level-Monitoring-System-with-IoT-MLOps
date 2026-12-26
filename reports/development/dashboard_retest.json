@@ -1,0 +1,1121 @@
+{
+  "test": "isolated local synthetic MQTT, QoS 1",
+  "chrome": "160.0.8195.19",
+  "dashboard": "wlm-main",
+  "viewport": [
+    1680,
+    1740
+  ],
+  "range_hours": 48,
+  "timing": "perf_counter before publish through DOM, two frames and screenshot",
+  "history": "11 days of synthetic data. Last 72 hours scored using cached models.",
+  "alert": "Display fixture only. No notification.",
+  "live_services": [
+    "mosquitto",
+    "nodered",
+    "timescaledb",
+    "grafana"
+  ],
+  "refresh_s": 2,
+  "sql": "SELECT time,device_id,seq,level_pct,volume_l,pump_on,source,ingested_at\n FROM measurements WHERE device_id='tank-01' AND time=%s AND seq=%s",
+  "history_sql": "SELECT percentile_cont(0.5) WITHIN GROUP (ORDER BY level_pct) AS median\n FROM measurements WHERE device_id='tank-01'\n AND time_bucket('15 minutes', time - interval '1 microsecond')\n = time_bucket('15 minutes', %s::timestamptz - interval '1 microsecond')",
+  "samples": [
+    {
+      "publish_utc": "2026-12-14T11:50:12.131713+00:00",
+      "payload": {
+        "schema_version": 1,
+        "device_id": "tank-01",
+        "ts": "2026-12-14T11:50:12Z",
+        "seq": 1797249012,
+        "distance_cm": 118.2,
+        "level_pct": 31.2,
+        "volume_l": 367.6,
+        "pump_on": true,
+        "sensor_ok": true,
+        "rssi": -64,
+        "source": "synthetic"
+      },
+      "sql": {
+        "time": "2026-12-14 11:50:12+00:00",
+        "device_id": "tank-01",
+        "seq": 1797249012,
+        "level_pct": 31.2,
+        "volume_l": 367.6,
+        "pump_on": true,
+        "source": "synthetic",
+        "ingested_at": "2026-12-14 11:50:12.221480+00:00"
+      },
+      "sql_observed_s": 0.14018117499995242,
+      "dashboard_observed_s": 1.8078848810000636,
+      "history_median": 31.2,
+      "grafana": {
+        "Level %": [
+          1797249012000,
+          31.2
+        ],
+        "Volume (L)": [
+          1797249012000,
+          367.6
+        ],
+        "Messages/min": [
+          1797249013101,
+          1
+        ],
+        "Last message age (s)": [
+          1797249013101,
+          0.880372
+        ],
+        "history": [
+          1797249600000,
+          31.2
+        ],
+        "state": [
+          1797249000000,
+          "ON"
+        ],
+        "alert": [
+          1797248102639,
+          "TEST"
+        ],
+        "Actual level": [
+          1797249012000,
+          31.2
+        ],
+        "Forecast +6 h": [
+          1797248700000,
+          48.18692576574684
+        ],
+        "Forecast +24 h": [
+          1797248700000,
+          70.45969767597616
+        ],
+        "Rate-based (h)": [
+          1797248700000,
+          13.892473118279524
+        ],
+        "Profile-based (h)": [
+          1797248700000,
+          44.5
+        ],
+        "Anomaly score": [
+          1797248700000,
+          0.41302775317059887
+        ],
+        "Threshold": [
+          1797248700000,
+          0.6686622392802373
+        ],
+        "pump_now": [
+          1797249012000,
+          1
+        ]
+      }
+    },
+    {
+      "publish_utc": "2026-12-14T11:50:17.286791+00:00",
+      "payload": {
+        "schema_version": 1,
+        "device_id": "tank-01",
+        "ts": "2026-12-14T11:50:17Z",
+        "seq": 1797249013,
+        "distance_cm": 86.4,
+        "level_pct": 52.4,
+        "volume_l": 617.3,
+        "pump_on": true,
+        "sensor_ok": true,
+        "rssi": -64,
+        "source": "synthetic"
+      },
+      "sql": {
+        "time": "2026-12-14 11:50:17+00:00",
+        "device_id": "tank-01",
+        "seq": 1797249013,
+        "level_pct": 52.4,
+        "volume_l": 617.3,
+        "pump_on": true,
+        "source": "synthetic",
+        "ingested_at": "2026-12-14 11:50:17.331942+00:00"
+      },
+      "sql_observed_s": 0.11239323299992066,
+      "dashboard_observed_s": 2.7473418249999213,
+      "history_median": 41.8,
+      "grafana": {
+        "Level %": [
+          1797249017000,
+          52.4
+        ],
+        "Volume (L)": [
+          1797249017000,
+          617.3
+        ],
+        "Last message age (s)": [
+          1797249019112,
+          1.780822
+        ],
+        "Messages/min": [
+          1797249019165,
+          2
+        ],
+        "history": [
+          1797249600000,
+          41.8
+        ],
+        "state": [
+          1797249000000,
+          "ON"
+        ],
+        "Actual level": [
+          1797249017000,
+          52.4
+        ],
+        "Forecast +6 h": [
+          1797248700000,
+          48.18692576574684
+        ],
+        "Forecast +24 h": [
+          1797248700000,
+          70.45969767597616
+        ],
+        "Rate-based (h)": [
+          1797248700000,
+          13.892473118279524
+        ],
+        "Profile-based (h)": [
+          1797248700000,
+          44.5
+        ],
+        "alert": [
+          1797248102639,
+          "TEST"
+        ],
+        "Anomaly score": [
+          1797248700000,
+          0.41302775317059887
+        ],
+        "Threshold": [
+          1797248700000,
+          0.6686622392802373
+        ],
+        "pump_now": [
+          1797249017000,
+          1
+        ]
+      }
+    },
+    {
+      "publish_utc": "2026-12-14T11:50:22.145569+00:00",
+      "payload": {
+        "schema_version": 1,
+        "device_id": "tank-01",
+        "ts": "2026-12-14T11:50:22Z",
+        "seq": 1797249014,
+        "distance_cm": 57.6,
+        "level_pct": 71.6,
+        "volume_l": 843.5,
+        "pump_on": true,
+        "sensor_ok": true,
+        "rssi": -64,
+        "source": "synthetic"
+      },
+      "sql": {
+        "time": "2026-12-14 11:50:22+00:00",
+        "device_id": "tank-01",
+        "seq": 1797249014,
+        "level_pct": 71.6,
+        "volume_l": 843.5,
+        "pump_on": true,
+        "source": "synthetic",
+        "ingested_at": "2026-12-14 11:50:22.172682+00:00"
+      },
+      "sql_observed_s": 0.058130539999865505,
+      "dashboard_observed_s": 1.2897886409998591,
+      "history_median": 52.4,
+      "grafana": {
+        "Level %": [
+          1797249022000,
+          71.6
+        ],
+        "Volume (L)": [
+          1797249022000,
+          843.5
+        ],
+        "Messages/min": [
+          1797249023087,
+          3
+        ],
+        "Last message age (s)": [
+          1797249023090,
+          0.917682
+        ],
+        "history": [
+          1797249600000,
+          52.4
+        ],
+        "state": [
+          1797249000000,
+          "ON"
+        ],
+        "alert": [
+          1797248102639,
+          "TEST"
+        ],
+        "Anomaly score": [
+          1797248700000,
+          0.41302775317059887
+        ],
+        "Threshold": [
+          1797248700000,
+          0.6686622392802373
+        ],
+        "Actual level": [
+          1797249022000,
+          71.6
+        ],
+        "Forecast +6 h": [
+          1797248700000,
+          48.18692576574684
+        ],
+        "Forecast +24 h": [
+          1797248700000,
+          70.45969767597616
+        ],
+        "Rate-based (h)": [
+          1797248700000,
+          13.892473118279524
+        ],
+        "Profile-based (h)": [
+          1797248700000,
+          44.5
+        ],
+        "pump_now": [
+          1797249022000,
+          1
+        ]
+      }
+    },
+    {
+      "publish_utc": "2026-12-14T11:50:27.138993+00:00",
+      "payload": {
+        "schema_version": 1,
+        "device_id": "tank-01",
+        "ts": "2026-12-14T11:50:27Z",
+        "seq": 1797249015,
+        "distance_cm": 25.8,
+        "level_pct": 92.8,
+        "volume_l": 1093.3,
+        "pump_on": false,
+        "sensor_ok": true,
+        "rssi": -64,
+        "source": "synthetic"
+      },
+      "sql": {
+        "time": "2026-12-14 11:50:27+00:00",
+        "device_id": "tank-01",
+        "seq": 1797249015,
+        "level_pct": 92.8,
+        "volume_l": 1093.3,
+        "pump_on": false,
+        "source": "synthetic",
+        "ingested_at": "2026-12-14 11:50:27.157275+00:00"
+      },
+      "sql_observed_s": 0.039007464999940566,
+      "dashboard_observed_s": 2.547092143999862,
+      "history_median": 62.0,
+      "grafana": {
+        "state": [
+          1797249000000,
+          "OFF"
+        ],
+        "alert": [
+          1797248102639,
+          "TEST"
+        ],
+        "Actual level": [
+          1797249027000,
+          92.8
+        ],
+        "Forecast +6 h": [
+          1797248700000,
+          48.18692576574684
+        ],
+        "Forecast +24 h": [
+          1797248700000,
+          70.45969767597616
+        ],
+        "Rate-based (h)": [
+          1797248700000,
+          13.892473118279524
+        ],
+        "Profile-based (h)": [
+          1797248700000,
+          44.5
+        ],
+        "Anomaly score": [
+          1797248700000,
+          0.41302775317059887
+        ],
+        "Threshold": [
+          1797248700000,
+          0.6686622392802373
+        ],
+        "pump_now": [
+          1797249027000,
+          0
+        ],
+        "Volume (L)": [
+          1797249027000,
+          1093.3
+        ],
+        "Last message age (s)": [
+          1797249029078,
+          1.921093
+        ],
+        "Messages/min": [
+          1797249029074,
+          4
+        ],
+        "Level %": [
+          1797249027000,
+          92.8
+        ],
+        "history": [
+          1797249600000,
+          62
+        ]
+      }
+    },
+    {
+      "publish_utc": "2026-12-14T11:50:32.146542+00:00",
+      "payload": {
+        "schema_version": 1,
+        "device_id": "tank-01",
+        "ts": "2026-12-14T11:50:32Z",
+        "seq": 1797249016,
+        "distance_cm": 64.1,
+        "level_pct": 67.3,
+        "volume_l": 792.9,
+        "pump_on": false,
+        "sensor_ok": true,
+        "rssi": -64,
+        "source": "synthetic"
+      },
+      "sql": {
+        "time": "2026-12-14 11:50:32+00:00",
+        "device_id": "tank-01",
+        "seq": 1797249016,
+        "level_pct": 67.3,
+        "volume_l": 792.9,
+        "pump_on": false,
+        "source": "synthetic",
+        "ingested_at": "2026-12-14 11:50:32.184810+00:00"
+      },
+      "sql_observed_s": 0.08897350100005497,
+      "dashboard_observed_s": 1.6686920409999857,
+      "history_median": 67.3,
+      "grafana": {
+        "Level %": [
+          1797249032000,
+          67.3
+        ],
+        "Last message age (s)": [
+          1797249033137,
+          0.952464
+        ],
+        "Volume (L)": [
+          1797249032000,
+          792.9
+        ],
+        "history": [
+          1797249600000,
+          67.3
+        ],
+        "Messages/min": [
+          1797249033190,
+          5
+        ],
+        "state": [
+          1797249000000,
+          "OFF"
+        ],
+        "alert": [
+          1797248102639,
+          "TEST"
+        ],
+        "Rate-based (h)": [
+          1797248700000,
+          13.892473118279524
+        ],
+        "Profile-based (h)": [
+          1797248700000,
+          44.5
+        ],
+        "Actual level": [
+          1797249032000,
+          67.3
+        ],
+        "Forecast +6 h": [
+          1797248700000,
+          48.18692576574684
+        ],
+        "Forecast +24 h": [
+          1797248700000,
+          70.45969767597616
+        ],
+        "Anomaly score": [
+          1797248700000,
+          0.41302775317059887
+        ],
+        "Threshold": [
+          1797248700000,
+          0.6686622392802373
+        ],
+        "pump_now": [
+          1797249032000,
+          0
+        ]
+      }
+    },
+    {
+      "publish_utc": "2026-12-14T11:50:37.161920+00:00",
+      "payload": {
+        "schema_version": 1,
+        "device_id": "tank-01",
+        "ts": "2026-12-14T11:50:37Z",
+        "seq": 1797249017,
+        "distance_cm": 99.2,
+        "level_pct": 43.9,
+        "volume_l": 517.2,
+        "pump_on": false,
+        "sensor_ok": true,
+        "rssi": -64,
+        "source": "synthetic"
+      },
+      "sql": {
+        "time": "2026-12-14 11:50:37+00:00",
+        "device_id": "tank-01",
+        "seq": 1797249017,
+        "level_pct": 43.9,
+        "volume_l": 517.2,
+        "pump_on": false,
+        "source": "synthetic",
+        "ingested_at": "2026-12-14 11:50:37.220340+00:00"
+      },
+      "sql_observed_s": 0.10074853999958577,
+      "dashboard_observed_s": 2.4681794939997417,
+      "history_median": 59.849999999999994,
+      "grafana": {
+        "Level %": [
+          1797249037000,
+          43.9
+        ],
+        "Volume (L)": [
+          1797249037000,
+          517.2
+        ],
+        "Last message age (s)": [
+          1797249039072,
+          1.852385
+        ],
+        "history": [
+          1797249600000,
+          59.849999999999994
+        ],
+        "Messages/min": [
+          1797249039107,
+          6
+        ],
+        "state": [
+          1797249000000,
+          "OFF"
+        ],
+        "alert": [
+          1797248102639,
+          "TEST"
+        ],
+        "Actual level": [
+          1797249037000,
+          43.9
+        ],
+        "Forecast +6 h": [
+          1797248700000,
+          48.18692576574684
+        ],
+        "Forecast +24 h": [
+          1797248700000,
+          70.45969767597616
+        ],
+        "Rate-based (h)": [
+          1797248700000,
+          13.892473118279524
+        ],
+        "Profile-based (h)": [
+          1797248700000,
+          44.5
+        ],
+        "pump_now": [
+          1797249037000,
+          0
+        ],
+        "Anomaly score": [
+          1797248700000,
+          0.41302775317059887
+        ],
+        "Threshold": [
+          1797248700000,
+          0.6686622392802373
+        ]
+      }
+    },
+    {
+      "publish_utc": "2026-12-14T11:50:42.148071+00:00",
+      "payload": {
+        "schema_version": 1,
+        "device_id": "tank-01",
+        "ts": "2026-12-14T11:50:42Z",
+        "seq": 1797249018,
+        "distance_cm": 116.8,
+        "level_pct": 32.1,
+        "volume_l": 378.2,
+        "pump_on": true,
+        "sensor_ok": true,
+        "rssi": -64,
+        "source": "synthetic"
+      },
+      "sql": {
+        "time": "2026-12-14 11:50:42+00:00",
+        "device_id": "tank-01",
+        "seq": 1797249018,
+        "level_pct": 32.1,
+        "volume_l": 378.2,
+        "pump_on": true,
+        "source": "synthetic",
+        "ingested_at": "2026-12-14 11:50:42.178314+00:00"
+      },
+      "sql_observed_s": 0.05658418399980292,
+      "dashboard_observed_s": 1.311725518000003,
+      "history_median": 52.4,
+      "grafana": {
+        "Level %": [
+          1797249042000,
+          32.1
+        ],
+        "Volume (L)": [
+          1797249042000,
+          378.2
+        ],
+        "history": [
+          1797249600000,
+          52.4
+        ],
+        "Messages/min": [
+          1797249043084,
+          7
+        ],
+        "Last message age (s)": [
+          1797249043082,
+          0.903686
+        ],
+        "alert": [
+          1797248102639,
+          "TEST"
+        ],
+        "state": [
+          1797249000000,
+          "ON"
+        ],
+        "Actual level": [
+          1797249042000,
+          32.1
+        ],
+        "Forecast +6 h": [
+          1797248700000,
+          48.18692576574684
+        ],
+        "Forecast +24 h": [
+          1797248700000,
+          70.45969767597616
+        ],
+        "Rate-based (h)": [
+          1797248700000,
+          13.892473118279524
+        ],
+        "Profile-based (h)": [
+          1797248700000,
+          44.5
+        ],
+        "Anomaly score": [
+          1797248700000,
+          0.41302775317059887
+        ],
+        "Threshold": [
+          1797248700000,
+          0.6686622392802373
+        ],
+        "pump_now": [
+          1797249042000,
+          1
+        ]
+      }
+    },
+    {
+      "publish_utc": "2026-12-14T11:50:47.142897+00:00",
+      "payload": {
+        "schema_version": 1,
+        "device_id": "tank-01",
+        "ts": "2026-12-14T11:50:47Z",
+        "seq": 1797249019,
+        "distance_cm": 79.9,
+        "level_pct": 56.7,
+        "volume_l": 668.0,
+        "pump_on": true,
+        "sensor_ok": true,
+        "rssi": -64,
+        "source": "synthetic"
+      },
+      "sql": {
+        "time": "2026-12-14 11:50:47+00:00",
+        "device_id": "tank-01",
+        "seq": 1797249019,
+        "level_pct": 56.7,
+        "volume_l": 668.0,
+        "pump_on": true,
+        "source": "synthetic",
+        "ingested_at": "2026-12-14 11:50:47.159448+00:00"
+      },
+      "sql_observed_s": 0.038759734999985085,
+      "dashboard_observed_s": 2.2900892520001435,
+      "history_median": 54.55,
+      "grafana": {
+        "pump_now": [
+          1797249047000,
+          1
+        ],
+        "Level %": [
+          1797249047000,
+          56.7
+        ],
+        "Volume (L)": [
+          1797249047000,
+          668
+        ],
+        "Last message age (s)": [
+          1797249049064,
+          1.905132
+        ],
+        "Messages/min": [
+          1797249049071,
+          8
+        ],
+        "history": [
+          1797249600000,
+          54.55
+        ],
+        "state": [
+          1797249000000,
+          "ON"
+        ],
+        "alert": [
+          1797248102639,
+          "TEST"
+        ],
+        "Actual level": [
+          1797249047000,
+          56.7
+        ],
+        "Forecast +6 h": [
+          1797248700000,
+          48.18692576574684
+        ],
+        "Forecast +24 h": [
+          1797248700000,
+          70.45969767597616
+        ],
+        "Rate-based (h)": [
+          1797248700000,
+          13.892473118279524
+        ],
+        "Profile-based (h)": [
+          1797248700000,
+          44.5
+        ],
+        "Anomaly score": [
+          1797248700000,
+          0.41302775317059887
+        ],
+        "Threshold": [
+          1797248700000,
+          0.6686622392802373
+        ]
+      }
+    },
+    {
+      "publish_utc": "2026-12-14T11:50:52.131894+00:00",
+      "payload": {
+        "schema_version": 1,
+        "device_id": "tank-01",
+        "ts": "2026-12-14T11:50:52Z",
+        "seq": 1797249020,
+        "distance_cm": 51.9,
+        "level_pct": 75.4,
+        "volume_l": 888.3,
+        "pump_on": true,
+        "sensor_ok": true,
+        "rssi": -64,
+        "source": "synthetic"
+      },
+      "sql": {
+        "time": "2026-12-14 11:50:52+00:00",
+        "device_id": "tank-01",
+        "seq": 1797249020,
+        "level_pct": 75.4,
+        "volume_l": 888.3,
+        "pump_on": true,
+        "source": "synthetic",
+        "ingested_at": "2026-12-14 11:50:52.152822+00:00"
+      },
+      "sql_observed_s": 0.0437874849999389,
+      "dashboard_observed_s": 1.3088227039997946,
+      "history_median": 56.7,
+      "grafana": {
+        "Level %": [
+          1797249052000,
+          75.4
+        ],
+        "Volume (L)": [
+          1797249052000,
+          888.3
+        ],
+        "Last message age (s)": [
+          1797249053061,
+          0.909121
+        ],
+        "Messages/min": [
+          1797249053067,
+          9
+        ],
+        "history": [
+          1797249600000,
+          56.7
+        ],
+        "state": [
+          1797249000000,
+          "ON"
+        ],
+        "alert": [
+          1797248102639,
+          "TEST"
+        ],
+        "Actual level": [
+          1797249052000,
+          75.4
+        ],
+        "Forecast +6 h": [
+          1797248700000,
+          48.18692576574684
+        ],
+        "Forecast +24 h": [
+          1797248700000,
+          70.45969767597616
+        ],
+        "Rate-based (h)": [
+          1797248700000,
+          13.892473118279524
+        ],
+        "Profile-based (h)": [
+          1797248700000,
+          44.5
+        ],
+        "Anomaly score": [
+          1797248700000,
+          0.41302775317059887
+        ],
+        "Threshold": [
+          1797248700000,
+          0.6686622392802373
+        ],
+        "pump_now": [
+          1797249052000,
+          1
+        ]
+      }
+    },
+    {
+      "publish_utc": "2026-12-14T11:50:57.148758+00:00",
+      "payload": {
+        "schema_version": 1,
+        "device_id": "tank-01",
+        "ts": "2026-12-14T11:50:57Z",
+        "seq": 1797249021,
+        "distance_cm": 29.1,
+        "level_pct": 90.6,
+        "volume_l": 1067.4,
+        "pump_on": false,
+        "sensor_ok": true,
+        "rssi": -64,
+        "source": "synthetic"
+      },
+      "sql": {
+        "time": "2026-12-14 11:50:57+00:00",
+        "device_id": "tank-01",
+        "seq": 1797249021,
+        "level_pct": 90.6,
+        "volume_l": 1067.4,
+        "pump_on": false,
+        "source": "synthetic",
+        "ingested_at": "2026-12-14 11:50:57.171152+00:00"
+      },
+      "sql_observed_s": 0.05207207200010089,
+      "dashboard_observed_s": 2.1160477000003084,
+      "history_median": 62.0,
+      "grafana": {
+        "alert": [
+          1797248102639,
+          "TEST"
+        ],
+        "Actual level": [
+          1797249057000,
+          90.6
+        ],
+        "Forecast +6 h": [
+          1797248700000,
+          48.18692576574684
+        ],
+        "Forecast +24 h": [
+          1797248700000,
+          70.45969767597616
+        ],
+        "Rate-based (h)": [
+          1797248700000,
+          13.892473118279524
+        ],
+        "Profile-based (h)": [
+          1797248700000,
+          44.5
+        ],
+        "Anomaly score": [
+          1797248700000,
+          0.41302775317059887
+        ],
+        "Threshold": [
+          1797248700000,
+          0.6686622392802373
+        ],
+        "pump_now": [
+          1797249057000,
+          0
+        ],
+        "Level %": [
+          1797249057000,
+          90.6
+        ],
+        "Volume (L)": [
+          1797249057000,
+          1067.4
+        ],
+        "Last message age (s)": [
+          1797249059053,
+          1.881935
+        ],
+        "Messages/min": [
+          1797249059054,
+          10
+        ],
+        "history": [
+          1797249600000,
+          62
+        ],
+        "state": [
+          1797249000000,
+          "OFF"
+        ]
+      }
+    },
+    {
+      "publish_utc": "2026-12-14T11:51:02.144385+00:00",
+      "payload": {
+        "schema_version": 1,
+        "device_id": "tank-01",
+        "ts": "2026-12-14T11:51:02Z",
+        "seq": 1797249022,
+        "distance_cm": 62.9,
+        "level_pct": 68.1,
+        "volume_l": 802.3,
+        "pump_on": false,
+        "sensor_ok": true,
+        "rssi": -64,
+        "source": "synthetic"
+      },
+      "sql": {
+        "time": "2026-12-14 11:51:02+00:00",
+        "device_id": "tank-01",
+        "seq": 1797249022,
+        "level_pct": 68.1,
+        "volume_l": 802.3,
+        "pump_on": false,
+        "source": "synthetic",
+        "ingested_at": "2026-12-14 11:51:02.156579+00:00"
+      },
+      "sql_observed_s": 0.03674339500003043,
+      "dashboard_observed_s": 1.392880912000237,
+      "history_median": 67.3,
+      "grafana": {
+        "Level %": [
+          1797249062000,
+          68.1
+        ],
+        "Volume (L)": [
+          1797249062000,
+          802.3
+        ],
+        "Last message age (s)": [
+          1797249063065,
+          0.909386
+        ],
+        "history": [
+          1797249600000,
+          67.3
+        ],
+        "Messages/min": [
+          1797249063083,
+          11
+        ],
+        "state": [
+          1797249060000,
+          "OFF"
+        ],
+        "alert": [
+          1797248102639,
+          "TEST"
+        ],
+        "Rate-based (h)": [
+          1797248700000,
+          13.892473118279524
+        ],
+        "Profile-based (h)": [
+          1797248700000,
+          44.5
+        ],
+        "Anomaly score": [
+          1797248700000,
+          0.41302775317059887
+        ],
+        "Threshold": [
+          1797248700000,
+          0.6686622392802373
+        ],
+        "Actual level": [
+          1797249062000,
+          68.1
+        ],
+        "Forecast +6 h": [
+          1797248700000,
+          48.18692576574684
+        ],
+        "Forecast +24 h": [
+          1797248700000,
+          70.45969767597616
+        ],
+        "pump_now": [
+          1797249062000,
+          0
+        ]
+      }
+    },
+    {
+      "publish_utc": "2026-12-14T11:51:07.134022+00:00",
+      "payload": {
+        "schema_version": 1,
+        "device_id": "tank-01",
+        "ts": "2026-12-14T11:51:07Z",
+        "seq": 1797249023,
+        "distance_cm": 92.7,
+        "level_pct": 48.2,
+        "volume_l": 567.8,
+        "pump_on": false,
+        "sensor_ok": true,
+        "rssi": -64,
+        "source": "synthetic"
+      },
+      "sql": {
+        "time": "2026-12-14 11:51:07+00:00",
+        "device_id": "tank-01",
+        "seq": 1797249023,
+        "level_pct": 48.2,
+        "volume_l": 567.8,
+        "pump_on": false,
+        "source": "synthetic",
+        "ingested_at": "2026-12-14 11:51:07.164434+00:00"
+      },
+      "sql_observed_s": 0.07466656399992644,
+      "dashboard_observed_s": 2.4357463780002035,
+      "history_median": 62.0,
+      "grafana": {
+        "Level %": [
+          1797249067000,
+          48.2
+        ],
+        "Volume (L)": [
+          1797249067000,
+          567.8
+        ],
+        "Last message age (s)": [
+          1797249069068,
+          1.903973
+        ],
+        "history": [
+          1797249600000,
+          62
+        ],
+        "Messages/min": [
+          1797249069082,
+          12
+        ],
+        "state": [
+          1797249060000,
+          "OFF"
+        ],
+        "alert": [
+          1797248102639,
+          "TEST"
+        ],
+        "Actual level": [
+          1797249067000,
+          48.2
+        ],
+        "Forecast +6 h": [
+          1797248700000,
+          48.18692576574684
+        ],
+        "Forecast +24 h": [
+          1797248700000,
+          70.45969767597616
+        ],
+        "Rate-based (h)": [
+          1797248700000,
+          13.892473118279524
+        ],
+        "Profile-based (h)": [
+          1797248700000,
+          44.5
+        ],
+        "Anomaly score": [
+          1797248700000,
+          0.41302775317059887
+        ],
+        "Threshold": [
+          1797248700000,
+          0.6686622392802373
+        ],
+        "pump_now": [
+          1797249067000,
+          0
+        ]
+      }
+    }
+  ],
+  "median_s": 1.961966290500186,
+  "max_s": 2.7473418249999213,
+  "max_sql_s": 0.14018117499995242,
+  "query_errors": [],
+  "passed": true
+}

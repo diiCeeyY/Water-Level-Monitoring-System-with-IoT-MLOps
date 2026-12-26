@@ -105,8 +105,10 @@ def fetch_recent_telemetry(
                 ).scalar_one()
                 if latest is None:
                     return pd.DataFrame()
-                target_time = pd.to_datetime(latest, utc=True).floor("15min")
-                start_time = target_time - pd.Timedelta(days=days)
+                # Preserve the last timestamp so _completed_window can
+                # identify the boundary even when its exact sample is missing.
+                target_time = pd.to_datetime(latest, utc=True)
+                start_time = target_time.floor("15min") - pd.Timedelta(days=days)
             df = pd.read_sql(
                 query,
                 conn,
@@ -128,8 +130,8 @@ def fetch_recent_telemetry(
         raw["ts"] = pd.to_datetime(raw["ts"], utc=True)
         dev_mask = raw["device_id"] == device_id
         if target_time is None:
-            target_time = raw.loc[dev_mask, "ts"].max().floor("15min")
-            start_time = target_time - pd.Timedelta(days=days)
+            target_time = raw.loc[dev_mask, "ts"].max()
+            start_time = target_time.floor("15min") - pd.Timedelta(days=days)
         time_mask = raw["ts"].le(target_time) & raw["ts"].ge(start_time)
         sub = raw[dev_mask & time_mask].sort_values("ts").reset_index(drop=True)
         # An empty window must stay empty. Substituting the file's latest

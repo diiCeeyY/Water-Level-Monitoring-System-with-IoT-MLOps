@@ -391,3 +391,18 @@ def test_sensor_fault_suppresses_optimistic_forecast(api):
     quality = response.json()["detail"]["data_quality"]
     assert quality["sensor_fault"] == "sensor_frozen"
     assert quality["low_confidence"] is True
+
+
+@pytest.mark.parametrize("endpoint", ["forecast", "anomaly"])
+def test_empty_completed_bucket_is_reported_and_later_inference_recovers(api, endpoint):
+    client, telemetry = api
+    raw = telemetry["raw"]
+    end = raw.ts.max().floor("15min")
+    missing = end - pd.Timedelta(minutes=15)
+    telemetry["raw"] = raw.loc[
+        ~raw.ts.between(missing - pd.Timedelta(minutes=15), missing, inclusive="right")
+    ]
+    response = client.post(f"/v1/{endpoint}", json={"as_of": missing.isoformat()})
+    assert response.status_code == 409
+    assert response.json()["detail"]["reason"] == "missing_bucket"
+    assert client.post(f"/v1/{endpoint}", json={"as_of": end.isoformat()}).status_code == 200

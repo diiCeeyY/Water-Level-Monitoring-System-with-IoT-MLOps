@@ -21,7 +21,7 @@ from wlm.serving.schemas import (
     ReadyResponse,
     ReloadResponse,
 )
-from wlm.serving.service import HistoryRequired, InferenceService, SensorFault
+from wlm.serving.service import HistoryRequired, InferenceService, MissingBucket, SensorFault
 
 logger = logging.getLogger(__name__)
 
@@ -130,6 +130,10 @@ def post_forecast(
             status_code=409,
             detail={"reason": "sensor_fault", "data_quality": exc.quality.model_dump()},
         ) from exc
+    except MissingBucket as exc:
+        raise HTTPException(
+            status_code=409, detail={"reason": "missing_bucket", "message": str(exc)}
+        ) from exc
     except LookupError as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from exc
     except ValueError as exc:
@@ -155,6 +159,11 @@ def post_anomaly(
     service = InferenceService(registry, settings)
     try:
         return service.generate_anomaly(req.device_id, as_of=req.as_of)
+    except (HistoryRequired, MissingBucket) as exc:
+        reason = "insufficient_history" if isinstance(exc, HistoryRequired) else "missing_bucket"
+        raise HTTPException(
+            status_code=409, detail={"reason": reason, "message": str(exc)}
+        ) from exc
     except LookupError as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from exc
     except ValueError as exc:

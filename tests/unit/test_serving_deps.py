@@ -101,3 +101,36 @@ def test_short_live_window_takes_priority_over_parquet(monkeypatch, tmp_path):
     settings = Settings(_env_file=None, DATA_FALLBACK_PATH=str(path))
     actual = fetch_recent_telemetry("tank-01", cutoff, settings=settings)
     assert len(actual) == len(live)
+
+
+def test_latest_window_uses_one_boundary_and_excludes_partial_bucket(monkeypatch, tmp_path):
+    import sqlalchemy
+
+    from wlm.serving.deps import Settings, fetch_recent_telemetry
+    from wlm.serving.service import _completed_window
+
+    def offline(*args, **kwargs):
+        raise ConnectionError("offline fixture")
+
+    monkeypatch.setattr(sqlalchemy, "create_engine", offline)
+    end = pd.Timestamp("2031-05-15T12:00:00Z")
+    times = pd.date_range(end - pd.Timedelta(days=8), end + pd.Timedelta(minutes=3), freq="min")
+    path = tmp_path / "readings.parquet"
+    readings = pd.DataFrame(
+        dict(
+            ts=times,
+            device_id="tank-01",
+            level_pct=65.0,
+            volume_l=765.0,
+            sensor_ok=True,
+            pump_on=False,
+        )
+    )
+    readings.loc[readings.ts > end, "level_pct"] = 10
+    readings.loc[readings.ts != end].to_parquet(path)
+    settings = Settings(_env_file=None, DATA_FALLBACK_PATH=str(path))
+    raw = fetch_recent_telemetry("tank-01", settings=settings)
+    used, grid = _completed_window(raw, "tank-01", None)
+    assert grid.time.iloc[-1] == end
+    assert used.ts.max() == end - pd.Timedelta(minutes=1)
+    assert grid.level.iloc[-1] == 65
